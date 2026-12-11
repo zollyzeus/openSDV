@@ -1,0 +1,17 @@
+{
+  "runner": "stripchart",
+  "check": "rolling_buffer",
+  "signals": [
+    {"name": "VehicleSpeed", "values": [0, 20, 40, 60, 80], "times_offset_s": 0.1},
+    {"name": "CC_SetSpeed",  "values": [80],                 "times_offset_s": 0.5},
+    {"name": "CC_Active",    "values": [1],                  "times_offset_s": 0.5}
+  ],
+  "window_s": 10.0,
+  "expect_current": {
+    "VehicleSpeed": 80,
+    "CC_SetSpeed": 80,
+    "CC_Active": 1
+  },
+  "expect_min": {"VehicleSpeed": 0},
+  "expect_max": {"VehicleSpeed": 80}
+}

@@ -1,0 +1,9 @@
+variables {
+  int speed = 0;
+  float kp = 1.5;
+  int counter = 100;
+}
+
+on start {
+  speed = 60;
+}

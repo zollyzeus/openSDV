@@ -1,0 +1,12 @@
+{
+  "runner": "errors",
+  "check": "fault_confinement",
+  "steps": [
+    {"tx_error": 16},
+    {"check_state": {"state": "error-passive", "tec": 128}},
+    {"tx_error": 16},
+    {"check_state": {"state": "bus-off", "tec": 256}},
+    {"recover": true},
+    {"check_state": {"state": "error-active", "tec": 0, "rec": 0}}
+  ]
+}

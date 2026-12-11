@@ -1,0 +1,8 @@
+{
+  "runner": "dbc_message_maps",
+  "check": "message_maps",
+  "databases": [
+    {"name": "db1"}
+  ],
+  "expect_min_dbs": 1
+}

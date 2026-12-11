@@ -1,0 +1,18 @@
+{
+  "runner": "channel_stats",
+  "check": "stats",
+  "bitrate": 500000,
+  "frames": [
+    {"id": "0x200", "data": "DEADBEEF", "time_offset": 0.000},
+    {"id": "0x200", "data": "CAFEBABE", "time_offset": 0.010},
+    {"id": "0x200", "data": "11223344", "time_offset": 0.020},
+    {"id": "0x201", "data": "AABBCCDD", "time_offset": 0.005}
+  ],
+  "snapshot_offset": 1.0,
+  "expect_total_frames": 4,
+  "expect_message_count": 2,
+  "expect_messages": [
+    {"id_hex": "0x200", "count": 3, "cycle_ms_avg": 10.0, "cycle_ms_tol": 0.5},
+    {"id_hex": "0x201", "count": 1}
+  ]
+}

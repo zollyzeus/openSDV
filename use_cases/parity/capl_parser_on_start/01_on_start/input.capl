@@ -1,0 +1,9 @@
+variables {
+  int speed = 0;
+  int count = 0;
+}
+
+on start {
+  speed = 100;
+  count = 0;
+}

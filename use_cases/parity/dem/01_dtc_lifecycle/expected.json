@@ -1,0 +1,17 @@
+{
+  "runner": "dem",
+  "check": "dtc_lifecycle",
+  "fail_threshold": 3,
+  "pass_threshold": 2,
+  "dtc_code": "0xC04387",
+  "steps": [
+    {"event": "failed"},
+    {"event": "failed"},
+    {"check": {"is_confirmed": false, "is_active": false}},
+    {"event": "failed"},
+    {"check": {"is_confirmed": true,  "is_active": true}},
+    {"event": "passed"},
+    {"event": "passed"},
+    {"check": {"is_confirmed": true,  "is_active": false}}
+  ]
+}

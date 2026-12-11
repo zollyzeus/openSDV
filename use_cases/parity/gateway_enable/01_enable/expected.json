@@ -1,0 +1,18 @@
+{
+  "runner": "gateway_enable",
+  "check": "enable",
+  "add_rules": [
+    {"_alias": "gw1", "src": "vcan0", "dst": "vcan1"},
+    {"_alias": "gw2", "src": "vcan0", "dst": "vcan2"},
+    {"_alias": "gw3", "src": "vcan1", "dst": "vcan0"}
+  ],
+  "set_enabled": [
+    {"rule": "gw2", "enabled": false}
+  ],
+  "expect_enabled": [
+    {"rule": "gw1", "enabled": true},
+    {"rule": "gw2", "enabled": false},
+    {"rule": "gw3", "enabled": true}
+  ],
+  "remove": ["gw1", "gw2", "gw3"]
+}

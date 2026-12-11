@@ -1,0 +1,5 @@
+{
+  "runner": "dbc_reload",
+  "check": "reload",
+  "expect_message_count": 2
+}

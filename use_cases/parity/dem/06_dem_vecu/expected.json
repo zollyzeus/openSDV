@@ -1,0 +1,13 @@
+{
+  "runner": "dem",
+  "check": "dem_vecu",
+  "dtc_code": "0xD04000",
+  "operations": [
+    {"action": "report_failed", "count": 3},
+    {"action": "assert_confirmed"},
+    {"action": "read_dtc_by_status", "mask": "0x08", "expect_dtc_in_response": true},
+    {"action": "body_diag_lin_bytes", "expect_dtc_pending_bit": true},
+    {"action": "clear_all"},
+    {"action": "assert_not_active"}
+  ]
+}

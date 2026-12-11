@@ -1,0 +1,23 @@
+{
+  "runner": "il",
+  "check": "on_change",
+  "messages": [
+    {
+      "name": "GearData",
+      "can_id": 768,
+      "dlc": 2,
+      "mode": "on_change",
+      "period_ms": 100.0,
+      "signals": [
+        {"name": "GearPos", "init_value": 1.0}
+      ]
+    }
+  ],
+  "write_sequence": [
+    {"message": "GearData", "signal": "GearPos", "value": 1.0, "tick": true},
+    {"message": "GearData", "signal": "GearPos", "value": 1.0, "tick": true},
+    {"message": "GearData", "signal": "GearPos", "value": 2.0, "tick": true},
+    {"message": "GearData", "signal": "GearPos", "value": 2.0, "tick": true}
+  ],
+  "expect_frames": 1
+}

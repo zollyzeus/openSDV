@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fx:FIBEX xmlns:fx="http://www.asam.net/xml/fbx"
+          xmlns:can="http://www.asam.net/xml/fbx/can"
+          VERSION="4.1.2">
+
+  <fx:CLUSTERS>
+    <fx:CLUSTER ID="CL_PT">
+      <fx:SHORT-NAME>PT_CAN</fx:SHORT-NAME>
+      <fx:CHANNELS>
+        <fx:CHANNEL ID="CH_PT"/>
+      </fx:CHANNELS>
+    </fx:CLUSTER>
+  </fx:CLUSTERS>
+
+  <fx:ECUS>
+    <fx:ECU ID="ECU_Engine">
+      <fx:CONNECTORS>
+        <fx:CONNECTOR ID="CONN1">
+          <fx:CHANNEL-REF ID-REF="CH_PT"/>
+          <fx:OUTPUTS>
+            <fx:OUTPUT-PORT ID="OUT1">
+              <fx:FRAME-TRIGGERING-REF ID-REF="FT_EngineData"/>
+            </fx:OUTPUT-PORT>
+          </fx:OUTPUTS>
+        </fx:CONNECTOR>
+      </fx:CONNECTORS>
+    </fx:ECU>
+  </fx:ECUS>
+
+  <fx:FRAME-TRIGGERINGS>
+    <fx:FRAME-TRIGGERING ID="FT_EngineData">
+      <fx:IDENTIFIER>0x100</fx:IDENTIFIER>
+      <fx:FRAME-REF ID-REF="FR_EngineData"/>
+    </fx:FRAME-TRIGGERING>
+  </fx:FRAME-TRIGGERINGS>
+
+  <fx:FRAMES>
+    <fx:FRAME ID="FR_EngineData">
+      <fx:BYTE-LENGTH>8</fx:BYTE-LENGTH>
+      <fx:PDU-INSTANCES>
+        <fx:PDU-INSTANCE ID="PI_EngineData">
+          <fx:PDU-REF ID-REF="PDU_EngineData"/>
+          <fx:BIT-POSITION>0</fx:BIT-POSITION>
+        </fx:PDU-INSTANCE>
+      </fx:PDU-INSTANCES>
+    </fx:FRAME>
+  </fx:FRAMES>
+
+  <fx:PDUS>
+    <fx:PDU ID="PDU_EngineData">
+      <fx:BYTE-LENGTH>8</fx:BYTE-LENGTH>
+      <fx:SIGNAL-INSTANCES>
+        <fx:SIGNAL-INSTANCE ID="SI_RPM">
+          <fx:BIT-POSITION>0</fx:BIT-POSITION>
+          <fx:SIGNAL-REF ID-REF="SIG_RPM"/>
+        </fx:SIGNAL-INSTANCE>
+        <fx:SIGNAL-INSTANCE ID="SI_Throttle">
+          <fx:BIT-POSITION>16</fx:BIT-POSITION>
+          <fx:SIGNAL-REF ID-REF="SIG_Throttle"/>
+        </fx:SIGNAL-INSTANCE>
+      </fx:SIGNAL-INSTANCES>
+    </fx:PDU>
+  </fx:PDUS>
+
+  <fx:SIGNALS>
+    <fx:SIGNAL ID="SIG_RPM">
+      <fx:SHORT-NAME>RPM</fx:SHORT-NAME>
+      <fx:BIT-LENGTH>16</fx:BIT-LENGTH>
+    </fx:SIGNAL>
+    <fx:SIGNAL ID="SIG_Throttle">
+      <fx:SHORT-NAME>Throttle</fx:SHORT-NAME>
+      <fx:BIT-LENGTH>8</fx:BIT-LENGTH>
+    </fx:SIGNAL>
+  </fx:SIGNALS>
+
+</fx:FIBEX>

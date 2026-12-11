@@ -1,0 +1,6 @@
+{
+  "runner": "capl_parser",
+  "check": "parse",
+  "source": "variables { int rpm = 0; float speed = 0.0; }\non message 0x200 { rpm = 1; }\non start { write(\"started\"); }\n",
+  "expect_in_tree": ["variables_block", "on_message", "on_start", "rpm", "write"]
+}

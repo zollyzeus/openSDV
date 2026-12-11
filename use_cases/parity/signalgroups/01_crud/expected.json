@@ -1,0 +1,14 @@
+{
+  "runner": "signalgroups",
+  "check": "crud",
+  "steps": [
+    {"add": {"name": "Powertrain", "signals": ["RPM", "Torque", "Speed"]}},
+    {"add": {"name": "Body",       "signals": ["DoorOpen", "LampCmd"]}},
+    {"check_list_count": 2},
+    {"check_signals": {"name": "Powertrain", "expect": ["RPM", "Torque", "Speed"]}},
+    {"update": {"name": "Powertrain", "patch": {"add": ["Throttle"], "remove": ["Torque"]}}},
+    {"check_signals": {"name": "Powertrain", "expect": ["RPM", "Speed", "Throttle"]}},
+    {"remove": "Body"},
+    {"check_list_count": 1}
+  ]
+}

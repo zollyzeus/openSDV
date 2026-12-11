@@ -1,0 +1,25 @@
+// Sprint 2: testcase blocks with mixed pass/fail verdict;
+// testfunction not counted; steps recorded per testcase.
+variables {
+  int val = 0;
+}
+
+testcase TC_InRange() {
+  val = 80;
+  if (val >= 0 && val <= 200)
+    testStepPass("range_check", "Value within range");
+  else
+    testStepFail("range_check", "Value out of range");
+}
+
+testcase TC_Overspeed() {
+  val = 9500;
+  if (val > 8000)
+    testStepFail("rpm_limit", "Engine overspeed");
+  else
+    testStepPass("rpm_limit", "RPM nominal");
+}
+
+testfunction Helper_Log() {
+  testStepComment("log", "helper called");
+}

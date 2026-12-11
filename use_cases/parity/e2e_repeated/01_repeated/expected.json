@@ -1,0 +1,9 @@
+{
+  "runner": "e2e_repeated",
+  "check": "repeated",
+  "payload": [17, 34],
+  "data_id": 16,
+  "counter": 3,
+  "profile": 1,
+  "expect_status": "REPEATED"
+}

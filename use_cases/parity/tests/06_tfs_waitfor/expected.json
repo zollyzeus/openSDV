@@ -1,0 +1,9 @@
+{
+  "runner": "tests",
+  "check": "run",
+  "verdicts": {
+    "TC_WaitTimeout":  "pass",
+    "TC_WaitMessage":  "pass",
+    "TC_WaitSignal":   "pass"
+  }
+}

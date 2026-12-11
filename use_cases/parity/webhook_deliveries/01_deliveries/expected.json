@@ -1,0 +1,10 @@
+{
+  "runner": "webhook_deliveries",
+  "check": "deliveries",
+  "hook_spec": {
+    "url": "http://localhost:19999/hook",
+    "events": ["test"]
+  },
+  "limit": 10,
+  "expect_min_deliveries": 1
+}

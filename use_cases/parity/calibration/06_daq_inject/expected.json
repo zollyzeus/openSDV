@@ -1,0 +1,15 @@
+{
+  "runner": "calibration",
+  "check": "daq_inject",
+  "inject": [
+    {"name": "EngineRPM", "value": 1000.0},
+    {"name": "EngineRPM", "value": 2000.0},
+    {"name": "EngineRPM", "value": 3000.0},
+    {"name": "VehicleSpeed", "value": 50.0},
+    {"name": "VehicleSpeed", "value": 60.0}
+  ],
+  "expect_counts": [
+    {"name": "EngineRPM",    "count": 3},
+    {"name": "VehicleSpeed", "count": 2}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "runner": "e2e_crc",
+  "check": "crc",
+  "crc_cases": [
+    {"data": "01020304050607", "expect_autosar": 183, "expect_j1850": 187},
+    {"data": "aabbccdd",       "expect_autosar": 77}
+  ],
+  "protect_cases": [
+    {"payload": "01020304050607", "data_id": "0x1234", "counter": 0, "profile": 1,
+     "expect_len": 10, "expect_status": "OK"},
+    {"payload": "aabbccdd",       "data_id": "0x5678", "counter": 1, "profile": 1,
+     "expect_len": 7,  "expect_status": "OK"}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "runner": "dem_snapshot",
+  "check": "snapshot",
+  "fail_threshold": 2,
+  "pass_threshold": 2,
+  "register_dtcs": ["0xD01", "0xD02", "0xD03"],
+  "events": [
+    {"code": "0xD01", "status": "failed"},
+    {"code": "0xD01", "status": "failed"},
+    {"code": "0xD02", "status": "failed"},
+    {"code": "0xD03", "status": "failed"},
+    {"code": "0xD03", "status": "failed"}
+  ],
+  "expect_confirmed": ["0xD01", "0xD03"],
+  "expect_not_confirmed": ["0xD02"],
+  "new_drive_cycle": true,
+  "expect_dtc_count": 3
+}

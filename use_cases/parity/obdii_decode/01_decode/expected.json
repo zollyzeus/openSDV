@@ -1,0 +1,28 @@
+{
+  "runner": "obdii_decode",
+  "check": "decode",
+  "tol": 1e-6,
+  "cases": [
+    {
+      "pid": "0x0C",
+      "raw_hex": "1af8",
+      "expect_value": 1726.0,
+      "expect_unit": "rpm",
+      "expect_encode_hex": "1af8"
+    },
+    {
+      "pid": "0x0D",
+      "raw_hex": "64",
+      "expect_value": 100,
+      "expect_unit": "km/h",
+      "expect_encode_hex": "64"
+    },
+    {
+      "pid": "0x05",
+      "raw_hex": "a0",
+      "expect_value": 120,
+      "expect_unit": "degC",
+      "expect_encode_hex": "a0"
+    }
+  ]
+}

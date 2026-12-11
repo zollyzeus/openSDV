@@ -1,0 +1,10 @@
+{
+  "runner": "diag_capl",
+  "check": "loopback",
+  "dtcs": {"0xC04387": "0x09"},
+  "requests": [
+    {"send": "1002",   "expect_prefix": "50", "expect_len": 6},
+    {"send": "3E00",   "expect_prefix": "7e", "expect_len": 2},
+    {"send": "1902FF", "expect_prefix": "59", "expect_len": 7}
+  ]
+}

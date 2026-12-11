@@ -1,0 +1,23 @@
+// Sprint 1: preStart, preStop, stopMeasurement lifecycle handlers
+variables {
+  int initialized;
+}
+
+on preStart {
+  initialized = 0;
+  write("pre-start: clearing state");
+}
+
+on start {
+  initialized = 1;
+  write("started, initialized=%d", initialized);
+}
+
+on stopMeasurement {
+  write("measurement stopped, frames=%d", initialized);
+}
+
+on preStop {
+  initialized = 0;
+  write("pre-stop: cleanup done");
+}

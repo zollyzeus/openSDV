@@ -1,0 +1,13 @@
+{
+  "runner": "signals",
+  "check": "store",
+  "steps": [
+    {"on_frame": {"id": "0x200", "data": "803E7D0000000000", "channel": "vcan0"}},
+    {"check_snapshot": {"RPM": 4000, "Throttle": 50}},
+    {"force": {"signal": "RPM", "value": 9999}},
+    {"check_forced": {"signal": "RPM", "value": 9999}},
+    {"release": "RPM"},
+    {"on_frame": {"id": "0x200", "data": "0000000000000000", "channel": "vcan0"}},
+    {"check_stats": {"RPM": {"min": 0, "max": 4000}}}
+  ]
+}

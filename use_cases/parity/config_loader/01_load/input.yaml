@@ -1,0 +1,12 @@
+alerts:
+  - id: rpm_high
+    signal: RPM
+    threshold: 5000
+    severity: warning
+  - id: speed_limit
+    signal: VehicleSpeed
+    threshold: 200
+    severity: critical
+channels:
+  - name: vcan0
+    bitrate: 500000

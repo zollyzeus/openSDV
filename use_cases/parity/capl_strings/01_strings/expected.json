@@ -1,0 +1,25 @@
+{
+  "runner": "capl_strings",
+  "check": "strings",
+  "str_cat_checks": [
+    {"a": "Hello", "b": " World", "expected": "Hello World"},
+    {"a": "foo", "b": "bar", "expected": "foobar"}
+  ],
+  "str_len_checks": [
+    {"s": "Hello World", "expected": 11},
+    {"s": "", "expected": 0},
+    {"s": "abc", "expected": 3}
+  ],
+  "str_cmp_checks": [
+    {"a": "abc", "b": "abc", "expected": 0},
+    {"a": "abc", "b": "abd", "expected": -1},
+    {"a": "abd", "b": "abc", "expected": 1}
+  ],
+  "str_str_checks": [
+    {"haystack": "Hello World", "needle": "World", "expected": 7},
+    {"haystack": "Hello World", "needle": "xyz", "expected": 0}
+  ],
+  "str_cpy_checks": [
+    {"dst": "placeholder", "src": "copied_value", "expected": "copied_value"}
+  ]
+}

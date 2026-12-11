@@ -1,0 +1,12 @@
+{
+  "runner": "dbc_patch_message",
+  "check": "patch_msg",
+  "patches": [
+    {"msg_id": 416, "name": "EngineData", "dlc": 4},
+    {"msg_id": 257, "dlc": 8}
+  ],
+  "expect_messages": [
+    {"msg_id": 416, "name": "EngineData", "dlc": 4},
+    {"msg_id": 257, "dlc": 8}
+  ]
+}

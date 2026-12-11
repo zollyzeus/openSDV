@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>Comm</SHORT-NAME>
+      <ELEMENTS>
+        <CAN-CLUSTER>
+          <SHORT-NAME>PT_CAN</SHORT-NAME>
+          <BAUDRATE>500000</BAUDRATE>
+        </CAN-CLUSTER>
+        <FRAME>
+          <SHORT-NAME>EngineStatus</SHORT-NAME>
+          <FRAME-LENGTH>8</FRAME-LENGTH>
+        </FRAME>
+        <FRAME>
+          <SHORT-NAME>BrakeStatus</SHORT-NAME>
+          <FRAME-LENGTH>4</FRAME-LENGTH>
+        </FRAME>
+        <CAN-FRAME-TRIGGERING>
+          <SHORT-NAME>EngineStatus_Trig</SHORT-NAME>
+          <IDENTIFIER>291</IDENTIFIER>
+          <FRAME-REF DEST="FRAME">/Comm/EngineStatus</FRAME-REF>
+        </CAN-FRAME-TRIGGERING>
+        <CAN-FRAME-TRIGGERING>
+          <SHORT-NAME>BrakeStatus_Trig</SHORT-NAME>
+          <IDENTIFIER>1110</IDENTIFIER>
+          <FRAME-REF DEST="FRAME">/Comm/BrakeStatus</FRAME-REF>
+        </CAN-FRAME-TRIGGERING>
+        <ECU-INSTANCE>
+          <SHORT-NAME>Engine_ECU</SHORT-NAME>
+        </ECU-INSTANCE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

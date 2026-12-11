@@ -1,0 +1,17 @@
+variables {
+  int result = 0;
+}
+
+on start {
+  int x = 2;
+  switch (x) {
+    case 1: result = 10; break;
+    case 2: result = 20; break;
+    default: result = 99; break;
+  }
+  putValue("switch_result", result);
+
+  /* ternary combined */
+  int y = (x > 1) ? 100 : 0;
+  putValue("ternary_result", y);
+}

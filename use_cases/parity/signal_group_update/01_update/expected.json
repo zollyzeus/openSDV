@@ -1,0 +1,7 @@
+{
+  "runner": "signal_group_update",
+  "check": "update",
+  "initial": {"name": "group_alpha", "signals": ["speed", "rpm"]},
+  "patch": {"signals": ["speed", "rpm", "throttle", "brake"]},
+  "expect": {"name": "group_alpha", "signals": ["speed", "rpm", "throttle", "brake"]}
+}

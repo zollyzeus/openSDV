@@ -1,0 +1,13 @@
+{
+  "runner": "replay_registry",
+  "check": "lifecycle",
+  "frames": [
+    {"time": 0.000, "channel": "vcan0", "id": 512,  "data": "DEADBEEF"},
+    {"time": 0.001, "channel": "vcan0", "id": 512,  "data": "CAFEBABE"},
+    {"time": 0.002, "channel": "vcan0", "id": 513,  "data": "11223344"}
+  ],
+  "expect_status": "done",
+  "expect_frames_sent": 3,
+  "expect_list_count": 1,
+  "test_delete": true
+}

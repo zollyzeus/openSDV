@@ -1,0 +1,22 @@
+{
+  "runner": "dbc_list_signals_detail",
+  "check": "signal_detail",
+  "check_signals": [
+    {
+      "name": "RPM",
+      "message": "EngineStatus",
+      "unit": "rpm",
+      "factor": 0.5,
+      "length": 16,
+      "start": 0
+    },
+    {
+      "name": "Temp",
+      "message": "EngineStatus",
+      "unit": "degC",
+      "factor": 1.0,
+      "length": 8,
+      "start": 16
+    }
+  ]
+}

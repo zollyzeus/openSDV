@@ -1,0 +1,11 @@
+{
+  "runner": "recording_to_csv",
+  "check": "to_csv",
+  "session_name": "parity_csv",
+  "entries": [
+    {"signals": {"speed": 50.0, "rpm": 2000.0}},
+    {"signals": {"speed": 60.0, "rpm": 2200.0}}
+  ],
+  "expect_min_lines": 5,
+  "expect_header_fields": ["time", "signal", "value"]
+}

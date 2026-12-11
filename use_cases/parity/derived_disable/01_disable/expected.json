@@ -1,0 +1,14 @@
+{
+  "runner": "derived_disable",
+  "check": "disable",
+  "rules": [
+    {"name": "sum_ab", "expr": "a + b", "enabled": true},
+    {"name": "diff_ab", "expr": "a - b", "enabled": true}
+  ],
+  "disable_names": ["sum_ab"],
+  "snapshot": {"a": 10.0, "b": 3.0},
+  "checks": [
+    {"name": "sum_ab", "expect_absent": true},
+    {"name": "diff_ab", "expect": 7.0}
+  ]
+}

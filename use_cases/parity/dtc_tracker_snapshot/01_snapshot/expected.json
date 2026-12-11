@@ -1,0 +1,14 @@
+{
+  "runner": "dtc_tracker_snapshot",
+  "check": "snapshot",
+  "observations": [
+    {"code": "0x0150", "description": "EGR fault", "source": "uds"}
+  ],
+  "snapshots": [
+    {"code": "0x0150", "data": {"rpm": 1500, "speed": 60, "temp": 85}}
+  ],
+  "expect_history_len": 1,
+  "active_checks": [
+    {"code": "0x0150", "description": "EGR fault"}
+  ]
+}

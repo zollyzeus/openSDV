@@ -1,0 +1,7 @@
+{
+  "runner": "derived_update",
+  "check": "update",
+  "rule_spec": {"name": "speed_mph", "expr": "speed / 1.609"},
+  "patch": {"expr": "speed * 0.6214"},
+  "checks": {}
+}

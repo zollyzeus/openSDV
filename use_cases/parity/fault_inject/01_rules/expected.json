@@ -1,0 +1,15 @@
+{
+  "runner": "fault_inject",
+  "check": "rules",
+  "rules": [
+    {"id": 416,  "action": "drop",    "probability": 1.0},
+    {"id": 432,  "action": "corrupt", "bit": 0, "probability": 1.0}
+  ],
+  "apply_frames": [
+    {"can_id": 416,  "data": "01020304", "expect_keep": false},
+    {"can_id": 432,  "data": "ff000102", "expect_keep": true,  "expect_data": "fe000102"},
+    {"can_id": 1024, "data": "aabbccdd", "expect_keep": true,  "expect_data": "aabbccdd"}
+  ],
+  "expect_history_count": 2,
+  "check_clear": true
+}

@@ -1,0 +1,11 @@
+{
+  "runner": "routing_remove",
+  "check": "remove",
+  "add_routes": [
+    {"_alias": "r1", "src_channel": "eth0", "dst_channel": "can0"},
+    {"_alias": "r2", "src_channel": "eth0", "dst_channel": "can1"},
+    {"_alias": "r3", "src_channel": "eth0", "dst_channel": "can2"}
+  ],
+  "remove_aliases": ["r1"],
+  "expect_count": 2
+}

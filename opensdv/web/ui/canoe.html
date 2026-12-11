@@ -1,0 +1,1764 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSDV CANoe Alternative</title>
+<style>
+:root { --bg:#f5f6f8; --card:#fff; --fg:#1c2330; --muted:#667085; --accent:#2563eb; --ok:#15803d; --bad:#b91c1c; --warn:#b45309; --line:#e4e7ec; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f1115; --card:#171b22; --fg:#e6e9ef; --muted:#98a2b3; --accent:#60a5fa; --ok:#4ade80; --bad:#f87171; --warn:#fbbf24; --line:#2a303b; } }
+:root[data-theme="dark"] { --bg:#0f1115; --card:#171b22; --fg:#e6e9ef; --muted:#98a2b3; --accent:#60a5fa; --ok:#4ade80; --bad:#f87171; --warn:#fbbf24; --line:#2a303b; }
+body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 system-ui,sans-serif; }
+header { padding:14px 16px; border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+header h1 { font-size:16px; margin:0; }
+header nav a { color:var(--accent); text-decoration:none; margin-right:12px; }
+main { padding:16px; display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); }
+section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; min-width:0; }
+.wide { grid-column:1/-1; }
+h2 { font-size:14px; margin:0 0 10px; }
+label { display:block; color:var(--muted); font-size:12px; margin:8px 0 3px; }
+input, select, textarea { width:100%; box-sizing:border-box; padding:7px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--fg); font:inherit; }
+textarea { font-family:ui-monospace,monospace; font-size:12px; min-height:70px; }
+button { padding:7px 12px; border:0; border-radius:6px; background:var(--accent); color:#fff; cursor:pointer; margin:6px 4px 0 0; }
+button.secondary { background:transparent; color:var(--accent); border:1px solid var(--line); }
+button.danger { background:var(--bad); }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { text-align:left; padding:5px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
+td.mono, .mono { font-family:ui-monospace,monospace; font-size:12px; }
+.scroll { max-height:320px; overflow:auto; }
+.pill { padding:2px 8px; border-radius:999px; font-size:12px; border:1px solid var(--line); }
+.pass, .running { color:var(--ok); } .fail, .error, .ERROR { color:var(--bad); } .WARNING { color:var(--warn); }
+.muted { color:var(--muted); font-size:12px; }
+.row { display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end; }
+.row > * { flex:1; min-width:110px; }
+pre { background:#0b0d10; color:#d1fae5; padding:10px; border-radius:6px; max-height:260px; overflow:auto; font:12px/1.4 ui-monospace,monospace; white-space:pre-wrap; margin:6px 0 0; }
+svg#spark { width:100%; height:90px; background:var(--bg); border:1px solid var(--line); border-radius:6px; cursor:crosshair; }
+@media (max-width:480px) { main { padding:12px; } section { padding:12px; } }
+.proj { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-left:auto; }
+.proj .btn { display:inline-block; padding:6px 10px; border-radius:6px; background:var(--accent); color:#fff; cursor:pointer; font-size:13px; }
+.proj button.secondary { margin:0; }
+.trace-grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(520px,100%),1fr)); margin-bottom:10px; }
+.trace-win { border:1px solid var(--line); border-radius:8px; padding:10px; min-width:0; }
+.trace-win .row > .close { flex:0 0 auto; min-width:0; }
+.trace-win tbody tr[data-t] { cursor:pointer; }
+.trace-win .hint { min-height:16px; margin-top:4px; }
+.trace-win .win-rules { margin-top:6px; border-top:1px solid var(--line); padding-top:6px; }
+.trace-win .win-rules summary { cursor:pointer; font-size:12px; color:var(--muted); user-select:none; }
+.trace-win .win-rules .rule-row { display:flex; gap:6px; align-items:center; font-size:12px; margin-top:4px; }
+.trace-win .win-rules input { padding:4px 6px; font-size:12px; }
+.trace-win .win-rules button { padding:3px 8px; font-size:12px; margin:0; }
+.flag { color:var(--accent); white-space:nowrap; }
+[hidden] { display:none !important; }
+.login-overlay { position:fixed; inset:0; background:rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; z-index:1000; padding:16px; }
+.login-box { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; width:min(320px,100%); box-sizing:border-box; }
+.login-box button { width:100%; margin-top:12px; }
+.login-error { color:var(--bad); font-size:13px; min-height:18px; margin-top:8px; }
+#kb-overlay { position:fixed; inset:0; background:rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; z-index:9999; }
+#kb-overlay .kb-box { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:24px 28px; min-width:300px; max-width:480px; }
+#kb-overlay h3 { margin:0 0 14px; font-size:15px; }
+#kb-overlay table { width:100%; font-size:13px; }
+#kb-overlay td { padding:4px 8px; }
+#kb-overlay td:first-child { white-space:nowrap; }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div id="kb-overlay" hidden>
+  <div class="kb-box">
+    <h3>Keyboard shortcuts</h3>
+    <table>
+      <tr><td><kbd>n</kbd></td><td>New trace window</td></tr>
+      <tr><td><kbd>/</kbd></td><td>Focus filter on first trace window</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Find in trace (highlights matches)</td></tr>
+      <tr><td><kbd>r</kbd></td><td>Refresh signals &amp; nodes</td></tr>
+      <tr><td><kbd>?</kbd></td><td>Toggle this overlay</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Close overlay</td></tr>
+    </table>
+    <p style="margin-top:12px;font-size:12px;color:var(--muted)">Press <kbd>Esc</kbd> or click outside to close.</p>
+  </div>
+</div>
+<header>
+  <h1>OpenSDV CANoe Alternative</h1>
+  <nav><a href="/platform">Platform</a><a href="/canoe">CANoe</a><a href="/panel">Panel</a><a href="/help">Help</a></nav>
+  <span class="proj">
+    <input id="proj-name" value="My project" aria-label="Project name" style="width:150px">
+    <a id="proj-download" href="#" class="btn">Download project</a>
+    <label class="btn">Open project<input type="file" id="proj-open" accept=".json,.opensdv.json" hidden></label>
+    <button type="button" id="proj-save" class="secondary">Save on platform</button>
+    <span class="muted" id="proj-msg"></span>
+  </span>
+  <span class="muted" id="health">checking...</span>
+  <span class="muted">Channel vcan0</span>
+  <span class="muted" id="who"></span>
+  <button type="button" class="secondary" id="logout" hidden>Logout</button>
+</header>
+<main>
+  <section>
+    <h2>Simulation</h2>
+    <div class="row">
+      <button id="sim-start">Start simulation</button>
+      <button class="secondary" id="sim-stop">Stop simulation</button>
+    </div>
+    <div class="muted" id="sim-status" style="margin-top:8px"></div>
+    <h2 style="margin-top:14px">Databases (DBC)</h2>
+    <form id="dbc-form">
+      <input type="file" name="file" accept=".dbc" required>
+      <button type="submit">Load DBC</button>
+      <div class="muted" id="dbc-msg"></div>
+    </form>
+    <table><thead><tr><th>File</th><th>Messages</th><th>Signals</th><th></th></tr></thead><tbody id="dbcs"></tbody></table>
+    <div class="scroll" style="margin-top:8px"><table><thead><tr><th>ID</th><th>Message</th><th>Signals</th></tr></thead><tbody id="messages"></tbody></table></div>
+  </section>
+
+  <!-- DBC editor panel (hidden until opened) -->
+  <section id="dbc-editor" hidden>
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">
+      <h2 style="margin:0;flex:1">DBC Editor — <span id="dbc-editor-title"></span></h2>
+      <a id="dbc-export-link" href="#" style="font-size:13px;color:var(--accent)">Download DBC</a>
+      <button class="secondary" onclick="closeDcbEditor()">Close</button>
+    </div>
+    <!-- add message row -->
+    <form id="add-msg-form" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+      <input id="new-msg-id"     placeholder="CAN ID (dec/hex)" style="width:130px">
+      <input id="new-msg-name"   placeholder="Message name"     style="width:150px">
+      <input id="new-msg-dlc"    placeholder="DLC"  type="number" min="0" max="64" value="8" style="width:60px">
+      <input id="new-msg-sender" placeholder="Sender" style="width:120px" value="Vector__XXX">
+      <button type="submit">Add message</button>
+    </form>
+    <div class="scroll"><table id="editor-msg-table">
+      <thead><tr><th>ID</th><th>Name</th><th>DLC</th><th>Sender</th><th>Signals</th><th></th></tr></thead>
+      <tbody id="editor-msgs"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Nodes and EUT</h2>
+    <form id="node-form">
+      <div class="row">
+        <div><label>Name</label><input name="name" value="Engine_ECU" required></div>
+        <div><label>Role</label>
+          <select name="role"><option value="ECU">Simulated ECU</option><option value="EUT">ECU under test</option></select></div>
+      </div>
+      <div class="row">
+        <div><label>DBC message</label><select name="message" id="message-select"></select></div>
+        <div><label>Period (ms)</label><input name="period" type="number" value="100" min="1"></div>
+      </div>
+      <label>Signal values (JSON, physical units)</label>
+      <textarea name="signals">{"RPM": 2000, "Temp": 90}</textarea>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+        <label style="display:flex;align-items:center;gap:5px;font-size:13px;color:var(--fg)">
+          <input type="checkbox" name="canfd"> Force CAN FD (BRS on all frames)
+        </label>
+      </div>
+      <button type="submit" style="margin-top:8px">Add node</button>
+      <div class="muted" id="node-msg"></div>
+    </form>
+    <div class="scroll" style="margin-top:10px"><table><thead><tr><th>Name</th><th>Role</th><th>State</th><th>Sent</th><th>Actions</th></tr></thead>
+    <tbody id="nodes"></tbody></table></div>
+  </section>
+
+  <section class="wide">
+    <h2>Live trace <span class="muted">(vcan0, newest first)</span></h2>
+    <div class="row" style="margin-bottom:8px">
+      <div><button id="new-trace-window">+ New Trace Window</button></div>
+      <div><button class="secondary" id="export">Export ASC</button></div>
+      <div>
+        <button class="secondary" id="trace-sync" title="Mark current time as t=0 in relative view">Sync t=0</button>
+        <button class="secondary" id="trace-sync-clear" title="Clear SYNC point" style="display:none">Clear Sync</button>
+      </div>
+      <div id="trace-sync-label" class="muted" style="font-size:12px;align-self:center"></div>
+    </div>
+    <div id="trace-windows" class="trace-grid"></div>
+    <form id="send-form" class="row" style="margin-top:10px">
+      <div><label>ID (hex)</label><input name="id" value="0x123"></div>
+      <div><label>Data (hex)</label><input name="data" value="0102030405060708"></div>
+      <div><button type="submit">Transmit once</button></div>
+    </form>
+    <div class="muted" id="send-msg"></div>
+  </section>
+
+  <section>
+    <h2>Replay</h2>
+    <form id="replay-form" class="row">
+      <div><label>File (ASC / BLF / MF4)</label><input type="file" name="file" accept=".asc,.blf,.mf4" required></div>
+      <div><label>Speed ×</label><input name="speed" type="number" value="1" min="0" max="1000" step="0.1" style="width:72px"></div>
+      <div><button type="submit">Start replay</button></div>
+    </form>
+    <div class="muted" id="replay-msg" style="margin-top:6px"></div>
+    <div id="replay-list" style="margin-top:8px"></div>
+  </section>
+
+  <section>
+    <h2>Stimulus</h2>
+    <div class="muted" style="margin-bottom:8px">Define a sequence of frames to inject. Each step: <code>{"delay_ms": 20, "id": "0x123", "data": "0102030405060708"}</code></div>
+    <textarea id="stim-steps" rows="5" style="width:100%;font-family:ui-monospace,monospace;font-size:12px;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:8px;color:var(--fg);box-sizing:border-box" placeholder='[{"delay_ms":0,"id":"0x100","data":"0102"},{"delay_ms":50,"id":"0x200","data":"AABB"}]'></textarea>
+    <div class="row" style="margin-top:6px;align-items:center">
+      <input type="text" id="stim-name" placeholder="Name (optional)" style="width:160px">
+      <label style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="stim-loop"> Loop</label>
+      <button id="stim-start">Start</button>
+    </div>
+    <div class="muted" id="stim-msg" style="margin-top:6px"></div>
+    <div id="stim-list" style="margin-top:8px"></div>
+  </section>
+
+  <section>
+    <h2>Signals</h2>
+    <div class="scroll"><table><thead><tr><th>Signal</th><th>Message</th><th>Value</th><th>Min</th><th>Max</th><th>Mean</th><th>Unit</th><th>Trend</th><th></th></tr></thead>
+    <tbody id="signals"></tbody></table></div>
+    <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap;align-items:center">
+      <div><label>Signals to plot (comma separated)</label>
+        <input id="graph-name" placeholder="RPM, Temp" style="width:200px"></div>
+      <div><label>Points</label>
+        <input id="graph-limit" type="number" value="2000" min="50" max="5000" style="width:70px"></div>
+      <label style="display:flex;align-items:center;gap:4px;cursor:pointer">
+        <input type="checkbox" id="graph-auto"> Auto-refresh
+      </label>
+      <button class="secondary" id="graph-reset-zoom">Reset zoom</button>
+      <span class="muted" style="font-size:12px">Drag to zoom · drag to pan when zoomed · scroll to zoom in/out · click a signal row to plot it</span>
+    </div>
+    <svg id="spark" viewBox="0 0 400 140" preserveAspectRatio="none" style="height:160px"></svg>
+    <div class="muted" id="graph-msg">Move the mouse over the plot to read values.</div>
+  </section>
+
+  <section class="wide">
+    <h2>Derived Signals</h2>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <div><label>Name</label>
+        <input id="ds-name" placeholder="speed_mph" style="width:120px"></div>
+      <div><label>Expression</label>
+        <input id="ds-expr" placeholder="speed_kph * 0.621371" style="width:280px"></div>
+      <button id="ds-add">Add</button>
+    </div>
+    <div id="ds-msg" class="muted" style="margin-top:6px"></div>
+    <div id="ds-list" style="margin-top:8px"></div>
+  </section>
+
+  <section>
+    <h2>Test scripts</h2>
+    <form id="script-form">
+      <input type="file" name="file" accept=".py" required>
+      <button type="submit">Load script</button>
+      <div class="muted" id="script-msg"></div>
+    </form>
+    <div class="scroll" style="margin-top:8px"><table><thead><tr><th>Script</th><th></th></tr></thead><tbody id="scripts"></tbody></table></div>
+    <h2 style="margin-top:12px">Results</h2>
+    <div class="scroll"><table><thead><tr><th>Script</th><th>Status</th><th>Time</th><th>Output</th></tr></thead>
+    <tbody id="runs"></tbody></table></div>
+  </section>
+
+  <section class="wide">
+    <h2>Trace colour rules</h2>
+    <div class="muted" style="margin-bottom:8px">First matching rule colours that row. Fields: <code>id</code>, <code>name</code>, <code>data</code>, <code>dlc</code>, <code>sig.NAME</code>. Ops: == != &gt; &lt; contains. Join with <code>and</code> / <code>or</code>.</div>
+    <div id="colour-rules-list"></div>
+    <form id="colour-rule-form" class="row" style="margin-top:8px">
+      <div><label>Expression</label><input name="expr" placeholder='id == 0x7E0 or name == "Engine"' required></div>
+      <div style="flex:0 0 auto"><label>Colour</label><input type="color" name="colour" value="#2563eb" style="width:56px;padding:2px;height:34px"></div>
+      <div style="flex:0 0 auto"><label>&nbsp;</label><button type="submit">Add rule</button></div>
+    </form>
+  </section>
+
+  <section>
+    <h2>Gateway</h2>
+    <div class="muted" style="margin-bottom:8px">Forward frames between channels. Each rule: src, dst, optional ID list (<code>0x123,0x456</code>), optional remap (<code>0x100→0x200</code>), optional byte transform.</div>
+    <div id="gw-status" style="margin-bottom:8px"></div>
+    <form id="gw-form">
+      <div class="row" style="flex-wrap:wrap">
+        <div><label>Src channel</label><input name="src" value="vcan0" style="width:90px"></div>
+        <div><label>Dst channel</label><input name="dst" value="vcan1" style="width:90px"></div>
+        <div style="flex:1"><label>IDs (hex, comma-sep; blank = all)</label><input name="ids" placeholder="0x100,0x200"></div>
+        <div style="flex:1"><label>Remap (src→dst hex)</label><input name="remap" placeholder="0x100→0x200"></div>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <div style="flex:1"><label>Transform (JSON array, e.g. <code>[{"offset":0,"mask":240,"value":10}]</code>)</label>
+          <input name="transform" placeholder='[]'></div>
+        <div style="flex:0 0 auto;align-self:flex-end"><button type="submit">Start gateway</button></div>
+        <div style="flex:0 0 auto;align-self:flex-end"><button type="button" class="secondary" id="gw-stop">Stop</button></div>
+      </div>
+    </form>
+    <div class="muted" id="gw-msg" style="margin-top:6px"></div>
+  </section>
+
+  <section class="wide">
+    <h2>Recording</h2>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <div><label>Signals (comma-separated, blank = all)</label>
+        <input id="rec-signals" placeholder="RPM, SPEED, …" style="width:220px"></div>
+      <button id="rec-start">Start</button>
+      <button id="rec-stop" class="secondary">Stop</button>
+      <a id="rec-download" href="#" style="display:none">
+        <button class="secondary">Download CSV</button></a>
+    </div>
+    <div id="rec-status" class="muted" style="margin-top:6px">Idle</div>
+    <h3 style="margin-top:14px">Replay CSV</h3>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <div><label>Speed</label>
+        <input id="srep-speed" type="number" value="1" min="0.1" step="0.1" style="width:70px"></div>
+      <label style="align-self:center">
+        <input type="file" id="srep-file" accept=".csv" style="display:none">
+        <button id="srep-pick" class="secondary">Choose CSV…</button>
+      </label>
+      <span id="srep-fname" class="muted"></span>
+      <button id="srep-start">Replay</button>
+      <button id="srep-stop" class="secondary">Stop</button>
+    </div>
+    <div id="srep-status" class="muted" style="margin-top:6px"></div>
+  </section>
+
+  <section class="wide">
+    <h2>Node Presets</h2>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <div><label>Preset name</label>
+        <input id="preset-name" placeholder="e.g. bench-setup" style="width:180px"></div>
+      <button id="preset-save">Save</button>
+    </div>
+    <div id="preset-msg" class="muted" style="margin-top:6px"></div>
+    <div id="preset-list" style="margin-top:8px"></div>
+  </section>
+
+  <section class="wide">
+    <h2>Webhooks</h2>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <div><label>URL</label>
+        <input id="wh-url" placeholder="https://hooks.example.com/…" style="width:280px"></div>
+      <div><label>Events (comma-separated, blank = all)</label>
+        <input id="wh-events" placeholder="alert, job" style="width:160px"></div>
+      <div><label>Secret (optional)</label>
+        <input id="wh-secret" type="password" style="width:120px"></div>
+      <button id="wh-add">Add</button>
+    </div>
+    <div id="wh-msg" class="muted" style="margin-top:6px"></div>
+    <div id="wh-list" style="margin-top:8px"></div>
+  </section>
+
+  <section class="wide">
+    <h2>Alerts</h2>
+    <form id="alert-form" class="row" style="flex-wrap:wrap;gap:8px">
+      <div><label>Signal</label><input id="al-signal" placeholder="e.g. RPM" style="width:120px"></div>
+      <div><label>Min</label><input id="al-min" type="number" step="any" placeholder="–" style="width:80px"></div>
+      <div><label>Max</label><input id="al-max" type="number" step="any" placeholder="–" style="width:80px"></div>
+      <div><label>Stale (s)</label><input id="al-stale" type="number" step="any" min="0" placeholder="–" style="width:70px"></div>
+      <button type="submit">Add Rule</button>
+    </form>
+    <div class="muted" id="al-msg" style="margin-top:6px"></div>
+    <div id="alert-rules" style="margin-top:8px"></div>
+    <h3 style="margin-top:12px">Active Alerts</h3>
+    <div id="active-alerts" class="muted">none</div>
+  </section>
+
+  <section class="wide">
+    <h2>Logs</h2>
+    <div class="row" style="margin-bottom:8px"><div><label>Level</label>
+      <select id="log-level"><option value="">All</option><option>INFO</option><option>WARNING</option><option>ERROR</option></select></div></div>
+    <div class="scroll"><table><thead><tr><th>Time</th><th>Level</th><th>Source</th><th>Message</th></tr></thead>
+    <tbody id="logs"></tbody></table></div>
+  </section>
+</main>
+<div id="login-modal" class="login-overlay" hidden>
+  <form id="login-form" class="login-box">
+    <h2>Sign in to openSDV</h2>
+    <label for="login-user">Username</label>
+    <input id="login-user" name="username" autocomplete="username" required>
+    <label for="login-pass">Password</label>
+    <input id="login-pass" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit" id="login-submit">Sign in</button>
+    <div id="login-error" class="login-error" role="alert"></div>
+  </form>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+<script>
+// ---- auth: bearer token, login modal, logout ------------------------------
+const AUTH_KEY = 'opensdv_token';
+const NO_RETRY = ['/api/v1/auth/login', '/api/v1/auth/logout'];
+let token = null;
+let loginWaiter = null, loginResolve = null;
+try { token = localStorage.getItem(AUTH_KEY) || null; } catch (e) { token = null; }
+function setToken(t) { token = t; try { localStorage.setItem(AUTH_KEY, t); } catch (e) { /* private mode: keep in memory only */ } }
+function clearToken() { token = null; try { localStorage.removeItem(AUTH_KEY); } catch (e) { /* ignore */ } }
+// Inject the bearer token into /api/ calls. On 401, drop the token, show the login modal and retry once.
+(function() {
+  const _realFetch = window.fetch;
+  window.fetch = async function(url, opts) {
+    opts = opts || {};
+    const isApi = typeof url === 'string' && url.startsWith('/api/');
+    const send = () => {
+      const o = Object.assign({}, opts);
+      if (isApi && token) o.headers = Object.assign({}, opts.headers, { 'Authorization': 'Bearer ' + token });
+      return _realFetch(url, o);
+    };
+    const used = token;
+    let res = await send();
+    if (res.status === 401 && isApi && !NO_RETRY.includes(url)) {
+      if (token === used) clearToken();
+      if (!token) await requireLogin();
+      res = await send();
+    }
+    return res;
+  };
+})();
+// Shows the login modal once; concurrent callers share the same promise.
+function requireLogin() {
+  if (!loginWaiter) {
+    loginWaiter = new Promise(resolve => {
+      loginResolve = resolve;
+      document.getElementById('login-modal').hidden = false;
+      document.getElementById('login-user').focus();
+    }).finally(() => { loginWaiter = null; });
+  }
+  return loginWaiter;
+}
+async function showWho() {
+  const who = document.getElementById('who'), out = document.getElementById('logout');
+  if (!token) { who.textContent = ''; out.hidden = true; return; }
+  try {
+    const me = await fetch('/api/v1/auth/me').then(r => r.ok ? r.json() : null);
+    if (me) { who.textContent = `${me.username} (${me.role})`; out.hidden = false; }
+  } catch (e) { /* network error: leave the label as it is */ }
+}
+document.getElementById('login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = new FormData(e.target), err = document.getElementById('login-error'), btn = document.getElementById('login-submit');
+  btn.disabled = true; err.textContent = '';
+  try {
+    const r = await fetch('/api/v1/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: f.get('username'), password: f.get('password') }) });
+    const body = await r.json().catch(() => ({}));
+    if (r.status === 401) { err.textContent = 'Invalid username or password'; return; }
+    if (!r.ok) { err.textContent = body.error || ('Login failed (HTTP ' + r.status + ')'); return; }
+    setToken(body.token);
+    e.target.reset();
+    document.getElementById('login-modal').hidden = true;
+    if (loginResolve) { loginResolve(); loginResolve = null; }
+    sock.auth = {token: body.token};
+    if (!sock.connected) sock.connect();
+    await showWho();
+  } catch (x) { err.textContent = 'Login failed: ' + x.message; }
+  finally { btn.disabled = false; }
+});
+document.getElementById('logout').onclick = async () => {
+  try { await fetch('/api/v1/auth/logout', { method: 'POST' }); } catch (e) { /* revoke is best effort */ }
+  clearToken();
+  sock.disconnect();
+  document.getElementById('who').textContent = '';
+  document.getElementById('logout').hidden = true;
+  requireLogin();
+};
+const api = (p, opts) => fetch('/api/v1' + p, opts).then(async r => {
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.error || r.statusText);
+  return body;
+});
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hhmmss = t => new Date(t * 1000).toLocaleTimeString();
+let dbcMessages = [];
+let lastLogSeq = null;
+
+async function refreshDbcs() {
+  const { databases } = await api('/dbc');
+  document.getElementById('dbcs').innerHTML = databases.map(d =>
+    `<tr><td>${esc(d.filename)}</td><td>${d.message_count}</td><td>${d.signal_count}</td>
+     <td><button class="secondary" onclick="showMessages('${d.id}')">Browse</button>
+     <button class="secondary" onclick="openDbcEditor('${d.id}')">Edit</button>
+     <button class="danger" onclick="deleteDbc('${d.id}')">Remove</button></td></tr>`).join('')
+    || '<tr><td colspan="4" class="muted">No databases loaded</td></tr>';
+  const first = databases[0];
+  if (first && !dbcMessages.length) await showMessages(first.id);
+}
+window.showMessages = async id => {
+  const { messages } = await api(`/dbc/${id}/messages`);
+  dbcMessages = messages;
+  document.getElementById('messages').innerHTML = messages.map(m =>
+    `<tr><td class="mono">${esc(m.id_hex)}</td><td>${esc(m.name)}<div class="muted">${esc(m.sender)} · ${m.dlc} B</div></td>
+     <td class="mono">${m.signals.map(s => esc(s.name) + (s.unit ? ' [' + esc(s.unit) + ']' : '')).join('<br>')}</td></tr>`).join('');
+  document.getElementById('message-select').innerHTML = messages.map(m => `<option value="${esc(m.name)}">${esc(m.name)} (${esc(m.id_hex)})</option>`).join('');
+};
+window.deleteDbc = async id => { await api(`/dbc/${id}`, { method: 'DELETE' }); dbcMessages = []; await refreshDbcs(); };
+
+// ---- DBC editor ------------------------------------------------------------
+let _editorDbcId = null;
+
+window.openDbcEditor = async id => {
+  _editorDbcId = id;
+  document.getElementById('dbc-editor').hidden = false;
+  const rec = dbcs.list ? null : null;  // title comes from the table
+  document.getElementById('dbc-editor-title').textContent = id;
+  document.getElementById('dbc-export-link').href = `/api/v1/dbc/${id}/export`;
+  await renderEditorMsgs();
+  document.getElementById('dbc-editor').scrollIntoView({ behavior: 'smooth' });
+};
+
+window.closeDcbEditor = () => {
+  document.getElementById('dbc-editor').hidden = true;
+  _editorDbcId = null;
+};
+
+async function renderEditorMsgs() {
+  if (!_editorDbcId) return;
+  const { messages } = await api(`/dbc/${_editorDbcId}/messages`);
+  document.getElementById('editor-msgs').innerHTML = messages.map(m => {
+    const sigs = m.signals.map(s =>
+      `<span class="mono" style="font-size:11px">${esc(s.name)}</span>
+       <button class="secondary" style="padding:1px 5px;font-size:11px" onclick="deleteSig(${m.id},'${esc(s.name)}')">×</button>`
+    ).join(' ');
+    return `<tr>
+      <td class="mono">${esc(m.id_hex)}</td>
+      <td contenteditable="true" data-field="name" data-id="${m.id}" onblur="patchMsg(this)">${esc(m.name)}</td>
+      <td contenteditable="true" data-field="dlc"  data-id="${m.id}" onblur="patchMsg(this)">${m.dlc}</td>
+      <td contenteditable="true" data-field="sender" data-id="${m.id}" onblur="patchMsg(this)">${esc(m.sender)}</td>
+      <td>${sigs}
+        <button class="secondary" style="padding:2px 6px;font-size:11px;margin-top:3px" onclick="addSigRow(${m.id})">+ sig</button>
+        <div id="sig-form-${m.id}" hidden style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap"></div>
+      </td>
+      <td><button class="danger secondary" onclick="deleteMsg(${m.id})">×</button></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="6" class="muted">No messages</td></tr>';
+}
+
+window.patchMsg = async cell => {
+  const id = parseInt(cell.dataset.id), field = cell.dataset.field;
+  const val = cell.textContent.trim();
+  await api(`/dbc/${_editorDbcId}/messages/${id}`, { method: 'PATCH',
+    headers: {'Content-Type':'application/json'}, body: JSON.stringify({[field]: val}) });
+  await refreshDbcs();
+};
+
+window.deleteMsg = async id => {
+  await api(`/dbc/${_editorDbcId}/messages/${id}`, { method: 'DELETE' });
+  await renderEditorMsgs(); await refreshDbcs();
+};
+
+window.addSigRow = msgId => {
+  const d = document.getElementById(`sig-form-${msgId}`);
+  d.hidden = false;
+  d.innerHTML = `
+    <input placeholder="name" id="sn-name" style="width:90px">
+    <input placeholder="start" type="number" id="sn-start" value="0" style="width:55px">
+    <input placeholder="len"   type="number" id="sn-len"   value="8" style="width:45px">
+    <input placeholder="factor" id="sn-factor" value="1"  style="width:55px">
+    <input placeholder="unit"   id="sn-unit"              style="width:55px">
+    <button onclick="commitSig(${msgId})">Add</button>
+    <button class="secondary" onclick="this.parentElement.hidden=true">Cancel</button>`;
+};
+
+window.commitSig = async msgId => {
+  const name   = document.getElementById('sn-name').value.trim();
+  const start  = parseInt(document.getElementById('sn-start').value);
+  const length = parseInt(document.getElementById('sn-len').value);
+  const factor = parseFloat(document.getElementById('sn-factor').value);
+  const unit   = document.getElementById('sn-unit').value.trim();
+  if (!name) return;
+  await api(`/dbc/${_editorDbcId}/messages/${msgId}/signals/${encodeURIComponent(name)}`,
+    { method: 'PUT', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ start, length, factor, offset: 0, unit }) });
+  await renderEditorMsgs(); await refreshDbcs();
+};
+
+window.deleteSig = async (msgId, sigName) => {
+  await api(`/dbc/${_editorDbcId}/messages/${msgId}/signals/${encodeURIComponent(sigName)}`,
+    { method: 'DELETE' });
+  await renderEditorMsgs(); await refreshDbcs();
+};
+
+document.getElementById('add-msg-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const rawId = document.getElementById('new-msg-id').value.trim();
+  const msgId = rawId.startsWith('0x') || rawId.startsWith('0X') ? parseInt(rawId, 16) : parseInt(rawId);
+  const name  = document.getElementById('new-msg-name').value.trim();
+  const dlc   = parseInt(document.getElementById('new-msg-dlc').value);
+  const sender = document.getElementById('new-msg-sender').value.trim() || 'Vector__XXX';
+  if (!name || isNaN(msgId)) return;
+  await api(`/dbc/${_editorDbcId}/messages`, { method: 'POST',
+    headers: {'Content-Type':'application/json'}, body: JSON.stringify({ id: msgId, name, dlc, sender }) });
+  await renderEditorMsgs(); await refreshDbcs();
+  ['new-msg-id','new-msg-name'].forEach(i => { document.getElementById(i).value = ''; });
+});
+
+document.getElementById('dbc-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = document.getElementById('dbc-msg');
+  try {
+    const rec = await fetch('/api/v1/dbc', { method: 'POST', body: new FormData(e.target) }).then(r => r.json());
+    if (rec.error) throw new Error(rec.error);
+    msg.textContent = `Loaded ${rec.filename}`; e.target.reset(); dbcMessages = []; await refreshDbcs();
+  } catch (err) { msg.textContent = 'Load failed: ' + err.message; }
+});
+
+async function refreshNodes() {
+  const { nodes, eut_id } = await api('/can/nodes');
+  document.getElementById('nodes').innerHTML = nodes.map(n => `<tr>
+    <td>${esc(n.name)}</td>
+    <td>${n.id === eut_id ? '<span class="pill">EUT</span>' : esc(n.role)}</td>
+    <td class="${esc(n.status)}">${esc(n.status)}</td><td>${n.sent}</td>
+    <td>${n.status === 'running' ? `<button class="secondary" onclick="nodeAct('${n.id}','stop')">Stop</button>`
+                                 : `<button onclick="nodeAct('${n.id}','start')">Start</button>`}
+        <button class="secondary" onclick="setEut('${n.id}')">Set EUT</button>
+        <button class="danger" onclick="deleteNode('${n.id}')">Delete</button></td></tr>`).join('')
+    || '<tr><td colspan="5" class="muted">No nodes</td></tr>';
+}
+window.nodeAct = async (id, action) => { try { await api(`/can/nodes/${id}/${action}`, { method: 'POST' }); } catch (e) { alert(e.message); } await refreshNodes(); };
+window.setEut = async id => { await api('/can/eut', { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ node_id: id }) }); await refreshNodes(); };
+window.deleteNode = async id => { await api(`/can/nodes/${id}`, { method: 'DELETE' }); await refreshNodes(); };
+
+document.getElementById('node-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const msg = document.getElementById('node-msg');
+  try {
+    const signals = JSON.parse(f.get('signals') || '{}');
+    const body = { name: f.get('name'), role: f.get('role'),
+      canfd: f.get('canfd') === 'on',
+      tx_messages: [{ message: f.get('message'), period_ms: Number(f.get('period')), signals }] };
+    await api('/can/nodes', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+    msg.textContent = 'Node added (start it from the table)'; await refreshNodes();
+  } catch (err) { msg.textContent = 'Add failed: ' + err.message; }
+});
+
+document.getElementById('sim-start').onclick = async () => { await apiLegacy('/sim/start'); await refreshNodes(); };
+document.getElementById('sim-stop').onclick = async () => { await apiLegacy('/sim/stop'); await refreshNodes(); };
+async function apiLegacy(p) { return fetch(p, { method: 'POST' }).then(r => r.json()).catch(() => ({})); }
+
+// One shared frame buffer (live socket frames + initial load). Each trace window has its own
+// filter, time format and SYNC reference, and renders from the shared buffer.
+let liveFrames = [];
+let traceBase = null;          // epoch seconds of the first recorded frame: origin for Relative (same as the server's time=relative)
+let traceRenderQueued = false;
+const traceWindows = [];
+let traceWindowSeq = 0;
+
+// CAN FD flags: blank for classic frames; BRS and ESI are only meaningful when fd is set.
+function flagsOf(m) {
+  if (!m.fd) return '';
+  return ['FD', m.brs ? 'BRS' : '', m.esi ? 'ESI' : ''].filter(Boolean).join('+');
+}
+const fmtDelta = d => (d >= 0 ? '+' : '') + d.toFixed(6);
+function traceTimeCell(win, m) {
+  if (win.mode === 'relative') return traceBase == null ? '-' : fmtDelta(m.time - traceBase);
+  if (win.mode === 'sync') return win.syncTime == null ? '-' : fmtDelta(m.time - win.syncTime);
+  return hhmmss(m.time);
+}
+// ---- per-window colour rule evaluator ----------------------------------------
+function evalRule(expr, m) {
+  try {
+    const _id = parseInt(m.id_hex, 16) || 0;
+    const _name = m.message || '';
+    const _data = m.data || '';
+    const _dlc = (_data.length / 2) | 0;
+    const _sigs = m.signals || {};
+    let js = expr
+      .replace(/\bid\b/g, '_id')
+      .replace(/\bname\b/g, '_name')
+      .replace(/\bdata\b/g, '_data')
+      .replace(/\bdlc\b/g, '_dlc')
+      .replace(/\bsig\.(\w+)/g, (_, s) => `(_sigs[${JSON.stringify(s)}]??null)`)
+      .replace(/\band\b/g, '&&').replace(/\bor\b/g, '||')
+      .replace(/(\S+)\s+contains\s+(".*?"|\S+)/g, 'String($1).includes($2)');
+    return !!new Function('_id','_name','_data','_dlc','_sigs', `return !!(${js})`)(_id,_name,_data,_dlc,_sigs);
+  } catch { return false; }
+}
+
+function applyGlobalColour(m) {
+  // Evaluate global colour rules client-side so live SocketIO frames get colours too.
+  for (const r of colourRules) {
+    if (evalRule(r.expr, m)) return r.colour;
+  }
+  return undefined;
+}
+
+function applyWinColour(win, m) {
+  for (const r of win.winRules) {
+    if (evalRule(r.expr, m)) return r.colour;
+  }
+  return m.colour;  // server-assigned or client-assigned global colour
+}
+
+// ---- layout persistence -------------------------------------------------------
+const LAYOUT_KEY = 'opensdv_trace_layout';
+function saveLayout() {
+  try {
+    localStorage.setItem(LAYOUT_KEY, JSON.stringify(
+      traceWindows.map(w => ({ filter: w.filter, mode: w.mode, winRules: w.winRules }))));
+  } catch {}
+}
+function loadLayout() {
+  try {
+    const raw = localStorage.getItem(LAYOUT_KEY);
+    if (!raw) return;
+    const items = JSON.parse(raw);
+    if (!Array.isArray(items) || !items.length) return;
+    // replace the auto-added first window
+    if (traceWindows.length === 1) { traceWindows[0].el.remove(); traceWindows.length = 0; }
+    for (const cfg of items) addTraceWindow(cfg);
+  } catch {}
+  if (!traceWindows.length) addTraceWindow();
+}
+
+function renderTraceWindow(win) {
+  const filter = win.filter.trim().toLowerCase();
+  const find = (win.findText || '').trim().toLowerCase();
+  const rows = liveFrames.slice().reverse().filter(m => !filter
+    || m.id_hex.toLowerCase().includes(filter) || (m.message || '').toLowerCase().includes(filter)
+    || Object.keys(m.signals || {}).some(k => k.toLowerCase().includes(filter)))
+    .slice(0, 200);
+  // Δt: time since previous frame with the same CAN ID (scanning forward in time = backward in display order)
+  const lastTimeById = {};
+  const dtMap = new Map();
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const m = rows[i];
+    const prev = lastTimeById[m.id_hex];
+    dtMap.set(m, prev != null ? m.time - prev : null);
+    lastTimeById[m.id_hex] = m.time;
+  }
+  win.el.querySelector('[data-role=rows]').innerHTML = rows.map(m => {
+    const col = applyWinColour(win, m);
+    const isFound = find && (m.id_hex.toLowerCase().includes(find) || (m.data || '').toLowerCase().includes(find)
+      || (m.message || '').toLowerCase().includes(find));
+    const style = [
+      col ? `background:${esc(col)}1a;border-left:3px solid ${esc(col)}` : '',
+      isFound ? 'outline:2px solid #facc15;outline-offset:-2px' : ''
+    ].filter(Boolean).join(';');
+    const dtVal = dtMap.get(m);
+    const dtCell = win.showDt ? `<td class="mono">${dtVal != null ? (dtVal * 1000).toFixed(2) + 'ms' : '—'}</td>` : '';
+    return `<tr data-t="${m.time}" data-id="${esc(m.id_hex)}"${style ? ` style="${style}"` : ''}>
+    <td class="mono">${traceTimeCell(win, m)}</td>${dtCell}<td class="mono">${esc(m.id_hex)}</td><td>${esc(m.message || '')}</td>
+    <td class="mono flag">${esc(flagsOf(m))}</td>
+    <td class="mono">${esc(m.data)}</td>
+    <td class="mono">${m.signals ? Object.entries(m.signals).map(([k, v]) => `${esc(k)}=${Number(v).toFixed(2)}`).join(' ') : ''}</td></tr>`;
+  }).join('');
+  win.el.querySelector('[data-role=hint]').textContent = win.mode === 'sync'
+    ? (win.syncTime == null ? 'SYNC: click a frame to set the reference (time zero) for this window.'
+        : `SYNC reference: ${win.syncId} at ${hhmmss(win.syncTime)}. Click another frame to move it.`)
+    : (win.mode === 'relative' ? 'Relative to the first recorded frame.' : '');
+}
+
+function renderWinRules(win) {
+  const list = win.el.querySelector('[data-role=win-rules-list]');
+  list.innerHTML = win.winRules.length
+    ? win.winRules.map((r, i) => `<div class="rule-row">
+        <span style="width:14px;height:14px;background:${esc(r.colour)};border-radius:3px;flex:none"></span>
+        <span style="flex:1;font-family:ui-monospace,monospace">${esc(r.expr)}</span>
+        <button class="danger" style="padding:2px 6px" data-del="${i}">×</button></div>`).join('')
+    : '<div class="muted" style="font-size:12px">No per-window rules. Add one to override global colours for this window.</div>';
+  win.el.querySelectorAll('[data-del]').forEach(b =>
+    b.onclick = () => { win.winRules.splice(Number(b.dataset.del), 1); renderWinRules(win); saveLayout(); });
+  // update summary label
+  const sum = win.el.querySelector('[data-role=win-rules-summary]');
+  if (sum) sum.textContent = `Window rules (${win.winRules.length})`;
+}
+
+function addTraceWindow(opts = {}) {
+  const id = ++traceWindowSeq;
+  const el = document.createElement('div');
+  el.className = 'trace-win';
+  el.innerHTML = `
+    <div class="row">
+      <div><label>Window ${id}: filter (ID or signal name)</label><input data-role="filter" placeholder="0x123 or RPM" value="${esc(opts.filter || '')}"></div>
+      <div><label>Time</label><select data-role="mode">
+        <option value="absolute">Absolute</option><option value="relative">Relative</option>
+        <option value="sync">SYNC (from reference frame)</option></select></div>
+      <div style="display:flex;align-items:flex-end;gap:6px">
+        <button class="secondary" data-role="dt-toggle" title="Toggle Δt column">Δt</button>
+        <button class="danger" data-role="close">Close</button>
+      </div>
+    </div>
+    <div class="muted hint" data-role="hint"></div>
+    <div class="scroll"><table><thead><tr><th>Time</th><th data-role="dt-head" hidden>Δt</th><th>ID</th><th>Message</th><th>Flags</th><th>Data</th><th>Decoded</th></tr></thead>
+    <tbody data-role="rows"></tbody></table></div>
+    <details class="win-rules">
+      <summary data-role="win-rules-summary">Window rules (0)</summary>
+      <div data-role="win-rules-list"></div>
+      <form data-role="win-rules-form" class="rule-row" style="margin-top:6px">
+        <input name="expr" placeholder='id == 0x7E0 or name contains "RPM"' style="flex:1" required>
+        <input type="color" name="colour" value="#dc2626" style="width:42px;padding:2px;height:28px;flex:none">
+        <button type="submit">Add</button>
+      </form>
+    </details>`;
+  const initMode = opts.mode || 'absolute';
+  const modeEl = el.querySelector('[data-role=mode]');
+  modeEl.value = initMode;
+  const win = { id, el, filter: opts.filter || '', mode: initMode, syncTime: null, syncId: null,
+                showDt: opts.showDt || false, findText: '',
+                winRules: Array.isArray(opts.winRules) ? [...opts.winRules] : [] };
+  el.querySelector('[data-role=filter]').addEventListener('input', e => {
+    win.filter = e.target.value; renderTraceWindow(win); saveLayout(); });
+  el.querySelector('[data-role=mode]').addEventListener('change', e => {
+    win.mode = e.target.value; renderTraceWindow(win); saveLayout(); });
+  el.querySelector('[data-role=close]').addEventListener('click', () => {
+    traceWindows.splice(traceWindows.indexOf(win), 1); el.remove(); saveLayout(); });
+  el.querySelector('[data-role=dt-toggle]').addEventListener('click', () => {
+    win.showDt = !win.showDt;
+    el.querySelector('[data-role=dt-head]').hidden = !win.showDt;
+    el.querySelector('[data-role=dt-toggle]').style.color = win.showDt ? 'var(--accent)' : '';
+    renderTraceWindow(win);
+  });
+  if (win.showDt) {
+    el.querySelector('[data-role=dt-head]').hidden = false;
+    el.querySelector('[data-role=dt-toggle]').style.color = 'var(--accent)';
+  }
+  el.querySelector('[data-role=rows]').addEventListener('click', e => {
+    const tr = e.target.closest('tr[data-t]'); if (!tr) return;
+    win.syncTime = Number(tr.dataset.t); win.syncId = tr.dataset.id; win.mode = 'sync';
+    el.querySelector('[data-role=mode]').value = 'sync'; renderTraceWindow(win); });
+  el.querySelector('[data-role=win-rules-form]').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    win.winRules.push({ expr: f.get('expr').trim(), colour: f.get('colour') });
+    renderWinRules(win); renderTraceWindow(win); saveLayout();
+    e.target.reset(); e.target.querySelector('[name=colour]').value = '#dc2626'; });
+  renderWinRules(win);
+  traceWindows.push(win);
+  document.getElementById('trace-windows').appendChild(el);
+  renderTraceWindow(win);
+}
+document.getElementById('new-trace-window').onclick = () => { addTraceWindow(); saveLayout(); };
+addTraceWindow();
+
+async function loadTrace() {
+  const { messages } = await api('/can/trace?limit=300&time=relative');
+  liveFrames = messages;
+  // server's relative t = time - (first recorded frame's time); recover that origin from one row
+  if (messages.length) traceBase = messages[0].time - messages[0].t;
+  renderTrace();
+}
+const sock = io({auth: {token: token || ''}});
+sock.on('frame', f => {
+  if (!f.colour) f.colour = applyGlobalColour(f);
+  liveFrames.push(f); if (liveFrames.length > 300) liveFrames.shift();
+  if (traceBase == null) traceBase = f.time;
+  scheduleTraceRender();
+});
+sock.on('log', () => refreshLogs(true));
+sock.on('signal_update', data => {
+  Object.assign(_sigCache, data.signals);
+  renderSignalTable();
+});
+
+function _sparkSvg(values, w=64, h=18) {
+  if (values.length < 2) return '';
+  const lo = Math.min(...values), hi = Math.max(...values);
+  const range = hi - lo || 1;
+  const pts = values.map((v, i) => {
+    const x = (i / (values.length - 1)) * w;
+    const y = h - ((v - lo) / range) * (h - 2) - 1;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="display:block;overflow:visible">
+    <polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  </svg>`;
+}
+
+let _sigCache = {};  // name → signal entry; updated by push events and full polls
+
+function renderSignalTable() {
+  const entries = Object.entries(_sigCache).sort(([a], [b]) => a.localeCompare(b));
+  const tbody = document.getElementById('signals');
+  tbody.innerHTML = entries.map(([name, s]) => {
+    const forcedStyle = s.forced ? 'background:rgba(234,179,8,.15)' : '';
+    const forceBtn = s.forced
+      ? `<button class="secondary" style="padding:1px 7px;font-size:11px" onclick="releaseForce(${JSON.stringify(name)})">Release</button>`
+      : `<button class="secondary" style="padding:1px 7px;font-size:11px" onclick="openForceDialog(${JSON.stringify(name)},${s.value})">Force</button>`;
+    return `<tr style="${forcedStyle}">
+      <td>${esc(name)}${s.forced ? ' <span style="color:var(--bad);font-size:10px">FORCED</span>' : ''}</td>
+      <td>${esc(s.message || '')}</td>
+      <td class="mono">${Number(s.value).toFixed(3)}</td>
+      <td class="mono">${s.min != null ? Number(s.min).toFixed(3) : '—'}</td>
+      <td class="mono">${s.max != null ? Number(s.max).toFixed(3) : '—'}</td>
+      <td class="mono">${s.mean != null ? Number(s.mean).toFixed(3) : '—'}</td>
+      <td>${esc(s.unit || '')}</td>
+      <td data-spark="${esc(name)}" style="min-width:70px"></td>
+      <td>${forceBtn} <button class="secondary" style="padding:1px 7px;font-size:11px" onclick="plotSignal(${JSON.stringify(name)})">Plot</button></td></tr>`;
+  }).join('') || '<tr><td colspan="9" class="muted">No decoded signals yet</td></tr>';
+}
+
+async function refreshSignals() {
+  // Full poll: refresh stats, update cache, re-render, then fetch sparklines.
+  const { signals } = await api('/can/signals?stats=1');
+  Object.assign(_sigCache, signals);
+  // Remove stale signals no longer in the snapshot
+  for (const k of Object.keys(_sigCache)) {
+    if (!(k in signals)) delete _sigCache[k];
+  }
+  renderSignalTable();
+  const entries = Object.entries(_sigCache);
+  if (!entries.length) return;
+  try {
+    const names = entries.map(([n]) => n).join(',');
+    const hist = await api(`/can/signals/history?names=${encodeURIComponent(names)}&limit=40`);
+    const tbody = document.getElementById('signals');
+    for (const [name] of entries) {
+      const cell = tbody.querySelector(`[data-spark="${CSS.escape(name)}"]`);
+      if (!cell) continue;
+      const pts = (hist.series[name] || []).map(p => p.v);
+      cell.innerHTML = _sparkSvg(pts);
+    }
+  } catch (_) {}
+}
+
+let graphWindow = 30;     // seconds shown when not zoomed; 0 = all recorded samples
+let graphZoom = null;     // {tMin, tMax} from drag, or null for windowed mode
+let graphTMin = 0, graphTSpan = 1;  // exported after each drawGraph() for drag coord conversion
+let graphData = null;     // last response: {series, unit}
+const GRAPH_COLOURS = ["#2563eb", "#dc2626", "#16a34a", "#d97706", "#9333ea", "#0891b2"];
+
+let _graphStats = null;  // stats for single-signal plot: {min, max, mean}
+
+async function refreshGraph() {
+  const names = document.getElementById('graph-name').value.split(',').map(n => n.trim()).filter(Boolean);
+  const svg = document.getElementById('spark');
+  if (!names.length) { svg.innerHTML = ''; graphData = null; _graphStats = null; return; }
+  const limit = parseInt(document.getElementById('graph-limit')?.value || '2000', 10) || 2000;
+  try {
+    [graphData] = await Promise.all([
+      api(`/can/signals/history?names=${encodeURIComponent(names.join(','))}&limit=${limit}`),
+    ]);
+    _graphStats = null;
+    if (names.length === 1) {
+      try { _graphStats = await api(`/can/signals/${encodeURIComponent(names[0])}/stats`); } catch (_) {}
+    }
+    drawGraph();
+  } catch (e) { svg.innerHTML = ''; document.getElementById('graph-msg').textContent = e.message; }
+}
+
+window.plotSignal = name => {
+  document.getElementById('graph-name').value = name;
+  refreshGraph();
+  document.getElementById('spark').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+};
+
+let _graphAutoInterval = null;
+document.getElementById('graph-auto')?.addEventListener('change', e => {
+  if (_graphAutoInterval) { clearInterval(_graphAutoInterval); _graphAutoInterval = null; }
+  if (e.target.checked) _graphAutoInterval = setInterval(refreshGraph, 2000);
+});
+
+function drawGraph() {
+  const svg = document.getElementById('spark');
+  if (!graphData) return;
+  const series = Object.entries(graphData.series).filter(([, pts]) => pts.length);
+  if (!series.length) { svg.innerHTML = ''; document.getElementById('graph-msg').textContent = 'No samples yet.'; return; }
+  const allT = series.flatMap(([, pts]) => pts.map(p => p.t));
+  const tMax = Math.max(...allT);
+  const tMin = graphZoom ? graphZoom.tMin : (graphWindow ? tMax - graphWindow : Math.min(...allT));
+  const tMaxView = graphZoom ? graphZoom.tMax : tMax;
+  graphTMin = tMin; graphTSpan = (tMaxView - tMin) || 1;
+  const visible = series.map(([n, pts]) => [n, pts.filter(p => p.t >= tMin && p.t <= tMaxView)]);
+  const allV = visible.flatMap(([, pts]) => pts.map(p => p.v));
+  if (!allV.length) { svg.innerHTML = ''; return; }
+  const vLo = Math.min(...allV), vHi = Math.max(...allV), vSpan = (vHi - vLo) || 1;
+  const x = t => ((t - tMin) / graphTSpan) * 390 + 5;
+  const y = v => 135 - ((v - vLo) / vSpan) * 125;
+  const lines = visible.map(([n, pts], i) => {
+    const colour = GRAPH_COLOURS[i % GRAPH_COLOURS.length];
+    const d = pts.map(p => `${x(p.t).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
+    return `<polyline fill="none" stroke="${colour}" stroke-width="1.5" points="${d}"/>`;
+  }).join('');
+  // Min/max annotation lines for single-signal plots
+  let statLines = '';
+  if (_graphStats && series.length === 1) {
+    const minY = y(_graphStats.min), maxY = y(_graphStats.max), meanY = y(_graphStats.mean);
+    statLines = `<line x1="5" x2="395" y1="${minY.toFixed(1)}" y2="${minY.toFixed(1)}" stroke="var(--bad,#c00)" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+      <line x1="5" x2="395" y1="${maxY.toFixed(1)}" y2="${maxY.toFixed(1)}" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+      <line x1="5" x2="395" y1="${meanY.toFixed(1)}" y2="${meanY.toFixed(1)}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2,4" opacity="0.7"/>`;
+  }
+  svg.innerHTML = statLines + lines + '<line id="cursor" x1="0" x2="0" y1="0" y2="140" stroke="var(--muted)" visibility="hidden"/>';
+  const legend = visible.map(([n, pts], i) => {
+    const last = pts.length ? pts[pts.length - 1].v : NaN;
+    const unit = graphData.unit[n] ? ' ' + graphData.unit[n] : '';
+    return `<span style="color:${GRAPH_COLOURS[i % GRAPH_COLOURS.length]}">&#9632; ${esc(n)} = ${isNaN(last) ? '-' : last.toFixed(2)}${esc(unit)}</span>`;
+  }).join('  ');
+  document.getElementById('graph-msg').innerHTML = legend + '<br><span class="muted" id="cursor-readout"></span>';
+  svg.onmousemove = ev => {
+    const r = svg.getBoundingClientRect();
+    const px = ((ev.clientX - r.left) / r.width) * 400;
+    const t = tMin + ((px - 5) / 390) * graphTSpan;
+    const cur = svg.querySelector('#cursor');
+    cur.setAttribute('x1', px); cur.setAttribute('x2', px); cur.setAttribute('visibility', 'visible');
+    const parts = visible.map(([n, pts]) => {
+      const near = pts.reduce((best, p) => (!best || Math.abs(p.t - t) < Math.abs(best.t - t) ? p : best), null);
+      return near ? `${esc(n)}=${near.v.toFixed(2)}` : `${esc(n)}=-`;
+    });
+    document.getElementById('cursor-readout').textContent = `t-${(tMaxView - t).toFixed(2)} s: ` + parts.join('  ');
+  };
+  svg.onmouseleave = () => svg.querySelector('#cursor')?.setAttribute('visibility', 'hidden');
+}
+
+document.getElementById('graph-name').addEventListener('change', refreshGraph);
+document.getElementById('graph-limit').addEventListener('change', refreshGraph);
+document.getElementById('graph-reset-zoom').addEventListener('click', () => { graphZoom = null; drawGraph(); });
+
+// Drag to zoom (rubber-band) or pan (when already zoomed), plus scroll-wheel zoom
+{
+  let dragX = null;      // SVG x coord where mouse went down
+  let dragT = null;      // time at drag start (for panning)
+  let isPan = false;     // true when dragging to pan
+  const svgEl = document.getElementById('spark');
+
+  function svgX(clientX) {
+    return ((clientX - svgEl.getBoundingClientRect().left) / svgEl.getBoundingClientRect().width) * 400;
+  }
+  function svgXtoT(x) { return graphTMin + ((x - 5) / 390) * graphTSpan; }
+
+  function getDragRect() {
+    let r = svgEl.querySelector('#drag-rect');
+    if (!r) {
+      r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      r.setAttribute('id', 'drag-rect');
+      r.setAttribute('y', '0'); r.setAttribute('height', '140');
+      r.setAttribute('fill', 'rgba(37,99,235,0.15)');
+      r.setAttribute('stroke', '#2563eb'); r.setAttribute('stroke-width', '1');
+      r.setAttribute('visibility', 'hidden');
+      svgEl.appendChild(r);
+    }
+    return r;
+  }
+
+  svgEl.addEventListener('mousedown', ev => {
+    if (ev.button !== 0) return;
+    dragX = svgX(ev.clientX);
+    dragT = svgXtoT(dragX);
+    isPan = graphZoom !== null;
+    if (isPan) svgEl.style.cursor = 'grabbing';
+    ev.preventDefault();
+  });
+
+  document.addEventListener('mousemove', ev => {
+    if (dragX === null) return;
+    const curX = svgX(ev.clientX);
+    if (isPan) {
+      // Pan: shift the zoom window so the dragged time stays under cursor
+      const curT = graphTMin + ((curX - 5) / 390) * graphTSpan;
+      const dt = dragT - curT;
+      const span = graphZoom.tMax - graphZoom.tMin;
+      graphZoom = {tMin: graphZoom.tMin + dt, tMax: graphZoom.tMax + dt};
+      dragT = svgXtoT(svgX(ev.clientX));  // recalc after zoom shifted
+      drawGraph();
+    } else {
+      const x1 = Math.min(dragX, curX), x2 = Math.max(dragX, curX);
+      const rect = getDragRect();
+      rect.setAttribute('x', x1); rect.setAttribute('width', Math.max(0, x2 - x1));
+      rect.setAttribute('visibility', 'visible');
+    }
+  });
+
+  document.addEventListener('mouseup', ev => {
+    svgEl.style.cursor = '';
+    const rect = svgEl.querySelector('#drag-rect');
+    if (rect) rect.setAttribute('visibility', 'hidden');
+    if (dragX === null) return;
+    if (!isPan && graphData) {
+      const endX = svgX(ev.clientX);
+      const x1 = Math.min(dragX, endX), x2 = Math.max(dragX, endX);
+      if (x2 - x1 >= 8) {
+        const t1 = svgXtoT(x1), t2 = svgXtoT(x2);
+        if (t2 > t1) { graphZoom = {tMin: t1, tMax: t2}; drawGraph(); }
+      }
+    }
+    dragX = null; dragT = null; isPan = false;
+  });
+
+  // Scroll-wheel: zoom in/out centred on cursor position
+  svgEl.addEventListener('wheel', ev => {
+    if (!graphData) return;
+    ev.preventDefault();
+    const factor = ev.deltaY > 0 ? 1.3 : 1 / 1.3;
+    const cx = svgX(ev.clientX);
+    const tCursor = graphTMin + ((cx - 5) / 390) * graphTSpan;
+    const tMin = graphZoom ? graphZoom.tMin : graphTMin;
+    const tMax = graphZoom ? graphZoom.tMax : graphTMin + graphTSpan;
+    const newSpan = (tMax - tMin) * factor;
+    const newMin = tCursor - (tCursor - tMin) * factor;
+    graphZoom = {tMin: newMin, tMax: newMin + newSpan};
+    drawGraph();
+  }, {passive: false});
+}
+
+document.getElementById('send-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  try {
+    await api('/can/send', { method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ id: parseInt(f.get('id'), 16), data: f.get('data') }) });
+    document.getElementById('send-msg').textContent = 'Sent';
+  } catch (err) { document.getElementById('send-msg').textContent = err.message; }
+});
+
+document.getElementById('export').onclick = () => downloadApi('/api/v1/can/export.asc', 'can_trace.asc')
+  .catch(err => alert('Export failed: ' + err.message));
+
+// ---- trace SYNC point -------------------------------------------------------
+function _updateSyncUI(sync) {
+  const lbl = document.getElementById('trace-sync-label');
+  const clr = document.getElementById('trace-sync-clear');
+  if (sync && sync.set) {
+    const d = new Date(sync.at * 1000);
+    lbl.textContent = `Sync: ${d.toLocaleTimeString()}`;
+    clr.style.display = '';
+  } else {
+    lbl.textContent = '';
+    clr.style.display = 'none';
+  }
+}
+
+document.getElementById('trace-sync').addEventListener('click', async () => {
+  try {
+    const r = await api('/can/trace/sync', {method: 'POST'});
+    _updateSyncUI(r.sync);
+  } catch (e) { alert('Sync failed: ' + e.message); }
+});
+
+document.getElementById('trace-sync-clear').addEventListener('click', async () => {
+  try {
+    const r = await api('/can/trace/sync', {method: 'DELETE'});
+    _updateSyncUI(r.sync);
+  } catch (e) { alert('Clear sync failed: ' + e.message); }
+});
+
+// Initialise sync state from server on load
+api('/can/trace/sync').then(r => _updateSyncUI(r.sync)).catch(() => {});
+
+// ---- replay -----------------------------------------------------------------
+let _replayPoll = null;
+
+function renderReplayList(sessions) {
+  const el = document.getElementById('replay-list');
+  if (!sessions.length) { el.innerHTML = ''; return; }
+  el.innerHTML = sessions.map(s => {
+    const pct = s.total_frames ? Math.round(100 * s.frames_sent / s.total_frames) : 0;
+    const bar = `<div style="height:6px;border-radius:3px;background:var(--line);margin:4px 0">
+      <div style="height:6px;border-radius:3px;background:var(--accent);width:${pct}%"></div></div>`;
+    const actions = s.status === 'running'
+      ? `<button class="secondary" style="padding:2px 8px" onclick="cancelReplay('${s.id}')">Cancel</button>`
+      : `<button class="secondary" style="padding:2px 8px" onclick="dismissReplay('${s.id}')">Dismiss</button>`;
+    return `<div style="padding:6px 0;border-bottom:1px solid var(--line)">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <span>${esc(s.filename)} &nbsp;<span class="muted">${s.frames_sent}/${s.total_frames} frames · ${s.status} · ×${s.speed}</span></span>
+        ${actions}
+      </div>${bar}</div>`;
+  }).join('');
+}
+
+async function refreshReplays() {
+  try {
+    const d = await api('/can/replay');
+    renderReplayList(d.replays || []);
+    const anyRunning = (d.replays || []).some(s => s.status === 'running');
+    if (!anyRunning && _replayPoll) { clearInterval(_replayPoll); _replayPoll = null; }
+  } catch (_) {}
+}
+
+window.cancelReplay = async id => {
+  await api(`/can/replay/${id}`, { method: 'DELETE' });
+  await refreshReplays();
+};
+
+window.dismissReplay = async id => {
+  await api(`/can/replay/${id}`, { method: 'DELETE' });
+  await refreshReplays();
+};
+
+document.getElementById('replay-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = document.getElementById('replay-msg');
+  const fd = new FormData(e.target);
+  try {
+    const r = await fetch('/api/v1/can/replay', { method: 'POST',
+      headers: { 'Authorization': `Bearer ${AUTH_TOKEN}` }, body: fd });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || r.statusText);
+    msg.textContent = `Replay started: ${d.filename} (${d.total_frames} frames)`;
+    e.target.reset();
+    await refreshReplays();
+    if (!_replayPoll) _replayPoll = setInterval(refreshReplays, 800);
+  } catch (err) { msg.textContent = 'Failed: ' + err.message; }
+});
+
+// ---- stimulus ---------------------------------------------------------------
+let _stimPoll = null;
+
+function renderStimulusList(jobs) {
+  const el = document.getElementById('stim-list');
+  if (!jobs.length) { el.innerHTML = ''; return; }
+  el.innerHTML = jobs.map(j => {
+    const running = j.status === 'running';
+    const badge = `<span style="color:${running ? 'var(--ok)' : 'var(--muted)'}">${j.status}</span>`;
+    const loopBadge = j.loop ? ' · loop' : '';
+    const btn = running
+      ? `<button class="secondary" style="padding:2px 8px" onclick="stopStim('${j.id}')">Stop</button>`
+      : `<button class="secondary" style="padding:2px 8px" onclick="stopStim('${j.id}')">Dismiss</button>`;
+    return `<div style="padding:6px 0;border-bottom:1px solid var(--line)">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <span>${esc(j.name || j.id)} &nbsp;${badge}<span class="muted"> · ${j.frames_sent} sent · ${j.runs_completed} runs${loopBadge}</span></span>
+        ${btn}
+      </div></div>`;
+  }).join('');
+}
+
+async function refreshStimuli() {
+  try {
+    const d = await api('/can/stimulus');
+    renderStimulusList(d.stimuli || []);
+    const anyRunning = (d.stimuli || []).some(j => j.status === 'running');
+    if (!anyRunning && _stimPoll) { clearInterval(_stimPoll); _stimPoll = null; }
+  } catch (_) {}
+}
+
+window.stopStim = async id => {
+  await api(`/can/stimulus/${id}`, { method: 'DELETE' });
+  await refreshStimuli();
+};
+
+// ---- signal force -----------------------------------------------------------
+let _forceDialog = null;
+
+function openForceDialog(name, currentValue) {
+  const existing = document.getElementById('force-dialog');
+  if (existing) existing.remove();
+  const d = document.createElement('div');
+  d.id = 'force-dialog';
+  d.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:999;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:280px;box-shadow:0 8px 32px #0006';
+  d.innerHTML = `<h3 style="margin:0 0 12px">Force signal: ${esc(name)}</h3>
+    <label>Value</label>
+    <input id="force-value" type="number" value="${currentValue}" style="width:100%;margin-bottom:8px">
+    <label>Period (ms)</label>
+    <input id="force-period" type="number" value="50" min="10" max="5000" style="width:100%;margin-bottom:12px">
+    <div class="row"><button id="force-apply">Apply</button><button class="secondary" onclick="document.getElementById('force-dialog').remove()">Cancel</button></div>
+    <div class="muted" id="force-msg" style="margin-top:6px"></div>`;
+  document.body.appendChild(d);
+  document.getElementById('force-apply').onclick = async () => {
+    const val = parseFloat(document.getElementById('force-value').value);
+    const period = parseInt(document.getElementById('force-period').value);
+    try {
+      await api(`/can/signals/${encodeURIComponent(name)}/force`, {
+        method: 'PUT', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({value: val, period_ms: period})
+      });
+      d.remove();
+      refreshSignals();
+    } catch (err) { document.getElementById('force-msg').textContent = err.message; }
+  };
+}
+
+window.releaseForce = async name => {
+  await api(`/can/signals/${encodeURIComponent(name)}/force`, {method: 'DELETE'});
+  refreshSignals();
+};
+
+window.openForceDialog = openForceDialog;
+
+document.getElementById('stim-start').addEventListener('click', async () => {
+  const msg = document.getElementById('stim-msg');
+  let steps;
+  try { steps = JSON.parse(document.getElementById('stim-steps').value.trim()); }
+  catch (e) { msg.textContent = 'Invalid JSON: ' + e.message; return; }
+  const loop = document.getElementById('stim-loop').checked;
+  const name = document.getElementById('stim-name').value.trim();
+  try {
+    const d = await api('/can/stimulus', { method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ steps, loop, name }) });
+    msg.textContent = `Started: ${d.total_steps} steps${loop ? ' (looping)' : ''}`;
+    await refreshStimuli();
+    if (!_stimPoll) _stimPoll = setInterval(refreshStimuli, 800);
+  } catch (err) { msg.textContent = 'Failed: ' + err.message; }
+});
+
+document.getElementById('script-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = document.getElementById('script-msg');
+  try {
+    const rec = await fetch('/api/v1/scripts', { method: 'POST', body: new FormData(e.target) }).then(r => r.json());
+    if (rec.error) throw new Error(rec.error);
+    msg.textContent = `Loaded ${rec.name}`; e.target.reset(); await refreshScripts();
+  } catch (err) { msg.textContent = 'Load failed: ' + err.message; }
+});
+async function refreshScripts() {
+  const { scripts } = await api('/scripts');
+  document.getElementById('scripts').innerHTML = scripts.map(s =>
+    `<tr><td>${esc(s.name)}</td><td><button onclick="runScript('${s.id}')">Run</button></td></tr>`).join('')
+    || '<tr><td colspan="2" class="muted">No scripts loaded</td></tr>';
+}
+window.runScript = async id => {
+  document.getElementById('runs').insertAdjacentHTML('afterbegin', '<tr><td colspan="4" class="muted">running...</td></tr>');
+  try { await api(`/scripts/${id}/run`, { method: 'POST' }); } catch (e) { alert(e.message); }
+  await refreshRuns();
+};
+async function refreshRuns() {
+  const { runs } = await api('/runs');
+  document.getElementById('runs').innerHTML = runs.slice().reverse().map(r => `<tr>
+    <td>${esc(r.script)}</td><td class="${esc(r.status)}">${esc(r.status)}</td><td>${r.duration_s} s</td>
+    <td><details><summary>output</summary><pre>${esc(r.output)}</pre></details></td></tr>`).join('');
+}
+
+document.getElementById('log-level').addEventListener('change', () => refreshLogs(true));
+async function refreshLogs(reset) {
+  const level = document.getElementById('log-level').value;
+  const q = level ? `&level=${level}` : '';
+  const { logs } = await api(`/logs?limit=200${q}`);
+  document.getElementById('logs').innerHTML = logs.slice().reverse().map(l => `<tr>
+    <td class="mono">${hhmmss(l.time)}</td><td class="${esc(l.level)}">${esc(l.level)}</td>
+    <td>${esc(l.source)}</td><td>${esc(l.message)}</td></tr>`).join('');
+}
+
+// ---- trace colour rules ---------------------------------------------------
+let colourRules = [];
+
+async function refreshColourRules() {
+  try {
+    const { rules } = await api('/can/colour-rules');
+    colourRules = rules;
+    renderColourRules();
+  } catch { /* non-fatal */ }
+}
+
+function renderColourRules() {
+  document.getElementById('colour-rules-list').innerHTML = colourRules.length
+    ? colourRules.map((r, i) => `<div class="row" style="margin-bottom:4px;align-items:center;flex-wrap:nowrap">
+        <span class="pill" style="flex:none;background:${esc(r.colour)}22;border-color:${esc(r.colour)};color:${esc(r.colour)};font-family:ui-monospace,monospace;font-size:11px">${esc(r.colour)}</span>
+        <span style="flex:1;font-size:13px;padding:4px 6px;font-family:ui-monospace,monospace">${esc(r.expr)}</span>
+        <button class="danger" style="margin:0;padding:4px 8px;flex:none" onclick="deleteColourRule(${i})">Delete</button></div>`).join('')
+    : '<div class="muted">No rules yet. Add one below to colour-code rows in every trace window.</div>';
+}
+
+function reapplyGlobalColours() {
+  // Re-evaluate global colour rules against all cached live frames after the rules change.
+  for (const f of liveFrames) f.colour = applyGlobalColour(f);
+  renderTrace();
+}
+
+window.deleteColourRule = async i => {
+  colourRules.splice(i, 1);
+  await api('/can/colour-rules', { method: 'PUT', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ rules: colourRules }) });
+  renderColourRules();
+  reapplyGlobalColours();
+};
+
+document.getElementById('colour-rule-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const rule = { expr: f.get('expr').trim(), colour: f.get('colour') };
+  colourRules.push(rule);
+  try {
+    await api('/can/colour-rules', { method: 'PUT', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ rules: colourRules }) });
+    renderColourRules();
+    reapplyGlobalColours();
+    e.target.reset();
+    e.target.querySelector('[name=colour]').value = '#2563eb';
+  } catch (err) { colourRules.pop(); alert('Failed to save rule: ' + err.message); }
+});
+
+// ---- gateway ----------------------------------------------------------------
+async function refreshGateway() {
+  try {
+    const d = await api('/gateway');
+    const running = d.rules && d.rules.length > 0;
+    document.getElementById('gw-status').innerHTML = running
+      ? `<span style="color:var(--ok)">Running</span> · ${d.rules.length} rule(s) · ${d.forwarded} frames forwarded`
+      : '<span class="muted">Not running</span>';
+  } catch (_) {}
+}
+
+document.getElementById('gw-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const src = f.get('src').trim(), dst = f.get('dst').trim();
+  const idsRaw = f.get('ids').trim();
+  const remapRaw = f.get('remap').trim();
+  const transformRaw = f.get('transform').trim() || '[]';
+  const rule = { src, dst };
+  if (idsRaw) rule.ids = idsRaw.split(',').map(s => parseInt(s.trim(), 16)).filter(n => !isNaN(n));
+  if (remapRaw && remapRaw.includes('→')) {
+    const [from, to] = remapRaw.split('→').map(s => s.trim());
+    rule.map = { [from]: to };
+  }
+  try { rule.transform = JSON.parse(transformRaw); } catch (_) { rule.transform = []; }
+  const msg = document.getElementById('gw-msg');
+  try {
+    await api('/gateway', { method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ rules: [rule] }) });
+    msg.textContent = 'Gateway started.';
+    await refreshGateway();
+  } catch (err) { msg.textContent = 'Failed: ' + err.message; }
+});
+
+document.getElementById('gw-stop').addEventListener('click', async () => {
+  try {
+    await api('/gateway', { method: 'DELETE' });
+    document.getElementById('gw-msg').textContent = 'Gateway stopped.';
+    await refreshGateway();
+  } catch (err) { document.getElementById('gw-msg').textContent = err.message; }
+});
+
+// ---- derived signals ---------------------------------------------------------
+async function refreshDerived() {
+  const d = await api('/can/signals/derived');
+  const el = document.getElementById('ds-list');
+  if (!d || !d.rules || !d.rules.length) {
+    el.innerHTML = '<span class="muted">No derived signals defined.</span>'; return;
+  }
+  let html = '<table><thead><tr><th>Name</th><th>Expression</th><th>Enabled</th><th></th></tr></thead><tbody>';
+  for (const r of d.rules) {
+    html += `<tr><td><strong>${r.name}</strong></td><td><code>${r.expr}</code></td>` +
+      `<td>${r.enabled ? 'yes' : 'no'}</td>` +
+      `<td><button class="danger" onclick="deleteDerived('${r.id}')">Remove</button></td></tr>`;
+  }
+  el.innerHTML = html + '</tbody></table>';
+}
+
+document.getElementById('ds-add').addEventListener('click', async () => {
+  const name = document.getElementById('ds-name').value.trim();
+  const expr = document.getElementById('ds-expr').value.trim();
+  const msg = document.getElementById('ds-msg');
+  if (!name || !expr) { msg.textContent = 'Name and expression are required.'; return; }
+  const r = await api('/can/signals/derived', { method: 'POST',
+    headers: {'Content-Type':'application/json'}, body: JSON.stringify({ name, expr }) });
+  if (r && r.rule) {
+    msg.textContent = `Added "${r.rule.name}" = ${r.rule.expr}`;
+    document.getElementById('ds-name').value = '';
+    document.getElementById('ds-expr').value = '';
+    refreshDerived();
+  }
+});
+
+window.deleteDerived = async (id) => {
+  const r = await fetch(`/api/v1/can/signals/derived/${encodeURIComponent(id)}`,
+    { method: 'DELETE', headers: { Authorization: `Bearer ${_token}` } });
+  if (r.status === 204) { document.getElementById('ds-msg').textContent = 'Removed.'; refreshDerived(); }
+};
+
+// ---- recording ---------------------------------------------------------------
+let _recPoll = null;
+
+async function refreshRecording() {
+  try {
+    const s = await api('/can/recording/status');
+    const el = document.getElementById('rec-status');
+    const dl = document.getElementById('rec-download');
+    if (s.state === 'recording') {
+      el.textContent = `Recording… ${s.rows} rows` + (s.signals ? ` (${s.signals.join(', ')})` : ' (all signals)');
+      dl.style.display = 'none';
+    } else {
+      el.textContent = `Idle — ${s.rows} rows captured`;
+      dl.style.display = s.rows > 0 ? '' : 'none';
+    }
+  } catch (_) {}
+}
+
+document.getElementById('rec-start').addEventListener('click', async () => {
+  const raw = document.getElementById('rec-signals').value.trim();
+  const names = raw ? raw.split(',').map(s => s.trim()).filter(Boolean) : null;
+  const body = names ? { signals: names } : {};
+  await api('/can/recording/start', { method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(body) });
+  if (!_recPoll) _recPoll = setInterval(refreshRecording, 1000);
+  refreshRecording();
+});
+
+document.getElementById('rec-stop').addEventListener('click', async () => {
+  await api('/can/recording/stop', { method: 'POST' });
+  if (_recPoll) { clearInterval(_recPoll); _recPoll = null; }
+  refreshRecording();
+});
+
+document.getElementById('rec-download').addEventListener('click', async e => {
+  e.preventDefault();
+  const r = await fetch('/api/v1/can/recording/download');
+  if (!r.ok) return;
+  const url = URL.createObjectURL(await r.blob());
+  const a = document.createElement('a');
+  a.href = url; a.download = 'recording.csv'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+// ---- signal replay -----------------------------------------------------------
+let _srepFile = null;
+document.getElementById('srep-pick').addEventListener('click', () =>
+  document.getElementById('srep-file').click());
+document.getElementById('srep-file').addEventListener('change', e => {
+  _srepFile = e.target.files[0] || null;
+  document.getElementById('srep-fname').textContent = _srepFile ? _srepFile.name : '';
+});
+
+async function refreshSrepStatus() {
+  const d = await api('/can/signals/replay/status');
+  if (!d) return;
+  const s = d.status;
+  const el = document.getElementById('srep-status');
+  if (s.state === 'playing') {
+    el.textContent = `Replaying… ${s.sent}/${s.total} rows (${s.speed}×)`;
+  } else if (s.state === 'done') {
+    el.textContent = `Done — ${s.sent} rows replayed.`;
+  } else {
+    el.textContent = '';
+  }
+}
+
+document.getElementById('srep-start').addEventListener('click', async () => {
+  if (!_srepFile) { document.getElementById('srep-status').textContent = 'Choose a CSV file first.'; return; }
+  const speed = parseFloat(document.getElementById('srep-speed').value) || 1.0;
+  const csv = await _srepFile.text();
+  const r = await api('/can/signals/replay', { method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ csv, speed }) });
+  if (r && r.status) {
+    document.getElementById('srep-status').textContent = `Started — ${r.status.total} rows at ${speed}×`;
+    setTimeout(refreshSrepStatus, 500);
+  }
+});
+
+document.getElementById('srep-stop').addEventListener('click', async () => {
+  await api('/can/signals/replay/stop', { method: 'POST' });
+  refreshSrepStatus();
+});
+
+// ---- presets -----------------------------------------------------------------
+async function refreshPresets() {
+  const d = await api('/can/presets');
+  const el = document.getElementById('preset-list');
+  if (!d || !d.presets || !d.presets.length) {
+    el.innerHTML = '<span class="muted">No presets saved.</span>'; return;
+  }
+  let html = '<table><thead><tr><th>Name</th><th>Nodes</th><th>Saved</th><th></th><th></th></tr></thead><tbody>';
+  for (const p of d.presets) {
+    const ts = new Date(p.created * 1000).toLocaleString();
+    html += `<tr><td>${p.name}</td><td>${p.node_count}</td><td>${ts}</td>` +
+      `<td><button class="secondary" onclick="loadPreset('${p.name}')">Load</button></td>` +
+      `<td><button class="danger" onclick="deletePreset('${p.name}')">Remove</button></td></tr>`;
+  }
+  el.innerHTML = html + '</tbody></table>';
+}
+
+document.getElementById('preset-save').addEventListener('click', async () => {
+  const name = document.getElementById('preset-name').value.trim();
+  const msg = document.getElementById('preset-msg');
+  if (!name) { msg.textContent = 'Name required.'; return; }
+  const r = await api('/can/presets', { method: 'POST',
+    headers: {'Content-Type':'application/json'}, body: JSON.stringify({ name }) });
+  if (r && r.preset) {
+    msg.textContent = `Saved "${r.preset.name}" (${r.preset.node_count} node(s)).`;
+    refreshPresets();
+  }
+});
+
+window.loadPreset = async (name) => {
+  const r = await api(`/can/presets/${encodeURIComponent(name)}/load`, { method: 'POST' });
+  if (r && r.created) {
+    document.getElementById('preset-msg').textContent = `Loaded ${r.created.length} node(s) from "${name}".`;
+    refreshNodes();
+  }
+};
+
+window.deletePreset = async (name) => {
+  const r = await fetch(`/api/v1/can/presets/${encodeURIComponent(name)}`,
+    { method: 'DELETE', headers: { Authorization: `Bearer ${_token}` } });
+  if (r.status === 204) { document.getElementById('preset-msg').textContent = `Removed "${name}".`; refreshPresets(); }
+};
+
+// ---- webhooks ----------------------------------------------------------------
+async function refreshWebhooks() {
+  const d = await api('/can/webhooks');
+  const el = document.getElementById('wh-list');
+  if (!d || !d.webhooks || !d.webhooks.length) {
+    el.innerHTML = '<span class="muted">No webhooks registered.</span>'; return;
+  }
+  let html = '<table><thead><tr><th>ID</th><th>URL</th><th>Events</th><th>Secret</th><th></th></tr></thead><tbody>';
+  for (const h of d.webhooks) {
+    const ev = h.events.join(', ');
+    html += `<tr><td class="muted">${h.id}</td><td>${h.url}</td><td>${ev}</td>` +
+      `<td>${h.secret ? '●●●' : '—'}</td>` +
+      `<td><button class="danger" onclick="deleteWebhook('${h.id}')">Remove</button></td></tr>`;
+  }
+  el.innerHTML = html + '</tbody></table>';
+}
+
+document.getElementById('wh-add').addEventListener('click', async () => {
+  const url = document.getElementById('wh-url').value.trim();
+  const evRaw = document.getElementById('wh-events').value.trim();
+  const secret = document.getElementById('wh-secret').value.trim();
+  const msg = document.getElementById('wh-msg');
+  if (!url) { msg.textContent = 'URL required.'; return; }
+  const events = evRaw ? evRaw.split(',').map(s => s.trim()).filter(Boolean) : ['*'];
+  const body = { url, events };
+  if (secret) body.secret = secret;
+  const r = await api('/can/webhooks', { method: 'POST',
+    headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  if (r && r.webhook) {
+    msg.textContent = `Added webhook ${r.webhook.id}.`;
+    document.getElementById('wh-url').value = '';
+    document.getElementById('wh-events').value = '';
+    document.getElementById('wh-secret').value = '';
+    refreshWebhooks();
+  }
+});
+
+window.deleteWebhook = async (id) => {
+  const r = await fetch(`/api/v1/can/webhooks/${encodeURIComponent(id)}`,
+    { method: 'DELETE', headers: { Authorization: `Bearer ${_token}` } });
+  if (r.status === 204) { document.getElementById('wh-msg').textContent = `Removed ${id}.`; refreshWebhooks(); }
+};
+
+// ---- alerts ------------------------------------------------------------------
+function renderAlertRules(rules) {
+  const el = document.getElementById('alert-rules');
+  if (!rules.length) { el.innerHTML = '<span class="muted">No rules defined.</span>'; return; }
+  el.innerHTML = '<table><thead><tr><th>ID</th><th>Signal</th><th>Min</th><th>Max</th><th>Stale (s)</th><th></th></tr></thead><tbody>'
+    + rules.map(r => `<tr>
+      <td style="font-family:monospace;font-size:11px">${r.id}</td>
+      <td>${r.signal}</td>
+      <td>${r.min ?? '–'}</td>
+      <td>${r.max ?? '–'}</td>
+      <td>${r.stale_s ?? '–'}</td>
+      <td><button class="secondary" style="padding:2px 8px" onclick="deleteAlertRule('${r.id}')">Remove</button></td>
+    </tr>`).join('')
+    + '</tbody></table>';
+}
+
+function renderActiveAlerts(evts) {
+  const el = document.getElementById('active-alerts');
+  if (!evts.length) { el.textContent = 'none'; el.style.color = 'var(--muted)'; return; }
+  el.style.color = 'var(--danger, #c00)';
+  el.innerHTML = evts.map(e =>
+    `<div>⚠ <b>${e.signal}</b> — ${e.kind.toUpperCase()} `
+    + (e.value !== null ? `(value: ${e.value}, threshold: ${e.threshold})` : `(stale ≥ ${e.threshold} s)`)
+    + `</div>`).join('');
+}
+
+async function refreshAlerts() {
+  try {
+    const [r, a] = await Promise.all([
+      api('/can/alerts/rules'),
+      api('/can/alerts/active'),
+    ]);
+    renderAlertRules(r.rules || []);
+    renderActiveAlerts(a.alerts || []);
+  } catch (_) {}
+}
+
+window.deleteAlertRule = async id => {
+  await api(`/can/alerts/rules/${id}`, { method: 'DELETE' });
+  await refreshAlerts();
+};
+
+document.getElementById('alert-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const body = { signal: document.getElementById('al-signal').value.trim() };
+  const minV = document.getElementById('al-min').value;
+  const maxV = document.getElementById('al-max').value;
+  const staleV = document.getElementById('al-stale').value;
+  if (minV !== '') body.min = parseFloat(minV);
+  if (maxV !== '') body.max = parseFloat(maxV);
+  if (staleV !== '') body.stale_s = parseFloat(staleV);
+  const msg = document.getElementById('al-msg');
+  try {
+    await api('/can/alerts/rules', { method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(body) });
+    msg.textContent = '';
+    e.target.reset();
+    await refreshAlerts();
+  } catch (err) { msg.textContent = 'Failed: ' + err.message; }
+});
+
+// push-update active alerts when server fires one
+if (typeof socket !== 'undefined') {
+  socket.on('alert', () => refreshAlerts());
+}
+
+// ---- keyboard shortcuts -------------------------------------------------------
+const kbOverlay = document.getElementById('kb-overlay');
+kbOverlay.addEventListener('click', e => { if (e.target === kbOverlay) kbOverlay.hidden = true; });
+// ---- find-in-trace bar -------------------------------------------------------
+let findBarWin = null;
+function openFindBar(win) {
+  findBarWin = win;
+  let bar = win.el.querySelector('[data-role=find-bar]');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.setAttribute('data-role', 'find-bar');
+    bar.style.cssText = 'display:flex;gap:6px;align-items:center;padding:4px 0;margin-bottom:4px';
+    bar.innerHTML = '<span style="font-size:12px;color:var(--muted)">Find:</span>'
+      + '<input data-role="find-input" placeholder="hex, ID, name…" style="flex:1">'
+      + '<button class="secondary" style="padding:2px 8px;font-size:12px" data-role="find-close">×</button>';
+    win.el.querySelector('.scroll').before(bar);
+    bar.querySelector('[data-role=find-input]').addEventListener('input', e => {
+      win.findText = e.target.value; renderTraceWindow(win); });
+    bar.querySelector('[data-role=find-close]').addEventListener('click', () => {
+      bar.remove(); win.findText = ''; renderTraceWindow(win); findBarWin = null; });
+  }
+  bar.querySelector('[data-role=find-input]').focus();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'f' && (e.ctrlKey || e.metaKey)) {
+    e.preventDefault();
+    const win = traceWindows[0]; if (win) openFindBar(win);
+    return;
+  }
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+  if (e.key === 'Escape') { kbOverlay.hidden = true; return; }
+  if (e.key === '?') { kbOverlay.hidden = !kbOverlay.hidden; return; }
+  if (e.key === 'n') { addTraceWindow(); saveLayout(); return; }
+  if (e.key === 'r') { refreshSignals(); refreshNodes(); return; }
+  if (e.key === '/') {
+    e.preventDefault();
+    const f = traceWindows[0]?.el.querySelector('[data-role=filter]');
+    if (f) f.focus();
+    return;
+  }
+});
+
+async function init() {
+  if (!token) requireLogin();
+  showWho();
+  try { await api('/can/nodes'); document.getElementById('health').textContent = 'platform online'; }
+  catch { document.getElementById('health').textContent = 'platform unreachable'; }
+  await Promise.all([refreshDbcs(), refreshNodes(), refreshScripts(), refreshRuns(), refreshLogs(true), refreshColourRules(), refreshAlerts(), refreshRecording(), refreshPresets(), refreshWebhooks(), refreshDerived()]);
+  await loadTrace();
+  loadLayout();
+  setInterval(refreshSignals, 5000);
+  setInterval(refreshAlerts, 5000);
+  setInterval(refreshGraph, 1000);
+  setInterval(refreshNodes, 2000);
+  setInterval(() => refreshLogs(true), 10000);
+  setInterval(refreshRuns, 3000);
+}
+init();
+
+// ---- project save / load -------------------------------------------------
+const projName = () => document.getElementById('proj-name').value.trim() || 'My project';
+const projMsg = t => { document.getElementById('proj-msg').textContent = t; };
+// Downloads go through fetch so the bearer token is sent (a plain link navigation cannot send it).
+async function downloadApi(path, filename) {
+  const r = await fetch(path);
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.statusText);
+  const url = URL.createObjectURL(await r.blob());
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function bindProjectDownload() {
+  document.getElementById('proj-download').onclick = e => {
+    e.preventDefault();
+    downloadApi('/api/v1/project?name=' + encodeURIComponent(projName()), projName() + '.opensdv.json')
+      .catch(err => projMsg('Download failed: ' + err.message));
+  };
+}
+document.getElementById('proj-save').onclick = async () => {
+  try { const r = await api('/project/save', { method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ name: projName() }) }); projMsg('Saved on platform as ' + r.file); }
+  catch (e) { projMsg('Save failed: ' + e.message); }
+};
+document.getElementById('proj-open').addEventListener('change', async e => {
+  const file = e.target.files[0]; if (!file) return;
+  projMsg('Loading ' + file.name + '...');
+  try {
+    const r = await fetch('/api/v1/project/import', { method: 'POST', body: (() => { const f = new FormData(); f.append('file', file); return f; })() }).then(x => x.json());
+    if (r.error) throw new Error(r.error);
+    projMsg(`Loaded ${r.imported.name || file.name}: ${r.imported.vecus} vECUs, ${r.imported.can_nodes} nodes, ${r.imported.scripts} scripts`);
+    if (typeof onProjectLoaded === 'function') await onProjectLoaded();
+  } catch (err) { projMsg('Load failed: ' + err.message); }
+  e.target.value = '';
+});
+bindProjectDownload();
+async function onProjectLoaded() { dbcMessages = []; await Promise.all([refreshDbcs(), refreshNodes(), refreshScripts(), refreshRuns()]); }
+</script>
+</body>
+</html>

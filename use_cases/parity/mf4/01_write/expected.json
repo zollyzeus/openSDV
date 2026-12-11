@@ -1,0 +1,11 @@
+{
+  "runner": "mf4",
+  "check": "write",
+  "frames": [
+    {"time": 1700000000.0, "channel": "vcan0", "id": 512, "data": "DEADBEEF01020304"},
+    {"time": 1700000000.1, "channel": "vcan0", "id": 513, "data": "CAFEBABE00000000"},
+    {"time": 1700000000.2, "channel": "vcan0", "id": 512, "data": "DEADBEEF01020304"}
+  ],
+  "expect_min_size_bytes": 1000,
+  "expect_replay_count": 3
+}

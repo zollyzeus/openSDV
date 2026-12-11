@@ -1,0 +1,10 @@
+{
+  "runner": "alert_suppress",
+  "check": "suppress",
+  "rules": [
+    {"signal": "speed", "min": 0.0, "max": 120.0}
+  ],
+  "signal": "speed",
+  "duration_s": 30.0,
+  "expect_suppressed": true
+}

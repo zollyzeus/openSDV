@@ -1,0 +1,8 @@
+{
+  "runner": "ldf_speed_master",
+  "check": "speed_master",
+  "ldf_text": "LIN_description_file;\nLIN_protocol_version = \"2.1\";\nLIN_language_version = \"2.1\";\nLIN_speed = 9.6 kbps;\n\nNodes {\n  Master: ECU, 10 ms, 0.5 ms;\n  Slaves: Sensor1;\n}\n\nSignals {\n  TempRaw: 16, 0, ECU, Sensor1;\n}\n\nFrames {\n  TempFrame: 0x20, ECU, 2 {\n    TempRaw, 0;\n  }\n}\n",
+  "expect_speed_kbps": 9.6,
+  "expect_master": "ECU",
+  "expect_signal_names": ["TempRaw"]
+}

@@ -1,0 +1,20 @@
+{
+  "runner": "cal_snapshot",
+  "check": "restore",
+  "initial_values": [
+    {"name": "RPM", "value": 1000.0},
+    {"name": "VehicleSpeed", "value": 50.0}
+  ],
+  "override_values": [
+    {"name": "RPM", "value": 5000.0},
+    {"name": "VehicleSpeed", "value": 200.0}
+  ],
+  "expect_after_override": [
+    {"name": "RPM", "value": 5000.0},
+    {"name": "VehicleSpeed", "value": 200.0}
+  ],
+  "expect_after_restore": [
+    {"name": "RPM", "value": 1000.0},
+    {"name": "VehicleSpeed", "value": 50.0}
+  ]
+}

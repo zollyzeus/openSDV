@@ -1,0 +1,41 @@
+// Sprint 1: $Signal and @sysvar read/write, timeNow, elCount, arrays of structs
+#define MAX_FAULTS 8
+
+struct FaultEntry {
+  int code;
+  int count;
+};
+
+variables {
+  FaultEntry faultLog[8];
+  int faultCount;
+}
+
+on start {
+  int i;
+  long t;
+  float rpm;
+
+  t = timeNow();
+  rpm = $EngineRPM;
+  @Engine::Running = 1;
+
+  for (i = 0; i < elCount(faultLog); i++) {
+    faultLog[i].code = 0;
+    faultLog[i].count = 0;
+  }
+
+  write("started at t=%d rpm=%f faults=%d", t, rpm, elCount(faultLog));
+}
+
+on message 0x100 {
+  float speed;
+  speed = $VehicleSpeed;
+  if (speed > 200.0) {
+    int idx;
+    idx = faultCount < MAX_FAULTS ? faultCount : MAX_FAULTS - 1;
+    faultLog[idx].code = 1;
+    faultLog[idx].count = faultLog[idx].count + 1;
+    faultCount = faultCount + 1;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "runner": "cdfx_get_char",
+  "check": "get_char",
+  "scalars": [
+    {"name": "MaxSpeed", "value": 200.0, "unit": "km/h", "description": "Maximum vehicle speed"},
+    {"name": "IdleRPM", "value": 750.0, "unit": "rpm", "description": "Engine idle RPM"}
+  ],
+  "check_chars": [
+    {"name": "MaxSpeed", "type": "VALUE", "unit": "km/h", "value": 200.0},
+    {"name": "IdleRPM", "type": "VALUE", "unit": "rpm", "value": 750.0}
+  ],
+  "expect_not_found": ["NonExistent"]
+}

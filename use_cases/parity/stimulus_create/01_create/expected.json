@@ -1,0 +1,14 @@
+{
+  "runner": "stimulus_create",
+  "check": "create",
+  "channel": "vcan0",
+  "steps": [
+    {"id": "0x100", "data": "AABB", "delay_ms": 10},
+    {"id": "0x200", "data": "CCDD", "delay_ms": 10},
+    {"id": "0x300", "data": "EEFF", "delay_ms": 10}
+  ],
+  "name": "stim_test",
+  "wait_ms": 200,
+  "expect_status": "done",
+  "expect_frames_sent": 3
+}

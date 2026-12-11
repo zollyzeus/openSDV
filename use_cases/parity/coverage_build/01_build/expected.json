@@ -1,0 +1,31 @@
+{
+  "runner": "coverage_build",
+  "check": "build",
+  "units": [
+    {
+      "name": "uds.py",
+      "load_error": null,
+      "results": [
+        {"name": "test_ReadDtc",   "verdict": "pass", "requirements": ["REQ-001", "REQ-002"]},
+        {"name": "test_ClearDtc",  "verdict": "fail", "requirements": ["REQ-002"]}
+      ]
+    },
+    {
+      "name": "obd.py",
+      "load_error": null,
+      "results": [
+        {"name": "test_ReadPid",   "verdict": "pass", "requirements": ["REQ-003"]},
+        {"name": "test_ReadExtra", "verdict": "pass", "requirements": ["REQ-EXTRA"]}
+      ]
+    }
+  ],
+  "requirement_ids": ["REQ-001", "REQ-002", "REQ-003", "REQ-004"],
+  "expect_summary": {"covered": 3, "failing": 0, "untested": 1, "total": 4},
+  "expect_unknown_count": 1,
+  "expect_requirements": [
+    {"id": "REQ-001", "status": "covered"},
+    {"id": "REQ-002", "status": "covered"},
+    {"id": "REQ-003", "status": "covered"},
+    {"id": "REQ-004", "status": "untested"}
+  ]
+}

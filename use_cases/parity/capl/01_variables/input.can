@@ -1,0 +1,16 @@
+/*
+ * Corpus case: basic variable declarations and on-start handler.
+ * Tests: int, float, long declarations; on start event.
+ */
+variables {
+  int   counter = 0;
+  float speed   = 0.0;
+  long  odometer = 0;
+}
+
+on start {
+  counter  = 42;
+  speed    = 100.5;
+  odometer = 123456;
+  write("start: counter=%d speed=%f", counter, speed);
+}

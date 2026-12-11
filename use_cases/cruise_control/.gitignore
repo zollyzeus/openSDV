@@ -1,0 +1,9 @@
+build_sil/
+09_vecu/*.elf
+09_vecu/*.bin
+09_vecu/*.hex
+09_vecu/*.map
+*.o
+__pycache__/
+*.pyc
+*.csv

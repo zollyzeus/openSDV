@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sender-mapping sample. Structure per AUTOSAR schema (see opensdv/core/arxml.py):
+     CAN-FRAME-TRIGGERING > FRAME-PORT-REFS > FRAME-PORT-REF (DEST="FRAME-PORT") points at a FRAME-PORT that sits in
+     ECU-INSTANCE > CONNECTORS > COMMUNICATION-CONNECTOR > ECU-COMM-PORT-INSTANCES and carries
+     COMMUNICATION-DIRECTION OUT (sender) or IN (receiver).
+     Engine_ECU sends EngineStatus; Brake_ECU sends BrakeStatus; Dashboard_ECU receives both. -->
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>Comm</SHORT-NAME>
+      <ELEMENTS>
+        <CAN-CLUSTER>
+          <SHORT-NAME>PT_CAN</SHORT-NAME>
+          <BAUDRATE>500000</BAUDRATE>
+        </CAN-CLUSTER>
+        <FRAME>
+          <SHORT-NAME>EngineStatus</SHORT-NAME>
+          <FRAME-LENGTH>8</FRAME-LENGTH>
+        </FRAME>
+        <FRAME>
+          <SHORT-NAME>BrakeStatus</SHORT-NAME>
+          <FRAME-LENGTH>4</FRAME-LENGTH>
+        </FRAME>
+        <CAN-FRAME-TRIGGERING>
+          <SHORT-NAME>EngineStatus_Trig</SHORT-NAME>
+          <IDENTIFIER>291</IDENTIFIER>
+          <FRAME-REF DEST="FRAME">/Comm/EngineStatus</FRAME-REF>
+          <FRAME-PORT-REFS>
+            <FRAME-PORT-REF DEST="FRAME-PORT">/Comm/Engine_ECU/PT_CAN_Conn/EngineStatus_Tx</FRAME-PORT-REF>
+            <FRAME-PORT-REF DEST="FRAME-PORT">/Comm/Dashboard_ECU/PT_CAN_Conn/EngineStatus_Rx</FRAME-PORT-REF>
+          </FRAME-PORT-REFS>
+        </CAN-FRAME-TRIGGERING>
+        <CAN-FRAME-TRIGGERING>
+          <SHORT-NAME>BrakeStatus_Trig</SHORT-NAME>
+          <IDENTIFIER>1110</IDENTIFIER>
+          <FRAME-REF DEST="FRAME">/Comm/BrakeStatus</FRAME-REF>
+          <FRAME-PORT-REFS>
+            <FRAME-PORT-REF DEST="FRAME-PORT">/Comm/Brake_ECU/PT_CAN_Conn/BrakeStatus_Tx</FRAME-PORT-REF>
+            <FRAME-PORT-REF DEST="FRAME-PORT">/Comm/Dashboard_ECU/PT_CAN_Conn/BrakeStatus_Rx</FRAME-PORT-REF>
+          </FRAME-PORT-REFS>
+        </CAN-FRAME-TRIGGERING>
+        <ECU-INSTANCE>
+          <SHORT-NAME>Engine_ECU</SHORT-NAME>
+          <CONNECTORS>
+            <COMMUNICATION-CONNECTOR>
+              <SHORT-NAME>PT_CAN_Conn</SHORT-NAME>
+              <ECU-COMM-PORT-INSTANCES>
+                <FRAME-PORT>
+                  <SHORT-NAME>EngineStatus_Tx</SHORT-NAME>
+                  <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                </FRAME-PORT>
+              </ECU-COMM-PORT-INSTANCES>
+            </COMMUNICATION-CONNECTOR>
+          </CONNECTORS>
+        </ECU-INSTANCE>
+        <ECU-INSTANCE>
+          <SHORT-NAME>Brake_ECU</SHORT-NAME>
+          <CONNECTORS>
+            <COMMUNICATION-CONNECTOR>
+              <SHORT-NAME>PT_CAN_Conn</SHORT-NAME>
+              <ECU-COMM-PORT-INSTANCES>
+                <FRAME-PORT>
+                  <SHORT-NAME>BrakeStatus_Tx</SHORT-NAME>
+                  <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                </FRAME-PORT>
+              </ECU-COMM-PORT-INSTANCES>
+            </COMMUNICATION-CONNECTOR>
+          </CONNECTORS>
+        </ECU-INSTANCE>
+        <ECU-INSTANCE>
+          <SHORT-NAME>Dashboard_ECU</SHORT-NAME>
+          <CONNECTORS>
+            <COMMUNICATION-CONNECTOR>
+              <SHORT-NAME>PT_CAN_Conn</SHORT-NAME>
+              <ECU-COMM-PORT-INSTANCES>
+                <FRAME-PORT>
+                  <SHORT-NAME>EngineStatus_Rx</SHORT-NAME>
+                  <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                </FRAME-PORT>
+                <FRAME-PORT>
+                  <SHORT-NAME>BrakeStatus_Rx</SHORT-NAME>
+                  <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                </FRAME-PORT>
+              </ECU-COMM-PORT-INSTANCES>
+            </COMMUNICATION-CONNECTOR>
+          </CONNECTORS>
+        </ECU-INSTANCE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

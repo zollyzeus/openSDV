@@ -1,0 +1,10 @@
+{
+  "runner": "cal_session_from_cdfx",
+  "check": "from_cdfx",
+  "scalars": [
+    {"name": "Setpoint", "value": 1500.0}
+  ],
+  "checks": [
+    {"name": "Setpoint", "expect_value": 1500.0}
+  ]
+}

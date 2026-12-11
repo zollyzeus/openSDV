@@ -1,0 +1,8 @@
+{
+  "runner": "signal_replay_speed",
+  "check": "speed",
+  "speed": 2.0,
+  "expect_speed": 2.0,
+  "expect_state": "done",
+  "expect_total": 3
+}

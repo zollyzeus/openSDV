@@ -1,0 +1,14 @@
+{
+  "runner": "diag",
+  "check": "dtc_workflow",
+  "dtcs": {
+    "0x010203": "0x01",
+    "0x040506": "0x08",
+    "0x070809": "0x21",
+    "0x0A0B0C": "0x20"
+  },
+  "count_all": 4,
+  "count_testfailed": 2,
+  "permanent_count": 2,
+  "test_clear_all": true
+}

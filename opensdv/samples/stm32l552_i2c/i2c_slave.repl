@@ -1,0 +1,4 @@
+// Scripted I2C slave on the RAMN board's i2c1 (7-bit address 0x50). Loaded on top of ramn.repl by the vECU
+// target (config key "extra_platform"). Mocks.DummyI2CSlave raises DataReceived for each master write and
+// answers master reads with the bytes queued by EnqueueResponseBytes.
+i2c_slave: Mocks.DummyI2CSlave @ i2c1 0x50

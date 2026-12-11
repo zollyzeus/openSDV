@@ -1,0 +1,40 @@
+{
+  "_comment": "COVESA VSS 4.0 subset — CruiseControl use-case mapping to openSDV transports",
+  "Vehicle.Speed": {
+    "description": "Measured vehicle speed reported by the wheel speed sensor.",
+    "unit": "km/h",
+    "datatype": "uint16",
+    "uds_did": "0x0101",
+    "did_decode": "uint16_be"
+  },
+  "Vehicle.ADAS.CruiseControl.IsActive": {
+    "description": "Indicates whether cruise control is actively maintaining a set speed.",
+    "unit": "",
+    "datatype": "bool",
+    "uds_did_ref": "0x0102",
+    "bit": 0,
+    "did_decode": "bit0"
+  },
+  "Vehicle.ADAS.CruiseControl.IsEnabled": {
+    "description": "Indicates whether cruise control is enabled by the driver.",
+    "unit": "",
+    "datatype": "bool",
+    "uds_did_ref": "0x0102",
+    "bit": 1,
+    "did_decode": "bit1"
+  },
+  "Vehicle.ADAS.CruiseControl.SpeedSet": {
+    "description": "Target speed set by the driver for cruise control.",
+    "unit": "km/h",
+    "datatype": "uint16",
+    "uds_did_ref": "0x0102",
+    "did_decode": "uint16_be_offset2"
+  },
+  "Vehicle.TravelledDistance": {
+    "description": "Total travelled distance odometer reading — not mapped in this ECU stub.",
+    "unit": "km",
+    "datatype": "float",
+    "uds_did": null,
+    "did_decode": null
+  }
+}

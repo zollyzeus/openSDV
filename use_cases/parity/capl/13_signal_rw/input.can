@@ -1,0 +1,10 @@
+on start {
+  /* $SignalName maps to signal:: sysvar namespace */
+  $EngineSpeed = 3000;
+  $GearPosition = 4;
+  int spd = $EngineSpeed;
+  int gear = $GearPosition;
+  putValue("rpm_read", spd);
+  putValue("gear_read", gear);
+  putValue("rpm_plus_gear", spd + gear);
+}

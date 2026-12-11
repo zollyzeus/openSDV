@@ -1,0 +1,23 @@
+{
+  "runner": "dbc_signal_patch",
+  "check": "patch",
+  "patch_signals": [
+    {"msg_id": 416, "signal": "RPM", "factor": 2.0, "unit": "rpm"}
+  ],
+  "add_messages": [
+    {"msg_id": 768, "name": "BrakeStatus", "dlc": 4}
+  ],
+  "remove_signals": [
+    {"msg_id": 416, "signal": "Throttle"}
+  ],
+  "check_export": true,
+  "expect_signal_fields": [
+    {"msg_id": 416, "signal": "RPM", "factor": 2.0, "unit": "rpm"}
+  ],
+  "expect_added_messages": [
+    {"msg_id": 768, "name": "BrakeStatus"}
+  ],
+  "expect_removed_signals": [
+    {"msg_id": 416, "signal": "Throttle"}
+  ]
+}

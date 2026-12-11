@@ -1,0 +1,9 @@
+{
+  "runner": "obdii_bitmap",
+  "check": "bitmap",
+  "cases": [
+    {"pids": [4, 5, 12, 13], "base": 0,    "expect_hex": "18180000", "expect_len": 4},
+    {"pids": [33, 47],       "base": 32,   "expect_hex": "80020000"},
+    {"pids": [12],           "base": 0,    "expect_hex": "00100000"}
+  ]
+}

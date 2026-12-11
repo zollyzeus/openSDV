@@ -1,0 +1,1076 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 autosar_4-0-3.xsd">
+  <ADMIN-DATA>
+    <LANGUAGE>EN</LANGUAGE>
+    <CATEGORY>IC_CLUSTER</CATEGORY>
+  </ADMIN-DATA>
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>IC_Interfaces</SHORT-NAME>
+      <ELEMENTS>
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>If_VehicleSpeed</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>VehicleSpeed_kmh</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/uint16</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>If_TelltaleMask</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>TelltaleBitmask</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/uint32</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>If_WarningManager</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>ActiveWarningPriority</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>ChimeRequest</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>If_PowerState</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>PowerMode</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>If_EVStatus</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>SoC_pct</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>ChargeState</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>HV_Temp_C</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/sint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>EvReady</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>ERange_km</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/uint16</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>Regen_W</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/sint16</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>EV_TelltaleMask_Extended</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/uint32</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>If_SecOCAlert</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>AlertMask</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>If_V2XState</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>ECallActive</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>ECallMSD_Sent</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>Glosa_AdvisorySpeed_kmh</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>Hazard_Type</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>If_ChimeReq</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>ChimeType</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+        <CLIENT-SERVER-INTERFACE>
+          <SHORT-NAME>If_CryptoMAC</SHORT-NAME>
+          <OPERATIONS>
+            <CLIENT-SERVER-OPERATION>
+              <SHORT-NAME>ComputeMAC</SHORT-NAME>
+              <ARGUMENTS>
+                <ARGUMENT-DATA-PROTOTYPE>
+                  <SHORT-NAME>data_ptr</SHORT-NAME>
+                  <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/uint8</TYPE-TREF>
+                </ARGUMENT-DATA-PROTOTYPE>
+                <ARGUMENT-DATA-PROTOTYPE>
+                  <SHORT-NAME>mac_out</SHORT-NAME>
+                  <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/uint8</TYPE-TREF>
+                </ARGUMENT-DATA-PROTOTYPE>
+              </ARGUMENTS>
+            </CLIENT-SERVER-OPERATION>
+          </OPERATIONS>
+        </CLIENT-SERVER-INTERFACE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>IC_SWCs</SHORT-NAME>
+      <ELEMENTS>
+        <APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>SpeedoSWC</SHORT-NAME>
+          <CATEGORY>APPLICATION</CATEGORY>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RpSpeed</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_VehicleSpeed</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PpSpeedDisplay</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_VehicleSpeed</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+          </PORTS>
+          <INTERNAL-BEHAVIORS>
+            <SWC-INTERNAL-BEHAVIOR>
+              <SHORT-NAME>SpeedoSWC_IB</SHORT-NAME>
+              <DATA-TYPE-MAPPING-REFS>
+                <DATA-TYPE-MAPPING-REF DEST="DATA-TYPE-MAPPING-SET">/IC_Types/SpeedoSWC_DataTypeMapping</DATA-TYPE-MAPPING-REF>
+              </DATA-TYPE-MAPPING-REFS>
+              <RUNNABLES>
+                <RUNNABLE-ENTITY>
+                  <SHORT-NAME>RE_SpeedoSWC_10ms</SHORT-NAME>
+                  <MINIMUM-START-INTERVAL>0.010</MINIMUM-START-INTERVAL>
+                  <CAN-BE-INVOKED-CONCURRENTLY>false</CAN-BE-INVOKED-CONCURRENTLY>
+                  <SYMBOL>RE_SpeedoSWC_10ms</SYMBOL>
+                </RUNNABLE-ENTITY>
+              </RUNNABLES>
+              <EVENTS>
+                <TIMING-EVENT>
+                  <SHORT-NAME>TE_10ms</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/IC_SWC/SpeedoSWC/SpeedoSWC_IB/RE_SpeedoSWC_10ms</START-ON-EVENT-REF>
+                  <PERIOD>0.010</PERIOD>
+                </TIMING-EVENT>
+                <DATA-RECEIVE-ERROR-EVENT>
+                  <SHORT-NAME>DREE_SpeedoSWC_Timeout</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/IC_SWC/SpeedoSWC/SpeedoSWC_IB/RE_SpeedoSWC_10ms</START-ON-EVENT-REF>
+                </DATA-RECEIVE-ERROR-EVENT>
+              </EVENTS>
+              <STATE-MACHINE>
+                <SHORT-NAME>SM_SpeedoSWC</SHORT-NAME>
+                <INITIAL-MODE-REF>ACTIVE</INITIAL-MODE-REF>
+                <MODES>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>ACTIVE</SHORT-NAME>
+                  </MODE-DECLARATION>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>IDLE</SHORT-NAME>
+                  </MODE-DECLARATION>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>TIMEOUT</SHORT-NAME>
+                  </MODE-DECLARATION>
+                </MODES>
+                <TRANSITIONS>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_0</SHORT-NAME>
+                    <SOURCE-MODE-REF>IDLE</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>ACTIVE</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>valid_input</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_1</SHORT-NAME>
+                    <SOURCE-MODE-REF>ACTIVE</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>TIMEOUT</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>no_update_500ms</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_2</SHORT-NAME>
+                    <SOURCE-MODE-REF>TIMEOUT</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>ACTIVE</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>valid_input</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                </TRANSITIONS>
+              </STATE-MACHINE>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="tool.generation">
+                    <SD GID="source">Generated by tools/02_generate_mbd.py from ic_vf_requirements_extended.csv</SD>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </SWC-INTERNAL-BEHAVIOR>
+          </INTERNAL-BEHAVIORS>
+        </APPLICATION-SW-COMPONENT-TYPE>
+        <APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>TelltalesSWC</SHORT-NAME>
+          <CATEGORY>APPLICATION</CATEGORY>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RpSafetySignals</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_TelltaleMask</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PpTelltaleState</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_TelltaleMask</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+          </PORTS>
+          <INTERNAL-BEHAVIORS>
+            <SWC-INTERNAL-BEHAVIOR>
+              <SHORT-NAME>TelltalesSWC_IB</SHORT-NAME>
+              <DATA-TYPE-MAPPING-REFS>
+                <DATA-TYPE-MAPPING-REF DEST="DATA-TYPE-MAPPING-SET">/IC_Types/TelltalesSWC_DataTypeMapping</DATA-TYPE-MAPPING-REF>
+              </DATA-TYPE-MAPPING-REFS>
+              <RUNNABLES>
+                <RUNNABLE-ENTITY>
+                  <SHORT-NAME>RE_TelltalesSWC_10ms</SHORT-NAME>
+                  <MINIMUM-START-INTERVAL>0.010</MINIMUM-START-INTERVAL>
+                  <CAN-BE-INVOKED-CONCURRENTLY>false</CAN-BE-INVOKED-CONCURRENTLY>
+                  <SYMBOL>RE_TelltalesSWC_10ms</SYMBOL>
+                </RUNNABLE-ENTITY>
+              </RUNNABLES>
+              <EVENTS>
+                <TIMING-EVENT>
+                  <SHORT-NAME>TE_10ms</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/IC_SWC/TelltalesSWC/TelltalesSWC_IB/RE_TelltalesSWC_10ms</START-ON-EVENT-REF>
+                  <PERIOD>0.010</PERIOD>
+                </TIMING-EVENT>
+                <DATA-RECEIVE-ERROR-EVENT>
+                  <SHORT-NAME>DREE_TelltalesSWC_Timeout</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/IC_SWC/TelltalesSWC/TelltalesSWC_IB/RE_TelltalesSWC_10ms</START-ON-EVENT-REF>
+                </DATA-RECEIVE-ERROR-EVENT>
+              </EVENTS>
+              <STATE-MACHINE>
+                <SHORT-NAME>SM_TelltalesSWC</SHORT-NAME>
+                <INITIAL-MODE-REF>ACTIVE</INITIAL-MODE-REF>
+                <MODES>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>ACTIVE</SHORT-NAME>
+                  </MODE-DECLARATION>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>IDLE</SHORT-NAME>
+                  </MODE-DECLARATION>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>TIMEOUT</SHORT-NAME>
+                  </MODE-DECLARATION>
+                </MODES>
+                <TRANSITIONS>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_0</SHORT-NAME>
+                    <SOURCE-MODE-REF>IDLE</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>ACTIVE</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>valid_input</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_1</SHORT-NAME>
+                    <SOURCE-MODE-REF>ACTIVE</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>TIMEOUT</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>no_update_500ms</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_2</SHORT-NAME>
+                    <SOURCE-MODE-REF>TIMEOUT</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>ACTIVE</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>valid_input</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                </TRANSITIONS>
+              </STATE-MACHINE>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="tool.generation">
+                    <SD GID="source">Generated by tools/02_generate_mbd.py from ic_vf_requirements_extended.csv</SD>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </SWC-INTERNAL-BEHAVIOR>
+          </INTERNAL-BEHAVIORS>
+        </APPLICATION-SW-COMPONENT-TYPE>
+        <APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>WarningManagerSWC</SHORT-NAME>
+          <CATEGORY>APPLICATION</CATEGORY>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RpAllTelltales</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_TelltaleMask</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PpActiveWarning</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_WarningManager</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+          </PORTS>
+          <INTERNAL-BEHAVIORS>
+            <SWC-INTERNAL-BEHAVIOR>
+              <SHORT-NAME>WarningManagerSWC_IB</SHORT-NAME>
+              <DATA-TYPE-MAPPING-REFS>
+                <DATA-TYPE-MAPPING-REF DEST="DATA-TYPE-MAPPING-SET">/IC_Types/WarningManagerSWC_DataTypeMapping</DATA-TYPE-MAPPING-REF>
+              </DATA-TYPE-MAPPING-REFS>
+              <RUNNABLES>
+                <RUNNABLE-ENTITY>
+                  <SHORT-NAME>RE_WarningManagerSWC_10ms</SHORT-NAME>
+                  <MINIMUM-START-INTERVAL>0.010</MINIMUM-START-INTERVAL>
+                  <CAN-BE-INVOKED-CONCURRENTLY>false</CAN-BE-INVOKED-CONCURRENTLY>
+                  <SYMBOL>RE_WarningManagerSWC_10ms</SYMBOL>
+                </RUNNABLE-ENTITY>
+              </RUNNABLES>
+              <EVENTS>
+                <TIMING-EVENT>
+                  <SHORT-NAME>TE_10ms</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/IC_SWC/WarningManagerSWC/WarningManagerSWC_IB/RE_WarningManagerSWC_10ms</START-ON-EVENT-REF>
+                  <PERIOD>0.010</PERIOD>
+                </TIMING-EVENT>
+                <DATA-RECEIVE-ERROR-EVENT>
+                  <SHORT-NAME>DREE_WarningManagerSWC_Timeout</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/IC_SWC/WarningManagerSWC/WarningManagerSWC_IB/RE_WarningManagerSWC_10ms</START-ON-EVENT-REF>
+                </DATA-RECEIVE-ERROR-EVENT>
+              </EVENTS>
+              <STATE-MACHINE>
+                <SHORT-NAME>SM_WarningManagerSWC</SHORT-NAME>
+                <INITIAL-MODE-REF>NORMAL</INITIAL-MODE-REF>
+                <MODES>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>NORMAL</SHORT-NAME>
+                  </MODE-DECLARATION>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>WARNING</SHORT-NAME>
+                  </MODE-DECLARATION>
+                </MODES>
+                <TRANSITIONS>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_0</SHORT-NAME>
+                    <SOURCE-MODE-REF>NORMAL</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>WARNING</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>threshold_exceeded</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_1</SHORT-NAME>
+                    <SOURCE-MODE-REF>WARNING</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>NORMAL</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>threshold_cleared</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                </TRANSITIONS>
+              </STATE-MACHINE>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="tool.generation">
+                    <SD GID="source">Generated by tools/02_generate_mbd.py from ic_vf_requirements_extended.csv</SD>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </SWC-INTERNAL-BEHAVIOR>
+          </INTERNAL-BEHAVIORS>
+        </APPLICATION-SW-COMPONENT-TYPE>
+        <APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>PowerStateSWC</SHORT-NAME>
+          <CATEGORY>APPLICATION</CATEGORY>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RpPowerMode</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_PowerState</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+          </PORTS>
+          <INTERNAL-BEHAVIORS>
+            <SWC-INTERNAL-BEHAVIOR>
+              <SHORT-NAME>PowerStateSWC_IB</SHORT-NAME>
+              <DATA-TYPE-MAPPING-REFS>
+                <DATA-TYPE-MAPPING-REF DEST="DATA-TYPE-MAPPING-SET">/IC_Types/PowerStateSWC_DataTypeMapping</DATA-TYPE-MAPPING-REF>
+              </DATA-TYPE-MAPPING-REFS>
+              <RUNNABLES>
+                <RUNNABLE-ENTITY>
+                  <SHORT-NAME>RE_PowerStateSWC_10ms</SHORT-NAME>
+                  <MINIMUM-START-INTERVAL>0.010</MINIMUM-START-INTERVAL>
+                  <CAN-BE-INVOKED-CONCURRENTLY>false</CAN-BE-INVOKED-CONCURRENTLY>
+                  <SYMBOL>RE_PowerStateSWC_10ms</SYMBOL>
+                </RUNNABLE-ENTITY>
+              </RUNNABLES>
+              <EVENTS>
+                <TIMING-EVENT>
+                  <SHORT-NAME>TE_10ms</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/IC_SWC/PowerStateSWC/PowerStateSWC_IB/RE_PowerStateSWC_10ms</START-ON-EVENT-REF>
+                  <PERIOD>0.010</PERIOD>
+                </TIMING-EVENT>
+                <DATA-RECEIVE-ERROR-EVENT>
+                  <SHORT-NAME>DREE_PowerStateSWC_Timeout</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/IC_SWC/PowerStateSWC/PowerStateSWC_IB/RE_PowerStateSWC_10ms</START-ON-EVENT-REF>
+                </DATA-RECEIVE-ERROR-EVENT>
+              </EVENTS>
+              <STATE-MACHINE>
+                <SHORT-NAME>SM_PowerStateSWC</SHORT-NAME>
+                <INITIAL-MODE-REF>OFF</INITIAL-MODE-REF>
+                <MODES>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>OFF</SHORT-NAME>
+                  </MODE-DECLARATION>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>RUNNING</SHORT-NAME>
+                  </MODE-DECLARATION>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>SLEEP</SHORT-NAME>
+                  </MODE-DECLARATION>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>STARTUP</SHORT-NAME>
+                  </MODE-DECLARATION>
+                </MODES>
+                <TRANSITIONS>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_0</SHORT-NAME>
+                    <SOURCE-MODE-REF>OFF</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>STARTUP</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>ign_on</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_1</SHORT-NAME>
+                    <SOURCE-MODE-REF>STARTUP</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>RUNNING</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>first_frame</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_2</SHORT-NAME>
+                    <SOURCE-MODE-REF>RUNNING</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>SLEEP</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>ign_off</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                </TRANSITIONS>
+              </STATE-MACHINE>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="tool.generation">
+                    <SD GID="source">Generated by tools/02_generate_mbd.py from ic_vf_requirements_extended.csv</SD>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </SWC-INTERNAL-BEHAVIOR>
+          </INTERNAL-BEHAVIORS>
+        </APPLICATION-SW-COMPONENT-TYPE>
+        <APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>EV_PowerSWC</SHORT-NAME>
+          <CATEGORY>APPLICATION</CATEGORY>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RpHVBatt_SoC</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_EVStatus</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PpEV_TelltaleMask</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_EVStatus</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PpEV_ChimeReq</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_ChimeReq</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+          </PORTS>
+          <INTERNAL-BEHAVIORS>
+            <SWC-INTERNAL-BEHAVIOR>
+              <SHORT-NAME>EV_PowerSWC_IB</SHORT-NAME>
+              <DATA-TYPE-MAPPING-REFS>
+                <DATA-TYPE-MAPPING-REF DEST="DATA-TYPE-MAPPING-SET">/IC_Types/EV_PowerSWC_DataTypeMapping</DATA-TYPE-MAPPING-REF>
+              </DATA-TYPE-MAPPING-REFS>
+              <RUNNABLES>
+                <RUNNABLE-ENTITY>
+                  <SHORT-NAME>RE_EV_Fast_20ms</SHORT-NAME>
+                  <MINIMUM-START-INTERVAL>0.020</MINIMUM-START-INTERVAL>
+                  <CAN-BE-INVOKED-CONCURRENTLY>false</CAN-BE-INVOKED-CONCURRENTLY>
+                  <SYMBOL>RE_EV_Fast_20ms</SYMBOL>
+                </RUNNABLE-ENTITY>
+                <RUNNABLE-ENTITY>
+                  <SHORT-NAME>RE_EV_Slow_200ms</SHORT-NAME>
+                  <MINIMUM-START-INTERVAL>0.200</MINIMUM-START-INTERVAL>
+                  <CAN-BE-INVOKED-CONCURRENTLY>false</CAN-BE-INVOKED-CONCURRENTLY>
+                  <SYMBOL>RE_EV_Slow_200ms</SYMBOL>
+                </RUNNABLE-ENTITY>
+              </RUNNABLES>
+              <EVENTS>
+                <TIMING-EVENT>
+                  <SHORT-NAME>TE_20ms</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/IC_SWC/EV_PowerSWC/EV_PowerSWC_IB/RE_EV_Fast_20ms</START-ON-EVENT-REF>
+                  <PERIOD>0.020</PERIOD>
+                </TIMING-EVENT>
+                <DATA-RECEIVE-ERROR-EVENT>
+                  <SHORT-NAME>DREE_EV_PowerSWC_Timeout</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/IC_SWC/EV_PowerSWC/EV_PowerSWC_IB/RE_EV_Fast_20ms</START-ON-EVENT-REF>
+                </DATA-RECEIVE-ERROR-EVENT>
+              </EVENTS>
+              <STATE-MACHINE>
+                <SHORT-NAME>SM_EV_PowerSWC</SHORT-NAME>
+                <INITIAL-MODE-REF>NORMAL</INITIAL-MODE-REF>
+                <MODES>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>NORMAL</SHORT-NAME>
+                  </MODE-DECLARATION>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>WARNING</SHORT-NAME>
+                  </MODE-DECLARATION>
+                </MODES>
+                <TRANSITIONS>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_0</SHORT-NAME>
+                    <SOURCE-MODE-REF>NORMAL</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>WARNING</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>threshold_exceeded</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_1</SHORT-NAME>
+                    <SOURCE-MODE-REF>WARNING</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>NORMAL</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>threshold_cleared</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                </TRANSITIONS>
+              </STATE-MACHINE>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="tool.generation">
+                    <SD GID="source">Generated by tools/02_generate_mbd.py from ic_vf_requirements_extended.csv</SD>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </SWC-INTERNAL-BEHAVIOR>
+          </INTERNAL-BEHAVIORS>
+        </APPLICATION-SW-COMPONENT-TYPE>
+        <APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>SecOC_SWC</SHORT-NAME>
+          <CATEGORY>APPLICATION</CATEGORY>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RpSecOC_Input</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_SecOCAlert</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PpSecOC_Alert</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_SecOCAlert</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+          </PORTS>
+          <INTERNAL-BEHAVIORS>
+            <SWC-INTERNAL-BEHAVIOR>
+              <SHORT-NAME>SecOC_SWC_IB</SHORT-NAME>
+              <DATA-TYPE-MAPPING-REFS>
+                <DATA-TYPE-MAPPING-REF DEST="DATA-TYPE-MAPPING-SET">/IC_Types/SecOC_SWC_DataTypeMapping</DATA-TYPE-MAPPING-REF>
+              </DATA-TYPE-MAPPING-REFS>
+              <RUNNABLES>
+                <RUNNABLE-ENTITY>
+                  <SHORT-NAME>RE_SecOC_SWC_10ms</SHORT-NAME>
+                  <MINIMUM-START-INTERVAL>0.010</MINIMUM-START-INTERVAL>
+                  <CAN-BE-INVOKED-CONCURRENTLY>false</CAN-BE-INVOKED-CONCURRENTLY>
+                  <SYMBOL>RE_SecOC_SWC_10ms</SYMBOL>
+                </RUNNABLE-ENTITY>
+              </RUNNABLES>
+              <EVENTS>
+                <TIMING-EVENT>
+                  <SHORT-NAME>TE_10ms</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/IC_SWC/SecOC_SWC/SecOC_SWC_IB/RE_SecOC_SWC_10ms</START-ON-EVENT-REF>
+                  <PERIOD>0.010</PERIOD>
+                </TIMING-EVENT>
+                <DATA-RECEIVE-ERROR-EVENT>
+                  <SHORT-NAME>DREE_SecOC_SWC_Timeout</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/IC_SWC/SecOC_SWC/SecOC_SWC_IB/RE_SecOC_SWC_10ms</START-ON-EVENT-REF>
+                </DATA-RECEIVE-ERROR-EVENT>
+              </EVENTS>
+              <STATE-MACHINE>
+                <SHORT-NAME>SM_SecOC_SWC</SHORT-NAME>
+                <INITIAL-MODE-REF>NORMAL</INITIAL-MODE-REF>
+                <MODES>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>NORMAL</SHORT-NAME>
+                  </MODE-DECLARATION>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>WARNING</SHORT-NAME>
+                  </MODE-DECLARATION>
+                </MODES>
+                <TRANSITIONS>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_0</SHORT-NAME>
+                    <SOURCE-MODE-REF>NORMAL</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>WARNING</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>threshold_exceeded</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_1</SHORT-NAME>
+                    <SOURCE-MODE-REF>WARNING</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>NORMAL</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>threshold_cleared</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                </TRANSITIONS>
+              </STATE-MACHINE>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="tool.generation">
+                    <SD GID="source">Generated by tools/02_generate_mbd.py from ic_vf_requirements_extended.csv</SD>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </SWC-INTERNAL-BEHAVIOR>
+          </INTERNAL-BEHAVIORS>
+        </APPLICATION-SW-COMPONENT-TYPE>
+        <APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>V2X_SWC</SHORT-NAME>
+          <CATEGORY>APPLICATION</CATEGORY>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RpV2X_Input</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_V2XState</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PpV2X_Display</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_V2XState</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PpV2X_ChimeReq</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_ChimeReq</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+          </PORTS>
+          <INTERNAL-BEHAVIORS>
+            <SWC-INTERNAL-BEHAVIOR>
+              <SHORT-NAME>V2X_SWC_IB</SHORT-NAME>
+              <DATA-TYPE-MAPPING-REFS>
+                <DATA-TYPE-MAPPING-REF DEST="DATA-TYPE-MAPPING-SET">/IC_Types/V2X_SWC_DataTypeMapping</DATA-TYPE-MAPPING-REF>
+              </DATA-TYPE-MAPPING-REFS>
+              <RUNNABLES>
+                <RUNNABLE-ENTITY>
+                  <SHORT-NAME>RE_V2X_Fast_20ms</SHORT-NAME>
+                  <MINIMUM-START-INTERVAL>0.020</MINIMUM-START-INTERVAL>
+                  <CAN-BE-INVOKED-CONCURRENTLY>false</CAN-BE-INVOKED-CONCURRENTLY>
+                  <SYMBOL>RE_V2X_Fast_20ms</SYMBOL>
+                </RUNNABLE-ENTITY>
+                <RUNNABLE-ENTITY>
+                  <SHORT-NAME>RE_V2X_ECall_Handler</SHORT-NAME>
+                  <CAN-BE-INVOKED-CONCURRENTLY>false</CAN-BE-INVOKED-CONCURRENTLY>
+                  <SYMBOL>RE_V2X_ECall_Handler</SYMBOL>
+                </RUNNABLE-ENTITY>
+              </RUNNABLES>
+              <EVENTS>
+                <TIMING-EVENT>
+                  <SHORT-NAME>TE_20ms</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/IC_SWC/V2X_SWC/V2X_SWC_IB/RE_V2X_Fast_20ms</START-ON-EVENT-REF>
+                  <PERIOD>0.020</PERIOD>
+                </TIMING-EVENT>
+                <DATA-RECEIVE-ERROR-EVENT>
+                  <SHORT-NAME>DREE_V2X_SWC_Timeout</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/IC_SWC/V2X_SWC/V2X_SWC_IB/RE_V2X_Fast_20ms</START-ON-EVENT-REF>
+                </DATA-RECEIVE-ERROR-EVENT>
+              </EVENTS>
+              <STATE-MACHINE>
+                <SHORT-NAME>SM_V2X_SWC</SHORT-NAME>
+                <INITIAL-MODE-REF>ACTIVE</INITIAL-MODE-REF>
+                <MODES>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>ACTIVE</SHORT-NAME>
+                  </MODE-DECLARATION>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>IDLE</SHORT-NAME>
+                  </MODE-DECLARATION>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>TIMEOUT</SHORT-NAME>
+                  </MODE-DECLARATION>
+                </MODES>
+                <TRANSITIONS>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_0</SHORT-NAME>
+                    <SOURCE-MODE-REF>IDLE</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>ACTIVE</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>valid_input</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_1</SHORT-NAME>
+                    <SOURCE-MODE-REF>ACTIVE</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>TIMEOUT</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>no_update_500ms</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_2</SHORT-NAME>
+                    <SOURCE-MODE-REF>TIMEOUT</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>ACTIVE</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>valid_input</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                </TRANSITIONS>
+              </STATE-MACHINE>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="tool.generation">
+                    <SD GID="source">Generated by tools/02_generate_mbd.py from ic_vf_requirements_extended.csv</SD>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </SWC-INTERNAL-BEHAVIOR>
+          </INTERNAL-BEHAVIORS>
+        </APPLICATION-SW-COMPONENT-TYPE>
+        <APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>GaugeSWC</SHORT-NAME>
+          <CATEGORY>APPLICATION</CATEGORY>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RpSpeed_Display</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_VehicleSpeed</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RpEV_Gauges</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_EVStatus</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+          </PORTS>
+          <INTERNAL-BEHAVIORS>
+            <SWC-INTERNAL-BEHAVIOR>
+              <SHORT-NAME>GaugeSWC_IB</SHORT-NAME>
+              <DATA-TYPE-MAPPING-REFS>
+                <DATA-TYPE-MAPPING-REF DEST="DATA-TYPE-MAPPING-SET">/IC_Types/GaugeSWC_DataTypeMapping</DATA-TYPE-MAPPING-REF>
+              </DATA-TYPE-MAPPING-REFS>
+              <RUNNABLES>
+                <RUNNABLE-ENTITY>
+                  <SHORT-NAME>RE_GaugeSWC_10ms</SHORT-NAME>
+                  <MINIMUM-START-INTERVAL>0.010</MINIMUM-START-INTERVAL>
+                  <CAN-BE-INVOKED-CONCURRENTLY>false</CAN-BE-INVOKED-CONCURRENTLY>
+                  <SYMBOL>RE_GaugeSWC_10ms</SYMBOL>
+                </RUNNABLE-ENTITY>
+              </RUNNABLES>
+              <EVENTS>
+                <TIMING-EVENT>
+                  <SHORT-NAME>TE_10ms</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/IC_SWC/GaugeSWC/GaugeSWC_IB/RE_GaugeSWC_10ms</START-ON-EVENT-REF>
+                  <PERIOD>0.010</PERIOD>
+                </TIMING-EVENT>
+                <DATA-RECEIVE-ERROR-EVENT>
+                  <SHORT-NAME>DREE_GaugeSWC_Timeout</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/IC_SWC/GaugeSWC/GaugeSWC_IB/RE_GaugeSWC_10ms</START-ON-EVENT-REF>
+                </DATA-RECEIVE-ERROR-EVENT>
+              </EVENTS>
+              <STATE-MACHINE>
+                <SHORT-NAME>SM_GaugeSWC</SHORT-NAME>
+                <INITIAL-MODE-REF>NORMAL</INITIAL-MODE-REF>
+                <MODES>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>NORMAL</SHORT-NAME>
+                  </MODE-DECLARATION>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>WARNING</SHORT-NAME>
+                  </MODE-DECLARATION>
+                </MODES>
+                <TRANSITIONS>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_0</SHORT-NAME>
+                    <SOURCE-MODE-REF>NORMAL</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>WARNING</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>threshold_exceeded</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_1</SHORT-NAME>
+                    <SOURCE-MODE-REF>WARNING</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>NORMAL</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>threshold_cleared</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                </TRANSITIONS>
+              </STATE-MACHINE>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="tool.generation">
+                    <SD GID="source">Generated by tools/02_generate_mbd.py from ic_vf_requirements_extended.csv</SD>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </SWC-INTERNAL-BEHAVIOR>
+          </INTERNAL-BEHAVIORS>
+        </APPLICATION-SW-COMPONENT-TYPE>
+        <APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>ChimeSWC</SHORT-NAME>
+          <CATEGORY>APPLICATION</CATEGORY>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RpChime_Warn</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_ChimeReq</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RpChime_EV</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_ChimeReq</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RpChime_V2X</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_ChimeReq</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+          </PORTS>
+          <INTERNAL-BEHAVIORS>
+            <SWC-INTERNAL-BEHAVIOR>
+              <SHORT-NAME>ChimeSWC_IB</SHORT-NAME>
+              <RUNNABLES>
+                <RUNNABLE-ENTITY>
+                  <SHORT-NAME>RE_Chime_10ms</SHORT-NAME>
+                  <MINIMUM-START-INTERVAL>0.01</MINIMUM-START-INTERVAL>
+                </RUNNABLE-ENTITY>
+              </RUNNABLES>
+              <TIMING-EVENT>
+                <SHORT-NAME>TE_10ms</SHORT-NAME>
+                <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">RE_Chime_10ms</START-ON-EVENT-REF>
+                <PERIOD>0.01</PERIOD>
+              </TIMING-EVENT>
+            </SWC-INTERNAL-BEHAVIOR>
+          </INTERNAL-BEHAVIORS>
+        </APPLICATION-SW-COMPONENT-TYPE>
+        <APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>DisplayManagerSWC</SHORT-NAME>
+          <CATEGORY>APPLICATION</CATEGORY>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RpPowerMode_DM</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_PowerState</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RpTelltaleState</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_TelltaleMask</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RpEV_Display</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_EVStatus</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RpV2X_Display</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/IC_Interfaces/If_V2XState</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+          </PORTS>
+          <INTERNAL-BEHAVIORS>
+            <SWC-INTERNAL-BEHAVIOR>
+              <SHORT-NAME>DisplayManagerSWC_IB</SHORT-NAME>
+              <DATA-TYPE-MAPPING-REFS>
+                <DATA-TYPE-MAPPING-REF DEST="DATA-TYPE-MAPPING-SET">/IC_Types/DisplayManagerSWC_DataTypeMapping</DATA-TYPE-MAPPING-REF>
+              </DATA-TYPE-MAPPING-REFS>
+              <RUNNABLES>
+                <RUNNABLE-ENTITY>
+                  <SHORT-NAME>RE_DisplayManagerSWC_10ms</SHORT-NAME>
+                  <MINIMUM-START-INTERVAL>0.010</MINIMUM-START-INTERVAL>
+                  <CAN-BE-INVOKED-CONCURRENTLY>false</CAN-BE-INVOKED-CONCURRENTLY>
+                  <SYMBOL>RE_DisplayManagerSWC_10ms</SYMBOL>
+                </RUNNABLE-ENTITY>
+              </RUNNABLES>
+              <EVENTS>
+                <TIMING-EVENT>
+                  <SHORT-NAME>TE_10ms</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/IC_SWC/DisplayManagerSWC/DisplayManagerSWC_IB/RE_DisplayManagerSWC_10ms</START-ON-EVENT-REF>
+                  <PERIOD>0.010</PERIOD>
+                </TIMING-EVENT>
+                <DATA-RECEIVE-ERROR-EVENT>
+                  <SHORT-NAME>DREE_DisplayManagerSWC_Timeout</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/IC_SWC/DisplayManagerSWC/DisplayManagerSWC_IB/RE_DisplayManagerSWC_10ms</START-ON-EVENT-REF>
+                </DATA-RECEIVE-ERROR-EVENT>
+              </EVENTS>
+              <STATE-MACHINE>
+                <SHORT-NAME>SM_DisplayManagerSWC</SHORT-NAME>
+                <INITIAL-MODE-REF>ACTIVE</INITIAL-MODE-REF>
+                <MODES>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>ACTIVE</SHORT-NAME>
+                  </MODE-DECLARATION>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>IDLE</SHORT-NAME>
+                  </MODE-DECLARATION>
+                  <MODE-DECLARATION>
+                    <SHORT-NAME>TIMEOUT</SHORT-NAME>
+                  </MODE-DECLARATION>
+                </MODES>
+                <TRANSITIONS>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_0</SHORT-NAME>
+                    <SOURCE-MODE-REF>IDLE</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>ACTIVE</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>valid_input</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_1</SHORT-NAME>
+                    <SOURCE-MODE-REF>ACTIVE</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>TIMEOUT</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>no_update_500ms</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                  <MODE-TRANSITION>
+                    <SHORT-NAME>TR_2</SHORT-NAME>
+                    <SOURCE-MODE-REF>TIMEOUT</SOURCE-MODE-REF>
+                    <TARGET-MODE-REF>ACTIVE</TARGET-MODE-REF>
+                    <CONDITION>
+                      <SHORT-NAME>valid_input</SHORT-NAME>
+                    </CONDITION>
+                  </MODE-TRANSITION>
+                </TRANSITIONS>
+              </STATE-MACHINE>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="tool.generation">
+                    <SD GID="source">Generated by tools/02_generate_mbd.py from ic_vf_requirements_extended.csv</SD>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </SWC-INTERNAL-BEHAVIOR>
+          </INTERNAL-BEHAVIORS>
+        </APPLICATION-SW-COMPONENT-TYPE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>IC_Composition</SHORT-NAME>
+      <ELEMENTS>
+        <COMPOSITION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>IC_Application_Composition</SHORT-NAME>
+          <COMPONENTS>
+            <SW-COMPONENT-PROTOTYPE>
+              <SHORT-NAME>Speedo</SHORT-NAME>
+              <TYPE-TREF DEST="APPLICATION-SW-COMPONENT-TYPE">/IC_SWCs/SpeedoSWC</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+            <SW-COMPONENT-PROTOTYPE>
+              <SHORT-NAME>Telltales</SHORT-NAME>
+              <TYPE-TREF DEST="APPLICATION-SW-COMPONENT-TYPE">/IC_SWCs/TelltalesSWC</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+            <SW-COMPONENT-PROTOTYPE>
+              <SHORT-NAME>WarningMgr</SHORT-NAME>
+              <TYPE-TREF DEST="APPLICATION-SW-COMPONENT-TYPE">/IC_SWCs/WarningManagerSWC</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+            <SW-COMPONENT-PROTOTYPE>
+              <SHORT-NAME>PowerState</SHORT-NAME>
+              <TYPE-TREF DEST="APPLICATION-SW-COMPONENT-TYPE">/IC_SWCs/PowerStateSWC</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+            <SW-COMPONENT-PROTOTYPE>
+              <SHORT-NAME>EV_Power</SHORT-NAME>
+              <TYPE-TREF DEST="APPLICATION-SW-COMPONENT-TYPE">/IC_SWCs/EV_PowerSWC</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+            <SW-COMPONENT-PROTOTYPE>
+              <SHORT-NAME>SecOC</SHORT-NAME>
+              <TYPE-TREF DEST="APPLICATION-SW-COMPONENT-TYPE">/IC_SWCs/SecOC_SWC</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+            <SW-COMPONENT-PROTOTYPE>
+              <SHORT-NAME>V2X</SHORT-NAME>
+              <TYPE-TREF DEST="APPLICATION-SW-COMPONENT-TYPE">/IC_SWCs/V2X_SWC</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+            <SW-COMPONENT-PROTOTYPE>
+              <SHORT-NAME>Gauges</SHORT-NAME>
+              <TYPE-TREF DEST="APPLICATION-SW-COMPONENT-TYPE">/IC_SWCs/GaugeSWC</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+            <SW-COMPONENT-PROTOTYPE>
+              <SHORT-NAME>Chime</SHORT-NAME>
+              <TYPE-TREF DEST="APPLICATION-SW-COMPONENT-TYPE">/IC_SWCs/ChimeSWC</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+            <SW-COMPONENT-PROTOTYPE>
+              <SHORT-NAME>DisplayMgr</SHORT-NAME>
+              <TYPE-TREF DEST="APPLICATION-SW-COMPONENT-TYPE">/IC_SWCs/DisplayManagerSWC</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+          </COMPONENTS>
+          <CONNECTORS>
+            <ASSEMBLY-SW-CONNECTOR>
+              <SHORT-NAME>Conn_TelltalesToWarnMgr</SHORT-NAME>
+              <PROVIDER-IREF>
+                <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">Telltales</CONTEXT-COMPONENT-REF>
+                <TARGET-P-PORT-REF DEST="P-PORT-PROTOTYPE">/IC_SWCs/TelltalesSWC/PpTelltaleState</TARGET-P-PORT-REF>
+              </PROVIDER-IREF>
+              <REQUESTER-IREF>
+                <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">WarningMgr</CONTEXT-COMPONENT-REF>
+                <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/IC_SWCs/WarningManagerSWC/RpAllTelltales</TARGET-R-PORT-REF>
+              </REQUESTER-IREF>
+            </ASSEMBLY-SW-CONNECTOR>
+          </CONNECTORS>
+        </COMPOSITION-SW-COMPONENT-TYPE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>IC_SWC_CryptoSWC</SHORT-NAME>
+      <ELEMENTS>
+        <APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>CryptoSWC</SHORT-NAME>
+          <INTERNAL-BEHAVIORS>
+            <SWC-INTERNAL-BEHAVIOR>
+              <SHORT-NAME>CryptoSWC_IB</SHORT-NAME>
+              <DATA-TYPE-MAPPING-REFS>
+                <DATA-TYPE-MAPPING-REF DEST="DATA-TYPE-MAPPING-SET">/IC_Types/CryptoSWC_DataTypeMapping</DATA-TYPE-MAPPING-REF>
+              </DATA-TYPE-MAPPING-REFS>
+              <RUNNABLES>
+                <RUNNABLE-ENTITY>
+                  <SHORT-NAME>RE_Crypto_10ms</SHORT-NAME>
+                  <MINIMUM-START-INTERVAL>0.010</MINIMUM-START-INTERVAL>
+                  <CAN-BE-INVOKED-CONCURRENTLY>false</CAN-BE-INVOKED-CONCURRENTLY>
+                  <SYMBOL>RE_Crypto_10ms</SYMBOL>
+                </RUNNABLE-ENTITY>
+                <RUNNABLE-ENTITY>
+                  <SHORT-NAME>RE_Crypto_KeyRotate</SHORT-NAME>
+                  <CAN-BE-INVOKED-CONCURRENTLY>false</CAN-BE-INVOKED-CONCURRENTLY>
+                  <SYMBOL>RE_Crypto_KeyRotate</SYMBOL>
+                </RUNNABLE-ENTITY>
+              </RUNNABLES>
+              <EVENTS>
+                <TIMING-EVENT>
+                  <SHORT-NAME>TE_10ms</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/IC_SWC/CryptoSWC/CryptoSWC_IB/RE_Crypto_10ms</START-ON-EVENT-REF>
+                  <PERIOD>0.010</PERIOD>
+                </TIMING-EVENT>
+                <DATA-RECEIVE-ERROR-EVENT>
+                  <SHORT-NAME>DREE_CryptoSWC_Timeout</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/IC_SWC/CryptoSWC/CryptoSWC_IB/RE_Crypto_10ms</START-ON-EVENT-REF>
+                </DATA-RECEIVE-ERROR-EVENT>
+              </EVENTS>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="tool.generation">
+                    <SD GID="source">Generated by tools/02_generate_mbd.py from ic_vf_requirements_extended.csv</SD>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </SWC-INTERNAL-BEHAVIOR>
+          </INTERNAL-BEHAVIORS>
+        </APPLICATION-SW-COMPONENT-TYPE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

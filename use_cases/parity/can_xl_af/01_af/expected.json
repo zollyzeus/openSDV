@@ -1,0 +1,10 @@
+{
+  "runner": "can_xl_af",
+  "check": "xl_af",
+  "prio": 3,
+  "data": [170, 187],
+  "sdt": 2,
+  "af": 57005,
+  "expect_af": 57005,
+  "expect_sdt": 2
+}

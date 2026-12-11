@@ -1,0 +1,7 @@
+{
+  "runner": "signal_replay",
+  "check": "replay",
+  "expect_total": 5,
+  "expect_sent": 5,
+  "expect_state": "done"
+}

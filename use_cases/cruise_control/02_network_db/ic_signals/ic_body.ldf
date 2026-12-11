@@ -1,0 +1,102 @@
+LIN_description_file;
+LIN_protocol_version = "2.2";
+LIN_language_version = "2.2";
+LIN_speed = 19.2 kbps;
+
+Nodes {
+  Master: BodyControl, 5 ms, 0.1 ms;
+  Slaves: DoorSensor_FL, DoorSensor_FR, DoorSensor_RL, DoorSensor_RR, LightSWC, SeatSensor;
+}
+
+Signals {
+  /* Door status */
+  Door_FL_Open:    2, 0, DoorSensor_FL, BodyControl;
+  Door_FR_Open:    2, 0, DoorSensor_FR, BodyControl;
+  Door_RL_Open:    2, 0, DoorSensor_RL, BodyControl;
+  Door_RR_Open:    2, 0, DoorSensor_RR, BodyControl;
+  Hood_Open:       2, 0, DoorSensor_FL, BodyControl;
+  Trunk_Open:      2, 0, DoorSensor_RR, BodyControl;
+  ChildLock_RL:    2, 0, DoorSensor_RL, BodyControl;
+  ChildLock_RR:    2, 0, DoorSensor_RR, BodyControl;
+  /* Lighting */
+  TurnSignal_Left:   2, 0, LightSWC, BodyControl;
+  TurnSignal_Right:  2, 0, LightSWC, BodyControl;
+  HazardLight:       2, 0, LightSWC, BodyControl;
+  HighBeam_On:       2, 0, LightSWC, BodyControl;
+  FogLight_Front:    2, 0, LightSWC, BodyControl;
+  FogLight_Rear:     2, 0, LightSWC, BodyControl;
+  DimmingLevel:      8, 0, LightSWC, BodyControl;
+  AmbientLight:      8, 0, LightSWC, BodyControl;
+  SteeringBL_Level:  8, 0, LightSWC, BodyControl;
+  /* Seat / seatbelt */
+  SeatbeltDriver:    2, 0, SeatSensor, BodyControl;
+  SeatbeltPassenger: 2, 0, SeatSensor, BodyControl;
+  SeatOccupancy_D:   2, 0, SeatSensor, BodyControl;
+  SeatOccupancy_P:   2, 0, SeatSensor, BodyControl;
+  /* Windows */
+  Window_FL_Pos:  8, 0, DoorSensor_FL, BodyControl;
+  Window_FR_Pos:  8, 0, DoorSensor_FR, BodyControl;
+}
+
+Frames {
+  DoorStatus_FL:  0x30, DoorSensor_FL, 4 {
+    Door_FL_Open,  0;
+    Hood_Open,     2;
+    ChildLock_RL,  4;
+    Window_FL_Pos, 8;
+  }
+  DoorStatus_FR:  0x31, DoorSensor_FR, 4 {
+    Door_FR_Open,  0;
+    ChildLock_RR,  2;
+    Window_FR_Pos, 8;
+  }
+  DoorStatus_RL:  0x32, DoorSensor_RL, 2 {
+    Door_RL_Open, 0;
+  }
+  DoorStatus_RR:  0x33, DoorSensor_RR, 2 {
+    Door_RR_Open, 0;
+    Trunk_Open,   2;
+  }
+  LightStatus:    0x28, LightSWC, 4 {
+    TurnSignal_Left,  0;
+    TurnSignal_Right, 2;
+    HazardLight,      4;
+    HighBeam_On,      6;
+    FogLight_Front,   8;
+    FogLight_Rear,    10;
+    DimmingLevel,     16;
+  }
+  SeatStatus:     0x21, SeatSensor, 2 {
+    SeatbeltDriver,    0;
+    SeatbeltPassenger, 2;
+    SeatOccupancy_D,   4;
+    SeatOccupancy_P,   6;
+  }
+}
+
+Schedule_tables {
+  Normal_Schedule {
+    DoorStatus_FL    delay 10.0 ms;
+    DoorStatus_FR    delay 10.0 ms;
+    DoorStatus_RL    delay 10.0 ms;
+    DoorStatus_RR    delay 10.0 ms;
+    LightStatus      delay 5.0 ms;
+    SeatStatus       delay 20.0 ms;
+  }
+  Fast_Schedule {
+    LightStatus      delay 2.0 ms;
+    SeatStatus       delay 5.0 ms;
+  }
+}
+
+Signal_encoding_types {
+  DoorState { logical_value, 0, "Closed"; logical_value, 1, "Open"; logical_value, 2, "Ajar"; }
+  SeatbeltState { logical_value, 0, "Belted"; logical_value, 1, "Unbelted"; }
+  LightState { logical_value, 0, "Off"; logical_value, 1, "On"; }
+}
+
+Signal_representation {
+  DoorState:   Door_FL_Open, Door_FR_Open, Door_RL_Open, Door_RR_Open, Hood_Open, Trunk_Open;
+  SeatbeltState: SeatbeltDriver, SeatbeltPassenger;
+  LightState:  TurnSignal_Left, TurnSignal_Right, HazardLight, HighBeam_On, FogLight_Front, FogLight_Rear;
+}

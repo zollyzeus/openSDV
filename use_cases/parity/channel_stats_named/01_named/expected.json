@@ -1,0 +1,18 @@
+{
+  "runner": "channel_stats_named",
+  "check": "named",
+  "bitrate": 500000,
+  "window_s": 1.0,
+  "frames": [
+    {"id": 416,  "data": "0102030405060708", "message": "EngineStatus"},
+    {"id": 416,  "data": "0203040506070809", "message": "EngineStatus"},
+    {"id": 432,  "data": "01020304",         "message": "VehicleSpeed"},
+    {"id": 432,  "data": "0a0b0c0d",         "message": "VehicleSpeed"},
+    {"id": 432,  "data": "11223344",         "message": "VehicleSpeed"}
+  ],
+  "expect_messages": [
+    {"id": 416, "name": "EngineStatus", "count": 2},
+    {"id": 432, "name": "VehicleSpeed",  "count": 3}
+  ],
+  "expect_total_frames": 5
+}

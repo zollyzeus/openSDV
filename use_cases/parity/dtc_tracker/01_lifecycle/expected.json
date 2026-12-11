@@ -1,0 +1,14 @@
+{
+  "runner": "dtc_tracker",
+  "check": "lifecycle",
+  "observe": [
+    {"code": 13631489, "description": "Overvoltage",   "source": "can_monitor"},
+    {"code": 13631490, "description": "Undervoltage",  "source": "can_monitor"},
+    {"code": 13631489, "description": "Overvoltage",   "source": "can_monitor"}
+  ],
+  "expect_active_count": 2,
+  "expect_active_codes": ["0xD00001", "0xD00002"],
+  "clear_codes": ["0xD00002"],
+  "expect_active_after_clear": 1,
+  "expect_summary_keys": ["total_active", "by_source"]
+}

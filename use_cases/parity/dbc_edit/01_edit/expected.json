@@ -1,0 +1,14 @@
+{
+  "runner": "dbc_edit",
+  "check": "edit",
+  "expect_message_count": 2,
+  "expect_signal_count": 3,
+  "patch_messages": [
+    {"message": "EngineStatus", "dlc": 4}
+  ],
+  "expect_patch": [
+    {"message": "EngineStatus", "fields": {"dlc": 4}}
+  ],
+  "check_export": true,
+  "delete_db": true
+}

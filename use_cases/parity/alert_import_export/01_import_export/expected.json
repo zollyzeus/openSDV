@@ -1,0 +1,10 @@
+{
+  "runner": "alert_import_export",
+  "check": "import_export",
+  "rules": [
+    {"signal": "speed", "min": 0.0, "max": 120.0},
+    {"signal": "rpm", "min": 500.0, "max": 6500.0},
+    {"signal": "temp", "max": 100.0}
+  ],
+  "expect_export_count": 3
+}

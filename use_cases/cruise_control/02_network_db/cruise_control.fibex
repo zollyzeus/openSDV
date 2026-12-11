@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  cruise_control.fibex — FIBEX 4.1 signal database for openSDV cruise control use case.
+  Parsed by opensdv/core/fibex.py (namespace-agnostic, local-name matching).
+-->
+<FIBEX xmlns="http://www.asam.net/xml/fbx"
+       xmlns:fx="http://www.asam.net/xml/fbx"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       VERSION="4.1.0">
+
+  <PROJECT>
+    <SHORT-NAME>CruiseControl</SHORT-NAME>
+    <LONG-NAME>openSDV Cruise Control CAN Network</LONG-NAME>
+  </PROJECT>
+
+  <!-- ── Clusters ──────────────────────────────────────────────── -->
+  <ELEMENTS>
+    <CLUSTERS>
+      <CLUSTER ID="CL_vcan0">
+        <SHORT-NAME>vcan0</SHORT-NAME>
+        <BAUD-RATE>500000</BAUD-RATE>
+        <CHANNELS>
+          <CHANNEL ID="CH_vcan0_0">
+            <SHORT-NAME>vcan0_chan0</SHORT-NAME>
+          </CHANNEL>
+        </CHANNELS>
+      </CLUSTER>
+    </CLUSTERS>
+
+    <!-- ── ECUs ──────────────────────────────────────────────────── -->
+    <ECUS>
+      <ECU ID="ECU_CruiseControl">
+        <SHORT-NAME>CruiseControl</SHORT-NAME>
+        <CONNECTORS>
+          <CONNECTOR>
+            <CHANNEL-REF ID-REF="CH_vcan0_0"/>
+            <OUTPUTS>
+              <OUTPUT-PORT><FRAME-TRIGGERING-REF ID-REF="FT_CCStatus"/></OUTPUT-PORT>
+              <OUTPUT-PORT><FRAME-TRIGGERING-REF ID-REF="FT_CCPid"/></OUTPUT-PORT>
+              <OUTPUT-PORT><FRAME-TRIGGERING-REF ID-REF="FT_NM_CC"/></OUTPUT-PORT>
+            </OUTPUTS>
+            <INPUTS>
+              <INPUT-PORT><FRAME-TRIGGERING-REF ID-REF="FT_VehicleSpeed"/></INPUT-PORT>
+              <INPUT-PORT><FRAME-TRIGGERING-REF ID-REF="FT_HMICmd"/></INPUT-PORT>
+              <INPUT-PORT><FRAME-TRIGGERING-REF ID-REF="FT_BrakePedal"/></INPUT-PORT>
+            </INPUTS>
+          </CONNECTOR>
+        </CONNECTORS>
+      </ECU>
+
+      <ECU ID="ECU_InstrumentCluster">
+        <SHORT-NAME>InstrumentCluster</SHORT-NAME>
+        <CONNECTORS>
+          <CONNECTOR>
+            <CHANNEL-REF ID-REF="CH_vcan0_0"/>
+            <OUTPUTS>
+              <OUTPUT-PORT><FRAME-TRIGGERING-REF ID-REF="FT_NM_IC"/></OUTPUT-PORT>
+            </OUTPUTS>
+            <INPUTS>
+              <INPUT-PORT><FRAME-TRIGGERING-REF ID-REF="FT_CCStatus"/></INPUT-PORT>
+              <INPUT-PORT><FRAME-TRIGGERING-REF ID-REF="FT_CCPid"/></INPUT-PORT>
+              <INPUT-PORT><FRAME-TRIGGERING-REF ID-REF="FT_VehicleSpeed"/></INPUT-PORT>
+            </INPUTS>
+          </CONNECTOR>
+        </CONNECTORS>
+      </ECU>
+
+      <ECU ID="ECU_BodyControl">
+        <SHORT-NAME>BodyControl</SHORT-NAME>
+        <CONNECTORS>
+          <CONNECTOR>
+            <CHANNEL-REF ID-REF="CH_vcan0_0"/>
+            <OUTPUTS>
+              <OUTPUT-PORT><FRAME-TRIGGERING-REF ID-REF="FT_VehicleSpeed"/></OUTPUT-PORT>
+              <OUTPUT-PORT><FRAME-TRIGGERING-REF ID-REF="FT_BrakePedal"/></OUTPUT-PORT>
+              <OUTPUT-PORT><FRAME-TRIGGERING-REF ID-REF="FT_NM_BCM"/></OUTPUT-PORT>
+            </OUTPUTS>
+            <INPUTS>
+              <INPUT-PORT><FRAME-TRIGGERING-REF ID-REF="FT_CCStatus"/></INPUT-PORT>
+            </INPUTS>
+          </CONNECTOR>
+        </CONNECTORS>
+      </ECU>
+
+      <ECU ID="ECU_HeadUnit">
+        <SHORT-NAME>HeadUnit</SHORT-NAME>
+        <CONNECTORS>
+          <CONNECTOR>
+            <CHANNEL-REF ID-REF="CH_vcan0_0"/>
+            <OUTPUTS>
+              <OUTPUT-PORT><FRAME-TRIGGERING-REF ID-REF="FT_HMICmd"/></OUTPUT-PORT>
+              <OUTPUT-PORT><FRAME-TRIGGERING-REF ID-REF="FT_NM_HU"/></OUTPUT-PORT>
+            </OUTPUTS>
+            <INPUTS>
+              <INPUT-PORT><FRAME-TRIGGERING-REF ID-REF="FT_CCStatus"/></INPUT-PORT>
+            </INPUTS>
+          </CONNECTOR>
+        </CONNECTORS>
+      </ECU>
+
+      <ECU ID="ECU_SteeringController">
+        <SHORT-NAME>SteeringController</SHORT-NAME>
+        <CONNECTORS>
+          <CONNECTOR>
+            <CHANNEL-REF ID-REF="CH_vcan0_0"/>
+            <OUTPUTS>
+              <OUTPUT-PORT><FRAME-TRIGGERING-REF ID-REF="FT_NM_SC"/></OUTPUT-PORT>
+            </OUTPUTS>
+            <INPUTS>
+              <INPUT-PORT><FRAME-TRIGGERING-REF ID-REF="FT_CCStatus"/></INPUT-PORT>
+              <INPUT-PORT><FRAME-TRIGGERING-REF ID-REF="FT_VehicleSpeed"/></INPUT-PORT>
+            </INPUTS>
+          </CONNECTOR>
+        </CONNECTORS>
+      </ECU>
+    </ECUS>
+
+    <!-- ── Frame Triggerings ─────────────────────────────────────── -->
+    <FRAME-TRIGGERINGS>
+      <FRAME-TRIGGERING ID="FT_CCStatus">
+        <SHORT-NAME>FT_CCStatus</SHORT-NAME>
+        <IDENTIFIER>0x100</IDENTIFIER>
+        <FRAME-REF ID-REF="FR_CCStatus"/>
+      </FRAME-TRIGGERING>
+      <FRAME-TRIGGERING ID="FT_CCPid">
+        <SHORT-NAME>FT_CCPid</SHORT-NAME>
+        <IDENTIFIER>0x101</IDENTIFIER>
+        <FRAME-REF ID-REF="FR_CCPid"/>
+      </FRAME-TRIGGERING>
+      <FRAME-TRIGGERING ID="FT_VehicleSpeed">
+        <SHORT-NAME>FT_VehicleSpeed</SHORT-NAME>
+        <IDENTIFIER>0x201</IDENTIFIER>
+        <FRAME-REF ID-REF="FR_VehicleSpeed"/>
+      </FRAME-TRIGGERING>
+      <FRAME-TRIGGERING ID="FT_HMICmd">
+        <SHORT-NAME>FT_HMICmd</SHORT-NAME>
+        <IDENTIFIER>0x300</IDENTIFIER>
+        <FRAME-REF ID-REF="FR_HMICmd"/>
+      </FRAME-TRIGGERING>
+      <FRAME-TRIGGERING ID="FT_BrakePedal">
+        <SHORT-NAME>FT_BrakePedal</SHORT-NAME>
+        <IDENTIFIER>0x202</IDENTIFIER>
+        <FRAME-REF ID-REF="FR_BrakePedal"/>
+      </FRAME-TRIGGERING>
+      <FRAME-TRIGGERING ID="FT_NM_CC">
+        <SHORT-NAME>FT_NM_CC</SHORT-NAME>
+        <IDENTIFIER>0x4EF</IDENTIFIER>
+        <FRAME-REF ID-REF="FR_NM_CC"/>
+      </FRAME-TRIGGERING>
+      <FRAME-TRIGGERING ID="FT_NM_IC">
+        <SHORT-NAME>FT_NM_IC</SHORT-NAME>
+        <IDENTIFIER>0x4F0</IDENTIFIER>
+        <FRAME-REF ID-REF="FR_NM_IC"/>
+      </FRAME-TRIGGERING>
+      <FRAME-TRIGGERING ID="FT_NM_BCM">
+        <SHORT-NAME>FT_NM_BCM</SHORT-NAME>
+        <IDENTIFIER>0x4F1</IDENTIFIER>
+        <FRAME-REF ID-REF="FR_NM_BCM"/>
+      </FRAME-TRIGGERING>
+      <FRAME-TRIGGERING ID="FT_NM_HU">
+        <SHORT-NAME>FT_NM_HU</SHORT-NAME>
+        <IDENTIFIER>0x4F2</IDENTIFIER>
+        <FRAME-REF ID-REF="FR_NM_HU"/>
+      </FRAME-TRIGGERING>
+      <FRAME-TRIGGERING ID="FT_NM_SC">
+        <SHORT-NAME>FT_NM_SC</SHORT-NAME>
+        <IDENTIFIER>0x4F3</IDENTIFIER>
+        <FRAME-REF ID-REF="FR_NM_SC"/>
+      </FRAME-TRIGGERING>
+    </FRAME-TRIGGERINGS>
+
+    <!-- ── Frames ─────────────────────────────────────────────────── -->
+    <FRAMES>
+      <FRAME ID="FR_CCStatus">
+        <SHORT-NAME>CCStatus</SHORT-NAME>
+        <BYTE-LENGTH>8</BYTE-LENGTH>
+        <PDU-INSTANCES>
+          <PDU-INSTANCE>
+            <PDU-REF ID-REF="PDU_CCStatus"/>
+            <BIT-POSITION>0</BIT-POSITION>
+          </PDU-INSTANCE>
+        </PDU-INSTANCES>
+      </FRAME>
+
+      <FRAME ID="FR_CCPid">
+        <SHORT-NAME>CCPid</SHORT-NAME>
+        <BYTE-LENGTH>8</BYTE-LENGTH>
+        <PDU-INSTANCES>
+          <PDU-INSTANCE>
+            <PDU-REF ID-REF="PDU_CCPid"/>
+            <BIT-POSITION>0</BIT-POSITION>
+          </PDU-INSTANCE>
+        </PDU-INSTANCES>
+      </FRAME>
+
+      <FRAME ID="FR_VehicleSpeed">
+        <SHORT-NAME>VehicleSpeed</SHORT-NAME>
+        <BYTE-LENGTH>8</BYTE-LENGTH>
+        <PDU-INSTANCES>
+          <PDU-INSTANCE>
+            <PDU-REF ID-REF="PDU_VehicleSpeed"/>
+            <BIT-POSITION>0</BIT-POSITION>
+          </PDU-INSTANCE>
+        </PDU-INSTANCES>
+      </FRAME>
+
+      <FRAME ID="FR_HMICmd">
+        <SHORT-NAME>HMICmd</SHORT-NAME>
+        <BYTE-LENGTH>2</BYTE-LENGTH>
+        <PDU-INSTANCES>
+          <PDU-INSTANCE>
+            <PDU-REF ID-REF="PDU_HMICmd"/>
+            <BIT-POSITION>0</BIT-POSITION>
+          </PDU-INSTANCE>
+        </PDU-INSTANCES>
+      </FRAME>
+
+      <FRAME ID="FR_BrakePedal">
+        <SHORT-NAME>BrakePedal</SHORT-NAME>
+        <BYTE-LENGTH>2</BYTE-LENGTH>
+        <PDU-INSTANCES>
+          <PDU-INSTANCE>
+            <PDU-REF ID-REF="PDU_BrakePedal"/>
+            <BIT-POSITION>0</BIT-POSITION>
+          </PDU-INSTANCE>
+        </PDU-INSTANCES>
+      </FRAME>
+
+      <!-- NM frames (1 byte: NM node ID | request bus flag) -->
+      <FRAME ID="FR_NM_CC"><SHORT-NAME>NM_CC</SHORT-NAME><BYTE-LENGTH>1</BYTE-LENGTH></FRAME>
+      <FRAME ID="FR_NM_IC"><SHORT-NAME>NM_IC</SHORT-NAME><BYTE-LENGTH>1</BYTE-LENGTH></FRAME>
+      <FRAME ID="FR_NM_BCM"><SHORT-NAME>NM_BCM</SHORT-NAME><BYTE-LENGTH>1</BYTE-LENGTH></FRAME>
+      <FRAME ID="FR_NM_HU"><SHORT-NAME>NM_HU</SHORT-NAME><BYTE-LENGTH>1</BYTE-LENGTH></FRAME>
+      <FRAME ID="FR_NM_SC"><SHORT-NAME>NM_SC</SHORT-NAME><BYTE-LENGTH>1</BYTE-LENGTH></FRAME>
+    </FRAMES>
+
+    <!-- ── PDUs ───────────────────────────────────────────────────── -->
+    <PDUS>
+      <PDU ID="PDU_CCStatus">
+        <SHORT-NAME>CCStatus_PDU</SHORT-NAME>
+        <BYTE-LENGTH>8</BYTE-LENGTH>
+        <SIGNAL-INSTANCES>
+          <SIGNAL-INSTANCE>
+            <SIGNAL-REF ID-REF="SIG_CCState"/>
+            <BIT-POSITION>0</BIT-POSITION>
+          </SIGNAL-INSTANCE>
+          <SIGNAL-INSTANCE>
+            <SIGNAL-REF ID-REF="SIG_SetSpeed"/>
+            <BIT-POSITION>8</BIT-POSITION>
+          </SIGNAL-INSTANCE>
+          <SIGNAL-INSTANCE>
+            <SIGNAL-REF ID-REF="SIG_WarnLevel"/>
+            <BIT-POSITION>24</BIT-POSITION>
+          </SIGNAL-INSTANCE>
+        </SIGNAL-INSTANCES>
+      </PDU>
+
+      <PDU ID="PDU_CCPid">
+        <SHORT-NAME>CCPid_PDU</SHORT-NAME>
+        <BYTE-LENGTH>8</BYTE-LENGTH>
+        <SIGNAL-INSTANCES>
+          <SIGNAL-INSTANCE>
+            <SIGNAL-REF ID-REF="SIG_PidOutput"/>
+            <BIT-POSITION>0</BIT-POSITION>
+          </SIGNAL-INSTANCE>
+          <SIGNAL-INSTANCE>
+            <SIGNAL-REF ID-REF="SIG_PidIntegral"/>
+            <BIT-POSITION>16</BIT-POSITION>
+          </SIGNAL-INSTANCE>
+        </SIGNAL-INSTANCES>
+      </PDU>
+
+      <PDU ID="PDU_VehicleSpeed">
+        <SHORT-NAME>VehicleSpeed_PDU</SHORT-NAME>
+        <BYTE-LENGTH>8</BYTE-LENGTH>
+        <SIGNAL-INSTANCES>
+          <SIGNAL-INSTANCE>
+            <SIGNAL-REF ID-REF="SIG_VehicleSpeed"/>
+            <BIT-POSITION>0</BIT-POSITION>
+          </SIGNAL-INSTANCE>
+          <SIGNAL-INSTANCE>
+            <SIGNAL-REF ID-REF="SIG_EngineRPM"/>
+            <BIT-POSITION>16</BIT-POSITION>
+          </SIGNAL-INSTANCE>
+        </SIGNAL-INSTANCES>
+      </PDU>
+
+      <PDU ID="PDU_HMICmd">
+        <SHORT-NAME>HMICmd_PDU</SHORT-NAME>
+        <BYTE-LENGTH>2</BYTE-LENGTH>
+        <SIGNAL-INSTANCES>
+          <SIGNAL-INSTANCE>
+            <SIGNAL-REF ID-REF="SIG_HMICommand"/>
+            <BIT-POSITION>0</BIT-POSITION>
+          </SIGNAL-INSTANCE>
+        </SIGNAL-INSTANCES>
+      </PDU>
+
+      <PDU ID="PDU_BrakePedal">
+        <SHORT-NAME>BrakePedal_PDU</SHORT-NAME>
+        <BYTE-LENGTH>2</BYTE-LENGTH>
+        <SIGNAL-INSTANCES>
+          <SIGNAL-INSTANCE>
+            <SIGNAL-REF ID-REF="SIG_BrakeActive"/>
+            <BIT-POSITION>0</BIT-POSITION>
+          </SIGNAL-INSTANCE>
+          <SIGNAL-INSTANCE>
+            <SIGNAL-REF ID-REF="SIG_BrakePressure"/>
+            <BIT-POSITION>8</BIT-POSITION>
+          </SIGNAL-INSTANCE>
+        </SIGNAL-INSTANCES>
+      </PDU>
+    </PDUS>
+
+    <!-- ── Signals ────────────────────────────────────────────────── -->
+    <SIGNALS>
+      <SIGNAL ID="SIG_CCState">
+        <SHORT-NAME>CCState</SHORT-NAME>
+        <BIT-LENGTH>8</BIT-LENGTH>
+        <CODING-REF ID-REF="COD_CCState"/>
+      </SIGNAL>
+      <SIGNAL ID="SIG_SetSpeed">
+        <SHORT-NAME>SetSpeed</SHORT-NAME>
+        <BIT-LENGTH>16</BIT-LENGTH>
+        <CODING-REF ID-REF="COD_Speed"/>
+      </SIGNAL>
+      <SIGNAL ID="SIG_WarnLevel">
+        <SHORT-NAME>WarnLevel</SHORT-NAME>
+        <BIT-LENGTH>8</BIT-LENGTH>
+        <CODING-REF ID-REF="COD_UByte"/>
+      </SIGNAL>
+      <SIGNAL ID="SIG_PidOutput">
+        <SHORT-NAME>PidOutput</SHORT-NAME>
+        <BIT-LENGTH>16</BIT-LENGTH>
+        <CODING-REF ID-REF="COD_Percent"/>
+      </SIGNAL>
+      <SIGNAL ID="SIG_PidIntegral">
+        <SHORT-NAME>PidIntegral</SHORT-NAME>
+        <BIT-LENGTH>16</BIT-LENGTH>
+        <CODING-REF ID-REF="COD_Percent"/>
+      </SIGNAL>
+      <SIGNAL ID="SIG_VehicleSpeed">
+        <SHORT-NAME>VehicleSpeed</SHORT-NAME>
+        <BIT-LENGTH>16</BIT-LENGTH>
+        <CODING-REF ID-REF="COD_Speed"/>
+      </SIGNAL>
+      <SIGNAL ID="SIG_EngineRPM">
+        <SHORT-NAME>EngineRPM</SHORT-NAME>
+        <BIT-LENGTH>16</BIT-LENGTH>
+        <CODING-REF ID-REF="COD_RPM"/>
+      </SIGNAL>
+      <SIGNAL ID="SIG_HMICommand">
+        <SHORT-NAME>HMICommand</SHORT-NAME>
+        <BIT-LENGTH>8</BIT-LENGTH>
+        <CODING-REF ID-REF="COD_HMICmd"/>
+      </SIGNAL>
+      <SIGNAL ID="SIG_BrakeActive">
+        <SHORT-NAME>BrakeActive</SHORT-NAME>
+        <BIT-LENGTH>1</BIT-LENGTH>
+        <CODING-REF ID-REF="COD_Bool"/>
+      </SIGNAL>
+      <SIGNAL ID="SIG_BrakePressure">
+        <SHORT-NAME>BrakePressure</SHORT-NAME>
+        <BIT-LENGTH>8</BIT-LENGTH>
+        <CODING-REF ID-REF="COD_UByte"/>
+      </SIGNAL>
+    </SIGNALS>
+
+    <!-- ── Codings ────────────────────────────────────────────────── -->
+    <CODINGS>
+      <CODING ID="COD_CCState">
+        <SHORT-NAME>CCState_Coding</SHORT-NAME>
+        <COMPU-METHOD>
+          <CATEGORY>TEXTTABLE</CATEGORY>
+          <COMPU-VTAB>
+            <COMPU-VTAB-CONTENT>
+              <COMPU-SCALE><LOWER-LIMIT>0</LOWER-LIMIT><COMPU-CONST><VT>INACTIVE</VT></COMPU-CONST></COMPU-SCALE>
+              <COMPU-SCALE><LOWER-LIMIT>1</LOWER-LIMIT><COMPU-CONST><VT>ACTIVE</VT></COMPU-CONST></COMPU-SCALE>
+              <COMPU-SCALE><LOWER-LIMIT>2</LOWER-LIMIT><COMPU-CONST><VT>OVERRIDE</VT></COMPU-CONST></COMPU-SCALE>
+              <COMPU-SCALE><LOWER-LIMIT>3</LOWER-LIMIT><COMPU-CONST><VT>FAULT</VT></COMPU-CONST></COMPU-SCALE>
+              <COMPU-SCALE><LOWER-LIMIT>4</LOWER-LIMIT><COMPU-CONST><VT>RESUME</VT></COMPU-CONST></COMPU-SCALE>
+            </COMPU-VTAB-CONTENT>
+          </COMPU-VTAB>
+        </COMPU-METHOD>
+      </CODING>
+      <CODING ID="COD_Speed">
+        <SHORT-NAME>Speed_kmh_x10</SHORT-NAME>
+        <COMPU-METHOD>
+          <CATEGORY>LINEAR</CATEGORY>
+          <COMPU-RATIONAL-COEFFS>
+            <COMPU-NUMERATOR><V>0</V><V>0.1</V></COMPU-NUMERATOR>
+            <COMPU-DENOMINATOR><V>1</V></COMPU-DENOMINATOR>
+          </COMPU-RATIONAL-COEFFS>
+        </COMPU-METHOD>
+      </CODING>
+      <CODING ID="COD_RPM">
+        <SHORT-NAME>RPM_x1</SHORT-NAME>
+        <COMPU-METHOD>
+          <CATEGORY>LINEAR</CATEGORY>
+          <COMPU-RATIONAL-COEFFS>
+            <COMPU-NUMERATOR><V>0</V><V>1</V></COMPU-NUMERATOR>
+            <COMPU-DENOMINATOR><V>1</V></COMPU-DENOMINATOR>
+          </COMPU-RATIONAL-COEFFS>
+        </COMPU-METHOD>
+      </CODING>
+      <CODING ID="COD_Percent">
+        <SHORT-NAME>Percent_x100</SHORT-NAME>
+        <COMPU-METHOD>
+          <CATEGORY>LINEAR</CATEGORY>
+          <COMPU-RATIONAL-COEFFS>
+            <COMPU-NUMERATOR><V>0</V><V>0.01</V></COMPU-NUMERATOR>
+            <COMPU-DENOMINATOR><V>1</V></COMPU-DENOMINATOR>
+          </COMPU-RATIONAL-COEFFS>
+        </COMPU-METHOD>
+      </CODING>
+      <CODING ID="COD_UByte">
+        <SHORT-NAME>UByte_Identity</SHORT-NAME>
+        <COMPU-METHOD>
+          <CATEGORY>IDENTICAL</CATEGORY>
+        </COMPU-METHOD>
+      </CODING>
+      <CODING ID="COD_Bool">
+        <SHORT-NAME>Bool_Coding</SHORT-NAME>
+        <COMPU-METHOD>
+          <CATEGORY>TEXTTABLE</CATEGORY>
+          <COMPU-VTAB>
+            <COMPU-VTAB-CONTENT>
+              <COMPU-SCALE><LOWER-LIMIT>0</LOWER-LIMIT><COMPU-CONST><VT>FALSE</VT></COMPU-CONST></COMPU-SCALE>
+              <COMPU-SCALE><LOWER-LIMIT>1</LOWER-LIMIT><COMPU-CONST><VT>TRUE</VT></COMPU-CONST></COMPU-SCALE>
+            </COMPU-VTAB-CONTENT>
+          </COMPU-VTAB>
+        </COMPU-METHOD>
+      </CODING>
+      <CODING ID="COD_HMICmd">
+        <SHORT-NAME>HMICmd_Coding</SHORT-NAME>
+        <COMPU-METHOD>
+          <CATEGORY>TEXTTABLE</CATEGORY>
+          <COMPU-VTAB>
+            <COMPU-VTAB-CONTENT>
+              <COMPU-SCALE><LOWER-LIMIT>0</LOWER-LIMIT><COMPU-CONST><VT>NOP</VT></COMPU-CONST></COMPU-SCALE>
+              <COMPU-SCALE><LOWER-LIMIT>1</LOWER-LIMIT><COMPU-CONST><VT>SET</VT></COMPU-CONST></COMPU-SCALE>
+              <COMPU-SCALE><LOWER-LIMIT>2</LOWER-LIMIT><COMPU-CONST><VT>RESUME</VT></COMPU-CONST></COMPU-SCALE>
+              <COMPU-SCALE><LOWER-LIMIT>3</LOWER-LIMIT><COMPU-CONST><VT>CANCEL</VT></COMPU-CONST></COMPU-SCALE>
+              <COMPU-SCALE><LOWER-LIMIT>4</LOWER-LIMIT><COMPU-CONST><VT>ACCEL</VT></COMPU-CONST></COMPU-SCALE>
+              <COMPU-SCALE><LOWER-LIMIT>5</LOWER-LIMIT><COMPU-CONST><VT>DECEL</VT></COMPU-CONST></COMPU-SCALE>
+            </COMPU-VTAB-CONTENT>
+          </COMPU-VTAB>
+        </COMPU-METHOD>
+      </CODING>
+    </CODINGS>
+  </ELEMENTS>
+</FIBEX>

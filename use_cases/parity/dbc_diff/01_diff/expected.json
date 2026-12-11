@@ -1,0 +1,13 @@
+{
+  "runner": "dbc_diff",
+  "check": "diff",
+  "patch_a": [
+    {"msg_id": 416, "signal": "RPM", "factor": 2.0}
+  ],
+  "expect_changed_count": 1,
+  "expect_added_count": 0,
+  "expect_removed_count": 0,
+  "expect_changed_signals": [
+    {"name": "RPM"}
+  ]
+}

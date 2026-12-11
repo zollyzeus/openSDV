@@ -1,0 +1,16 @@
+# local/snippets/ifs_files.custom
+# openSDV hackathon: QNX CruiseControl ECU daemon embedded in boot IFS
+[perms=0755] qnx_cruise_ecu = /tmp/qnx_cruise_ecu_build
+# openSDV: QNX Screen IC cluster HMI (uses Screen API pixmap path, dumps frame to /tmp)
+[+optional perms=0755] ic_qnx_screen = /tmp/ic_qnx_screen_build
+# QNX Screen compositor + libraries (virtual display, stdbuf+sw backend, no hardware driver needed)
+[+optional perms=0755] screen = ${QNX_TARGET}/x86_64/sbin/screen
+[+optional perms=0644] screen.conf = /tmp/qnx_screen.conf
+[+optional] libscreen.so.1 = ${QNX_TARGET}/x86_64/usr/lib/libscreen.so.1
+[+optional type=link] libscreen.so = libscreen.so.1
+[+optional] libWFD.so.1 = ${QNX_TARGET}/x86_64/usr/lib/libWFD.so.1
+[+optional] libscrmem.so.1 = ${QNX_TARGET}/x86_64/lib/libscrmem.so.1
+[+optional] libmemobj.so.1 = ${QNX_TARGET}/x86_64/lib/libmemobj.so.1
+[+optional] libsecpol.so.1 = ${QNX_TARGET}/x86_64/lib/libsecpol.so.1
+[+optional] dll/screen-sw.so = ${QNX_TARGET}/x86_64/lib/dll/screen-sw.so
+[+optional] dll/screen-stdbuf.so = ${QNX_TARGET}/x86_64/lib/dll/screen-stdbuf.so

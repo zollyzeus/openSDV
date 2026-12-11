@@ -1,0 +1,15 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: TCU
+
+BO_ 768 TransmissionData: 8 TCU
+ SG_ MuxSelector M : 0|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ GearCurrent m0 : 4|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ TorqueRequest m0 : 8|16@1+ (0.1,0) [0|6553.5] "Nm" Vector__XXX
+ SG_ BrakePressure m1 : 4|12@1+ (0.1,0) [0|409.5] "bar" Vector__XXX
+ SG_ SlipRatio m1 : 16|8@1+ (0.004,0) [0|1.02] "" Vector__XXX
+

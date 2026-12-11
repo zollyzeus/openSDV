@@ -1,0 +1,4 @@
+{
+  "runner": "dbc_delete",
+  "check": "delete"
+}

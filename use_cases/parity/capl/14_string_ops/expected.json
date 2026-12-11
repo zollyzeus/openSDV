@@ -1,0 +1,12 @@
+{
+  "runner": "capl",
+  "check": "execute",
+  "fire": [{"event": "start"}],
+  "expect_write": ["speed=120 km/h"],
+  "expect_sysvars": {
+    "buf_len": 14,
+    "greeting_len": 11,
+    "cmp_eq": 0,
+    "strstr_offset": 11
+  }
+}

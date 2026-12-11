@@ -1,0 +1,11 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_:
+
+BO_ 100 BaseMsg: 2 Vector__XXX
+ SG_ BaseSig : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+

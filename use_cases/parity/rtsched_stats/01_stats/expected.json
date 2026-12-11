@@ -1,0 +1,19 @@
+{
+  "runner": "rtsched_stats",
+  "check": "stats",
+  "tick_hz": 1000,
+  "tasks": [
+    {"name": "rpm_poll",   "period_ms": 50},
+    {"name": "speed_poll", "period_ms": 100},
+    {"name": "temp_poll",  "period_ms": 200}
+  ],
+  "run_ms": 300,
+  "mark_beats": ["rpm_poll", "speed_poll"],
+  "unregister": ["temp_poll"],
+  "expect_task_runs": [
+    {"name": "rpm_poll",   "min_runs": 3},
+    {"name": "speed_poll", "min_runs": 2},
+    {"name": "temp_poll",  "min_runs": 1}
+  ],
+  "expect_task_count_after_unregister": 2
+}

@@ -1,0 +1,32 @@
+{
+  "runner": "gateway",
+  "check": "transform",
+  "cases": [
+    {
+      "input": "deadbeef01",
+      "ops": [{"offset": 0, "mask": 0, "value": 255}],
+      "expect_output": "ffadbeef01"
+    },
+    {
+      "input": "deadbeef01",
+      "ops": [{"offset": 2, "mask": 240, "value": 10}],
+      "expect_output": "deadbaef01"
+    },
+    {
+      "input": "aabbccdd",
+      "ops": [],
+      "expect_output": "aabbccdd"
+    }
+  ],
+  "store_rules": [
+    {
+      "_test_name": "byte0_set",
+      "src": "vcan0",
+      "dst": "vcan1",
+      "transform": [{"offset": 0, "mask": 0, "value": 42}],
+      "_test_transforms": [
+        {"input": "deadbeef", "expect_output": "2aadbeef"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "runner": "dbc_find_msg",
+  "dbc_texts": [
+    {
+      "filename": "engine.dbc",
+      "text": "VERSION \"\"\n\nNS_ :\n\nBS_:\n\nBU_:\n\nBO_ 416 EngineStatus: 8 Vector__XXX\n SG_ RPM : 0|16@1+ (0.5,0) [0|8000] \"rpm\" Vector__XXX\n\n"
+    },
+    {
+      "filename": "brake.dbc",
+      "text": "VERSION \"\"\n\nNS_ :\n\nBS_:\n\nBU_:\n\nBO_ 512 BrakeStatus: 4 BECU\n SG_ Pressure : 0|8@1+ (1,0) [0|100] \"bar\" BECU\n\n"
+    }
+  ],
+  "find_checks": [
+    {"query": "EngineStatus", "expect_found": true,  "expect": {"name": "EngineStatus", "id": 416, "dlc": 8}},
+    {"query": "BrakeStatus",  "expect_found": true,  "expect": {"name": "BrakeStatus",  "id": 512, "dlc": 4}},
+    {"query": "NoSuchMsg",    "expect_found": false}
+  ]
+}

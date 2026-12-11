@@ -1,0 +1,16 @@
+{
+  "runner": "e2e",
+  "check": "fault_injection",
+  "profile": 1,
+  "data_id": "0x1234",
+  "max_delta": 3,
+  "frames": [
+    {"payload": "01020304", "fault": null,          "expect_status": "OK"},
+    {"payload": "01020304", "fault": "corrupt_crc", "expect_status": "WRONG_CRC"},
+    {"payload": "01020304", "fault": null,          "expect_status": "OK"},
+    {"payload": "01020304", "fault": "jump_counter","jump_delta": 5, "expect_status": "WRONG_SEQUENCE"},
+    {"payload": "01020304", "fault": null,          "expect_status": "OK"},
+    {"payload": "01020304", "fault": "freeze",      "expect_status": "OK"},
+    {"payload": "01020304", "fault": "freeze",      "expect_status": "REPEATED"}
+  ]
+}

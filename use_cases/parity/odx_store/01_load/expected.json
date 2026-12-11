@@ -1,0 +1,6 @@
+{
+  "runner": "odx_store",
+  "check": "load",
+  "expect_service_count": 9,
+  "expect_service_names": ["session_start", "session_stop", "tester_present"]
+}

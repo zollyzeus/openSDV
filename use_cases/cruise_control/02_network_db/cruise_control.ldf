@@ -1,0 +1,106 @@
+/* cruise_control.ldf — LIN 2.1 bus description for openSDV body network
+ * Master: BodyControl (Python lin_body_sim.py)
+ * Slaves: WindowControl (0x20), AmbientLight (0x21), SeatControl (0x22)
+ * Corresponds to LIN_FRAMES dict in lin_body_sim.py
+ */
+
+LIN_description_file;
+LIN_protocol_version = "2.1";
+LIN_language_version = "2.1";
+LIN_speed = 19.2 kbps;
+
+Nodes {
+  Master: BodyControl, 5 ms, 0.1 ms ;
+  Slaves: WindowControl, AmbientLight, SeatControl ;
+}
+
+Signals {
+  /* WindowStatus frame 0x01 — publisher WindowControl */
+  window_pos    : 7,  0, WindowControl, BodyControl ;
+  window_fl     : 7,  8, WindowControl, BodyControl ;
+  window_fr     : 7, 16, WindowControl, BodyControl ;
+  window_rl     : 7, 24, WindowControl, BodyControl ;
+
+  /* AmbientLight frame 0x02 — publisher AmbientLight */
+  ambient_r     : 8,  0, AmbientLight,  BodyControl ;
+  ambient_g     : 8,  8, AmbientLight,  BodyControl ;
+  ambient_b     : 8, 16, AmbientLight,  BodyControl ;
+  ambient_en    : 1, 24, AmbientLight,  BodyControl ;
+
+  /* SeatPosition frame 0x03 — publisher SeatControl */
+  seat_recline  : 7,  0, SeatControl, BodyControl ;
+  seat_slide    : 7,  7, SeatControl, BodyControl ;
+  lumbar        : 4, 14, SeatControl, BodyControl ;
+  heat          : 2, 18, SeatControl, BodyControl ;
+
+  /* CC_LIN_Status frame 0x10 — publisher BodyControl (master) */
+  cc_state      : 4,  0, BodyControl, WindowControl, AmbientLight, SeatControl ;
+  cc_speed      : 8,  4, BodyControl, WindowControl, AmbientLight, SeatControl ;
+
+  /* BodyDiag frame 0x11 — publisher BodyControl (master) */
+  dtc_pending   : 1,  0, BodyControl, WindowControl, AmbientLight, SeatControl ;
+  dtc_count     : 4,  1, BodyControl, WindowControl, AmbientLight, SeatControl ;
+}
+
+Frames {
+  WindowStatus  : 0x01, WindowControl, 8 {
+    window_pos, 0 ;
+    window_fl,  8 ;
+    window_fr, 16 ;
+    window_rl, 24 ;
+  }
+
+  AmbientLight  : 0x02, AmbientLight, 4 {
+    ambient_r,  0 ;
+    ambient_g,  8 ;
+    ambient_b, 16 ;
+    ambient_en,24 ;
+  }
+
+  SeatPosition  : 0x03, SeatControl, 4 {
+    seat_recline, 0 ;
+    seat_slide,   7 ;
+    lumbar,      14 ;
+    heat,        18 ;
+  }
+
+  CC_LIN_Status : 0x10, BodyControl, 2 {
+    cc_state,  0 ;
+    cc_speed,  4 ;
+  }
+
+  BodyDiag      : 0x11, BodyControl, 1 {
+    dtc_pending, 0 ;
+    dtc_count,   1 ;
+  }
+}
+
+Schedule_tables {
+  NormalTable {
+    WindowStatus  delay 20 ms ;
+    AmbientLight  delay 20 ms ;
+    SeatPosition  delay 20 ms ;
+    CC_LIN_Status delay 20 ms ;
+    BodyDiag      delay 20 ms ;
+  }
+}
+
+Signal_encoding_types {
+  /* 0=released 100=fully_open for window positions */
+  Window_pos_enc {
+    physical_range, 0, 100, 1.0, 0.0, "%" ;
+  }
+  /* 0=INACTIVE 1=ACTIVE 2=OVERRIDE 3=FAULT for cc_state */
+  CC_State_enc {
+    logical_value, 0, "INACTIVE" ;
+    logical_value, 1, "ACTIVE" ;
+    logical_value, 2, "OVERRIDE" ;
+    logical_value, 3, "FAULT" ;
+    logical_value, 4, "RESUME" ;
+  }
+}
+
+Signal_representation {
+  Window_pos_enc: window_pos, window_fl, window_fr, window_rl ;
+  CC_State_enc:   cc_state ;
+}

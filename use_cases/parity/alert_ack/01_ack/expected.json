@@ -1,0 +1,14 @@
+{
+  "runner": "alert_ack",
+  "check": "ack",
+  "rules": [
+    {"_alias": "speed_rule", "signal": "speed", "min": 0.0, "max": 120.0}
+  ],
+  "steps": [
+    {"check_signal": {"signal": "speed", "value": 130.0, "ts": 1.0}},
+    {"ack_alias": "speed_rule"}
+  ],
+  "checks": [
+    {"alias": "speed_rule", "expect_acked": true}
+  ]
+}

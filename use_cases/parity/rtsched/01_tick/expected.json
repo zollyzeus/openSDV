@@ -1,0 +1,10 @@
+{
+  "runner": "rtsched",
+  "check": "tick",
+  "tick_hz": 1000,
+  "run_ms": 100,
+  "expect_min_ticks": 50,
+  "tasks": [
+    {"name": "heartbeat", "period_ms": 10, "expect_min_runs": 5}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "runner": "signal_groups",
+  "check": "crud",
+  "add_groups": [
+    {"name": "PowertrainGroup", "signals": ["RPM", "Throttle", "Speed"]},
+    {"name": "BrakeGroup",      "signals": ["BrakePressure", "BrakeTemp"]}
+  ],
+  "expect_count": 2,
+  "expect_get": [
+    {"name": "PowertrainGroup", "signals": ["RPM", "Throttle"]},
+    {"name": "BrakeGroup",      "signals": ["BrakePressure"]}
+  ],
+  "update_groups": [
+    {"name": "PowertrainGroup", "patch": {"signals": ["RPM", "Throttle", "Speed", "Gear"]}}
+  ],
+  "expect_after_update": [
+    {"name": "PowertrainGroup", "signals": ["Gear"]}
+  ],
+  "remove_groups": ["BrakeGroup"],
+  "expect_count_after_remove": 1
+}

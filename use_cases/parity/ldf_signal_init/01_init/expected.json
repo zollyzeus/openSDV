@@ -1,0 +1,8 @@
+{
+  "runner": "ldf_signal_init",
+  "check": "signal_init",
+  "check_signals": [
+    {"name": "EngineSpeed", "expect_init": 0},
+    {"name": "FuelLevel",   "expect_init": 100}
+  ]
+}

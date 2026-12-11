@@ -1,0 +1,10 @@
+{
+  "runner": "e2e_vecu",
+  "check": "p2_protect",
+  "app_data": "500000000000",
+  "counter": 0,
+  "expect_frame_length": 8,
+  "expect_crc_ok": true,
+  "corrupt_byte": 1,
+  "expect_crc_error_after_corrupt": true
+}

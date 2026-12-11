@@ -1,0 +1,21 @@
+{
+  "runner": "someip_error_msg",
+  "check": "error_msg",
+  "messages": [
+    {
+      "service": 257, "method": 3, "client": 1, "session": 1,
+      "mtype": "MT_REQUEST", "rc": "RC_OK", "payload": [],
+      "expect": {"service": 257, "method": 3, "type": 0, "return_code": 0}
+    },
+    {
+      "service": 257, "method": 3, "client": 1, "session": 2,
+      "mtype": "MT_RESPONSE", "rc": "RC_OK", "payload": [1, 2, 3, 4],
+      "expect": {"service": 257, "method": 3, "type": 128, "return_code": 0}
+    },
+    {
+      "service": 257, "method": 3, "client": 1, "session": 3,
+      "mtype": "MT_ERROR", "rc": "RC_UNKNOWN_METHOD", "payload": [],
+      "expect": {"service": 257, "method": 3, "type": 129, "return_code": 3}
+    }
+  ]
+}

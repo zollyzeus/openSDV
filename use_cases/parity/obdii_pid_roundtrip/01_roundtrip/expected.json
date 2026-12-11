@@ -1,0 +1,10 @@
+{
+  "runner": "obdii_pid_roundtrip",
+  "check": "roundtrip",
+  "pids": [
+    {"pid": 4,  "value": 50.0, "expect_encoded_hex": "80", "expect_unit": "%"},
+    {"pid": 5,  "value": 20,   "expect_encoded_hex": "3c", "expect_unit": "degC", "expect_decoded": 20},
+    {"pid": 12, "value": 2500.0, "expect_unit": "rpm", "expect_decoded": 2500.0},
+    {"pid": 13, "value": 100, "expect_encoded_hex": "64", "expect_unit": "km/h", "expect_decoded": 100}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "runner": "dbc_filter",
+  "check": "filter",
+  "filter_ids": [100, 200],
+  "clear_after": true
+}

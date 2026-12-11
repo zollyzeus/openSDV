@@ -1,0 +1,24 @@
+{
+  "runner": "odx_service",
+  "check": "detail",
+  "expect_services": [
+    {
+      "name": "session_start",
+      "sid": "0x10",
+      "semantic": "SESSION",
+      "encodable": true,
+      "param_count": 3,
+      "param_names": ["sid", "id", "bribe"]
+    },
+    {
+      "name": "tester_present",
+      "sid": "0x3E",
+      "encodable": true
+    },
+    {
+      "name": "session_stop",
+      "sid": "0x10",
+      "encodable": true
+    }
+  ]
+}

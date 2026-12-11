@@ -1,0 +1,5 @@
+{
+  "runner": "capl_parser_on_envvar",
+  "check": "on_envvar",
+  "expect_in_tree": ["on_envvar", "IgnitionKey", "binop"]
+}

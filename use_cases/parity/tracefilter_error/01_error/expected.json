@@ -1,0 +1,6 @@
+{
+  "runner": "tracefilter_error",
+  "check": "filter_error",
+  "bad_exprs": ["not (id == 0x100)", "id ===", "foo bar baz"],
+  "good_exprs": ["id == 0x100", "channel == 1", "id == 0x200 and channel == 2"]
+}

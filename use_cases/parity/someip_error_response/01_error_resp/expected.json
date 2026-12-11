@@ -1,0 +1,9 @@
+{
+  "runner": "someip_error_response",
+  "check": "error_response",
+  "service": 43981,
+  "method": 1,
+  "payload": [1],
+  "expect_type": 129,
+  "expect_rc": 3
+}

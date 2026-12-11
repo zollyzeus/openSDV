@@ -1,0 +1,9 @@
+{
+  "runner": "units_runner",
+  "check": "run",
+  "source": "from opensdv.testing import units as _u\n\n@_u.testcase('tc_addition')\ndef tc_addition():\n    assert 1 + 1 == 2\n\n@_u.testcase('tc_subtraction')\ndef tc_subtraction():\n    assert 5 - 3 == 2\n\n@_u.testcase('tc_failing')\ndef tc_failing():\n    assert False, 'intentional failure'\n",
+  "expect_total": 3,
+  "expect_pass": 2,
+  "expect_fail": 1,
+  "expect_verdict": "fail"
+}

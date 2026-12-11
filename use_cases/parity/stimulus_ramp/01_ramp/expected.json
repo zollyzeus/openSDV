@@ -1,0 +1,19 @@
+{
+  "runner": "stimulus_ramp",
+  "channel": "vcan0",
+  "ramp": {
+    "can_id": 416,
+    "byte_offset": 0,
+    "from_value": 0,
+    "to_value": 50,
+    "steps": 5,
+    "period_ms": 20,
+    "name": "speed_ramp"
+  },
+  "expect": {
+    "status": "done",
+    "total_steps": 5,
+    "frames_sent": 5,
+    "runs_completed": 1
+  }
+}

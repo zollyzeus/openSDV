@@ -1,0 +1,5 @@
+{
+  "runner": "capl_parser_variables",
+  "check": "variables",
+  "expect_in_tree": ["variables_block", "var_decl", "float_lit", "int_lit"]
+}

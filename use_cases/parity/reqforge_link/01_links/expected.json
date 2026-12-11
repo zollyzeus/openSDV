@@ -1,0 +1,29 @@
+{
+  "runner": "reqforge_link",
+  "requirements": [
+    {"id": "REQ-001", "text": "Engine must start within 2s", "type": "functional", "vm": "test"},
+    {"id": "REQ-002", "text": "Speed must not exceed 200 km/h", "type": "performance", "vm": "test"}
+  ],
+  "add_links": [
+    {"from": "REQ-001", "link_type": "test_file", "to": "tests/test_engine.py"},
+    {"from": "REQ-001", "link_type": "ecu",       "to": "EngineECU"},
+    {"from": "REQ-002", "link_type": "test_file", "to": "tests/test_speed.py"}
+  ],
+  "link_checks": [
+    {
+      "id": "REQ-001",
+      "expect_link_count": 2,
+      "expect_links": [
+        {"type": "test_file", "ref": "tests/test_engine.py"},
+        {"type": "ecu",       "ref": "EngineECU"}
+      ]
+    },
+    {"id": "REQ-002", "expect_link_count": 1}
+  ],
+  "remove_links": [
+    {"from": "REQ-001", "link_type": "ecu", "to": "EngineECU"}
+  ],
+  "after_remove_checks": [
+    {"id": "REQ-001", "expect_link_count": 1}
+  ]
+}

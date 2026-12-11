@@ -1,0 +1,8 @@
+variables {
+  int counter = 0;
+}
+on start {
+  while (counter < 5) {
+    counter = counter + 1;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "runner": "gateway_set_enabled",
+  "rule_spec": {
+    "src": "vcan0",
+    "dst": "vcan1",
+    "ids": [512, 1024]
+  },
+  "toggles": [
+    {"enabled": false},
+    {"enabled": true},
+    {"enabled": false}
+  ],
+  "expect_final_enabled": false
+}

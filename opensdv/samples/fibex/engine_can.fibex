@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Original openSDV sample (not copied from any third-party file). Element structure follows the
+     FIBEX 4.1.2 namespaces and element names; values are invented for this example. -->
+<fx:FIBEX xmlns:fx="http://www.asam.net/xml/fbx" xmlns:can="http://www.asam.net/xml/fbx/can"
+          xmlns:ho="http://www.asam.net/xml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          VERSION="4.1.2">
+  <fx:CLUSTERS>
+    <fx:CLUSTER ID="PT_CAN_CL">
+      <can:CAN-CLUSTER-PROPERTIES>
+        <can:BAUD-RATE>500000</can:BAUD-RATE>
+      </can:CAN-CLUSTER-PROPERTIES>
+      <fx:CHANNELS>
+        <fx:CHANNEL ID="PT_CAN_CH"/>
+      </fx:CHANNELS>
+    </fx:CLUSTER>
+  </fx:CLUSTERS>
+
+  <fx:ECUS>
+    <fx:ECU ID="ECU_ENGINE">
+      <fx:CONTROLLERS>
+        <fx:CONTROLLER ID="ENGINE_CTRL" xsi:type="can:CONTROLLER-TYPE">
+          <can:CAN-BIT-TIMING>
+            <can:TIME-SEG0>7</can:TIME-SEG0>
+            <can:TIME-SEG1>4</can:TIME-SEG1>
+            <can:SYNC-JUMP-WIDTH>1</can:SYNC-JUMP-WIDTH>
+          </can:CAN-BIT-TIMING>
+        </fx:CONTROLLER>
+      </fx:CONTROLLERS>
+      <fx:CONNECTORS>
+        <fx:CONNECTOR ID="ENGINE_CONN">
+          <fx:CHANNEL-REF ID-REF="PT_CAN_CH"/>
+          <fx:CONTROLLER-REF ID-REF="ENGINE_CTRL"/>
+          <fx:OUTPUTS>
+            <fx:OUTPUT-PORT ID="ENGINE_TX_1">
+              <fx:FRAME-TRIGGERING-REF ID-REF="FT_ENGINE_STATUS"/>
+              <fx:COMPLETE-FRAME/>
+            </fx:OUTPUT-PORT>
+          </fx:OUTPUTS>
+        </fx:CONNECTOR>
+      </fx:CONNECTORS>
+    </fx:ECU>
+
+    <fx:ECU ID="ECU_BRAKE">
+      <fx:CONTROLLERS>
+        <fx:CONTROLLER ID="BRAKE_CTRL" xsi:type="can:CONTROLLER-TYPE">
+          <can:CAN-BIT-TIMING>
+            <can:TIME-SEG0>7</can:TIME-SEG0>
+            <can:TIME-SEG1>4</can:TIME-SEG1>
+            <can:SYNC-JUMP-WIDTH>1</can:SYNC-JUMP-WIDTH>
+          </can:CAN-BIT-TIMING>
+        </fx:CONTROLLER>
+      </fx:CONTROLLERS>
+      <fx:CONNECTORS>
+        <fx:CONNECTOR ID="BRAKE_CONN">
+          <fx:CHANNEL-REF ID-REF="PT_CAN_CH"/>
+          <fx:CONTROLLER-REF ID-REF="BRAKE_CTRL"/>
+          <fx:OUTPUTS>
+            <fx:OUTPUT-PORT ID="BRAKE_TX_1">
+              <fx:FRAME-TRIGGERING-REF ID-REF="FT_BRAKE_STATUS"/>
+              <fx:COMPLETE-FRAME/>
+            </fx:OUTPUT-PORT>
+          </fx:OUTPUTS>
+        </fx:CONNECTOR>
+      </fx:CONNECTORS>
+    </fx:ECU>
+
+    <fx:ECU ID="ECU_CLUSTER">
+      <fx:CONTROLLERS>
+        <fx:CONTROLLER ID="CLUSTER_CTRL" xsi:type="can:CONTROLLER-TYPE">
+          <can:CAN-BIT-TIMING>
+            <can:TIME-SEG0>7</can:TIME-SEG0>
+            <can:TIME-SEG1>4</can:TIME-SEG1>
+            <can:SYNC-JUMP-WIDTH>1</can:SYNC-JUMP-WIDTH>
+          </can:CAN-BIT-TIMING>
+        </fx:CONTROLLER>
+      </fx:CONTROLLERS>
+      <fx:CONNECTORS>
+        <fx:CONNECTOR ID="CLUSTER_CONN">
+          <fx:CHANNEL-REF ID-REF="PT_CAN_CH"/>
+          <fx:CONTROLLER-REF ID-REF="CLUSTER_CTRL"/>
+          <fx:INPUTS>
+            <fx:INPUT-PORT ID="CLUSTER_RX_1">
+              <fx:FRAME-TRIGGERING-REF ID-REF="FT_ENGINE_STATUS"/>
+              <fx:COMPLETE-FRAME/>
+            </fx:INPUT-PORT>
+            <fx:INPUT-PORT ID="CLUSTER_RX_2">
+              <fx:FRAME-TRIGGERING-REF ID-REF="FT_BRAKE_STATUS"/>
+              <fx:COMPLETE-FRAME/>
+            </fx:INPUT-PORT>
+          </fx:INPUTS>
+        </fx:CONNECTOR>
+      </fx:CONNECTORS>
+    </fx:ECU>
+  </fx:ECUS>
+
+  <fx:FRAME-TRIGGERINGS>
+    <fx:FRAME-TRIGGERING ID="FT_ENGINE_STATUS">
+      <fx:IDENTIFIER>0x1A1</fx:IDENTIFIER>
+      <fx:FRAME-REF ID-REF="FR_ENGINE_STATUS"/>
+    </fx:FRAME-TRIGGERING>
+    <fx:FRAME-TRIGGERING ID="FT_BRAKE_STATUS">
+      <fx:IDENTIFIER>0x5C3</fx:IDENTIFIER>
+      <fx:FRAME-REF ID-REF="FR_BRAKE_STATUS"/>
+    </fx:FRAME-TRIGGERING>
+  </fx:FRAME-TRIGGERINGS>
+
+  <fx:FRAMES>
+    <fx:FRAME ID="FR_ENGINE_STATUS">
+      <fx:BYTE-LENGTH>8</fx:BYTE-LENGTH>
+      <fx:PDU-INSTANCES>
+        <fx:PDU-INSTANCE ID="FR_ENGINE_STATUS_PDU">
+          <fx:PDU-REF ID-REF="PDU_ENGINE_STATUS"/>
+          <fx:BIT-POSITION>0</fx:BIT-POSITION>
+        </fx:PDU-INSTANCE>
+      </fx:PDU-INSTANCES>
+    </fx:FRAME>
+    <fx:FRAME ID="FR_BRAKE_STATUS">
+      <fx:BYTE-LENGTH>4</fx:BYTE-LENGTH>
+      <fx:PDU-INSTANCES>
+        <fx:PDU-INSTANCE ID="FR_BRAKE_STATUS_PDU">
+          <fx:PDU-REF ID-REF="PDU_BRAKE_STATUS"/>
+          <fx:BIT-POSITION>8</fx:BIT-POSITION>
+        </fx:PDU-INSTANCE>
+      </fx:PDU-INSTANCES>
+    </fx:FRAME>
+  </fx:FRAMES>
+
+  <fx:PDUS>
+    <fx:PDU ID="PDU_ENGINE_STATUS">
+      <fx:BYTE-LENGTH>8</fx:BYTE-LENGTH>
+      <fx:PDU-TYPE>APPLICATION</fx:PDU-TYPE>
+      <fx:SIGNAL-INSTANCES>
+        <fx:SIGNAL-INSTANCE ID="PDU_ENGINE_STATUS_RPM">
+          <fx:BIT-POSITION>0</fx:BIT-POSITION>
+          <fx:SIGNAL-REF ID-REF="SIG_ENGINE_RPM"/>
+        </fx:SIGNAL-INSTANCE>
+        <fx:SIGNAL-INSTANCE ID="PDU_ENGINE_STATUS_TPS">
+          <fx:BIT-POSITION>16</fx:BIT-POSITION>
+          <fx:SIGNAL-REF ID-REF="SIG_ENGINE_THROTTLE"/>
+        </fx:SIGNAL-INSTANCE>
+      </fx:SIGNAL-INSTANCES>
+    </fx:PDU>
+    <fx:PDU ID="PDU_BRAKE_STATUS">
+      <fx:BYTE-LENGTH>2</fx:BYTE-LENGTH>
+      <fx:PDU-TYPE>APPLICATION</fx:PDU-TYPE>
+      <fx:SIGNAL-INSTANCES>
+        <fx:SIGNAL-INSTANCE ID="PDU_BRAKE_STATUS_PRESSURE">
+          <fx:BIT-POSITION>4</fx:BIT-POSITION>
+          <fx:SIGNAL-REF ID-REF="SIG_BRAKE_PRESSURE"/>
+        </fx:SIGNAL-INSTANCE>
+      </fx:SIGNAL-INSTANCES>
+    </fx:PDU>
+  </fx:PDUS>
+
+  <fx:SIGNALS>
+    <fx:SIGNAL ID="SIG_ENGINE_RPM">
+      <fx:BIT-LENGTH>16</fx:BIT-LENGTH>
+      <fx:CODING-REF ID-REF="COD_RPM"/>
+    </fx:SIGNAL>
+    <fx:SIGNAL ID="SIG_ENGINE_THROTTLE">
+      <fx:BIT-LENGTH>8</fx:BIT-LENGTH>
+      <fx:CODING-REF ID-REF="COD_THROTTLE"/>
+    </fx:SIGNAL>
+    <fx:SIGNAL ID="SIG_BRAKE_PRESSURE">
+      <fx:BIT-LENGTH>12</fx:BIT-LENGTH>
+      <fx:CODING-REF ID-REF="COD_PRESSURE"/>
+    </fx:SIGNAL>
+  </fx:SIGNALS>
+
+  <fx:CODINGS>
+    <!-- LINEAR: physical = raw * 0.25 + 0  (raw 0-65535 → 0-16383.75 rpm) -->
+    <fx:CODING ID="COD_RPM">
+      <fx:SHORT-NAME>cod_rpm</fx:SHORT-NAME>
+      <fx:CODED-TYPE ho:BASE-DATA-TYPE="A_UINT16"><fx:BIT-LENGTH>16</fx:BIT-LENGTH></fx:CODED-TYPE>
+      <fx:COMPU-METHODS>
+        <fx:COMPU-METHOD>
+          <fx:CATEGORY>LINEAR</fx:CATEGORY>
+          <fx:COMPU-INTERNAL-TO-PHYS>
+            <fx:COMPU-SCALES>
+              <fx:COMPU-SCALE>
+                <fx:COMPU-RATIONAL-COEFFS>
+                  <fx:COMPU-NUMERATOR><ho:V>0</ho:V><ho:V>0.25</ho:V></fx:COMPU-NUMERATOR>
+                  <fx:COMPU-DENOMINATOR><ho:V>1</ho:V></fx:COMPU-DENOMINATOR>
+                </fx:COMPU-RATIONAL-COEFFS>
+              </fx:COMPU-SCALE>
+            </fx:COMPU-SCALES>
+          </fx:COMPU-INTERNAL-TO-PHYS>
+        </fx:COMPU-METHOD>
+      </fx:COMPU-METHODS>
+    </fx:CODING>
+
+    <!-- IDENTICAL: physical == raw (0-255 %) -->
+    <fx:CODING ID="COD_THROTTLE">
+      <fx:SHORT-NAME>cod_throttle</fx:SHORT-NAME>
+      <fx:CODED-TYPE ho:BASE-DATA-TYPE="A_UINT8"><fx:BIT-LENGTH>8</fx:BIT-LENGTH></fx:CODED-TYPE>
+      <fx:COMPU-METHODS>
+        <fx:COMPU-METHOD>
+          <fx:CATEGORY>IDENTICAL</fx:CATEGORY>
+        </fx:COMPU-METHOD>
+      </fx:COMPU-METHODS>
+    </fx:CODING>
+
+    <!-- LINEAR: physical = raw * 0.1 + 0  (raw 0-4095 → 0-409.5 kPa) -->
+    <fx:CODING ID="COD_PRESSURE">
+      <fx:SHORT-NAME>cod_pressure</fx:SHORT-NAME>
+      <fx:CODED-TYPE ho:BASE-DATA-TYPE="A_UINT16"><fx:BIT-LENGTH>12</fx:BIT-LENGTH></fx:CODED-TYPE>
+      <fx:COMPU-METHODS>
+        <fx:COMPU-METHOD>
+          <fx:CATEGORY>LINEAR</fx:CATEGORY>
+          <fx:COMPU-INTERNAL-TO-PHYS>
+            <fx:COMPU-SCALES>
+              <fx:COMPU-SCALE>
+                <fx:COMPU-RATIONAL-COEFFS>
+                  <fx:COMPU-NUMERATOR><ho:V>0</ho:V><ho:V>0.1</ho:V></fx:COMPU-NUMERATOR>
+                  <fx:COMPU-DENOMINATOR><ho:V>1</ho:V></fx:COMPU-DENOMINATOR>
+                </fx:COMPU-RATIONAL-COEFFS>
+              </fx:COMPU-SCALE>
+            </fx:COMPU-SCALES>
+          </fx:COMPU-INTERNAL-TO-PHYS>
+        </fx:COMPU-METHOD>
+      </fx:COMPU-METHODS>
+    </fx:CODING>
+  </fx:CODINGS>
+</fx:FIBEX>

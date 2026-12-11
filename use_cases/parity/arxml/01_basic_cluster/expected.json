@@ -1,0 +1,8 @@
+{
+  "runner": "arxml",
+  "clusters": 1,
+  "frames": 1,
+  "frame_names": ["FT_EngineData"],
+  "signal_names": ["SIG_RPM", "SIG_Throttle"],
+  "ecus": 1
+}

@@ -1,0 +1,12 @@
+{
+  "runner": "ldf_schedule",
+  "check": "schedule",
+  "ldf_text": "LIN_description_file;\nLIN_protocol_version = \"2.1\";\nLIN_language_version = \"2.1\";\nLIN_speed = 19.2 kbps;\n\nNodes {\n  Master: BCM, 5 ms, 0.1 ms;\n  Slaves: ClimateControl;\n}\n\nSignals {\n  FanSpeed: 8, 0, BCM, ClimateControl;\n  TempSet: 8, 20, BCM, ClimateControl;\n}\n\nFrames {\n  ClimateFrame: 0x10, BCM, 2 {\n    FanSpeed, 0;\n    TempSet, 8;\n  }\n}\n\nSchedule_tables {\n  Normal {\n    ClimateFrame delay 10.0 ms;\n  }\n}\n",
+  "expect_schedules": {
+    "Normal": {
+      "entries": [
+        ["ClimateFrame", 10.0]
+      ]
+    }
+  }
+}

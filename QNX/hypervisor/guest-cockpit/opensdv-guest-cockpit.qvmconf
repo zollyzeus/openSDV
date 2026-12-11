@@ -1,0 +1,45 @@
+# Digital Cockpit Domain — QNX Hypervisor spoke guest
+# SDV role: Cockpit Domain Controller (ASIL B / QM partition)
+# Replaces: opensdv-hmi + opensdv-ivi (consolidated to one safety partition)
+# Runs: ic_qnx_screen (IC cluster display) + qnx_ivi (Media/HVAC IVI service)
+# IP: 192.168.10.2/30 (single virtio-net to ADAS hub at 192.168.10.1)
+
+system opensdv-cockpit
+
+ram 0xa0000
+rom 0xc0000,0x40000
+ram 511M
+cpu
+cluster _all
+cpu
+cluster _all
+
+load /proc/boot/guest-cockpit.ifs
+
+vdev ioapic
+        intr apic
+        name myioapic
+vdev ser8250
+        hostdev >/dev/ttyp5
+        intr myioapic:4
+vdev timer8254
+        intr myioapic:0
+vdev mc146818
+vdev shmem
+vdev pckeyboard
+
+# Single NIC — link to ADAS domain hub
+vdev virtio-net
+        peer /dev/qvm/opensdv-adas/link_cockpit
+        peerfeats 0x00007fc3
+        loc pci:0:2
+        name guest_link
+
+vdev 8259
+        loc 0x20
+vdev 8259
+        loc 0xa0
+vdev hpet
+        intr myioapic:2
+vdev wdt-ib700
+vdev smmu

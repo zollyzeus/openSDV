@@ -1,0 +1,9 @@
+{
+  "runner": "rtsched_unregister",
+  "check": "unregister",
+  "tasks": [
+    {"name": "task_keep", "period_ms": 100},
+    {"name": "task_remove", "period_ms": 100}
+  ],
+  "unregister_names": ["task_remove"]
+}

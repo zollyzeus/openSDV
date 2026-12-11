@@ -1,0 +1,11 @@
+{
+  "runner": "a2l_store",
+  "check": "load",
+  "expect_variable_count": 3,
+  "expect_measurement_count": 3,
+  "expect_measurements": [
+    {"name": "RPM",          "address": "0x10000"},
+    {"name": "VehicleSpeed", "address": "0x10004"},
+    {"name": "ThrottlePos",  "address": "0x10008"}
+  ]
+}

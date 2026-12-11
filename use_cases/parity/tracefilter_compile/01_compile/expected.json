@@ -1,0 +1,28 @@
+{
+  "runner": "tracefilter_compile",
+  "check": "compile",
+  "valid_exprs": [
+    {
+      "expr": "id == 0x1A0 and dlc >= 4",
+      "frames": [
+        {"id": 416, "dlc": 8, "data": "0102030405060708", "expect_match": true},
+        {"id": 416, "dlc": 2, "data": "0102", "expect_match": false},
+        {"id": 432, "dlc": 8, "data": "0102030405060708", "expect_match": false}
+      ]
+    },
+    {
+      "expr": "id >= 0x700",
+      "frames": [
+        {"id": 1792, "dlc": 1, "data": "ff", "expect_match": true},
+        {"id": 256,  "dlc": 4, "data": "aabbccdd", "expect_match": false}
+      ]
+    },
+    {
+      "expr": "id != 0x1B0",
+      "frames": [
+        {"id": 416, "dlc": 4, "data": "01020304", "expect_match": true},
+        {"id": 432, "dlc": 4, "data": "01020304", "expect_match": false}
+      ]
+    }
+  ]
+}

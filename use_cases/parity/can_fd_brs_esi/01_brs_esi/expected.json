@@ -1,0 +1,9 @@
+{
+  "runner": "can_fd_brs_esi",
+  "check": "fd_brs_esi",
+  "checks": [
+    {"can_id": 768, "data": [17, 34], "brs": true, "esi": true, "expect_flags": 3},
+    {"can_id": 1024, "data": [85], "brs": true, "esi": false, "expect_flags": 1},
+    {"can_id": 1280, "data": [170], "brs": false, "esi": false, "expect_flags": 0}
+  ]
+}

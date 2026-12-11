@@ -1,0 +1,16 @@
+variables {
+  int mode = 0;
+}
+
+on start {
+  switch(mode) {
+    case 0:
+      mode = 1;
+      break;
+    case 1:
+      mode = 2;
+      break;
+    default:
+      mode = 0;
+  }
+}

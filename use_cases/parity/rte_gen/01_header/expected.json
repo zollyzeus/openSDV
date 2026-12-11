@@ -1,0 +1,8 @@
+{
+  "runner": "rte_gen",
+  "check": "header",
+  "swc_name": "EngineCtrl",
+  "expect_guard": "RTE_ENGINECTRL_H",
+  "expect_min_functions": 3,
+  "expect_type_header_typedef": true
+}

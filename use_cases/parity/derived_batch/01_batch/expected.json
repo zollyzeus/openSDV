@@ -1,0 +1,14 @@
+{
+  "runner": "derived_batch",
+  "check": "batch",
+  "rules": [
+    {"name": "speed_mps", "expr": "speed_kmh / 3.6", "enabled": true},
+    {"name": "power_kw", "expr": "torque * rpm / 9549.3", "enabled": true}
+  ],
+  "expect_count": 2,
+  "snapshot": {"speed_kmh": 72.0, "torque": 200.0, "rpm": 3000.0},
+  "checks": [
+    {"name": "speed_mps", "expect": 20.0, "tolerance": 0.01},
+    {"name": "power_kw", "expect": 62.84, "tolerance": 0.1}
+  ]
+}

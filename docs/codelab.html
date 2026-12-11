@@ -1,0 +1,1339 @@
+<title>QNX ECU Codelab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<style>
+/* ── layout: sticky left nav + scrolling content ── */
+:root {
+  --bg:       #060b16;
+  --bg2:      #0d1626;
+  --bg3:      #152035;
+  --bg4:      #1c2d47;
+  --fg:       #e2e8f4;
+  --fg2:      #8fa3be;
+  --fg3:      #4a6080;
+  --border:   #1e3050;
+  --accent:   #3b82f6;
+  --gold:     #f0a830;
+  --pass:     #22c55e;
+  --warn:     #f59e0b;
+  --code-bg:  #030b18;
+  --code-str: #86efac;
+  --code-kw:  #7dd3fc;
+  --code-cm:  #4a6080;
+  --code-num: #fca5a5;
+  --radius:   10px;
+  --mono:     "JetBrains Mono", "Cascadia Code", "Fira Code", monospace;
+  --sans:     "Inter", system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg:      #f0f4fa;
+    --bg2:     #ffffff;
+    --bg3:     #e8edf6;
+    --bg4:     #dce4f0;
+    --fg:      #0f1e35;
+    --fg2:     #3a5070;
+    --fg3:     #6a84a0;
+    --border:  #c8d8ec;
+    --accent:  #1d6fd8;
+    --gold:    #c07020;
+    --pass:    #16a34a;
+    --warn:    #d97706;
+    --code-bg: #0d1626;
+    --code-str:#86efac;
+    --code-kw: #7dd3fc;
+    --code-cm: #4a6080;
+    --code-num:#fca5a5;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg:#f0f4fa;--bg2:#ffffff;--bg3:#e8edf6;--bg4:#dce4f0;
+  --fg:#0f1e35;--fg2:#3a5070;--fg3:#6a84a0;--border:#c8d8ec;
+  --accent:#1d6fd8;--gold:#c07020;--pass:#16a34a;--warn:#d97706;
+  --code-bg:#0d1626;--code-str:#86efac;--code-kw:#7dd3fc;--code-cm:#4a6080;--code-num:#fca5a5;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+html { scroll-behavior: smooth }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ── top banner ── */
+.banner {
+  background: linear-gradient(135deg, #0a1830 0%, #0d2448 50%, #0a1830 100%);
+  border-bottom: 1px solid var(--border);
+  padding-block: 36px 32px;
+}
+.banner-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.banner-eyebrow {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 14px;
+}
+.banner-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold) }
+.banner h1 {
+  font-size: clamp(22px, 4vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+  color: #fff;
+  margin-bottom: 10px;
+}
+.banner h1 span { color: var(--accent) }
+.banner-sub {
+  font-size: 15px;
+  color: var(--fg2);
+  max-width: 600px;
+  margin-bottom: 22px;
+}
+.banner-tags { display: flex; flex-wrap: wrap; gap: 8px }
+.tag {
+  font-size: 11px; font-weight: 600; letter-spacing: .07em; padding: 4px 10px;
+  border-radius: 4px; border: 1px solid var(--border);
+  color: var(--fg2); background: rgba(59,130,246,.08);
+}
+.tag.hi { color: var(--accent); border-color: rgba(59,130,246,.35); background: rgba(59,130,246,.1) }
+
+/* ── two-column layout ── */
+.page-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 0 48px;
+  align-items: start;
+  padding-block: 36px;
+}
+@media (max-width: 768px) {
+  .page-wrap { grid-template-columns: 1fr }
+}
+
+/* ── sticky nav ── */
+.sidenav {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+@media (max-width: 768px) { .sidenav { display: none } }
+.sidenav-label {
+  font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--fg3); padding: 0 10px; margin-bottom: 10px;
+}
+.nav-step {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border-radius: 7px;
+  text-decoration: none; cursor: pointer; border: none; background: none; width: 100%;
+  text-align: left; transition: background .15s;
+}
+.nav-step:hover { background: var(--bg3) }
+.nav-step.active { background: rgba(59,130,246,.12) }
+.nav-step.active .nav-num { background: var(--accent); color: #fff; border-color: var(--accent) }
+.nav-step.done .nav-num { background: rgba(34,197,94,.15); color: var(--pass); border-color: var(--pass) }
+.nav-num {
+  width: 24px; height: 24px; flex-shrink: 0; border-radius: 50%;
+  border: 1.5px solid var(--fg3); font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; color: var(--fg3);
+  transition: all .2s;
+}
+.nav-title { font-size: 12px; font-weight: 500; color: var(--fg2); min-width: 0 }
+.nav-step.active .nav-title { color: var(--fg) }
+
+/* ── main content ── */
+.main { min-width: 0 }
+
+/* ── step sections ── */
+.step {
+  margin-bottom: 64px;
+  scroll-margin-top: 24px;
+}
+.step-header {
+  display: flex; align-items: flex-start; gap: 18px; margin-bottom: 20px;
+}
+.step-num-badge {
+  flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(240,168,48,.12); border: 2px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; font-weight: 700; color: var(--gold);
+  margin-top: 2px;
+}
+.step-titles { flex: 1; min-width: 0 }
+.step-eyebrow {
+  font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--fg3); margin-bottom: 3px;
+}
+.step h2 {
+  font-size: 22px; font-weight: 700; line-height: 1.25; text-wrap: balance;
+  color: var(--fg); margin: 0;
+}
+.step-desc {
+  color: var(--fg2); margin-bottom: 20px; padding-left: 62px; max-width: 580px;
+}
+.step-body { padding-left: 62px }
+@media (max-width: 540px) {
+  .step-body, .step-desc { padding-left: 0 }
+}
+
+/* ── sub-steps ── */
+.substep { margin-bottom: 24px }
+.substep-label {
+  font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--fg3); margin-bottom: 8px;
+}
+
+/* ── code blocks ── */
+.code-wrap { position: relative; border-radius: var(--radius); overflow: hidden; margin-bottom: 12px }
+.code-header {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--bg4); padding: 7px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.code-lang {
+  font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--fg3); font-family: var(--mono);
+}
+.copy-btn {
+  font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 4px;
+  border: 1px solid var(--border); background: none; color: var(--fg3); cursor: pointer;
+  font-family: var(--sans); transition: all .15s;
+}
+.copy-btn:hover { background: var(--bg3); color: var(--fg) }
+.copy-btn.copied { color: var(--pass); border-color: var(--pass) }
+pre {
+  background: var(--code-bg);
+  padding: 16px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: #d7e0ee;   /* light text on the always-dark code background, in both themes */
+}
+pre .cm  { color: var(--code-cm) }
+pre .kw  { color: var(--code-kw) }
+pre .str { color: var(--code-str) }
+pre .num { color: var(--code-num) }
+pre .hl  { background: rgba(59,130,246,.12); border-left: 2px solid var(--accent); padding-left: 14px; margin-left: -16px; display: block }
+
+/* ── output blocks ── */
+.output-wrap { border-radius: var(--radius); overflow: hidden; margin-bottom: 12px }
+.output-header {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(34,197,94,.08); padding: 7px 14px;
+  border-bottom: 1px solid rgba(34,197,94,.2);
+}
+.output-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pass) }
+.output-label { font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--pass); font-family: var(--mono) }
+.output-body {
+  background: #040d0a; padding: 14px 16px; overflow-x: auto;
+  font-family: var(--mono); font-size: 13px; line-height: 1.6; color: #a7f3d0;
+}
+.output-body .ok { color: var(--pass) }
+.output-body .dim { color: #3d7a60 }
+.output-body .hi2 { color: #6ee7b7 }
+
+/* ── info boxes ── */
+.info {
+  background: rgba(59,130,246,.07); border: 1px solid rgba(59,130,246,.2);
+  border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 12px 16px; margin-bottom: 16px; font-size: 13px; color: var(--fg2);
+}
+.warn-box {
+  background: rgba(245,158,11,.07); border: 1px solid rgba(245,158,11,.2);
+  border-left: 3px solid var(--warn); border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 12px 16px; margin-bottom: 16px; font-size: 13px; color: var(--fg2);
+}
+.info strong, .warn-box strong { color: var(--fg) }
+
+/* ── architecture diagram ── */
+.arch-wrap { margin-bottom: 24px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border) }
+.arch-title {
+  background: var(--bg3); padding: 10px 16px; font-size: 12px; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--fg3);
+  border-bottom: 1px solid var(--border);
+}
+.arch-svg { background: var(--bg2); display: block; width: 100%; height: auto }
+
+/* ── MCP conversation mock ── */
+.convo { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 16px }
+.convo-header {
+  background: var(--bg3); padding: 10px 16px; font-size: 12px; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--fg3);
+  border-bottom: 1px solid var(--border);
+}
+.convo-msg { display: flex; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--border) }
+.convo-msg:last-child { border-bottom: none }
+.convo-role {
+  flex-shrink: 0; width: 56px; font-size: 10px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; padding-top: 2px;
+}
+.convo-role.user { color: var(--accent) }
+.convo-role.claude { color: var(--gold) }
+.convo-text { flex: 1; min-width: 0; font-size: 13px; color: var(--fg2); line-height: 1.6 }
+.convo-text code { font-family: var(--mono); font-size: 12px; color: var(--code-str); background: rgba(134,239,172,.08); padding: 1px 5px; border-radius: 3px }
+.convo-tool {
+  background: rgba(59,130,246,.06); border: 1px solid rgba(59,130,246,.2);
+  border-radius: 6px; padding: 8px 12px; margin-top: 8px; font-size: 12px; font-family: var(--mono);
+  color: var(--fg2);
+}
+.convo-tool .tool-name { color: var(--accent); font-weight: 500 }
+
+/* ── result pill ── */
+.result-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px }
+.result-pill {
+  display: flex; align-items: center; gap: 7px; padding: 7px 14px;
+  border-radius: 20px; font-size: 13px; font-weight: 500;
+}
+.pill-pass { background: rgba(34,197,94,.12); color: var(--pass); border: 1px solid rgba(34,197,94,.25) }
+.pill-pass::before { content: "✓"; font-weight: 700 }
+
+/* ── divider ── */
+.step-divider { border: none; border-top: 1px solid var(--border); margin: 0 0 64px; opacity: .4 }
+
+/* ── completion banner ── */
+.done-banner {
+  background: rgba(34,197,94,.07); border: 1px solid rgba(34,197,94,.2);
+  border-radius: var(--radius); padding: 24px; text-align: center; margin-bottom: 32px;
+}
+.done-banner h3 { font-size: 20px; font-weight: 700; color: var(--pass); margin-bottom: 6px }
+.done-banner p { font-size: 14px; color: var(--fg2) }
+.next-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 16px }
+.next-link {
+  padding: 9px 18px; border-radius: 7px; font-size: 13px; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--border); color: var(--fg2);
+  transition: all .15s;
+}
+.next-link:hover { background: var(--bg3); color: var(--fg) }
+.next-link.primary { background: var(--accent); color: #fff; border-color: var(--accent) }
+.next-link.primary:hover { background: #2563eb }
+</style>
+
+<!-- BANNER -->
+<header class="banner">
+  <div class="banner-inner">
+    <div class="banner-eyebrow">
+      <span class="banner-eyebrow-dot"></span>
+      openSDV · QNX Global Hackathon 2026 · Codelab
+    </div>
+    <h1>8 Steps from <span>QNX Everywhere</span><br>to a Multi-ECU, Multi-Display Vehicle</h1>
+    <p class="banner-sub">Build, deploy, and AI-test a native QNX SDP 8.0 CruiseControl ECU using DoIP, SOME/IP, and openSDV's diagnostic framework — then split the system over six hypervisor domains, share state through a hub, and run a QNX Screen head unit. Steps 1 to 5 take under 30 minutes. Hardware: a <strong>Raspberry Pi 4 running QNX 8.0</strong> is the project's QNX hardware target (steps 8c and 8d); the UDOO Neo Android head unit is an optional extra.</p>
+    <div class="banner-tags">
+      <span class="tag hi">QNX SDP 8.0</span>
+      <span class="tag hi">DoIP · ISO 13400-2</span>
+      <span class="tag hi">UDS · ISO 14229</span>
+      <span class="tag">QEMU x86_64</span>
+      <span class="tag">SOME/IP</span>
+      <span class="tag hi">QNX Hypervisor</span>
+      <span class="tag hi">QNX Screen</span>
+      <span class="tag hi">Raspberry Pi 4 · QNX 8.0</span>
+      <span class="tag">openSDV DiagLib</span>
+      <span class="tag">MCP + Claude</span>
+    </div>
+  </div>
+</header>
+
+<!-- PAGE BODY -->
+<div class="page-wrap">
+
+  <!-- sticky nav -->
+  <nav class="sidenav" aria-label="Steps">
+    <div class="sidenav-label">Steps</div>
+    <a class="nav-step" href="#step1" data-step="1">
+      <span class="nav-num">1</span>
+      <span class="nav-title">Boot QNX in QEMU</span>
+    </a>
+    <a class="nav-step" href="#step2" data-step="2">
+      <span class="nav-num">2</span>
+      <span class="nav-title">Build the ECU</span>
+    </a>
+    <a class="nav-step" href="#step3" data-step="3">
+      <span class="nav-num">3</span>
+      <span class="nav-title">Connect openSDV</span>
+    </a>
+    <a class="nav-step" href="#step4" data-step="4">
+      <span class="nav-num">4</span>
+      <span class="nav-title">Run DiagLib Tests</span>
+    </a>
+    <a class="nav-step" href="#step5" data-step="5">
+      <span class="nav-num">5</span>
+      <span class="nav-title">AI Test Generation</span>
+    </a>
+    <a class="nav-step" href="#step6" data-step="6">
+      <span class="nav-num">6</span>
+      <span class="nav-title">Hypervisor domains</span>
+    </a>
+    <a class="nav-step" href="#step7" data-step="7">
+      <span class="nav-num">7</span>
+      <span class="nav-title">Shared hub</span>
+    </a>
+    <a class="nav-step" href="#step8" data-step="8">
+      <span class="nav-num">8</span>
+      <span class="nav-title">QNX head unit</span>
+    </a>
+  </nav>
+
+  <!-- main content -->
+  <main class="main">
+
+    <!-- ── STEP 1 ── -->
+    <section class="step" id="step1">
+      <div class="step-header">
+        <div class="step-num-badge">1</div>
+        <div class="step-titles">
+          <div class="step-eyebrow">Step 1 of 8</div>
+          <h2>Boot QNX SDP 8.0 in QEMU</h2>
+        </div>
+      </div>
+      <p class="step-desc">Use the QNX <code style="font-family:var(--mono);font-size:12px;color:var(--code-str)">mkqnximage</code> build system to create a bootable QEMU disk image. QNX boots fully in TCG (software) emulation — no KVM required.</p>
+      <div class="step-body">
+
+        <div class="substep">
+          <div class="substep-label">Prerequisites</div>
+          <div class="info"><strong>QNX SDP 8.0</strong> must be installed (default path <code style="font-family:var(--mono);font-size:12px">/home/$USER/qnx800</code>). The <code style="font-family:var(--mono);font-size:12px">qemu-system-x86_64</code> binary must be on your PATH.</div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">1a — Source the QNX environment</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="copy-btn" data-copy="source /home/$USER/qnx800/qnxsdp-env.sh
+export PATH=$QNX_HOST/usr/bin:/home/$USER/qnx800/host/common/bin:$PATH
+qcc --version">Copy</button>
+            </div>
+            <pre><span class="kw">source</span> /home/<span class="str">$USER</span>/qnx800/qnxsdp-env.sh
+<span class="kw">export</span> PATH=<span class="str">$QNX_HOST</span>/usr/bin:/home/<span class="str">$USER</span>/qnx800/host/common/bin:<span class="str">$PATH</span>
+qcc --version   <span class="cm"># should print: gcc version 12.2.0 (QNX)</span></pre>
+          </div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">1b — Build the boot image</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="copy-btn" data-copy="cd /path/to/QNX/images/qemu-x86
+mkqnximage \
+  --type=qemu --arch=x86_64 --boot-mode=qemu \
+  --ip=dhcp --cpu=2 --ram=2G \
+  --noprompt --force --build">Copy</button>
+            </div>
+            <pre>cd /path/to/QNX/images/qemu-x86
+mkqnximage \
+  --type=qemu --arch=x86_64 --boot-mode=qemu \
+  --ip=dhcp --cpu=2 --ram=2G \
+  --noprompt --force --build
+<span class="cm"># Produces: output/ifs.bin  output/disk-qemu.vmdk  output/disk-qemu</span></pre>
+          </div>
+          <div class="warn-box"><strong>Split VMDK format:</strong> mkqnximage emits a 169-byte <code style="font-family:var(--mono);font-size:12px">disk-qemu.vmdk</code> descriptor alongside a raw <code style="font-family:var(--mono);font-size:12px">disk-qemu</code> flat file. Both must exist — QEMU reads the descriptor and follows the pointer.</div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">1c — Start QEMU with console socket</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="copy-btn" data-copy="./run_qnx_qemu.sh --console --bg
+# Access the shell:
+python3 -c &quot;
+import socket, time
+s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+s.connect('/tmp/qnx-console.sock')
+time.sleep(3)
+s.sendall(b'uname -a\n')
+print(s.recv(4096).decode())
+s.close()
+&quot;">Copy</button>
+            </div>
+            <pre>./run_qnx_qemu.sh --console --bg
+<span class="cm"># Access the QNX shell via unix socket:</span>
+python3 -c <span class="str">"
+import socket, time
+s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+s.connect('/tmp/qnx-console.sock')
+time.sleep(3)
+s.sendall(b'uname -a\n')
+print(s.recv(4096).decode())
+s.close()
+"</span></pre>
+          </div>
+          <div class="output-wrap">
+            <div class="output-header"><span class="output-dot"></span><span class="output-label">Expected output</span></div>
+            <div class="output-body"><span class="ok">uname -a
+QNX qnx-ecu 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64</span>
+<span class="ok">#</span></div>
+          </div>
+          <div class="info"><strong>sshd note:</strong> sshd crashes immediately after printing its version under QEMU TCG — this is a known QNX/TCG interaction. Use the console socket shown above instead. DoIP and SOME/IP networking works normally.</div>
+        </div>
+
+      </div><!-- step-body -->
+    </section>
+    <hr class="step-divider">
+
+    <!-- ── STEP 2 ── -->
+    <section class="step" id="step2">
+      <div class="step-header">
+        <div class="step-num-badge">2</div>
+        <div class="step-titles">
+          <div class="step-eyebrow">Step 2 of 8</div>
+          <h2>Cross-Compile and Deploy the ECU</h2>
+        </div>
+      </div>
+      <p class="step-desc">Build the native QNX CruiseControl ECU daemon with <code style="font-family:var(--mono);font-size:12px;color:var(--code-str)">qcc</code>, embed it in the IFS boot image so it auto-starts, and rebuild the disk.</p>
+      <div class="step-body">
+
+        <div class="substep">
+          <div class="substep-label">2a — Architecture overview</div>
+          <div class="arch-wrap">
+            <div class="arch-title">QNX ECU daemon — protocol stack</div>
+            <svg class="arch-svg" viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg" aria-label="ECU protocol architecture">
+              <defs>
+                <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+                  <polygon points="0 0, 8 3, 0 6" fill="#3b82f6"/>
+                </marker>
+                <marker id="arr2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+                  <polygon points="0 0, 8 3, 0 6" fill="#f0a830"/>
+                </marker>
+              </defs>
+              <!-- Host -->
+              <rect x="20" y="40" width="160" height="140" rx="8" fill="#0d1626" stroke="#1e3050" stroke-width="1.5"/>
+              <text x="100" y="30" text-anchor="middle" fill="#8fa3be" font-size="11" font-family="Inter,sans-serif" font-weight="600" letter-spacing=".06em">HOST</text>
+              <rect x="35" y="55" width="130" height="30" rx="5" fill="#152035" stroke="#1e3050"/>
+              <text x="100" y="75" text-anchor="middle" fill="#7dd3fc" font-size="11" font-family="JetBrains Mono,monospace">openSDV CLI</text>
+              <rect x="35" y="95" width="130" height="30" rx="5" fill="#152035" stroke="#1e3050"/>
+              <text x="100" y="115" text-anchor="middle" fill="#7dd3fc" font-size="11" font-family="JetBrains Mono,monospace">DiagLib / MCP</text>
+              <rect x="35" y="135" width="130" height="30" rx="5" fill="#152035" stroke="#1e3050"/>
+              <text x="100" y="155" text-anchor="middle" fill="#7dd3fc" font-size="11" font-family="JetBrains Mono,monospace">DoipClient</text>
+
+              <!-- arrows -->
+              <line x1="195" y1="105" x2="250" y2="105" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arr)"/>
+              <text x="222" y="99" text-anchor="middle" fill="#3b82f6" font-size="10" font-family="Inter,sans-serif">TCP :13400</text>
+              <line x1="195" y1="145" x2="250" y2="145" stroke="#f0a830" stroke-width="1.5" marker-end="url(#arr2)"/>
+              <text x="222" y="139" text-anchor="middle" fill="#f0a830" font-size="10" font-family="Inter,sans-serif">UDP :30500</text>
+
+              <!-- QEMU box -->
+              <rect x="250" y="20" width="410" height="180" rx="8" fill="#0a1222" stroke="#1e3050" stroke-width="1.5"/>
+              <text x="455" y="13" text-anchor="middle" fill="#8fa3be" font-size="11" font-family="Inter,sans-serif" font-weight="600" letter-spacing=".06em">QEMU (TCG x86_64) · QNX SDP 8.0</text>
+
+              <!-- ECU daemon -->
+              <rect x="265" y="35" width="380" height="150" rx="6" fill="#0d1626" stroke="#243550"/>
+              <text x="455" y="52" text-anchor="middle" fill="#86efac" font-size="11" font-family="JetBrains Mono,monospace" font-weight="500">qnx_cruise_ecu (native QNX, /proc/boot/)</text>
+
+              <rect x="275" y="62" width="100" height="45" rx="5" fill="#152035" stroke="#1e3050"/>
+              <text x="325" y="80" text-anchor="middle" fill="#7dd3fc" font-size="10" font-family="JetBrains Mono,monospace">DoIP server</text>
+              <text x="325" y="96" text-anchor="middle" fill="#4a6080" font-size="10" font-family="JetBrains Mono,monospace">ISO 13400-2</text>
+
+              <rect x="390" y="62" width="100" height="45" rx="5" fill="#152035" stroke="#1e3050"/>
+              <text x="440" y="80" text-anchor="middle" fill="#f0a830" font-size="10" font-family="JetBrains Mono,monospace">SOME/IP pub</text>
+              <text x="440" y="96" text-anchor="middle" fill="#4a6080" font-size="10" font-family="JetBrains Mono,monospace">100 ms · UDP</text>
+
+              <rect x="505" y="62" width="130" height="45" rx="5" fill="#152035" stroke="#1e3050"/>
+              <text x="570" y="80" text-anchor="middle" fill="#86efac" font-size="10" font-family="JetBrains Mono,monospace">QNX IPC server</text>
+              <text x="570" y="96" text-anchor="middle" fill="#4a6080" font-size="10" font-family="JetBrains Mono,monospace">MsgReceive/Reply</text>
+
+              <!-- shared state -->
+              <rect x="275" y="118" width="360" height="40" rx="5" fill="#0a1830" stroke="#243550" stroke-dasharray="4,3"/>
+              <text x="455" y="133" text-anchor="middle" fill="#4a6080" font-size="10" font-family="JetBrains Mono,monospace">ecu_state_t {vehicle_speed, cc_target, cc_enabled, cc_active}</text>
+              <text x="455" y="149" text-anchor="middle" fill="#243550" font-size="10" font-family="JetBrains Mono,monospace">pthread_mutex protected · UDS DIDs 0x0101/0x0102</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">2b — Cross-compile</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="copy-btn" data-copy="cd /path/to/QNX/ecu
+make qnx_cruise_ecu
+file qnx_cruise_ecu">Copy</button>
+            </div>
+            <pre>cd /path/to/QNX/ecu
+make qnx_cruise_ecu
+<span class="cm"># runs: qcc -Vgcc_ntox86_64 -Wall -O2 -o qnx_cruise_ecu qnx_cruise_ecu.c aracom.c -lsocket -lslog2</span>
+file qnx_cruise_ecu</pre>
+          </div>
+          <div class="output-wrap">
+            <div class="output-header"><span class="output-dot"></span><span class="output-label">Expected</span></div>
+            <div class="output-body"><span class="ok">qnx_cruise_ecu: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, ...</span></div>
+          </div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">2c — Embed in IFS boot image</div>
+          <div class="info">The ECU is embedded in the IFS (Initial File System) so it auto-starts on every boot. It ends up at <code style="font-family:var(--mono);font-size:12px">/proc/boot/qnx_cruise_ecu</code> inside QNX.</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="copy-btn" data-copy="# Copy to /tmp to avoid path-with-spaces issues in mkqnximage
+cp qnx_cruise_ecu /tmp/qnx_cruise_ecu_build
+
+# The repository already contains the two snippets that embed and start the ECU:
+cd /path/to/QNX/images/qemu-x86
+grep qnx_cruise_ecu local/snippets/ifs_files.custom local/snippets/post_start.custom
+
+# Rebuild the image
+mkqnximage --type=qemu --arch=x86_64 --boot-mode=qemu \
+  --ip=dhcp --cpu=2 --ram=2G --noprompt --force --build">Copy</button>
+            </div>
+            <pre># Copy to /tmp to avoid path-with-spaces issues in mkqnximage
+cp qnx_cruise_ecu /tmp/qnx_cruise_ecu_build
+
+# The repository already contains the two snippets that embed and start the ECU:
+cd /path/to/QNX/images/qemu-x86
+grep qnx_cruise_ecu local/snippets/ifs_files.custom local/snippets/post_start.custom
+
+# Rebuild the image
+mkqnximage --type=qemu --arch=x86_64 --boot-mode=qemu \
+  --ip=dhcp --cpu=2 --ram=2G --noprompt --force --build</pre>
+          </div>
+          <div class="output-wrap">
+            <div class="output-header"><span class="output-dot"></span><span class="output-label">Expected output of the grep</span></div>
+            <div class="output-body"><span class="ok">local/snippets/ifs_files.custom:[perms=0755] qnx_cruise_ecu = /tmp/qnx_cruise_ecu_build
+local/snippets/post_start.custom:if [ -x /proc/boot/qnx_cruise_ecu ]; then
+local/snippets/post_start.custom:    /proc/boot/qnx_cruise_ecu &amp;</span></div>
+          </div>
+          <div class="info">If you build your own image from scratch, add the same two lines yourself. <strong>Append</strong> to <code>ifs_files.custom</code> (the repository's copy also lists the QNX Screen libraries) instead of overwriting it.</div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">QNX APIs used</div>
+          <div class="info">
+            The ECU daemon uses <strong>QNX-native IPC</strong>:
+            <code style="font-family:var(--mono);font-size:12px">ChannelCreate()</code> ·
+            <code style="font-family:var(--mono);font-size:12px">ConnectAttach()</code> ·
+            <code style="font-family:var(--mono);font-size:12px">MsgReceive()</code> ·
+            <code style="font-family:var(--mono);font-size:12px">MsgReply()</code> ·
+            <code style="font-family:var(--mono);font-size:12px">struct _pulse</code> — the same primitives that QNX resource managers and drivers use.
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <hr class="step-divider">
+
+    <!-- ── STEP 3 ── -->
+    <section class="step" id="step3">
+      <div class="step-header">
+        <div class="step-num-badge">3</div>
+        <div class="step-titles">
+          <div class="step-eyebrow">Step 3 of 8</div>
+          <h2>Connect openSDV to the Live ECU</h2>
+        </div>
+      </div>
+      <p class="step-desc">openSDV connects to the QNX ECU directly over DoIP (TCP :13400). QEMU's user-mode NAT forwards the port to the host — no additional network config needed.</p>
+      <div class="step-body">
+
+        <div class="substep">
+          <div class="substep-label">3a — Install openSDV</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="copy-btn" data-copy="git clone https://github.com/zollyzeus/openSDV
+cd openSDV
+pip install -e .">Copy</button>
+            </div>
+            <pre>git clone https://github.com/zollyzeus/openSDV
+cd openSDV
+pip install -e .</pre>
+          </div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">3b — Verify ECU connectivity</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">python</span>
+              <button class="copy-btn" data-copy="from opensdv.mcp_qnx import qnx_ecu_status
+print(qnx_ecu_status())">Copy</button>
+            </div>
+            <pre><span class="kw">from</span> opensdv.mcp_qnx <span class="kw">import</span> qnx_ecu_status
+print(qnx_ecu_status())</pre>
+          </div>
+          <div class="output-wrap">
+            <div class="output-header"><span class="output-dot"></span><span class="output-label">Expected output</span></div>
+            <div class="output-body"><span class="ok">QNX CruiseControl ECU — reachable via DoIP</span>
+<span class="hi2">  Host: localhost:13400 (DoIP TCP)</span>
+<span class="hi2">  SOME/IP: localhost:30500 (UDP)</span>
+<span class="hi2">  vehicle_speed: 90 km/h</span>
+<span class="hi2">  cc_enabled: True</span>
+<span class="hi2">  cc_active:  True</span>
+<span class="hi2">  cc_target:  90 km/h</span></div>
+          </div>
+          <div class="info">The numbers depend on the ECU's state: speed and target change as cruise control ramps, so yours will differ (for example 80 km/h right after a boot).</div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">3c — Send a raw UDS request</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">python</span>
+              <button class="copy-btn" data-copy="from opensdv.mcp_qnx import qnx_send_uds
+# ReadDataByIdentifier DID 0x0101 — vehicle speed
+print(qnx_send_uds('220101'))
+# Extended diagnostic session
+print(qnx_send_uds('1003'))">Copy</button>
+            </div>
+            <pre><span class="kw">from</span> opensdv.mcp_qnx <span class="kw">import</span> qnx_send_uds
+<span class="cm"># ReadDataByIdentifier DID 0x0101 — vehicle speed</span>
+print(qnx_send_uds(<span class="str">'220101'</span>))
+<span class="cm"># Extended diagnostic session</span>
+print(qnx_send_uds(<span class="str">'1003'</span>))</pre>
+          </div>
+          <div class="output-wrap">
+            <div class="output-header"><span class="output-dot"></span><span class="output-label">Output</span></div>
+            <div class="output-body"><span class="ok">SID 0x22: POSITIVE response</span>
+<span class="dim">  raw: 620101005a</span>
+<span class="hi2">  DID 0x0101 — vehicle_speed = 90 km/h</span>
+
+<span class="ok">SID 0x10: POSITIVE response</span>
+<span class="dim">  raw: 5003001901f4</span>
+<span class="hi2">  Session accepted: sub=0x03</span></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <hr class="step-divider">
+
+    <!-- ── STEP 4 ── -->
+    <section class="step" id="step4">
+      <div class="step-header">
+        <div class="step-num-badge">4</div>
+        <div class="step-titles">
+          <div class="step-eyebrow">Step 4 of 8</div>
+          <h2>Run the DiagLib Formal Test Suite</h2>
+        </div>
+      </div>
+      <p class="step-desc">openSDV's <strong>DiagLib</strong> provides a structured UDS test framework with named assertions, step timing, and an HTML report. Five test cases cover the full CruiseControl diagnostic spec.</p>
+      <div class="step-body">
+
+        <div class="substep">
+          <div class="substep-label">Test cases</div>
+          <div class="result-row">
+            <div class="result-pill pill-pass">TC_CC_001 Session Control</div>
+            <div class="result-pill pill-pass">TC_CC_002 Vehicle Speed DID</div>
+            <div class="result-pill pill-pass">TC_CC_003 CC Activation</div>
+            <div class="result-pill pill-pass">TC_CC_004 Target Write/Readback</div>
+            <div class="result-pill pill-pass">TC_CC_005 Negative Responses</div>
+          </div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">4a — Run all tests</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="copy-btn" data-copy="cd use_cases/cruise_control/11_diaglib_tests
+python3 run_diaglib.py
+# Optional: open the HTML report
+xdg-open diaglib_report.html">Copy</button>
+            </div>
+            <pre>cd use_cases/cruise_control/11_diaglib_tests
+python3 run_diaglib.py
+<span class="cm"># Optional: open the HTML report</span>
+xdg-open diaglib_report.html</pre>
+          </div>
+          <div class="output-wrap">
+            <div class="output-header"><span class="output-dot"></span><span class="output-label">Console output</span></div>
+            <div class="output-body"><span class="dim">openSDV DiagLib — running 5 test cases against localhost:13400</span>
+
+<span class="ok">  ✓</span> <span class="hi2">TC_CC_001  Diagnostic Session Control                      PASS  (24 ms)</span>
+<span class="ok">  ✓</span> <span class="hi2">TC_CC_002  Vehicle Speed — Read DID 0x0101                 PASS  (16 ms)</span>
+<span class="ok">  ✓</span> <span class="hi2">TC_CC_003  Cruise Control Activation (RoutineControl 0x0001) PASS  (33 ms)</span>
+<span class="ok">  ✓</span> <span class="hi2">TC_CC_004  CC Target Speed — WriteDataByIdentifier DID 0x0102 PASS  (44 ms)</span>
+<span class="ok">  ✓</span> <span class="hi2">TC_CC_005  Negative Response Validation (NRC)              PASS  (43 ms)</span>
+
+<span class="ok">Results: 5 PASS  0 FAIL  0 ERROR  (5/5)  0.2s total</span>
+<span class="dim">Report saved: diaglib_report.html</span></div>
+          </div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">4b — Or run via pytest</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="copy-btn" data-copy="pytest use_cases/cruise_control/11_diaglib_tests/diaglib_tests.py -v">Copy</button>
+            </div>
+            <pre>pytest use_cases/cruise_control/11_diaglib_tests/diaglib_tests.py -v</pre>
+          </div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">4c — Write your own test case</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">python</span>
+              <button class="copy-btn" data-copy="from opensdv.diaglib import DiagTestCase, DiagSession, DiagReport
+
+class TC_MY_001(DiagTestCase):
+    id          = 'TC_MY_001'
+    name        = 'My Custom Test'
+    description = 'Verify vehicle speed is in a valid range after CC is enabled.'
+
+    def run_steps(self, s: DiagSession) -> None:
+        # Writes and routines need the extended session and a SecurityAccess unlock first
+        self.assert_positive(s, '10 03', 'Enter extended session')
+        if not s.security_unlock(): self._failed = True
+        # Set 80 km/h target, enable CC
+        self.assert_positive(s, '2E 01 02 00 50', 'Write CC target 80 km/h')
+        self.assert_positive(s, '31 01 00 01',    'Enable cruise control')
+
+        # Read speed, verify it is in [0, 250]
+        self.assert_did_uint16(s, 0x0101, (0, 250), 'Vehicle speed in valid range')
+
+        # Disable CC, verify NRC codes
+        self.assert_positive(s, '31 02 00 01',    'Disable cruise control')
+        self.assert_nrc(s, '22 FF FF', 0x31,       'Unknown DID returns NRC 0x31')
+
+report = DiagReport('My Tests', {'ECU': 'QNX CC ECU', 'Host': 'localhost:13400'})
+report.run(TC_MY_001)
+report.save('my_report.html')">Copy</button>
+            </div>
+            <pre><span class="kw">from</span> opensdv.diaglib <span class="kw">import</span> DiagTestCase, DiagSession, DiagReport
+
+<span class="kw">class</span> <span class="str">TC_MY_001</span>(DiagTestCase):
+    id          = <span class="str">'TC_MY_001'</span>
+    name        = <span class="str">'My Custom Test'</span>
+    description = <span class="str">'Verify speed range after CC is enabled.'</span>
+
+    <span class="kw">def</span> run_steps(<span class="kw">self</span>, s: DiagSession) -> <span class="kw">None</span>:
+        <span class="cm"># Writes and routines need the extended session and a SecurityAccess unlock first</span>
+        <span class="kw">self</span>.assert_positive(s, <span class="str">'10 03'</span>, <span class="str">'Enter extended session'</span>)
+        <span class="kw">if not</span> s.security_unlock(): <span class="kw">self</span>._failed = <span class="kw">True</span>
+        <span class="cm"># Write target, enable CC</span>
+        <span class="kw">self</span>.assert_positive(s, <span class="str">'2E 01 02 00 50'</span>, <span class="str">'Write CC target 80 km/h'</span>)
+        <span class="kw">self</span>.assert_positive(s, <span class="str">'31 01 00 01'</span>,    <span class="str">'Enable cruise control'</span>)
+        <span class="cm"># Read speed, verify range [0, 250]</span>
+<span class="hl">        <span class="kw">self</span>.assert_did_uint16(s, <span class="num">0x0101</span>, (<span class="num">0</span>, <span class="num">250</span>), <span class="str">'Speed in valid range'</span>)</span>
+        <span class="kw">self</span>.assert_positive(s, <span class="str">'31 02 00 01'</span>,    <span class="str">'Disable CC'</span>)
+        <span class="kw">self</span>.assert_nrc(s, <span class="str">'22 FF FF'</span>, <span class="num">0x31</span>,       <span class="str">'Unknown DID → NRC 0x31'</span>)
+
+report = DiagReport(<span class="str">'My Tests'</span>)
+report.run(TC_MY_001)
+report.save(<span class="str">'my_report.html'</span>)</pre>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <hr class="step-divider">
+
+    <!-- ── STEP 5 ── -->
+    <section class="step" id="step5">
+      <div class="step-header">
+        <div class="step-num-badge">5</div>
+        <div class="step-titles">
+          <div class="step-eyebrow">Step 5 of 8</div>
+          <h2>AI-Assisted Test Generation via MCP</h2>
+        </div>
+      </div>
+      <p class="step-desc">Configure Claude to talk to the openSDV MCP server. It gains 8 direct tools for the QNX ECU and can read state, run scenarios, and generate new test cases on demand.</p>
+      <div class="step-body">
+
+        <div class="substep">
+          <div class="substep-label">5a — Configure Claude Code</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">json</span>
+              <button class="copy-btn" data-copy='{
+  "mcpServers": {
+    "opensdv": {
+      "command": "python3",
+      "args": ["-m", "opensdv.mcp_qnx"],
+      "cwd": "/path/to/opensdv"
+    }
+  }
+}'>Copy</button>
+            </div>
+            <pre><span class="cm">// ~/.claude/settings.json  (or project .claude/settings.json)</span>
+{
+  <span class="str">"mcpServers"</span>: {
+    <span class="str">"opensdv"</span>: {
+      <span class="str">"command"</span>: <span class="str">"python3"</span>,
+      <span class="str">"args"</span>: [<span class="str">"-m"</span>, <span class="str">"opensdv.mcp_qnx"</span>],
+      <span class="str">"cwd"</span>: <span class="str">"/path/to/opensdv"</span>
+    }
+  }
+}</pre>
+          </div>
+          <div class="info">The MCP server exposes 35 tools (24 openSDV + 11 QNX ECU). The 11 QNX tools connect directly to <code style="font-family:var(--mono);font-size:12px">localhost:13400</code> — no REST API needed.</div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">5b — Available QNX tools</div>
+          <div class="code-wrap">
+            <div class="code-header"><span class="code-lang">tools</span></div>
+            <pre><span class="kw">qnx_ecu_status</span>        <span class="cm">— confirm ECU live, read speed + CC state</span>
+<span class="kw">qnx_send_uds</span>          <span class="cm">— send raw UDS hex, decode response + NRC</span>
+<span class="kw">qnx_read_speed</span>        <span class="cm">— read DID 0x0101 (vehicle speed km/h)</span>
+<span class="kw">qnx_read_cc_state</span>     <span class="cm">— read DID 0x0102 (enabled/active/target)</span>
+<span class="kw">qnx_set_cc_target</span>     <span class="cm">— write CC target speed [0..200 km/h]</span>
+<span class="kw">qnx_enable_cc</span>         <span class="cm">— RoutineControl 0x0001 start/stop</span>
+<span class="kw">qnx_someip_snapshot</span>   <span class="cm">— capture N SOME/IP packets + trend</span>
+<span class="kw">qnx_run_scenario</span>      <span class="cm">— named scenario (cc_activation_test, etc.)</span></pre>
+          </div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">5c — Example conversation</div>
+          <div class="convo">
+            <div class="convo-header">Claude Code · openSDV MCP session</div>
+            <div class="convo-msg">
+              <div class="convo-role user">You</div>
+              <div class="convo-text">Check the QNX ECU and run the cruise control activation test. If it passes, set the target to 110 km/h and watch the speed for 1 second.</div>
+            </div>
+            <div class="convo-msg">
+              <div class="convo-role claude">Claude</div>
+              <div class="convo-text">
+                <div class="convo-tool">→ <span class="tool-name">qnx_ecu_status</span>()</div>
+                <div class="convo-tool">→ <span class="tool-name">qnx_run_scenario</span>("cc_activation_test")</div>
+                <div class="convo-tool">→ <span class="tool-name">qnx_set_cc_target</span>(target_kph=110)</div>
+                <div class="convo-tool">→ <span class="tool-name">qnx_someip_snapshot</span>(count=10, timeout_s=1.0)</div>
+                ECU is live at 90 km/h. <code>cc_activation_test</code> passed — enabled, active, target confirmed at 80 km/h. I've updated the target to 110 km/h. The SOME/IP snapshot shows speed increasing: 90→92→94 km/h across 10 packets (trend: INCREASING toward 110).
+              </div>
+            </div>
+            <div class="convo-msg">
+              <div class="convo-role user">You</div>
+              <div class="convo-text">Generate a new DiagLib test case that verifies the speed ramp — it should fail if speed doesn't increase by at least 5 km/h within 2 seconds of enabling CC.</div>
+            </div>
+            <div class="convo-msg">
+              <div class="convo-role claude">Claude</div>
+              <div class="convo-text">
+                <div class="convo-tool">→ <span class="tool-name">qnx_read_speed</span>() · <span class="tool-name">qnx_enable_cc</span>() · <span class="tool-name">qnx_someip_snapshot</span>()</div>
+                Here's <code>TC_CC_006</code> — speed-ramp verification. It unlocks the session, reads the initial speed, raises the target 30 km/h above it, enables CC, watches the SOME/IP stream for 2 s, then asserts Δspeed ≥ 5 km/h. I'll write it to <code>diaglib_tests.py</code> now.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">5d — Generated test case (TC_CC_006)</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">python</span>
+              <button class="copy-btn" data-copy="import socket, struct, time
+from opensdv.diaglib import DiagTestCase, DiagSession, DiagReport
+
+class TC_CC_006(DiagTestCase):
+    id          = &#x27;TC_CC_006&#x27;
+    name        = &#x27;Speed Ramp Verification&#x27;
+    description = &#x27;Speed must rise by 5 km/h or more within 2 s of raising the CC target 30 km/h above the current speed.&#x27;
+
+    def run_steps(self, s: DiagSession) -&gt; None:
+        # Writes and routines need the extended session and a SecurityAccess unlock first
+        self.assert_positive(s, &#x27;10 03&#x27;, &#x27;Enter extended session&#x27;)
+        if not s.security_unlock(): self._failed = True
+
+        # Raise the target 30 km/h above the current speed, then enable CC
+        v0 = self.assert_did_uint16(s, 0x0101, (0, 250), &#x27;Read initial speed&#x27;)
+        tgt = min(v0 + 30, 200)
+        self.assert_positive(s, &#x27;2E 01 02 %02X %02X&#x27; % (tgt &gt;&gt; 8, tgt &amp; 255), f&#x27;Set CC target {tgt} km/h&#x27;)
+        self.assert_positive(s, &#x27;31 01 00 01&#x27;, &#x27;Enable CC&#x27;)
+
+        # Sample the SOME/IP speed stream for 2 s
+        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        sock.settimeout(0.15)
+        sock.bind((&#x27;0.0.0.0&#x27;, 30500))
+        speeds, deadline = [], time.time() + 2.0
+        while time.time() &lt; deadline:
+            try:
+                data, _ = sock.recvfrom(256)
+                if len(data) &gt;= 18:
+                    speeds.append(struct.unpack(&#x27;&gt;H&#x27;, data[16:18])[0])
+            except socket.timeout: pass
+        sock.close()
+        v1 = max(speeds) if speeds else v0; delta = v1 - v0
+        self.step_info(&#x27;Speed ramp delta&#x27;, f&#x27;{v0} -&gt; {v1} km/h  delta={delta}&#x27;)
+        if delta &lt; 5: self._failed = True
+        self.assert_positive(s, &#x27;31 02 00 01&#x27;, &#x27;Disable CC (cleanup)&#x27;)
+
+report = DiagReport(&#x27;Speed ramp&#x27;, {&#x27;ECU&#x27;: &#x27;QNX CC ECU&#x27;, &#x27;Host&#x27;: &#x27;localhost:13400&#x27;})
+report.run(TC_CC_006)
+report.save(&#x27;tc_cc_006_report.html&#x27;)
+">Copy</button>
+            </div>
+            <pre>import socket, struct, time
+from opensdv.diaglib import DiagTestCase, DiagSession, DiagReport
+
+class TC_CC_006(DiagTestCase):
+    id          = 'TC_CC_006'
+    name        = 'Speed Ramp Verification'
+    description = 'Speed must rise by 5 km/h or more within 2 s of raising the CC target 30 km/h above the current speed.'
+
+    def run_steps(self, s: DiagSession) -&gt; None:
+        # Writes and routines need the extended session and a SecurityAccess unlock first
+        self.assert_positive(s, '10 03', 'Enter extended session')
+        if not s.security_unlock(): self._failed = True
+
+        # Raise the target 30 km/h above the current speed, then enable CC
+        v0 = self.assert_did_uint16(s, 0x0101, (0, 250), 'Read initial speed')
+        tgt = min(v0 + 30, 200)
+        self.assert_positive(s, '2E 01 02 %02X %02X' % (tgt &gt;&gt; 8, tgt &amp; 255), f'Set CC target {tgt} km/h')
+        self.assert_positive(s, '31 01 00 01', 'Enable CC')
+
+        # Sample the SOME/IP speed stream for 2 s
+        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        sock.settimeout(0.15)
+        sock.bind(('0.0.0.0', 30500))
+        speeds, deadline = [], time.time() + 2.0
+        while time.time() &lt; deadline:
+            try:
+                data, _ = sock.recvfrom(256)
+                if len(data) &gt;= 18:
+                    speeds.append(struct.unpack('&gt;H', data[16:18])[0])
+            except socket.timeout: pass
+        sock.close()
+        v1 = max(speeds) if speeds else v0; delta = v1 - v0
+        self.step_info('Speed ramp delta', f'{v0} -&gt; {v1} km/h  delta={delta}')
+        if delta &lt; 5: self._failed = True
+        self.assert_positive(s, '31 02 00 01', 'Disable CC (cleanup)')
+
+report = DiagReport('Speed ramp', {'ECU': 'QNX CC ECU', 'Host': 'localhost:13400'})
+report.run(TC_CC_006)
+report.save('tc_cc_006_report.html')
+</pre>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── STEP 6 ── -->
+    <section class="step" id="step6">
+      <div class="step-header">
+        <div class="step-num-badge">6</div>
+        <div class="step-titles">
+          <div class="step-eyebrow">Step 6 of 8</div>
+          <h2>Run six QNX domains on the hypervisor</h2>
+        </div>
+      </div>
+      <p class="step-desc">Steps 1 to 5 used one QNX guest. Here the same ECUs are split across six isolated QNX Hypervisor domains (ADAS hub, cockpit, body, powertrain, gateway, connectivity), each a <code>qvm</code> virtual machine started from its own <code>mkifs</code> image, talking over virtio-net.</p>
+      <div class="step-body">
+
+        <div class="substep">
+          <div class="substep-label">6a — Build the guest images and the host image</div>
+          <div class="info">The <code>.build</code> files locate the SDK through <code>${QNX_TARGET}</code>, so they build with whatever SDP 8.0 you sourced in step 1.</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="copy-btn" data-copy="source ~/qnx800/qnxsdp-env.sh
+cd QNX/ecu &amp;&amp; make deploy-hyp-guests      # builds the ECUs, copies them to /tmp/*_build
+cd ../hypervisor &amp;&amp; make all            # one mkifs image per guest
+bash build_hyp_ifs.sh                   # host image -&gt; QNX/images/qemu-x86/output/ifs-hyp.bin">Copy</button>
+            </div>
+            <pre>source ~/qnx800/qnxsdp-env.sh
+cd QNX/ecu &amp;&amp; make deploy-hyp-guests      # builds the ECUs, copies them to /tmp/*_build
+cd ../hypervisor &amp;&amp; make all            # one mkifs image per guest
+bash build_hyp_ifs.sh                   # host image -&gt; QNX/images/qemu-x86/output/ifs-hyp.bin</pre>
+          </div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">6b — Boot the hypervisor host in QEMU</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="copy-btn" data-copy="cd QNX/images/qemu-x86
+bash run_qnx_hypervisor.sh --bg">Copy</button>
+            </div>
+            <pre>cd QNX/images/qemu-x86
+bash run_qnx_hypervisor.sh --bg</pre>
+          </div>
+          <div class="warn-box"><strong>Port 30505:</strong> the hypervisor topology uses host UDP port 30505. Stop any other local service on it first. The guests run under QEMU TCG (software emulation, no KVM), so boot is slower than on hardware; the log goes to <code>hyp_qemu.log</code>.</div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">6c — Run the multi-ECU integration tests</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="copy-btn" data-copy="pip install paramiko   # the three cockpit-domain tests log in over SSH
+pytest use_cases/cruise_control/08_integration_tests/test_multi_ecu_sil.py">Copy</button>
+            </div>
+            <pre>pip install paramiko   # the three cockpit-domain tests log in over SSH
+pytest use_cases/cruise_control/08_integration_tests/test_multi_ecu_sil.py</pre>
+          </div>
+          <div class="output-wrap">
+            <div class="output-header"><span class="output-dot"></span><span class="output-label">Expected output</span></div>
+            <div class="output-body">15 passed, 1 warning in 1.26s</div>
+          </div>
+          <div class="info">Recorded run: <code>docs/submission/hypervisor_tests_transcript.txt</code>. The tests check DoIP routing activation and UDS reads and writes against the ADAS domain (an out-of-range write is rejected), that the SOME/IP stream reaches the host and matches the DoIP value, that a written target speed shows up in SOME/IP, and that the cockpit domain is running. Without <code>paramiko</code> installed, the three cockpit tests are skipped (12 passed, 3 skipped).</div>
+        </div>
+
+      </div>
+    </section>
+    <hr class="step-divider">
+
+    <!-- ── STEP 7 ── -->
+    <section class="step" id="step7">
+      <div class="step-header">
+        <div class="step-num-badge">7</div>
+        <div class="step-titles">
+          <div class="step-eyebrow">Step 7 of 8</div>
+          <h2>Share one climate and cruise state with the hub</h2>
+        </div>
+      </div>
+      <p class="step-desc">The <strong>HVAC hub</strong> (<code>tools/hvac_hub.py</code>) is the single source of truth for climate and cruise-control state. Head units send SOME/IP events (service <code>0x0007</code>) to it, it applies them, and it notifies every other display and the instrument cluster.</p>
+      <div class="step-body">
+
+        <div class="substep">
+          <div class="substep-label">7a — Talk to the hub the way a head unit does</div>
+          <div class="info">Events: <code>0x8010</code> temperature, <code>0x8011</code> A/C, <code>0x8012</code> fan, <code>0x8013</code> cruise command (1 SET, 2 RESUME, 3 CANCEL, 4 +5, 5 -5), <code>0x8015</code> cruise state. A freshly booted head unit sends <code>0x8000</code> (SYNC) and the hub replies with its full state.</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">python</span>
+              <button class="copy-btn" data-copy="import socket, sys, time
+sys.path.insert(0, &quot;tools&quot;)
+from hvac_hub import HvacHub, build_event, EV_TEMP, EV_FAN
+
+hub = HvacHub(group=None, port=0, bind=&quot;127.0.0.1&quot;)      # loopback only, no multicast
+hub.start()
+tx = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+port = hub.rx.getsockname()[1]
+tx.sendto(build_event(EV_TEMP, 25), (&quot;127.0.0.1&quot;, port))   # what a head unit sends
+tx.sendto(build_event(EV_FAN, 3), (&quot;127.0.0.1&quot;, port))
+time.sleep(0.3)
+print(hub.snapshot())
+hub.close()">Copy</button>
+            </div>
+            <pre>import socket, sys, time
+sys.path.insert(0, "tools")
+from hvac_hub import HvacHub, build_event, EV_TEMP, EV_FAN
+
+hub = HvacHub(group=None, port=0, bind="127.0.0.1")      # loopback only, no multicast
+hub.start()
+tx = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+port = hub.rx.getsockname()[1]
+tx.sendto(build_event(EV_TEMP, 25), ("127.0.0.1", port))   # what a head unit sends
+tx.sendto(build_event(EV_FAN, 3), ("127.0.0.1", port))
+time.sleep(0.3)
+print(hub.snapshot())
+hub.close()</pre>
+          </div>
+          <div class="output-wrap">
+            <div class="output-header"><span class="output-dot"></span><span class="output-label">Expected output</span></div>
+            <div class="output-body">{'temp': 25, 'ac': 0, 'fan': 3, 'ambient': 26, 'rev': 2, 'source': 'head-unit', 'cc_state': 0, 'cc_set': 0, 'age_s': 0.3}</div>
+          </div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">7b — Run the hub tests</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="copy-btn" data-copy="pytest opensdv/tests/test_hvac_hub.py">Copy</button>
+            </div>
+            <pre>pytest opensdv/tests/test_hvac_hub.py</pre>
+          </div>
+          <div class="info">They cover: panel changes reach every sink, head-unit events update the state and the cluster path, the hub ignores its own echo and garbage and clamps values, a head unit's repeated keep-alive does not override the panel, cruise commands follow the cruise rules (set speed 30 to 200 km/h), the CAN frames match the DBC layout, and a SYNC request makes the hub republish its full state without changing it.</div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">7c — With real displays (QNX head unit on the Pi required for the hardware target; Android head unit optional)</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="copy-btn" data-copy="tools/start_stack.sh 1     # SIL: QEMU cluster + virtual head unit (software only)
+tools/start_stack.sh 3     # SIL and HIL together (needs the cluster board; optional)
+tools/start_stack.sh 4     # plus the QNX head unit on a Raspberry Pi 4 (the QNX hardware target)
+tools/start_stack.sh stop">Copy</button>
+            </div>
+            <pre>tools/start_stack.sh 1     # SIL: QEMU cluster + virtual head unit (software only)
+tools/start_stack.sh 3     # SIL and HIL together (needs the cluster board; optional)
+tools/start_stack.sh 4     # plus the QNX head unit on a Raspberry Pi 4 (the QNX hardware target)
+tools/start_stack.sh stop</pre>
+          </div>
+          <div class="info">Open the panel at <code>http://localhost:9000/hil</code>. A change made on the panel, on the QNX head unit (or the optional Android head unit) appears on all of them and on the instrument cluster.</div>
+        </div>
+
+      </div>
+    </section>
+    <hr class="step-divider">
+
+    <!-- ── STEP 8 ── -->
+    <section class="step" id="step8">
+      <div class="step-header">
+        <div class="step-num-badge">8</div>
+        <div class="step-titles">
+          <div class="step-eyebrow">Step 8 of 8</div>
+          <h2>Build and run the QNX head unit</h2>
+        </div>
+      </div>
+      <p class="step-desc"><code>QNX/hu</code> is a climate and cruise-control head unit for <strong>QNX Screen</strong>. A portable C core draws the screen with a software renderer and speaks the hub's SOME/IP protocol, and a small QNX backend supplies the display and the mouse. It runs on a <strong>Raspberry Pi 4 under QNX 8.0, which is the project's QNX hardware target</strong>; the Android head unit used elsewhere in the project is optional.</p>
+      <div class="step-body">
+
+        <div class="substep">
+          <div class="substep-label">8a — Test the core on your host (no QNX needed)</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="copy-btn" data-copy="cd QNX/hu
+make hu_core_test host
+./hu_core_test
+cd ../..
+pytest opensdv/tests/test_qnx_hu.py">Copy</button>
+            </div>
+            <pre>cd QNX/hu
+make hu_core_test host
+./hu_core_test
+cd ../..
+pytest opensdv/tests/test_qnx_hu.py</pre>
+          </div>
+          <div class="output-wrap">
+            <div class="output-header"><span class="output-dot"></span><span class="output-label">Expected output</span></div>
+            <div class="output-body">all checks passed
+...
+6 passed</div>
+          </div>
+          <div class="info">The pytest run drives the real app binary (with a script-driven display backend) against the real hub: mouse clicks change the hub's state, a press released on another button sends nothing, and the first frame is filled by a SYNC reply.</div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">8b — Cross-build for QNX</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="copy-btn" data-copy="source ~/qnx800/qnxsdp-env.sh
+cd QNX/hu
+make                  # aarch64le: Raspberry Pi 4
+make ARCH=x86_64      # x86_64 QNX guest">Copy</button>
+            </div>
+            <pre>source ~/qnx800/qnxsdp-env.sh
+cd QNX/hu
+make                  # aarch64le: Raspberry Pi 4
+make ARCH=x86_64      # x86_64 QNX guest</pre>
+          </div>
+          <div class="info">The build uses <code>qcc -Vgcc_ntoaarch64le</code> and links <code>-lscreen -lsocket -lm</code>.</div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">8c — Run it on the Raspberry Pi (QNX hardware target)</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="copy-btn" data-copy="# on the host
+tools/start_stack.sh 4
+
+# on the Pi (QNX 8.0), with the hub&#x27;s address
+./qnx_hu --hub &lt;host-ip&gt;">Copy</button>
+            </div>
+            <pre># on the host
+tools/start_stack.sh 4
+
+# on the Pi (QNX 8.0), with the hub's address
+./qnx_hu --hub &lt;host-ip&gt;</pre>
+          </div>
+          <div class="info">Operate it with a mouse: temperature, A/C, fan, then cruise SET, RESUME, CANCEL, +5 and -5. SET captures the vehicle speed from the bus.</div>
+        </div>
+
+        <div class="substep">
+          <div class="substep-label">8d — Start it at boot</div>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="copy-btn" data-copy="# copy QNX/hu/pi/onboot to the boot partition as /boot/onboot,
+# and QNX/hu/pi/start_hu.sh to /data/hu/start_hu.sh
+cat /data/hu/hub_ip        # hub address, default 192.168.1.15">Copy</button>
+            </div>
+            <pre># copy QNX/hu/pi/onboot to the boot partition as /boot/onboot,
+# and QNX/hu/pi/start_hu.sh to /data/hu/start_hu.sh
+cat /data/hu/hub_ip        # hub address, default 192.168.1.15</pre>
+          </div>
+          <div class="info">The QNX boot script runs <code>/boot/onboot</code> before <code>/data</code> is mounted, so it waits for <code>start_hu.sh</code>, which starts <code>qnx_hu</code> and restarts it whenever it exits.</div>
+          <div class="warn-box"><strong>Known limit:</strong> the head unit does not run inside the QEMU guest yet, because that guest image is built without graphics. In software-only runs the hub, the cluster and the optional Android head unit stand in for it.</div>
+        </div>
+
+      </div>
+    </section>
+    <hr class="step-divider">
+
+    <!-- completion banner -->
+    <div class="done-banner">
+      <h3>Codelab complete</h3>
+      <p>You have a live QNX SDP 8.0 ECU running DoIP + SOME/IP + native IPC, 25 integration tests (20 pytest + 5 DiagLib), an HTML test report, and an AI-connected MCP server. With steps 6 to 8 you have also run six hypervisor domains, a shared climate and cruise hub, and a QNX Screen head unit.</p>
+      <div class="next-links">
+        <a class="next-link primary" href="https://github.com/zollyzeus/openSDV">openSDV on GitHub →</a>
+        <a class="next-link" href="https://qnx.devpost.com">QNX Hackathon Devpost</a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// copy buttons
+document.querySelectorAll('.copy-btn[data-copy]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.dataset.copy).then(() => {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied') }, 1800);
+    }).catch(() => {
+      // fallback: select text in pre
+      const pre = btn.closest('.code-wrap')?.querySelector('pre');
+      if (pre) {
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
+    });
+  });
+});
+
+// progress: highlight active step in nav
+const steps = document.querySelectorAll('.step');
+const navLinks = document.querySelectorAll('.nav-step');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(a => {
+        const active = a.getAttribute('href') === '#' + id;
+        a.classList.toggle('active', active);
+        if (!active && steps[0].getBoundingClientRect().bottom < 0) {
+          const stepN = parseInt(a.dataset.step);
+          const thisN = parseInt(id.replace('step',''));
+          if (stepN < thisN) a.classList.add('done');
+        }
+      });
+    }
+  });
+}, { threshold: 0.3 });
+steps.forEach(s => obs.observe(s));
+
+// save step progress to localStorage
+try {
+  const saved = localStorage.getItem('codelab-step');
+  if (saved) {
+    const el = document.getElementById('step' + saved);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+} catch(e) {}
+steps.forEach(s => {
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) {
+      try { localStorage.setItem('codelab-step', s.id.replace('step','')); } catch(e) {}
+    }
+  }, { threshold: 0.5 }).observe(s);
+});
+</script>

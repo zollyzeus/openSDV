@@ -1,0 +1,49 @@
+{
+  "format": "opensdv-il-project",
+  "version": 1,
+  "name": "DemoProject",
+  "channels": [
+    {
+      "channel": "vcan0",
+      "tick_ms": 1.0,
+      "tx_messages": {
+        "EngineStatus": {
+          "can_id": 256,
+          "dlc": 8,
+          "mode": "cyclic",
+          "period_ms": 20.0,
+          "init_values": {"RPM": 800.0, "Throttle": 0.0}
+        },
+        "GearData": {
+          "can_id": 512,
+          "dlc": 2,
+          "mode": "on_change",
+          "period_ms": 100.0,
+          "init_values": {"GearPos": 1.0}
+        }
+      },
+      "rx_message_names": ["BrakePressure"]
+    }
+  ],
+  "panels": [
+    {
+      "name": "Main",
+      "widgets": [
+        {
+          "kind": "lcd",
+          "name": "RPMDisplay",
+          "label": "Engine RPM",
+          "format_str": "{:.0f}",
+          "unit": "rpm",
+          "binding": {"kind": "signal", "target": "EngineStatus.RPM"}
+        },
+        {
+          "kind": "led",
+          "name": "EngineActive",
+          "label": "Engine",
+          "binding": {"kind": "sysvar", "target": "Engine::Active"}
+        }
+      ]
+    }
+  ]
+}

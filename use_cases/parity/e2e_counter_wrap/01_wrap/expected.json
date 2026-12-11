@@ -1,0 +1,11 @@
+{
+  "runner": "e2e_counter_wrap",
+  "check": "counter_wrap",
+  "payload": [222, 173],
+  "data_id": 85,
+  "checks": [
+    {"counter": 0, "last_counter": 255, "expect_status": "OK"},
+    {"counter": 100, "last_counter": 99, "expect_status": "OK"},
+    {"counter": 100, "last_counter": 100, "expect_status": "REPEATED"}
+  ]
+}

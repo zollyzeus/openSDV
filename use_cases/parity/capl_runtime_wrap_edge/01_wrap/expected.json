@@ -1,0 +1,11 @@
+{
+  "runner": "capl_runtime_wrap_edge",
+  "check": "wrap",
+  "checks": [
+    {"value": 300,   "bits": 8,  "signed": false, "expect": 44},
+    {"value": 255,   "bits": 8,  "signed": true,  "expect": -1},
+    {"value": 128,   "bits": 8,  "signed": true,  "expect": -128},
+    {"value": 127,   "bits": 8,  "signed": true,  "expect": 127},
+    {"value": 65536, "bits": 16, "signed": false,  "expect": 0}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "runner": "events_subscribe",
+  "check": "subscribe",
+  "specific_event": "signal.update",
+  "emit": [
+    {"event": "signal.update", "payload": {"signal": "RPM",   "value": 1500.0}},
+    {"event": "signal.update", "payload": {"signal": "Speed", "value": 60.0}},
+    {"event": "diag.fault",    "payload": {"code": 256}},
+    {"event": "signal.update", "payload": {"signal": "RPM",   "value": 2000.0}}
+  ],
+  "expect_specific_count": 3,
+  "expect_wildcard_count": 4,
+  "emit_after_unsub": [
+    {"event": "signal.update", "payload": {"signal": "RPM", "value": 3000.0}}
+  ],
+  "expect_specific_after_unsub": 3
+}

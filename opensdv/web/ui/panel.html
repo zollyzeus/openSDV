@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSDV Panel</title>
+<style>
+:root { --bg:#f5f6f8; --card:#fff; --fg:#1c2330; --muted:#667085; --accent:#2563eb; --ok:#15803d; --bad:#b91c1c; --line:#e4e7ec; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f1115; --card:#171b22; --fg:#e6e9ef; --muted:#98a2b3; --accent:#60a5fa; --ok:#4ade80; --bad:#f87171; --line:#2a303b; } }
+:root[data-theme="dark"] { --bg:#0f1115; --card:#171b22; --fg:#e6e9ef; --muted:#98a2b3; --accent:#60a5fa; --ok:#4ade80; --bad:#f87171; --line:#2a303b; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 system-ui,sans-serif; height:100vh; display:flex; flex-direction:column; }
+header { padding:10px 16px; border-bottom:1px solid var(--line); display:flex; gap:10px; align-items:center; flex-wrap:wrap; flex-shrink:0; }
+header h1 { font-size:16px; margin:0; }
+header nav a { color:var(--accent); text-decoration:none; margin-right:12px; }
+header nav { margin-right:auto; }
+button { padding:6px 12px; border:0; border-radius:6px; background:var(--accent); color:#fff; cursor:pointer; font-size:13px; }
+button.secondary { background:transparent; color:var(--accent); border:1px solid var(--line); }
+button.danger { background:#dc2626; }
+input, select { padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--fg); font-size:13px; }
+label { font-size:12px; color:var(--muted); }
+#toolbar { display:flex; gap:8px; align-items:center; }
+#edit-badge { font-size:12px; padding:2px 8px; border-radius:12px; background:var(--accent); color:#fff; }
+#canvas { flex:1; position:relative; overflow:hidden; }
+#canvas.edit-mode { background-image:radial-gradient(var(--line) 1px, transparent 1px); background-size:20px 20px; }
+/* widgets */
+.widget { position:absolute; user-select:none; }
+.widget.selected { outline:2px solid var(--accent); outline-offset:2px; }
+.widget-inner { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px; display:flex; flex-direction:column; align-items:center; gap:4px; min-width:100px; }
+.widget-label { font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:120px; }
+.widget-value { font-size:22px; font-weight:700; font-variant-numeric:tabular-nums; }
+.widget-unit { font-size:11px; color:var(--muted); }
+/* gauge SVG */
+.gauge-wrap { position:relative; }
+.gauge-wrap svg { display:block; }
+.gauge-val { position:absolute; bottom:6px; left:50%; transform:translateX(-50%); font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+/* slider widget */
+.widget-slider input[type=range] { width:110px; cursor:pointer; accent-color:var(--accent); }
+/* switch widget */
+.switch-btn { width:60px; height:30px; border-radius:15px; border:none; cursor:pointer; font-size:12px; font-weight:600; transition:background .2s; }
+.switch-btn.on  { background:var(--ok); color:#fff; }
+.switch-btn.off { background:var(--line); color:var(--muted); }
+/* drag handle */
+.drag-handle { position:absolute; top:0; left:0; right:0; height:18px; cursor:move; border-radius:8px 8px 0 0; background:transparent; }
+.edit-mode .drag-handle { background:rgba(96,165,250,.15); }
+.del-btn { position:absolute; top:2px; right:4px; background:none; border:none; color:var(--muted); cursor:pointer; font-size:14px; padding:0; line-height:1; display:none; }
+.edit-mode .widget:hover .del-btn { display:block; }
+/* add-widget panel */
+#add-panel { position:absolute; top:16px; right:16px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; width:220px; display:none; z-index:100; }
+#add-panel.open { display:block; }
+#add-panel h3 { margin:0 0 10px; font-size:13px; }
+#add-panel .field { display:flex; flex-direction:column; gap:3px; margin-bottom:8px; }
+/* oscilloscope widget */
+.scope-canvas { display:block; border-radius:4px; }
+.widget-scope .widget-inner { padding:6px 10px 8px; }
+/* scatter widget */
+.scatter-canvas { display:block; border-radius:4px; }
+.widget-scatter .widget-inner { padding:6px 10px 8px; }
+
+</style>
+</head>
+<body>
+<header>
+  <h1>OpenSDV</h1>
+  <nav><a href="/platform">Platform</a><a href="/canoe">CANoe</a><a href="/panel">Panel</a><a href="/hil" style="color:#22c55e">HIL ⚡</a><a href="/help">Help</a></nav>
+  <div id="toolbar">
+    <button id="btn-edit" class="secondary">Edit mode</button>
+    <span id="edit-badge" hidden>EDIT</span>
+    <button id="btn-add" class="secondary" hidden>+ Add widget</button>
+    <button id="btn-save" class="secondary" hidden>Save layout…</button>
+    <button id="btn-load" class="secondary">Open saved</button>
+    <button id="btn-clear" class="danger secondary" hidden>Clear all</button>
+    <span id="status" style="font-size:12px;color:var(--muted)"></span>
+  </div>
+</header>
+
+<!-- save dialog -->
+<div id="save-dialog" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;align-items:center;justify-content:center">
+  <div style="background:var(--card);border-radius:8px;padding:20px;width:300px">
+    <h3 style="margin:0 0 12px;font-size:14px">Save panel layout</h3>
+    <div style="margin-bottom:10px"><label style="font-size:12px;color:var(--muted)">Layout name</label>
+      <input id="save-name" style="width:100%;margin-top:4px" placeholder="My panel"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="secondary" id="save-cancel">Cancel</button>
+      <button id="save-confirm">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- load dialog -->
+<div id="load-dialog" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;align-items:center;justify-content:center">
+  <div style="background:var(--card);border-radius:8px;padding:20px;width:320px">
+    <h3 style="margin:0 0 12px;font-size:14px">Open saved layout</h3>
+    <div id="load-list" style="max-height:200px;overflow-y:auto;margin-bottom:12px"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="secondary" id="load-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+<div id="canvas"></div>
+
+<!-- add-widget panel (shown in edit mode) -->
+<div id="add-panel">
+  <h3>Add widget</h3>
+  <div class="field"><label>Type</label>
+    <select id="wtype">
+      <option value="gauge">Gauge (circular)</option>
+      <option value="number">Number display</option>
+      <option value="scope">Oscilloscope (rolling trace)</option>
+      <option value="slider">Slider (write sysvar)</option>
+      <option value="switch">Switch (write sysvar)</option>
+      <option value="label">Label (static text)</option>
+      <option value="scatter">Scatter plot (X/Y signals)</option>
+    </select>
+  </div>
+  <div class="field wopt-binding"><label>Binding type</label>
+    <select id="wbindtype">
+      <option value="sysvar">System variable (sysvar)</option>
+      <option value="signal">CAN signal</option>
+    </select>
+  </div>
+  <div class="field"><label>Sysvar / signal name (or label text)</label>
+    <input id="wsysvar" placeholder="engine.rpm"></div>
+  <div class="field wopt-signaly"><label>Y-axis signal (scatter)</label>
+    <input id="wsignaly" placeholder="vehicle.speed"></div>
+  <div class="field"><label>Display label</label>
+    <input id="wlabel" placeholder="RPM"></div>
+  <div class="field wopt-minmax" style="display:flex;gap:6px">
+    <div style="flex:1"><label>Min</label><input id="wmin" type="number" value="0" style="width:100%"></div>
+    <div style="flex:1"><label>Max</label><input id="wmax" type="number" value="100" style="width:100%"></div>
+  </div>
+  <div class="field wopt-unit"><label>Unit</label><input id="wunit" placeholder="rpm"></div>
+  <button id="btn-do-add" style="width:100%;margin-top:4px">Add to panel</button>
+</div>
+
+<script>
+const AUTH_KEY = 'opensdv_token';
+const PANEL_KEY = 'opensdv_panel_layout';
+let token = null;
+try { token = localStorage.getItem(AUTH_KEY); } catch {}
+// Accept ?t=TOKEN in URL so the panel can be opened without console access
+(function(){ const p = new URLSearchParams(location.search).get('t'); if(p){ token = p; try{ localStorage.setItem(AUTH_KEY,p); history.replaceState(null,'',location.pathname); }catch{} } })();
+const apiBase = '/api/v1';
+
+async function api(path, opts = {}) {
+  const r = await fetch(apiBase + path, {
+    ...opts,
+    headers: { 'Authorization': token ? `Bearer ${token}` : '', ...(opts.headers || {}) }
+  });
+  if (!r.ok) {
+    const j = await r.json().catch(() => ({}));
+    throw new Error(j.error || r.statusText);
+  }
+  return r.json().catch(() => null);
+}
+
+// ---- state ----------------------------------------------------------------
+let editMode = false;
+let widgets = [];       // [{id, type, sysvar, signalY, bindType, label, unit, min, max, x, y, el}]
+let widgetSeq = 0;
+let signals = {};       // CAN signal values from SSE stream
+const canvas = document.getElementById('canvas');
+
+// ---- edit mode toggle -----------------------------------------------------
+function setEditMode(on) {
+  editMode = on;
+  canvas.classList.toggle('edit-mode', on);
+  document.getElementById('btn-edit').textContent = on ? 'Done' : 'Edit mode';
+  document.getElementById('edit-badge').hidden = !on;
+  document.getElementById('btn-add').hidden = !on;
+  document.getElementById('btn-save').hidden = !on;
+  document.getElementById('btn-clear').hidden = !on;
+  if (!on) document.getElementById('add-panel').classList.remove('open');
+}
+document.getElementById('btn-edit').onclick = () => setEditMode(!editMode);
+document.getElementById('btn-add').onclick = () =>
+  document.getElementById('add-panel').classList.toggle('open');
+document.getElementById('btn-clear').onclick = () => {
+  if (!confirm('Remove all widgets?')) return;
+  widgets.forEach(w => w.el.remove());
+  widgets = [];
+  saveLayout();
+};
+
+// ---- sysvar polling -------------------------------------------------------
+let sysvars = {};
+async function pollSysvars() {
+  try {
+    const { sysvars: sv } = await api('/sysvars');
+    sysvars = {};
+    for (const [k, v] of Object.entries(sv)) sysvars[k] = v.value;
+    widgets.forEach(w => { if (w.type !== 'label' && w.bindType !== 'signal') updateWidgetValue(w); });
+    document.getElementById('status').textContent = '';
+  } catch (e) {
+    document.getElementById('status').textContent = 'sysvars unavailable';
+  }
+}
+setInterval(pollSysvars, 500);
+
+// ---- CAN signal SSE stream ------------------------------------------------
+(function connectSignalStream() {
+  const es = new EventSource(apiBase + '/can/signals/stream');
+  es.addEventListener('signal_update', e => {
+    try {
+      const { name, value } = JSON.parse(e.data);
+      signals[name] = value;
+      widgets.forEach(w => {
+        if (w.type === 'scatter' && (w.sysvar === name || w.signalY === name)) updateWidgetValue(w);
+        else if (w.bindType === 'signal' && w.sysvar === name) updateWidgetValue(w);
+      });
+    } catch {}
+  });
+  es.onerror = () => { es.close(); setTimeout(connectSignalStream, 3000); };
+})();
+
+// ---- layout persistence ---------------------------------------------------
+function saveLayout() {
+  try {
+    localStorage.setItem(PANEL_KEY, JSON.stringify(
+      widgets.map(w => ({ type:w.type, sysvar:w.sysvar, signalY:w.signalY, bindType:w.bindType,
+                          label:w.label, unit:w.unit, min:w.min, max:w.max, x:w.x, y:w.y }))));
+  } catch {}
+}
+function loadLayout() {
+  try {
+    const raw = localStorage.getItem(PANEL_KEY);
+    if (!raw) return;
+    for (const cfg of JSON.parse(raw)) addWidget(cfg);
+  } catch {}
+}
+
+// ---- gauge SVG ------------------------------------------------------------
+function buildGaugeSvg(w) {
+  const R = 52, cx = 60, cy = 60, stroke = 8;
+  const start = 225, sweep = 270;
+  function arc(deg) {
+    const a = (deg - 90) * Math.PI / 180;
+    return { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a) };
+  }
+  function arcPath(from, to) {
+    const s = arc(from), e = arc(to), large = (to - from > 180) ? 1 : 0;
+    return `M ${s.x} ${s.y} A ${R} ${R} 0 ${large} 1 ${e.x} ${e.y}`;
+  }
+  const bg = arcPath(start, start + sweep);
+  const fg = arcPath(start, start);  // updated by updateWidgetValue
+  return `<svg width="120" height="90" viewBox="0 0 120 90" class="gauge-svg">
+    <path d="${bg}" fill="none" stroke="var(--line)" stroke-width="${stroke}" stroke-linecap="round"/>
+    <path d="${fg}" fill="none" stroke="var(--accent)" stroke-width="${stroke}" stroke-linecap="round" class="gauge-arc"/>
+  </svg>`;
+}
+
+// ---- create widget element ------------------------------------------------
+function createWidgetEl(w) {
+  const el = document.createElement('div');
+  el.className = 'widget';
+  el.style.left = w.x + 'px';
+  el.style.top = w.y + 'px';
+  el.dataset.id = w.id;
+
+  let inner = '';
+  const bindTag = w.sysvar && w.type !== 'label'
+    ? `<div style="font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px" title="${esc(w.sysvar)}">${esc(w.bindType === 'signal' ? '⚡ ' : '⚙ ')}${esc(w.sysvar)}</div>`
+    : '';
+  if (w.type === 'gauge') {
+    inner = `<div class="widget-inner gauge-wrap" style="padding-bottom:6px">
+      ${buildGaugeSvg(w)}
+      <div class="gauge-val" data-role="value">—</div>
+      <div class="widget-label">${esc(w.label || w.sysvar)}</div>
+      <div class="widget-unit">${esc(w.unit || '')}</div>
+      ${bindTag}
+    </div>`;
+  } else if (w.type === 'number') {
+    inner = `<div class="widget-inner">
+      <div class="widget-value" data-role="value">—</div>
+      <div class="widget-label">${esc(w.label || w.sysvar)}</div>
+      <div class="widget-unit">${esc(w.unit || '')}</div>
+      ${bindTag}
+    </div>`;
+  } else if (w.type === 'slider') {
+    inner = `<div class="widget-inner widget-slider">
+      <div class="widget-label">${esc(w.label || w.sysvar)}</div>
+      <input type="range" data-role="slider" min="${esc(String(w.min))}" max="${esc(String(w.max))}" value="${(w.min+w.max)/2}" step="any">
+      <div class="widget-value" data-role="value" style="font-size:14px">—</div>
+      <div class="widget-unit">${esc(w.unit || '')}</div>
+      ${bindTag}
+    </div>`;
+  } else if (w.type === 'switch') {
+    inner = `<div class="widget-inner">
+      <div class="widget-label">${esc(w.label || w.sysvar)}</div>
+      <button class="switch-btn off" data-role="switch">OFF</button>
+      ${bindTag}
+    </div>`;
+  } else if (w.type === 'scope') {
+    el.className += ' widget-scope';
+    inner = `<div class="widget-inner">
+      <canvas class="scope-canvas" data-role="scope" width="180" height="56"></canvas>
+      <div class="widget-label" style="margin-top:3px">${esc(w.label || w.sysvar)}</div>
+      ${bindTag}
+    </div>`;
+  } else if (w.type === 'scatter') {
+    el.className += ' widget-scatter';
+    inner = `<div class="widget-inner">
+      <canvas class="scatter-canvas" data-role="scatter" width="160" height="120"></canvas>
+      <div class="widget-label" style="margin-top:3px">${esc(w.label || (w.sysvar + ' vs ' + (w.signalY||'?')))}</div>
+      ${bindTag}
+    </div>`;
+  } else { // label
+    inner = `<div class="widget-inner"><div class="widget-value" style="font-size:15px;font-weight:600">${esc(w.label)}</div></div>`;
+  }
+
+  el.innerHTML = `<div class="drag-handle"></div><button class="del-btn" title="Remove">×</button>${inner}`;
+
+  // delete button
+  el.querySelector('.del-btn').onclick = () => {
+    const i = widgets.indexOf(w); if (i >= 0) widgets.splice(i, 1);
+    el.remove(); saveLayout();
+  };
+
+  // slider write-back
+  const slider = el.querySelector('[data-role=slider]');
+  if (slider) {
+    slider.addEventListener('input', () => {
+      const val = Number(slider.value);
+      el.querySelector('[data-role=value]').textContent = fmtVal(val);
+      if (!editMode) writeBinding(w, val);
+    });
+  }
+  // switch write-back
+  const sw = el.querySelector('[data-role=switch]');
+  if (sw) {
+    sw.addEventListener('click', () => {
+      if (editMode) return;
+      const cur = w.bindType === 'signal' ? signals[w.sysvar] : sysvars[w.sysvar];
+      const next = cur ? 0 : 1;
+      writeBinding(w, next);
+      if (w.bindType === 'signal') signals[w.sysvar] = next; else sysvars[w.sysvar] = next;
+      updateWidgetValue(w);
+    });
+  }
+
+  // drag
+  attachDrag(el, w);
+  return el;
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function fmtVal(v) {
+  if (v == null || v === '') return '—';
+  const n = Number(v);
+  return isNaN(n) ? String(v) : (Number.isInteger(n) ? String(n) : n.toFixed(2));
+}
+
+async function writeSysvar(name, value) {
+  try { await api(`/sysvars/${encodeURIComponent(name)}`,
+    { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({value}) }); }
+  catch {}
+}
+
+async function writeSignal(name, value) {
+  try { await api(`/can/signals/${encodeURIComponent(name)}/force`,
+    { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({value}) }); }
+  catch {}
+}
+
+function writeBinding(w, value) {
+  if (w.bindType === 'signal') writeSignal(w.sysvar, value);
+  else writeSysvar(w.sysvar, value);
+}
+
+// ---- update widget from latest sysvars/signals ----------------------------
+function updateWidgetValue(w) {
+  const el = w.el;
+  const raw = w.bindType === 'signal' ? signals[w.sysvar] : sysvars[w.sysvar];
+  const val = raw != null ? Number(raw) : null;
+
+  if (w.type === 'gauge') {
+    el.querySelector('.gauge-val').textContent = val != null ? fmtVal(val) : '—';
+    // update arc
+    const R = 52, cx = 60, cy = 60, start = 225, sweep = 270;
+    const pct = val != null ? Math.max(0, Math.min(1, (val - w.min) / (w.max - w.min))) : 0;
+    const deg = start + pct * sweep;
+    function arc(d) {
+      const a = (d - 90) * Math.PI / 180;
+      return { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a) };
+    }
+    const s = arc(start), e = arc(Math.max(start + 0.01, deg));
+    const large = (deg - start > 180) ? 1 : 0;
+    const path = `M ${s.x} ${s.y} A ${R} ${R} 0 ${large} 1 ${e.x} ${e.y}`;
+    el.querySelector('.gauge-arc').setAttribute('d', path);
+  } else if (w.type === 'number') {
+    el.querySelector('[data-role=value]').textContent = val != null ? fmtVal(val) : '—';
+  } else if (w.type === 'slider') {
+    const disp = el.querySelector('[data-role=value]');
+    const sldr = el.querySelector('[data-role=slider]');
+    if (val != null && !sldr.matches(':active')) { sldr.value = val; }
+    disp.textContent = val != null ? fmtVal(val) : '—';
+  } else if (w.type === 'switch') {
+    const btn = el.querySelector('[data-role=switch]');
+    const on = val != null && val !== 0;
+    btn.textContent = on ? 'ON' : 'OFF';
+    btn.className = 'switch-btn ' + (on ? 'on' : 'off');
+  } else if (w.type === 'scope') {
+    if (val != null) {
+      if (!w._scopeBuf) w._scopeBuf = [];
+      w._scopeBuf.push(val);
+      if (w._scopeBuf.length > 120) w._scopeBuf.shift();
+      w._scopeDirty = true;
+    }
+  } else if (w.type === 'scatter') {
+    // scatter collects (x,y) pairs; x=sysvar signal, y=signalY signal
+    const xVal = w.bindType === 'signal' ? signals[w.sysvar] : sysvars[w.sysvar];
+    const yVal = signals[w.signalY];
+    if (xVal != null && yVal != null) {
+      if (!w._scatterBuf) w._scatterBuf = [];
+      w._scatterBuf.push([Number(xVal), Number(yVal)]);
+      if (w._scatterBuf.length > 200) w._scatterBuf.shift();
+      w._scatterDirty = true;
+    }
+  }
+}
+
+// ---- oscilloscope drawing loop -------------------------------------------
+function _drawScope(w) {
+  const cvs = w.el && w.el.querySelector('[data-role=scope]');
+  if (!cvs || !w._scopeDirty) return;
+  w._scopeDirty = false;
+  const ctx = cvs.getContext('2d');
+  const W = cvs.width, H = cvs.height;
+  const buf = w._scopeBuf || [];
+  const isDark = document.documentElement.dataset.theme === 'dark' ||
+    (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const bgColor  = isDark ? '#171b22' : '#f0f4ff';
+  const gridColor= isDark ? '#2a303b' : '#d0d7e8';
+  const traceColor = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#2563eb';
+  ctx.fillStyle = bgColor;
+  ctx.fillRect(0, 0, W, H);
+  // grid lines
+  ctx.strokeStyle = gridColor;
+  ctx.lineWidth = 0.5;
+  for (let i = 1; i < 4; i++) {
+    const y = Math.round(H * i / 4) + 0.5;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  for (let i = 1; i < 6; i++) {
+    const x = Math.round(W * i / 6) + 0.5;
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  if (buf.length < 2) return;
+  const mn = w.min != null ? w.min : Math.min(...buf);
+  const mx = w.max != null ? w.max : Math.max(...buf);
+  const range = mx - mn || 1;
+  ctx.strokeStyle = traceColor;
+  ctx.lineWidth = 1.5;
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  buf.forEach((v, i) => {
+    const x = (i / (buf.length - 1)) * W;
+    const y = H - ((v - mn) / range) * (H - 4) - 2;
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+}
+function _drawScatter(w) {
+  const cvs = w.el && w.el.querySelector('[data-role=scatter]');
+  if (!cvs || !w._scatterDirty) return;
+  w._scatterDirty = false;
+  const ctx2 = cvs.getContext('2d');
+  const W = cvs.width, H = cvs.height;
+  const buf = w._scatterBuf || [];
+  const isDark = document.documentElement.dataset.theme === 'dark' ||
+    (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  ctx2.fillStyle = isDark ? '#171b22' : '#f0f4ff';
+  ctx2.fillRect(0, 0, W, H);
+  ctx2.strokeStyle = isDark ? '#2a303b' : '#d0d7e8';
+  ctx2.lineWidth = 0.5;
+  for (let i = 1; i < 4; i++) {
+    const y = Math.round(H * i / 4) + 0.5;
+    ctx2.beginPath(); ctx2.moveTo(0, y); ctx2.lineTo(W, y); ctx2.stroke();
+    const x = Math.round(W * i / 4) + 0.5;
+    ctx2.beginPath(); ctx2.moveTo(x, 0); ctx2.lineTo(x, H); ctx2.stroke();
+  }
+  if (!buf.length) return;
+  const xs = buf.map(p => p[0]), ys = buf.map(p => p[1]);
+  const xMin = w.min != null ? w.min : Math.min(...xs);
+  const xMax = w.max != null ? w.max : Math.max(...xs);
+  const yMin = Math.min(...ys), yMax = Math.max(...ys);
+  const xRange = xMax - xMin || 1, yRange = yMax - yMin || 1;
+  const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#2563eb';
+  buf.forEach(([xv, yv], i) => {
+    const alpha = 0.2 + 0.8 * (i / buf.length);
+    const px = ((xv - xMin) / xRange) * (W - 8) + 4;
+    const py = H - ((yv - yMin) / yRange) * (H - 8) - 4;
+    ctx2.beginPath();
+    ctx2.arc(px, py, 2.5, 0, Math.PI * 2);
+    ctx2.fillStyle = accent.replace(/rgb\(/, 'rgba(').replace(/\)$/, `, ${alpha})`).replace(/^#/, '').length > 7
+      ? `rgba(96,165,250,${alpha})` : accent;
+    ctx2.globalAlpha = alpha;
+    ctx2.fill();
+    ctx2.globalAlpha = 1;
+  });
+}
+
+(function animLoop() {
+  widgets.forEach(w => {
+    if (w.type === 'scope') _drawScope(w);
+    if (w.type === 'scatter') _drawScatter(w);
+  });
+  requestAnimationFrame(animLoop);
+})();
+
+// ---- drag -----------------------------------------------------------------
+function attachDrag(el, w) {
+  const handle = el.querySelector('.drag-handle');
+  handle.addEventListener('mousedown', e => {
+    if (!editMode) return;
+    e.preventDefault();
+    const startX = e.clientX - w.x, startY = e.clientY - w.y;
+    function move(e) {
+      w.x = Math.max(0, e.clientX - startX);
+      w.y = Math.max(0, e.clientY - startY);
+      el.style.left = w.x + 'px';
+      el.style.top = w.y + 'px';
+    }
+    function up() { document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); saveLayout(); }
+    document.addEventListener('mousemove', move);
+    document.addEventListener('mouseup', up);
+  });
+}
+
+// ---- add widget -----------------------------------------------------------
+function addWidget(cfg) {
+  const id = ++widgetSeq;
+  const rect = canvas.getBoundingClientRect();
+  const w = {
+    id,
+    type: cfg.type || 'number',
+    sysvar: cfg.sysvar || '',
+    signalY: cfg.signalY || '',
+    bindType: cfg.bindType || (cfg.type === 'scatter' ? 'signal' : 'sysvar'),
+    label: cfg.label || cfg.sysvar || '',
+    unit: cfg.unit || '',
+    min: cfg.min != null ? Number(cfg.min) : 0,
+    max: cfg.max != null ? Number(cfg.max) : 100,
+    x: cfg.x != null ? cfg.x : 20 + (widgets.length % 5) * 130,
+    y: cfg.y != null ? cfg.y : 20 + Math.floor(widgets.length / 5) * 160,
+    el: null
+  };
+  w.el = createWidgetEl(w);
+  widgets.push(w);
+  canvas.appendChild(w.el);
+  updateWidgetValue(w);
+  return w;
+}
+
+// ---- add-panel form -------------------------------------------------------
+const wtypeEl = document.getElementById('wtype');
+function syncAddForm() {
+  const t = wtypeEl.value;
+  document.querySelectorAll('.wopt-minmax').forEach(e => e.style.display =
+    (t === 'gauge' || t === 'slider' || t === 'scope' || t === 'scatter') ? 'flex' : 'none');
+  document.querySelectorAll('.wopt-unit').forEach(e => e.style.display =
+    (t === 'gauge' || t === 'number') ? 'flex' : 'none');
+  document.querySelectorAll('.wopt-signaly').forEach(e => e.style.display =
+    t === 'scatter' ? 'flex' : 'none');
+  document.querySelectorAll('.wopt-binding').forEach(e => e.style.display =
+    t === 'label' ? 'none' : 'flex');
+}
+wtypeEl.addEventListener('change', syncAddForm);
+syncAddForm();
+
+document.getElementById('btn-do-add').addEventListener('click', () => {
+  const type = wtypeEl.value;
+  const sysvar = document.getElementById('wsysvar').value.trim();
+  const bindType = document.getElementById('wbindtype').value;
+  const label = document.getElementById('wlabel').value.trim() || sysvar;
+  if (!label && type !== 'label') { alert('Enter a sysvar/signal name or label.'); return; }
+  const signalY = document.getElementById('wsignaly').value.trim();
+  const w = addWidget({ type, sysvar, signalY, bindType, label,
+    unit: document.getElementById('wunit').value.trim(),
+    min: Number(document.getElementById('wmin').value),
+    max: Number(document.getElementById('wmax').value) });
+  saveLayout();
+  ['wsysvar','wsignaly','wlabel','wunit'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('wmin').value = '0';
+  document.getElementById('wmax').value = '100';
+});
+
+// ---- server-side save/load -------------------------------------------------
+let _currentPanelId = null;
+
+function _panelWidgets() {
+  return widgets.map(w => ({type:w.type, sysvar:w.sysvar, signalY:w.signalY, bindType:w.bindType,
+                            label:w.label, unit:w.unit, min:w.min, max:w.max, x:w.x, y:w.y}));
+}
+
+// Save dialog
+document.getElementById('btn-save').addEventListener('click', () => {
+  document.getElementById('save-name').value = '';
+  const d = document.getElementById('save-dialog');
+  d.style.display = 'flex';
+  document.getElementById('save-name').focus();
+});
+document.getElementById('save-cancel').addEventListener('click', () => {
+  document.getElementById('save-dialog').style.display = 'none';
+});
+document.getElementById('save-confirm').addEventListener('click', async () => {
+  const name = document.getElementById('save-name').value.trim() || 'Panel';
+  document.getElementById('save-dialog').style.display = 'none';
+  try {
+    const body = {name, widgets: _panelWidgets()};
+    let r;
+    if (_currentPanelId) {
+      r = await api(`/panels/${_currentPanelId}`, {method: 'PUT',
+        headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+    } else {
+      r = await api('/panels', {method: 'POST',
+        headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+      _currentPanelId = r.id;
+    }
+    document.getElementById('status').textContent = `Saved as "${r.name}"`;
+    setTimeout(() => { document.getElementById('status').textContent = ''; }, 2000);
+  } catch (e) {
+    alert('Save failed: ' + e.message);
+  }
+});
+
+// Load dialog
+document.getElementById('btn-load').addEventListener('click', async () => {
+  const listEl = document.getElementById('load-list');
+  listEl.innerHTML = '<span style="color:var(--muted);font-size:13px">Loading…</span>';
+  document.getElementById('load-dialog').style.display = 'flex';
+  try {
+    const {panels} = await api('/panels');
+    if (!panels.length) {
+      listEl.innerHTML = '<span style="color:var(--muted);font-size:13px">No saved layouts.</span>';
+      return;
+    }
+    listEl.innerHTML = panels.map(p =>
+      `<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)">
+        <span style="font-size:13px">${p.name} <span style="color:var(--muted);font-size:11px">(${p.widget_count} widgets)</span></span>
+        <div style="display:flex;gap:6px">
+          <button class="secondary" style="padding:2px 8px;font-size:12px" onclick="loadPanel('${p.id}')">Open</button>
+          <button class="secondary" style="padding:2px 8px;font-size:12px;color:var(--bad)" onclick="deletePanel('${p.id}',this)">×</button>
+        </div>
+      </div>`
+    ).join('');
+  } catch (e) {
+    listEl.innerHTML = `<span style="color:var(--bad)">Error: ${e.message}</span>`;
+  }
+});
+document.getElementById('load-cancel').addEventListener('click', () => {
+  document.getElementById('load-dialog').style.display = 'none';
+});
+
+async function loadPanel(pid) {
+  document.getElementById('load-dialog').style.display = 'none';
+  try {
+    const p = await api(`/panels/${pid}`);
+    widgets.forEach(w => w.el.remove());
+    widgets = [];
+    for (const cfg of p.widgets) addWidget(cfg);
+    _currentPanelId = pid;
+    document.getElementById('status').textContent = `Loaded "${p.name}"`;
+    setTimeout(() => { document.getElementById('status').textContent = ''; }, 2000);
+    saveLayout();
+  } catch (e) { alert('Load failed: ' + e.message); }
+}
+
+async function deletePanel(pid, btn) {
+  if (!confirm('Delete this panel?')) return;
+  try {
+    await api(`/panels/${pid}`, {method: 'DELETE'});
+    btn.closest('div[style]').remove();
+    if (_currentPanelId === pid) _currentPanelId = null;
+  } catch (e) { alert('Delete failed: ' + e.message); }
+}
+
+// ---- init -----------------------------------------------------------------
+loadLayout();
+pollSysvars();
+// If no local layout, try to auto-load the first saved server panel
+(async function autoLoad() {
+  if (widgets.length) return;
+  try {
+    const { panels } = await api('/panels');
+    if (panels && panels.length) {
+      await loadPanel(panels[0].id);
+      return;
+    }
+  } catch {}
+  setEditMode(true);  // fall back to edit mode if nothing to load
+})();
+</script>
+</body>
+</html>

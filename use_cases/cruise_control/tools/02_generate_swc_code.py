@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""02_generate_swc_code.py — Step 2b of the IC VF pipeline.
+
+Reads 05_model/swc/IC_SWC_Composition.arxml and generates C skeleton files
+for every SWC that has a SWC-INTERNAL-BEHAVIOR block.
+
+Output: 06_embedded/ic_swc_generated/<SWC>.c  (one file per SWC)
+
+Deterministic: sort by SWC name, fixed template strings, same ARXML → same output.
+"""
+from __future__ import annotations
+import hashlib
+import os
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+HERE = Path(__file__).parent.parent  # cruise_control/
+ARXML = HERE / "05_model" / "swc" / "IC_SWC_Composition.arxml"
+OUT_DIR = HERE / "06_embedded" / "ic_swc_generated"
+NS = "http://autosar.org/schema/r4.0"
+_NS = f"{{{NS}}}"
+
+
+def _t(elem, tag: str) -> str | None:
+    child = elem.find(f"{_NS}{tag}")
+    return child.text.strip() if child is not None and child.text else None
+
+
+def _find_all(elem, *tags):
+    path = "/".join(f"{_NS}{t}" for t in tags)
+    return elem.findall(path)
+
+
+def parse_arxml(path: Path) -> list[dict]:
+    """Return list of SWC dicts sorted by name."""
+    tree = ET.parse(path)
+    root = tree.getroot()
+    swcs = []
+
+    for ib in root.iter(f"{_NS}SWC-INTERNAL-BEHAVIOR"):
+        ib_name = _t(ib, "SHORT-NAME") or ""
+        swc_name = ib_name.removesuffix("_IB")
+
+        # Runnables
+        runnables = []
+        for re in ib.iter(f"{_NS}RUNNABLE-ENTITY"):
+            rname = _t(re, "SHORT-NAME") or ""
+            interval_el = re.find(f"{_NS}MINIMUM-START-INTERVAL")
+            interval_s = float(interval_el.text) if interval_el is not None else 0.01
+            cycle_ms = int(round(interval_s * 1000))
+            runnables.append({"name": rname, "cycle_ms": cycle_ms})
+
+        # Data-receive error event (timeout runnable)
+        has_dree = ib.find(f".//{_NS}DATA-RECEIVE-ERROR-EVENT") is not None
+
+        # State machine states (MODE-DECLARATION elements under STATE-MACHINE/MODES)
+        states = []
+        for md in ib.iter(f"{_NS}MODE-DECLARATION"):
+            sname = _t(md, "SHORT-NAME")
+            if sname:
+                states.append(sname)
+        # Deterministic order: IDLE first if present, then ACTIVE, then rest sorted
+        priority = {"IDLE": 0, "NORMAL": 0, "ACTIVE": 1, "WARNING": 1, "TIMEOUT": 2}
+        states = sorted(set(states), key=lambda s: (priority.get(s, 9), s))
+
+        swcs.append({
+            "swc": swc_name,
+            "ib": ib_name,
+            "runnables": runnables,
+            "has_dree": has_dree,
+            "states": states,
+        })
+
+    return sorted(swcs, key=lambda x: x["swc"])
+
+
+def _state_defines(states: list[str], swc: str) -> str:
+    if not states:
+        return f"static uint8 s_active = 0U;  /* no FSM — single active state */\n"
+    if len(states) == 1 and states[0] == "ACTIVE":
+        return f"static uint8 s_active = 0U;  /* single-state FSM */\n"
+    lines = []
+    for i, s in enumerate(states):
+        lines.append(f"#define STATE_{s:<12} {i}U")
+    lines.append(f"static uint8 s_state = STATE_{states[0]};")
+    return "\n".join(lines) + "\n"
+
+
+def _switch_cases(states: list[str]) -> str:
+    if not states or (len(states) == 1 and states[0] == "ACTIVE"):
+        return (
+            "    s_active = 1U;\n"
+            "    /* TODO: read inputs, compute outputs */\n"
+        )
+    cases = []
+    for s in states:
+        indent = "        "
+        if s in ("IDLE",):
+            body = f"{indent}/* TODO: validate input → transition to {states[1] if len(states) > 1 else 'ACTIVE'} */\n"
+        elif s in ("TIMEOUT",):
+            body = f"{indent}/* TODO: hold last value, transition to ACTIVE on recovery */\n"
+        elif s == "NORMAL":
+            body = f"{indent}/* TODO: check threshold → transition to WARNING */\n"
+        elif s == "WARNING":
+            body = f"{indent}/* TODO: threshold cleared → transition to NORMAL */\n"
+        else:
+            body = f"{indent}/* TODO: process state {s} */\n"
+        cases.append(
+            f"        case STATE_{s}:\n"
+            f"{body}"
+            f"            break;\n"
+        )
+    cases.append(
+        f"        default:\n"
+        f"            s_state = STATE_{states[0]};\n"
+        f"            break;\n"
+    )
+    return (
+        "    switch (s_state)\n"
+        "    {\n"
+        + "".join(cases)
+        + "    }\n"
+    )
+
+
+def generate_c(info: dict) -> str:
+    swc = info["swc"]
+    ib = info["ib"]
+    runnables = info["runnables"]
+    has_dree = info["has_dree"]
+    states = info["states"]
+
+    primary = runnables[0] if runnables else {"name": f"RE_{swc}_10ms", "cycle_ms": 10}
+    runnable_list = ", ".join(r["name"] for r in runnables)
+    state_list = ", ".join(states) if states else "ACTIVE"
+
+    lines: list[str] = []
+
+    # Header
+    lines += [
+        "/**",
+        f" * {swc}.c  — AUTOSAR Application SWC skeleton",
+        f" * Generated by tools/02_generate_swc_code.py",
+        f" * Source: 05_model/swc/IC_SWC_Composition.arxml::{ib}",
+        f" * Runnable: {runnable_list}  Period: {primary['cycle_ms']} ms",
+        f" * State machine: {state_list}",
+        f" *",
+        f" * DO NOT EDIT MANUALLY — re-run tools/02_generate_swc_code.py to regenerate.",
+        f" * Domain logic lives in 06_embedded/ic_swc/{swc}.c (hand-maintained).",
+        " */",
+        "",
+    ]
+
+    # Includes
+    lines += [
+        f'#include "Rte_{swc}.h"',
+        '#include "IC_Types.h"',
+        "",
+    ]
+
+    # State machine constants
+    lines.append("/* ── State machine ──────────────────────────────────────────────── */")
+    lines.append(_state_defines(states, swc))
+
+    # Runnables
+    for r in runnables:
+        rname = r["name"]
+        cycle_ms = r["cycle_ms"]
+        lines += [
+            f"/* ── {cycle_ms} ms runnable ─────────────────────────────────────────── */",
+            f"FUNC(void, {swc}_CODE) {rname}(void)",
+            "{",
+            "    /* Step 1: Read inputs */",
+            f"    /* TODO: Rte_Read_Rp<Signal>_<Element>(&local_var); */",
+            "",
+            "    /* Step 2: State machine */",
+        ]
+        lines.append(_switch_cases(states))
+        lines += [
+            "    /* Step 3: Write outputs */",
+            f"    /* TODO: Rte_Write_Pp<Signal>_<Element>(local_var); */",
+            "}",
+            "",
+        ]
+
+    # Timeout handler
+    if has_dree:
+        lines += [
+            f"/* ── Timeout handler (DATA-RECEIVE-ERROR-EVENT) ─────────────────── */",
+            f"FUNC(void, {swc}_CODE) RE_{swc}_Timeout(void)",
+            "{",
+        ]
+        if states and "TIMEOUT" in states:
+            lines.append(f"    s_state = STATE_TIMEOUT;")
+        elif states and "WARNING" in states:
+            lines.append(f"    /* timeout during warning state — maintain current state */")
+        else:
+            lines.append(f"    s_active = 0U;  /* signal lost */")
+        lines += ["}", ""]
+
+    return "\n".join(lines)
+
+
+def main() -> int:
+    if not ARXML.exists():
+        print(f"[ERROR] ARXML not found: {ARXML}", file=sys.stderr)
+        return 1
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    swcs = parse_arxml(ARXML)
+
+    if not swcs:
+        print("[ERROR] No SWC-INTERNAL-BEHAVIOR blocks found in ARXML", file=sys.stderr)
+        return 1
+
+    print(f"[02b] Generating {len(swcs)} SWC skeletons → {OUT_DIR.relative_to(HERE.parent.parent)}")
+    for info in swcs:
+        content = generate_c(info)
+        out = OUT_DIR / f"{info['swc']}.c"
+        out.write_text(content, encoding="utf-8")
+        states_str = ",".join(info["states"]) or "ACTIVE"
+        rnames = " + ".join(r["name"] for r in info["runnables"])
+        print(f"  {info['swc']:<26} {rnames}  [{states_str}]")
+
+    # SHA256 of concatenated output for manifest
+    combined = b"".join(
+        (OUT_DIR / f"{i['swc']}.c").read_bytes() for i in swcs
+    )
+    digest = hashlib.sha256(combined).hexdigest()[:16]
+    print(f"[02b] SHA256 (all skeletons): {digest}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

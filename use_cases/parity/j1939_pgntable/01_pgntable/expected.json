@@ -1,0 +1,10 @@
+{
+  "runner": "j1939_pgntable",
+  "check": "pgntable",
+  "expect_min_count": 10,
+  "expect_pgns": [
+    {"pgn": "0xF004", "name": "EEC1", "min_spn_count": 1},
+    {"pgn": "0xF003", "name": "EEC2", "min_spn_count": 1},
+    {"pgn": "0xFEF1", "name": "CCVS"}
+  ]
+}

@@ -1,0 +1,22 @@
+# Cluster-facing entry point and Prometheus scrape target (GET /metrics on the same port as the UIs).
+# With hostNetwork pods the container listens on the node's port 9000 directly, so the Service's
+# targetPort is the node port. See deployment.yaml for why hostNetwork is used and what it costs.
+apiVersion: v1
+kind: Service
+metadata:
+  name: opensdv
+  labels:
+    app.kubernetes.io/name: opensdv
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "9000"
+    prometheus.io/path: /metrics
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: opensdv
+  ports:
+    - name: http
+      port: 9000
+      targetPort: 9000
+      protocol: TCP

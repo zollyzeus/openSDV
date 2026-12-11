@@ -1,0 +1,15 @@
+{
+  "runner": "force",
+  "check": "overrides",
+  "steps": [
+    {"set": {"signal": "RPM",   "value": 1500.0}},
+    {"set": {"signal": "Speed", "value": 100.0}},
+    {"check_overrides": {"RPM": 1500.0, "Speed": 100.0}},
+    {"check_list_count": 2},
+    {"release": "RPM"},
+    {"check_overrides": {"Speed": 100.0}},
+    {"check_overrides_absent": ["RPM"]},
+    {"clear": true},
+    {"check_list_count": 0}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "runner": "calibration",
+  "check": "session_workflow",
+  "inject": [
+    {"name": "EngineRPM", "value": 5000.0}
+  ],
+  "reads": [
+    {"name": "EngineRPM", "physical": 500.0, "tol": 0.1}
+  ]
+}

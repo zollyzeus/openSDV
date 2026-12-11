@@ -1,0 +1,7 @@
+{
+  "runner": "recording_delete",
+  "check": "delete",
+  "create_sessions": ["session_a", "session_b", "session_c"],
+  "delete_indices": [1],
+  "expect_count": 2
+}

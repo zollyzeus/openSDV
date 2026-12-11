@@ -1,0 +1,13 @@
+{
+  "runner": "signal_force_release",
+  "check": "release",
+  "set_values": [
+    {"signal": "speed", "value": 100.0},
+    {"signal": "rpm", "value": 3000.0}
+  ],
+  "release_signals": ["speed"],
+  "checks": [
+    {"signal": "speed", "expect_present": false},
+    {"signal": "rpm", "expect_present": true}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "runner": "event_log_query_level",
+  "check": "query_level",
+  "entries": [
+    {"message": "normal info", "level": "INFO"},
+    {"message": "critical failure", "level": "ERROR"},
+    {"message": "another info", "level": "INFO"},
+    {"message": "another error", "level": "ERROR"}
+  ],
+  "checks": [
+    {"level": "ERROR", "expect_count": 2},
+    {"level": "INFO", "expect_count": 2}
+  ]
+}

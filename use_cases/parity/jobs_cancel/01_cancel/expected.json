@@ -1,0 +1,8 @@
+{
+  "runner": "jobs_cancel",
+  "check": "cancel",
+  "job_kind": "slow_replay",
+  "job_sleep_ms": 500,
+  "cancel_after_ms": 60,
+  "expect_list_min": 1
+}

@@ -1,0 +1,30 @@
+========================================================
+  openSDV QNX Judge Demo — Single-ECU SIL
+  QNX SDP 8.0 · DoIP · SOME/IP · AI test generation
+========================================================
+  ✓ IFS image: <repo>/QNX/images/qemu-x86/output/ifs.bin
+  Starting QNX standard SIL (single ECU)...
+  ✓ QEMU started (PID 180985)
+  Waiting for QNX ECU to boot.
+  Port open; waiting for the ECU to answer DoIP.....
+  ✓ QNX ECU ready on DoIP :13400
+  Running QNX ECU integration tests...
+  ✓ pytest: 20 tests passed against QNX SDP 8.0
+  Running DiagLib formal test suite...
+  ✓ TC_CC_002  Vehicle Speed — Read DID 0x0101                 PASS  (20 ms)
+  ✓ TC_CC_003  Cruise Control Activation (RoutineControl 0x0001)  PASS  (56 ms)
+  ✓ TC_CC_004  CC Target Speed — WriteDataByIdentifier DID 0x0102  PASS  (62 ms)
+  ✓ TC_CC_005  Negative Response Validation (NRC)              PASS  (49 ms)
+Results: 5 PASS  0 FAIL  0 ERROR  (5/5)  0.2s total
+Report saved: /tmp/judge_diaglib_report.html
+  ✓ DiagLib formal suite passed (report: /tmp/judge_diaglib_report.html)
+========================================================
+  SUMMARY
+========================================================
+  ✓ QNX ECU: DoIP + SOME/IP running in SIL
+  ✓ Integration tests: see /tmp/judge_pytest.log
+  ✓ Formal test report: /tmp/judge_diaglib_report.html
+  Console output: tail -f <repo>/QNX/images/qemu-x86/output/judge-qemu.log
+  Press Ctrl-C to stop QEMU
+  ✓ QEMU stopped (PID 180985)
+(recorded 2026-12-10, QNX SDP 8.0.0 in QEMU x86_64/TCG)

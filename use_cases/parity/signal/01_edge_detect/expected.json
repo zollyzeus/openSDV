@@ -1,0 +1,16 @@
+{
+  "runner": "signal",
+  "check": "edge_detect",
+  "rules": [
+    {"signal": "RPM", "threshold": 2000, "direction": "rising"},
+    {"signal": "RPM", "threshold": 1500, "direction": "falling"}
+  ],
+  "sequence": [
+    {"name": "RPM", "value": 1000.0},
+    {"name": "RPM", "value": 2500.0},
+    {"name": "RPM", "value": 1200.0},
+    {"name": "RPM", "value": 3000.0}
+  ],
+  "expect_history_count": 3,
+  "expect_directions": ["rising", "falling", "rising"]
+}

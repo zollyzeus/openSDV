@@ -1,0 +1,16 @@
+{
+  "runner": "trace",
+  "check": "filter",
+  "frames": [
+    {"id": 256, "data": "deadbeef00000000", "channel": "vcan0"},
+    {"id": 512, "data": "cafebabe00000000", "channel": "vcan1"},
+    {"id": 256, "data": "1234567800000000", "channel": "vcan0"}
+  ],
+  "filters": [
+    {"expr": "id == 0x100",      "expect_count": 2},
+    {"expr": "id == 0x200",      "expect_count": 1},
+    {"expr": "id > 0x100",       "expect_count": 1},
+    {"expr": "channel == vcan0", "expect_count": 2},
+    {"expr": "data contains dead", "expect_count": 1}
+  ]
+}

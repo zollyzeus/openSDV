@@ -1,0 +1,5 @@
+{
+  "runner": "nm_snapshot",
+  "check": "snapshot",
+  "nm_id": "ECU1"
+}

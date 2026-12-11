@@ -1,0 +1,18 @@
+{
+  "runner": "dbc_msg_edit",
+  "dbc_text": "VERSION \"\"\n\nNS_ :\n\nBS_:\n\nBU_:\n\nBO_ 416 EngineStatus: 8 Vector__XXX\n SG_ RPM : 0|16@1+ (0.5,0) [0|8000] \"rpm\" Vector__XXX\n SG_ Throttle : 16|8@1+ (1,0) [0|100] \"%\" Vector__XXX\n\n",
+  "operations": [
+    {"op": "patch_signal", "msg_name": "EngineStatus", "sig_name": "RPM",      "factor": 1.0, "unit": "rpm_new"},
+    {"op": "add_message",  "msg_id": 512,              "name": "BrakeStatus",  "dlc": 4, "sender": "BECU"},
+    {"op": "remove_signal","msg_name": "EngineStatus", "sig_name": "Throttle"},
+    {"op": "remove_message","msg_name": "BrakeStatus"}
+  ],
+  "checks": [
+    {"type": "msg_exists",   "name": "EngineStatus"},
+    {"type": "msg_absent",   "name": "BrakeStatus"},
+    {"type": "signal_attr",  "msg_name": "EngineStatus", "sig_name": "RPM", "attr": "factor",   "expected": 1.0},
+    {"type": "signal_attr",  "msg_name": "EngineStatus", "sig_name": "RPM", "attr": "unit",     "expected": "rpm_new"},
+    {"type": "signal_absent","msg_name": "EngineStatus", "sig_name": "Throttle"},
+    {"type": "msg_count",    "expected": 1}
+  ]
+}

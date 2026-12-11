@@ -1,0 +1,12 @@
+{
+  "runner": "asc",
+  "check": "write",
+  "frames": [
+    {"time": 0.001, "channel": "vcan0", "id": 512, "data": "DEADBEEF"},
+    {"time": 0.002, "channel": "vcan0", "id": 513, "data": "CAFEBABE"},
+    {"time": 0.003, "channel": "vcan0", "id": 512, "data": "12345678"}
+  ],
+  "expect_written": 3,
+  "expect_min_size_bytes": 100,
+  "expect_replay_count": 3
+}

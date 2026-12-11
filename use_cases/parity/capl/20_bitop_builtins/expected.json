@@ -1,0 +1,14 @@
+{
+  "runner": "capl",
+  "check": "execute",
+  "fire": [{"event": "start"}],
+  "expect_sysvars": {
+    "getbit_10_1":           1,
+    "getbit_10_0":           0,
+    "setbit_8_0":            9,
+    "clearbit_11_1":         9,
+    "random_in_range":       1,
+    "timer_inactive_before": 0,
+    "timer_active_after_set": 1
+  }
+}

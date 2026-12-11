@@ -1,0 +1,10 @@
+{
+  "runner": "odx_database",
+  "check": "parse",
+  "expect_service_count": 9,
+  "expect_variant_count": 4,
+  "expect_variant_names": ["somersault_base_variant", "somersault_lazy"],
+  "expect_variant_service_counts": [
+    {"name": "somersault_lazy", "service_count": 6}
+  ]
+}

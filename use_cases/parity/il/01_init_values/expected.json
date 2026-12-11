@@ -1,0 +1,31 @@
+{
+  "runner": "il",
+  "check": "init",
+  "messages": [
+    {
+      "name": "EngineStatus",
+      "can_id": 256,
+      "dlc": 8,
+      "mode": "cyclic",
+      "period_ms": 50.0,
+      "signals": [
+        {"name": "RPM",      "init_value": 800.0},
+        {"name": "Throttle", "init_value":   0.0}
+      ]
+    },
+    {
+      "name": "GearData",
+      "can_id": 512,
+      "dlc": 2,
+      "mode": "on_change",
+      "period_ms": 100.0,
+      "signals": [
+        {"name": "GearPos", "init_value": 1.0}
+      ]
+    }
+  ],
+  "expect_signals": {
+    "EngineStatus": {"RPM": 800.0, "Throttle": 0.0},
+    "GearData":     {"GearPos": 1.0}
+  }
+}

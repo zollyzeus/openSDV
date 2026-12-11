@@ -1,0 +1,13 @@
+{
+  "runner": "sysvars_snapshot",
+  "check": "snapshot",
+  "set_vars": [
+    {"name": "throttle", "value": 75},
+    {"name": "brake", "value": 0}
+  ],
+  "checks": [
+    {"name": "throttle", "expect_value": 75},
+    {"name": "brake", "expect_value": 0},
+    {"name": "missing_var", "expect_none": true}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "runner": "preset_save_remove",
+  "check": "save_remove",
+  "channel": "vcan0",
+  "nodes": [
+    {"name": "ECU_P1", "role": "ECU"},
+    {"name": "ECU_P2", "role": "ECU"}
+  ],
+  "preset_name": "my_config",
+  "expect_node_count": 2
+}

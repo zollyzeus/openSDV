@@ -1,0 +1,21 @@
+{
+  "runner": "logs",
+  "format": "state_tracker",
+  "threshold": 5.0,
+  "updates": [
+    {"name": "EngineRPM", "value": 1000.0, "timestamp": 0.0},
+    {"name": "EngineRPM", "value": 1003.0, "timestamp": 0.1},
+    {"name": "EngineRPM", "value": 1500.0, "timestamp": 0.2},
+    {"name": "EngineRPM", "value": 2000.0, "timestamp": 0.3},
+    {"name": "VehicleSpeed", "value": 60.0, "timestamp": 0.0},
+    {"name": "VehicleSpeed", "value": 66.0, "timestamp": 0.1}
+  ],
+  "final_state": [
+    {"name": "EngineRPM", "value": 2000.0},
+    {"name": "VehicleSpeed", "value": 66.0}
+  ],
+  "transition_counts": [
+    {"name": "EngineRPM", "count": 2},
+    {"name": "VehicleSpeed", "count": 1}
+  ]
+}

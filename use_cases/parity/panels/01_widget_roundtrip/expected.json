@@ -1,0 +1,58 @@
+{
+  "runner": "panels",
+  "check": "widget_roundtrip",
+  "widgets": [
+    {
+      "kind": "led",
+      "name": "EngineOn",
+      "label": "Engine",
+      "color_on": "#00cc44",
+      "color_off": "#444444",
+      "threshold": 0.5,
+      "binding": {"kind": "signal", "target": "EngineStatus.RPM"}
+    },
+    {
+      "kind": "lcd",
+      "name": "SpeedDisplay",
+      "label": "Speed",
+      "format_str": "{:.1f}",
+      "unit": "km/h",
+      "binding": {"kind": "sysvar", "target": "Vehicle::Speed"}
+    },
+    {
+      "kind": "bar",
+      "name": "ThrottleBar",
+      "label": "Throttle",
+      "min_val": 0.0,
+      "max_val": 100.0,
+      "orientation": "horizontal",
+      "binding": {"kind": "signal", "target": "EngineStatus.Throttle"}
+    },
+    {
+      "kind": "graph",
+      "name": "RPMGraph",
+      "label": "RPM",
+      "max_samples": 200,
+      "color": "#ff5722"
+    },
+    {
+      "kind": "button",
+      "name": "StartBtn",
+      "label": "Start",
+      "press_value": 1.0,
+      "release_value": 0.0,
+      "binding": {"kind": "sysvar", "target": "Engine::Start"}
+    },
+    {
+      "kind": "trackbar",
+      "name": "SpeedSlider",
+      "label": "Target Speed",
+      "min_val": 0.0,
+      "max_val": 200.0,
+      "step": 5.0,
+      "initial": 60.0,
+      "binding": {"kind": "sysvar", "target": "ADAS::TargetSpeed"}
+    }
+  ],
+  "check_keys": ["name", "label"]
+}

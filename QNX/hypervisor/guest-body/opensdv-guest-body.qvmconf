@@ -1,0 +1,48 @@
+# openSDV hackathon: QNX Body Controller Module guest configuration
+# Guest runs qnx_bcm (SOME/IP publisher: IC_HMI_Status + SafetyPack on :30504)
+# IP: 192.168.11.2/30 (ADAS hub: 192.168.11.1)
+
+system opensdv-body
+
+ram 0xa0000
+rom 0xc0000,0x40000
+ram 255M
+cpu
+cluster _all
+
+# BCM guest IFS (embedded in host /proc/boot by ifs-hyp.build)
+load /proc/boot/guest-body.ifs
+
+vdev ioapic
+        intr apic
+        name myioapic
+
+vdev ser8250
+        hostdev >/dev/null
+        intr myioapic:4
+
+vdev virtio-console
+
+vdev timer8254
+        intr myioapic:0
+vdev mc146818
+vdev shmem
+vdev pckeyboard
+
+# Virtio-net to ECU hub (ECU-side link name: ecuto_bcm)
+vdev virtio-net
+        peer /dev/qvm/opensdv-adas/link_body
+        peerfeats 0x00007fc3
+        loc pci:0:2
+        name guest_link
+
+vdev 8259
+        loc 0x20
+vdev 8259
+        loc 0xa0
+
+vdev hpet
+        intr myioapic:2
+
+vdev wdt-ib700
+vdev smmu

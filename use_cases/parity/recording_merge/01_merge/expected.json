@@ -1,0 +1,8 @@
+{
+  "runner": "recording_merge",
+  "check": "merge",
+  "create_sessions": ["sess_a", "sess_b"],
+  "merge_indices": [0, 1],
+  "merged_name": "combined",
+  "expect_total_count": 3
+}

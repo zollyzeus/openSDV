@@ -1,0 +1,13 @@
+{
+  "runner": "a2l_list_all",
+  "check": "list_all",
+  "add_a2ls": [
+    {"name": "ecu_alpha", "characteristics": ["Setpoint", "Gain"]},
+    {"name": "ecu_beta", "characteristics": ["Offset", "Deadband"]}
+  ],
+  "expect_count": 2,
+  "checks": [
+    {"name": "ecu_alpha"},
+    {"name": "ecu_beta"}
+  ]
+}

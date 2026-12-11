@@ -1,0 +1,12 @@
+{
+  "runner": "a2l",
+  "measurements": ["BattVoltage", "VehicleSpeed"],
+  "compu_methods": {
+    "VOLTAGE_rat": {"conv_type": "RAT_FUNC"},
+    "SPEED_linear": {"conv_type": "LINEAR"}
+  },
+  "conversions": [
+    {"method": "VOLTAGE_rat", "internal": 1024.0, "physical": 5.0, "tol": 0.001},
+    {"method": "SPEED_linear", "internal": 200.0, "physical": 100.0, "tol": 0.001}
+  ]
+}

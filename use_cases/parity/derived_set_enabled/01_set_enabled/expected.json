@@ -1,0 +1,7 @@
+{
+  "runner": "derived_set_enabled",
+  "check": "set_enabled",
+  "rule_spec": {"name": "derived_active", "expr": "speed + rpm"},
+  "enabled": false,
+  "then_remove": true
+}

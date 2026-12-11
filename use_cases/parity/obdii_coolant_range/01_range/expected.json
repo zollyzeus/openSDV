@@ -1,0 +1,9 @@
+{
+  "runner": "obdii_coolant_range",
+  "check": "coolant_range",
+  "checks": [
+    {"pid": 5, "value": -40, "unit": "degC", "tolerance": 0.0},
+    {"pid": 5, "value": 0,   "unit": "degC", "tolerance": 0.0},
+    {"pid": 5, "value": 85,  "unit": "degC", "tolerance": 0.0}
+  ]
+}

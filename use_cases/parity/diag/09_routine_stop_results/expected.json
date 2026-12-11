@@ -1,0 +1,15 @@
+{
+  "runner": "diag",
+  "check": "routine_control",
+  "routines": {
+    "0x0100": "CAFE"
+  },
+  "stop_routines": {
+    "0x0100": "BB"
+  },
+  "operations": [
+    {"action": "start",   "rid": "0x0100", "expect_result": "CAFE"},
+    {"action": "stop",    "rid": "0x0100", "expect_result": "BB"},
+    {"action": "results", "rid": "0x0100", "expect_result": "CAFE"}
+  ]
+}

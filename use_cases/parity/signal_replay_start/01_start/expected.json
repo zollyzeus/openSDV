@@ -1,0 +1,13 @@
+{
+  "runner": "signal_replay_start",
+  "check": "start",
+  "csv_rows": [
+    {"time": 0.000, "signal": "speed", "value": 50.0},
+    {"time": 0.010, "signal": "speed", "value": 60.0},
+    {"time": 0.020, "signal": "rpm", "value": 2000.0}
+  ],
+  "speed": 100.0,
+  "wait_ms": 200,
+  "expect_state": "done",
+  "expect_total": 3
+}

@@ -1,0 +1,13 @@
+{
+  "runner": "can_xl_flags",
+  "check": "xl_flags",
+  "prio": 7,
+  "data": [170, 187, 204, 221],
+  "sdt": 1,
+  "af": 1280,
+  "expect_flags": {
+    "xl": true,
+    "sdt": 1,
+    "af": 1280
+  }
+}

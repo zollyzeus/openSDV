@@ -1,0 +1,30 @@
+{
+  "runner": "someip_response",
+  "check": "response",
+  "frames": [
+    {
+      "service": 4660,
+      "method": 128,
+      "payload_hex": "776f726c64",
+      "mtype": "response",
+      "rc": "ok",
+      "expect_mtype": "response"
+    },
+    {
+      "service": 4660,
+      "method": 128,
+      "payload_hex": "",
+      "mtype": "error",
+      "rc": "unknown_method",
+      "expect_mtype": "error"
+    },
+    {
+      "service": 4660,
+      "method": 128,
+      "payload_hex": "68656c6c6f",
+      "mtype": "request",
+      "rc": "ok",
+      "expect_mtype": "request"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../SigNet"
+		},
+		{
+			"path": "../signet-sim-tool"
+		},
+		{
+			"path": "../openHMI"
+		},
+		{
+			"path": "../PyQtClusterDemo"
+		},
+		{
+			"path": "../reqforge"
+		}
+	],
+	"settings": {}
+}

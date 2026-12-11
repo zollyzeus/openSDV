@@ -1,0 +1,13 @@
+{
+  "runner": "event_bus_timer",
+  "check": "timer",
+  "timers": [
+    {"name": "fast_timer", "interval_ms": 100},
+    {"name": "slow_timer", "interval_ms": 500}
+  ],
+  "ticks_ms": [150, 100, 250, 200],
+  "expect_fire_counts": [
+    {"name": "fast_timer", "count": 4},
+    {"name": "slow_timer", "count": 1}
+  ]
+}

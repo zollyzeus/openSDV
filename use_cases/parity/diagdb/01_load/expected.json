@@ -1,0 +1,30 @@
+{
+  "runner": "diagdb",
+  "check": "load",
+  "db": {
+    "name": "ExampleECU",
+    "dids": [
+      {"id": "0xF190", "name": "VIN",          "length": 17, "encoding": "ascii"},
+      {"id": "0xF18C", "name": "SerialNumber",  "length": 7,  "encoding": "ascii"},
+      {"id": "0xF101", "name": "SoftwareVersion","length": 4}
+    ],
+    "dtcs": [
+      {"code": "0xC04387", "name": "EngineOverTemp",   "status": "0x09"},
+      {"code": "0xC04388", "name": "BrakePressureLow", "status": "0x00"}
+    ]
+  },
+  "expect_did_count": 3,
+  "expect_dtc_count": 2,
+  "expect_did_map": [
+    {"id": "0xF190", "expect_length": 17},
+    {"id": "0xF18C", "expect_length": 7}
+  ],
+  "expect_dtc_map": [
+    {"code": "0xC04387", "expect_status": "0x09"},
+    {"code": "0xC04388", "expect_status": "0x00"}
+  ],
+  "expect_did_names": [
+    {"id": "0xF190", "name": "VIN"},
+    {"id": "0xF18C", "name": "SerialNumber"}
+  ]
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 600" width="1520" height="600">
+  <title>openSDV</title>
+  <rect width="1520" height="600" fill="#07090F"/>
+  <!-- the wheel stands in for the "o" of open -->
+  <image href="opensdv_mark_on_dark.svg" x="96" y="227" width="196" height="196"/>
+  <text x="272" y="390" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="230" fill="#E4EAF8" letter-spacing="-4"><tspan font-weight="300">pen</tspan><tspan font-weight="800" fill="#F7A823">SDV</tspan></text>
+  <text x="140" y="500" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="50" fill="#8A97B8" letter-spacing="2">AI-native automotive simulation · virtual ECUs · test</text>
+</svg>

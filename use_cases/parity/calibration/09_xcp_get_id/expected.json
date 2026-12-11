@@ -1,0 +1,5 @@
+{
+  "runner": "calibration",
+  "check": "xcp_get_id",
+  "id_string": "openSDV-parity-node"
+}

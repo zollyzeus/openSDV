@@ -1,0 +1,13 @@
+{
+  "runner": "cdfx_xml_roundtrip",
+  "check": "xml_roundtrip",
+  "scalars": [
+    {"name": "MaxSpeed", "value": 200.0, "unit": "km/h"},
+    {"name": "IdleRPM", "value": 750.0, "unit": "rpm"}
+  ],
+  "expect_names": ["MaxSpeed", "IdleRPM"],
+  "check_after_roundtrip": [
+    {"name": "MaxSpeed", "value": 200.0},
+    {"name": "IdleRPM", "value": 750.0}
+  ]
+}

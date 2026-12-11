@@ -1,0 +1,10 @@
+{
+  "runner": "tests",
+  "check": "run",
+  "testcases": ["TC_AllPass", "TC_AlwaysFail", "TC_Warning"],
+  "verdicts": {
+    "TC_AllPass": "pass",
+    "TC_AlwaysFail": "fail",
+    "TC_Warning": "pass"
+  }
+}

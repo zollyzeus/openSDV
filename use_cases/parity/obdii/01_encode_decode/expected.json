@@ -1,0 +1,17 @@
+{
+  "runner": "obdii",
+  "check": "encode_decode",
+  "tol": 0.5,
+  "cases": [
+    {"pid": "0x05", "value": 90.0,   "expect_raw": "82",   "unit": "degC"},
+    {"pid": "0x0C", "value": 1500.0, "expect_raw": "1770", "unit": "rpm"},
+    {"pid": "0x0D", "value": 100.0,  "expect_raw": "64",   "unit": "km/h"}
+  ],
+  "server_requests": [
+    {
+      "set_values": [{"pid": "0x0C", "value": 1500.0}],
+      "request": "010c",
+      "expect_hex": "410c1770"
+    }
+  ]
+}

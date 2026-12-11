@@ -1,0 +1,21 @@
+{
+  "runner": "dem_drive_cycle_pass",
+  "check": "drive_cycle_pass",
+  "register_dtcs": [
+    {"code": "P0400", "fail_threshold": 1, "pass_threshold": 2}
+  ],
+  "events": [
+    {"code": "P0400", "event": "failed"}
+  ],
+  "check_states": [
+    {"code": "P0400", "expect_active": true}
+  ],
+  "new_drive_cycle": true,
+  "events_after_ndc": [
+    {"code": "P0400", "event": "passed"},
+    {"code": "P0400", "event": "passed"}
+  ],
+  "check_states_after_ndc": [
+    {"code": "P0400", "expect_active": false}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "runner": "eventbus",
+  "check": "publish",
+  "handlers": [
+    {"kind": "can",    "key": "0x200", "name": "can_200"},
+    {"kind": "signal", "key": "RPM",   "name": "sig_rpm"},
+    {"kind": "timer",  "key": "50",    "name": "timer_50ms"}
+  ],
+  "events": [
+    {"kind": "can",    "key": "0x200", "data": "deadbeef"},
+    {"kind": "can",    "key": "0x200", "data": "01020304"},
+    {"kind": "signal", "key": "RPM",   "value": "1500"},
+    {"kind": "tick",   "elapsed_ms": 60},
+    {"kind": "tick",   "elapsed_ms": 60}
+  ],
+  "expect_counts": [
+    {"name": "can_200",    "count": 2},
+    {"name": "sig_rpm",    "count": 1},
+    {"name": "timer_50ms", "count": 2}
+  ]
+}

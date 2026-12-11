@@ -1,0 +1,6 @@
+{
+  "runner": "tests",
+  "check": "translate",
+  "testcases": ["TC_01_NM_WakeUp", "TC_02_SignalRange"],
+  "testfunctions": ["Helper_ResetECU"]
+}

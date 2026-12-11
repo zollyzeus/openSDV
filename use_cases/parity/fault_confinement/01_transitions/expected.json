@@ -1,0 +1,19 @@
+{
+  "runner": "fault_confinement",
+  "check": "transitions",
+  "steps": [
+    {"check_state": "error-active"},
+    {"tx_error": 16},
+    {"check_state": "error-passive"},
+    {"check_tec": 128},
+    {"tx_error": 16},
+    {"check_state": "bus-off"},
+    {"check_tec": 256},
+    {"recover": true},
+    {"check_state": "error-active"},
+    {"rx_error": 5},
+    {"check_rec": 5},
+    {"rx_ok": true},
+    {"check_rec": 4}
+  ]
+}

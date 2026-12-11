@@ -1,0 +1,6 @@
+{
+  "runner": "recording_tags",
+  "check": "tags",
+  "session_name": "tagged_session",
+  "tags": {"env": "ci", "build": "42", "branch": "main"}
+}

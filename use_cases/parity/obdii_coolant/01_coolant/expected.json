@@ -1,0 +1,8 @@
+{
+  "runner": "obdii_coolant",
+  "check": "coolant",
+  "checks": [
+    {"pid": 5, "value": 95, "expect_unit": "degC"},
+    {"pid": 5, "value": 20, "expect_unit": "degC"}
+  ]
+}

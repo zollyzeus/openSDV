@@ -1,0 +1,21 @@
+// ev_battery.can — EV / battery status (VF-103 Electric Range, VF-104 Regen
+// Power Flow, VF-105 EV Ready Telltale). Sends two EVStatus (0x244) vectors:
+// nominal driving (ready, positive regen) then a not-ready/low-range vector.
+message EVStatus ev;
+
+on start {
+  write("ev_battery: sending vector 1 (200km, ready, +15kW regen)");
+  ev.ERange_km = 200;
+  ev.EVReady = 1;
+  ev.RegenPower_kW = 15;
+  output(ev);
+  setTimer(vec2, 300);
+}
+
+on timer vec2 {
+  write("ev_battery: sending vector 2 (40km, not ready, -20kW draw)");
+  ev.ERange_km = 40;
+  ev.EVReady = 0;
+  ev.RegenPower_kW = -20;
+  output(ev);
+}

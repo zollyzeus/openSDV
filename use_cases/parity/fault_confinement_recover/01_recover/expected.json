@@ -1,0 +1,7 @@
+{
+  "runner": "fault_confinement_recover",
+  "check": "recover",
+  "tx_errors": 32,
+  "expect_state_before": "bus-off",
+  "expect_state_after": "error-active"
+}

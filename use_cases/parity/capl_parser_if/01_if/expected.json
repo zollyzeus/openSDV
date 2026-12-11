@@ -1,0 +1,5 @@
+{
+  "runner": "capl_parser_if",
+  "check": "if_binop",
+  "expect_in_tree": ["if_stmt", "binop", "on_start"]
+}

@@ -1,0 +1,8 @@
+{
+  "runner": "someip_proto_ver",
+  "check": "proto_ver",
+  "service": 4660,
+  "method": 1,
+  "expect_proto_ver": 1,
+  "expect_iface_ver": 1
+}

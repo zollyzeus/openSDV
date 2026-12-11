@@ -1,0 +1,120 @@
+VERSION ""
+
+NS_ :
+BS_:
+BU_: PowertrainSim BodyControl CruiseControl IC_vECU DiagTester
+
+/* ============================================================
+   IC Cluster CAN Database — openSDV
+   Generated from PRD VF-001 to VF-100 Signal Registry
+   Network: vcan0 / CAN-FD 500 kbps
+   ============================================================ */
+
+BO_ 192 EngineStatus: 8 PowertrainSim
+ SG_ EngineRPM : 0|16@1+ (0.25,0) [0|8000] "RPM" IC_vECU
+ SG_ CoolantTemp : 32|8@1+ (1,-40) [-40|215] "degC" IC_vECU
+ SG_ OilPressure : 48|8@1+ (4,0) [0|1000] "mbar" IC_vECU
+ SG_ OilLevel : 56|4@1+ (1,0) [0|2] "" IC_vECU
+ SG_ FuelConsumptionInst : 16|16@1+ (0.01,0) [0|50] "L/100km" IC_vECU
+
+BO_ 416 VehicleSpeed: 8 PowertrainSim
+ SG_ VehicleSpeed : 0|16@1+ (0.01,0) [0|360] "km/h" IC_vECU
+ SG_ WheelSpeed_FL : 16|16@1+ (0.01,0) [0|360] "km/h" IC_vECU
+ SG_ WheelSpeed_FR : 32|16@1+ (0.01,0) [0|360] "km/h" IC_vECU
+
+BO_ 464 Powertrain: 8 PowertrainSim
+ SG_ TransmissionGear : 0|4@1+ (1,0) [0|8] "" IC_vECU
+ SG_ ShiftPosition : 4|4@1+ (1,-4) [-4|4] "" IC_vECU
+ SG_ ShiftUpReq : 8|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ ShiftDownReq : 10|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ FuelConsumptionAvg : 16|16@1+ (0.01,0) [0|30] "L/100km" IC_vECU
+
+BO_ 672 Body: 8 BodyControl
+ SG_ FuelLevel : 0|8@1+ (0.4,0) [0|100] "%" IC_vECU
+ SG_ FuelLevelFiltered : 8|8@1+ (0.4,0) [0|100] "%" IC_vECU
+ SG_ DistanceToEmpty : 16|16@1+ (0.1,0) [0|1500] "km" IC_vECU
+ SG_ BatteryVoltage : 32|16@1+ (0.001,0) [0|20] "V" IC_vECU
+ SG_ AmbientTemp : 48|8@1+ (1,-40) [-40|87] "degC" IC_vECU
+ SG_ FuelCapStatus : 56|2@1+ (1,0) [0|2] "" IC_vECU
+
+BO_ 800 OdometerTrip: 8 BodyControl
+ SG_ OdometerTotal : 0|32@1+ (0.001,0) [0|999999] "km" IC_vECU
+ SG_ TripDistA : 32|16@1+ (0.1,0) [0|9999] "km" IC_vECU
+
+BO_ 848 BodyTrip2: 8 BodyControl
+ SG_ TripDistB : 0|16@1+ (0.1,0) [0|9999] "km" IC_vECU
+ SG_ TripTimeA : 16|16@1+ (1,0) [0|65535] "min" IC_vECU
+ SG_ TripTimeB : 32|16@1+ (1,0) [0|65535] "min" IC_vECU
+ SG_ AvgSpeedA : 48|8@1+ (1,0) [0|250] "km/h" IC_vECU
+
+BO_ 336 Safety: 8 BodyControl
+ SG_ ABS_Fault : 0|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ ABS_Active : 2|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ ESC_Active : 4|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ ESC_Off : 6|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ SRS_Fault : 8|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ AirbagEnabled : 10|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ BrakeFault : 12|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ ParkingBrake : 14|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ BrakeFluidLevel : 16|8@1+ (1,0) [0|100] "%" IC_vECU
+
+BO_ 896 TPMS: 8 BodyControl
+ SG_ TirePressure_FL : 0|8@1+ (4,0) [0|360] "kPa" IC_vECU
+ SG_ TirePressure_FR : 8|8@1+ (4,0) [0|360] "kPa" IC_vECU
+ SG_ TirePressure_RL : 16|8@1+ (4,0) [0|360] "kPa" IC_vECU
+ SG_ TirePressure_RR : 24|8@1+ (4,0) [0|360] "kPa" IC_vECU
+ SG_ TirePressure_Warning : 32|2@1+ (1,0) [0|1] "" IC_vECU
+
+BO_ 640 BodyConfig: 8 BodyControl
+ SG_ DriveMode : 0|4@1+ (1,0) [0|5] "" IC_vECU
+ SG_ ThemeSelection : 4|4@1+ (1,0) [0|5] "" IC_vECU
+ SG_ UnitsConfig : 8|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ VehicleTime : 16|32@1+ (1,0) [0|4294967295] "s" IC_vECU
+
+BO_ 432 CruiseControl: 8 CruiseControl
+ SG_ CC_Active : 0|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ CC_SetSpeed : 8|8@1+ (1,0) [0|200] "km/h" IC_vECU
+ SG_ CC_State : 16|4@1+ (1,0) [0|5] "" IC_vECU
+ SG_ ACC_GapLevel : 20|4@1+ (1,0) [0|5] "" IC_vECU
+ SG_ ACC_TargetDist : 24|16@1+ (0.1,0) [0|200] "m" IC_vECU
+
+BO_ 1296 PowerMode: 8 BodyControl
+ SG_ PowerMode : 0|4@1+ (1,0) [0|4] "" IC_vECU
+ SG_ IgnitionState : 4|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ EcuReady : 6|2@1+ (1,0) [0|1] "" IC_vECU
+
+BO_ 641 ADAS: 8 BodyControl
+ SG_ LKA_Active : 0|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ LDW_Left : 2|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ LDW_Right : 4|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ FCW_Warning : 6|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ AEB_Active : 8|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ BSD_Left : 10|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ BSD_Right : 12|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ DMS_Drowsy : 14|2@1+ (1,0) [0|1] "" IC_vECU
+ SG_ HOW_Status : 16|2@1+ (1,0) [0|1] "" IC_vECU
+
+BO_ 1376 WarningMgr: 8 IC_vECU
+ SG_ Warning_Priority : 0|8@1+ (1,0) [0|255] "" BodyControl
+ SG_ Warning_Active : 8|16@1+ (1,0) [0|65535] "bitmask" BodyControl
+ SG_ Chime_Request : 24|8@1+ (1,0) [0|9] "" BodyControl
+
+/* ---- Attribute definitions ---- */
+BA_DEF_ SG_ "GenSigSendType" ENUM "Cyclic","Event","NoMsgSendType";
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_ "GenMsgDelayTime" INT 0 1000;
+
+BA_ "GenMsgCycleTime" BO_ 192 10;
+BA_ "GenMsgCycleTime" BO_ 416 10;
+BA_ "GenMsgCycleTime" BO_ 464 20;
+BA_ "GenMsgCycleTime" BO_ 672 100;
+BA_ "GenMsgCycleTime" BO_ 800 1000;
+BA_ "GenMsgCycleTime" BO_ 896 500;
+BA_ "GenMsgCycleTime" BO_ 432 20;
+BA_ "GenMsgCycleTime" BO_ 1296 10;
+
+/* ---- Value descriptions ---- */
+VAL_ 464 ShiftPosition 0 "P" 1 "R" 2 "N" 3 "D" 4 "M1" 5 "M2" 6 "M3" 7 "M4" ;
+VAL_ 640 DriveMode 0 "Normal" 1 "Eco" 2 "Comfort" 3 "Sport" 4 "Track" 5 "OffRoad" ;
+VAL_ 1296 PowerMode 0 "Off" 1 "Accessory" 2 "Ignition" 3 "Run" 4 "Start" ;
+VAL_ 192 OilLevel 0 "OK" 1 "Low" 2 "Min" ;

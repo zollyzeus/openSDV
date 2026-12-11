@@ -1,0 +1,21 @@
+{
+  "runner": "routing",
+  "check": "route",
+  "rules": [
+    {"src_channel": "vcan0", "signal": "RPM",   "dst_channel": "vcan1"},
+    {"src_channel": "vcan0", "signal": "Speed", "dst_channel": "vcan1", "rename": "SpeedFwd"}
+  ],
+  "dispatch_entries": [
+    {
+      "entry": {"channel": "vcan0", "signals": {"RPM": 1500.0, "Speed": 60.0}},
+      "expect_dispatched_channels": ["vcan1", "vcan1"]
+    }
+  ],
+  "expect_forwarded": 2,
+  "disable_rule_index": 0,
+  "dispatch_after_disable": {
+    "entry": {"channel": "vcan0", "signals": {"RPM": 2000.0, "Speed": 80.0}},
+    "expect_dispatched_count": 1
+  },
+  "expect_rename": {"Speed": "SpeedFwd"}
+}

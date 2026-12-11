@@ -1,0 +1,55 @@
+{
+    "unicast": "192.168.10.1",
+    "netmask": "255.255.255.0",
+    "logging": {
+        "level": "info",
+        "console": "true",
+        "file": { "enable": "false" }
+    },
+    "applications": [
+        {
+            "name": "opensdv-pt-ecu",
+            "id": "0x1101"
+        }
+    ],
+    "routing": "opensdv-rm",
+    "service-discovery": {
+        "enable": "true",
+        "multicast": "224.244.224.245",
+        "port": "30490",
+        "protocol": "udp",
+        "initial_delay_min": "10",
+        "initial_delay_max": "100",
+        "repetitions_base_delay": "200",
+        "repetitions_max": "3",
+        "ttl": "3",
+        "cyclic_offer_delay": "1000",
+        "request_response_delay": "1500"
+    },
+    "services": [
+        {
+            "service": "0x1101",
+            "instance": "0x0001",
+            "unreliable": "30520",
+            "reliable": { "port": "30521", "enable-magic-cookies": "false" }
+        }
+    ],
+    "events": [
+        {
+            "service": "0x1101",
+            "instance": "0x0001",
+            "event": "0x8001",
+            "is_field": "false",
+            "update-cycle": "10",
+            "payload-only": "true"
+        }
+    ],
+    "eventgroups": [
+        {
+            "service": "0x1101",
+            "instance": "0x0001",
+            "eventgroup": "0x0001",
+            "events": ["0x8001"]
+        }
+    ]
+}

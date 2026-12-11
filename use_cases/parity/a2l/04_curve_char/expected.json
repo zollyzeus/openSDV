@@ -1,0 +1,9 @@
+{
+  "runner": "a2l",
+  "characteristics": ["SpeedGain", "SpeedCurve", "TorqueMap"],
+  "char_subtypes": {
+    "SpeedGain": "VALUE",
+    "SpeedCurve": "CURVE",
+    "TorqueMap": "MAP"
+  }
+}

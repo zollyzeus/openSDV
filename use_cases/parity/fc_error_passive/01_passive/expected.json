@@ -1,0 +1,7 @@
+{
+  "runner": "fc_error_passive",
+  "check": "error_passive",
+  "tx_errors": 16,
+  "expect_state": "error-passive",
+  "expect_tec": 128
+}

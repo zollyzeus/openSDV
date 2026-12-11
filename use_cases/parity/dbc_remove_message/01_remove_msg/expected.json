@@ -1,0 +1,7 @@
+{
+  "runner": "dbc_remove_message",
+  "check": "remove_msg",
+  "expect_initial_signal_count": 3,
+  "remove_messages": [416],
+  "expect_message_count_after": 1
+}

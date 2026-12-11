@@ -1,0 +1,17 @@
+{
+  "runner": "dem_new_drive_cycle",
+  "check": "new_drive_cycle",
+  "register_dtcs": [
+    {"code": "P0300", "fail_threshold": 2, "pass_threshold": 2}
+  ],
+  "events": [
+    {"code": "P0300", "event": "failed"},
+    {"code": "P0300", "event": "failed"},
+    {"drive_cycle": true},
+    {"code": "P0300", "event": "passed"},
+    {"code": "P0300", "event": "passed"}
+  ],
+  "checks": [
+    {"code": "P0300", "expect_active": false, "expect_confirmed": true}
+  ]
+}

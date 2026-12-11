@@ -1,0 +1,13 @@
+{
+  "runner": "dbc",
+  "frames": [
+    {"can_id": 768, "name": "TransmissionData", "length": 8}
+  ],
+  "signals": [
+    {"name": "MuxSelector", "frame": "TransmissionData"},
+    {"name": "GearCurrent", "frame": "TransmissionData"},
+    {"name": "TorqueRequest", "frame": "TransmissionData"},
+    {"name": "BrakePressure", "frame": "TransmissionData"},
+    {"name": "SlipRatio", "frame": "TransmissionData"}
+  ]
+}

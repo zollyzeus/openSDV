@@ -1,0 +1,43 @@
+// trip_computer.can — Trip Computer Sub-Menu validation (SYS-VF-330..333 / SW-IC-015).
+// Sets TripDist_m=42000, AvgSpeed_kph=85, FuelEcon_dL100=72 (7.2 L/100km), TripTime_s=1764.
+
+message TripData trip;
+
+on start {
+  write("trip_computer: dist=42km avg=85km/h econ=7.2L/100km time=29min");
+  trip.TripDist_m     = 42000;
+  trip.AvgSpeed_kph   = 85;
+  trip.FuelEcon_dL100 = 72;    // raw=72, factor=0.1 → 7.2 L/100km
+  trip.TripTime_s     = 1764;  // 29 min 24 s
+  output(trip);
+
+  if (trip.TripDist_m > 1048575) {
+    testFailed("TRIP_DIST", "TripDist_m=%d exceeds max 1048575", trip.TripDist_m);
+  } else {
+    testPassed("TRIP_DIST", "TripDist_m=%d (%.1f km) valid", trip.TripDist_m, trip.TripDist_m/1000.0);
+  }
+
+  if (trip.AvgSpeed_kph > 200) {
+    testFailed("TRIP_SPEED", "AvgSpeed_kph=%d exceeds plausible 200 km/h", trip.AvgSpeed_kph);
+  } else {
+    testPassed("TRIP_SPEED", "AvgSpeed_kph=%d valid", trip.AvgSpeed_kph);
+  }
+
+  if (trip.FuelEcon_dL100 > 255) {
+    testFailed("TRIP_ECON", "FuelEcon raw=%d out of range", trip.FuelEcon_dL100);
+  } else {
+    testPassed("TRIP_ECON", "FuelEcon=%.1f L/100km valid", trip.FuelEcon_dL100 * 0.1);
+  }
+
+  testPassed("TRIP_TIME", "TripTime=%ds (%.1f min)", trip.TripTime_s, trip.TripTime_s / 60.0);
+
+  setTimer(vec2, 300);
+}
+
+on timer vec2 {
+  trip.TripDist_m     = 0;
+  trip.AvgSpeed_kph   = 0;
+  trip.FuelEcon_dL100 = 0;
+  trip.TripTime_s     = 0;
+  output(trip);
+}

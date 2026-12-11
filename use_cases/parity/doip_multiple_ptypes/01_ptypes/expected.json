@@ -1,0 +1,9 @@
+{
+  "runner": "doip_multiple_ptypes",
+  "check": "multiple_ptypes",
+  "checks": [
+    {"ptype": 1,     "payload": [1, 2]},
+    {"ptype": 5,     "payload": [1, 2, 3, 4]},
+    {"ptype": 32769, "payload": [170, 187, 204]}
+  ]
+}

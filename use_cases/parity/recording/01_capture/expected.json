@@ -1,0 +1,12 @@
+{
+  "runner": "recording",
+  "check": "capture",
+  "entries": [
+    {"time": 0.1, "signals": {"RPM": 1500.0, "Speed": 60.0}},
+    {"time": 0.2, "signals": {"RPM": 1600.0, "Speed": 65.0}},
+    {"time": 0.3, "signals": {"RPM": 1700.0}}
+  ],
+  "expect_row_count": 5,
+  "expect_state": "idle",
+  "check_json": {"row_count": 5}
+}

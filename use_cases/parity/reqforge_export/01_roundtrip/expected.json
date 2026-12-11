@@ -1,0 +1,22 @@
+{
+  "runner": "reqforge_export",
+  "requirements": [
+    {"id": "REQ-001", "text": "Engine must start", "type": "functional",  "vm": "test"},
+    {"id": "REQ-002", "text": "Speed limit 200",   "type": "performance", "vm": "test"},
+    {"id": "REQ-003", "text": "Network timeout",   "type": "network-db",  "vm": "analyze"}
+  ],
+  "add_links": [
+    {"from": "REQ-001", "link_type": "test_file", "to": "tests/test_engine.py"},
+    {"from": "REQ-001", "link_type": "ecu",       "to": "EngineECU"}
+  ],
+  "csv_contains_ids": ["REQ-001", "REQ-002", "REQ-003"],
+  "csv_link_checks": [
+    {"fragment": "test_file:tests/test_engine.py"},
+    {"fragment": "ecu:EngineECU"}
+  ],
+  "expect_import_added": ["REQ-001", "REQ-002", "REQ-003"],
+  "import_link_checks": [
+    {"id": "REQ-001", "expect_link_count": 2},
+    {"id": "REQ-002", "expect_link_count": 0}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "runner": "dtc_clear",
+  "check": "clear",
+  "observe": [
+    {"code": 256,  "description": "MAF sensor fault",  "source": "ECM"},
+    {"code": 512,  "description": "Injector fault",    "source": "ECM"},
+    {"code": 768,  "description": "Speed sensor fault","source": "TCU"}
+  ],
+  "expect_active_count": 3,
+  "clear_codes": [512],
+  "expect_active_after_selective": 2,
+  "summary_check": {"total_active": 2},
+  "clear_all": true,
+  "expect_history_min": 3
+}

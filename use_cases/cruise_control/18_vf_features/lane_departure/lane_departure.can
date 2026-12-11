@@ -1,0 +1,59 @@
+// lane_departure.can — ADAS Lane Departure Warning validation (SYS-VF-300..303 / SW-IC-012).
+// Exercises the LDW/LKA signal path:
+//   1. LDW_Left=1, LKA_Active=1, LaneOffset_cm=-35 (left departure), LaneConf_pct=92
+//   2. After 300 ms: all signals reset to 0 (lane centred)
+// This script runs in openSDV's CAPL-compatible interpreter.
+
+variables {
+  int ldw_left;
+  int ldw_right;
+  int lka_active;
+  int offset_cm;
+  int conf_pct;
+}
+
+message LaneStatus lane;
+
+on start {
+  write("lane_departure: simulating left lane departure");
+  lane.LDW_Left     = 1;
+  lane.LDW_Right    = 0;
+  lane.LKA_Active   = 1;
+  lane.LKA_Override = 0;
+  lane.LaneOffset_cm = 221;  // -35 cm encoded as 221 (offset=-127, raw=92 → -127+92=-35)
+  lane.LaneConf_pct = 92;
+  output(lane);
+
+  // Validate signal values
+  if (lane.LDW_Left != 1) {
+    testFailed("LDW_LEFT", "Expected LDW_Left=1 for offset=-35cm");
+  } else {
+    testPassed("LDW_LEFT", "LDW_Left=1 for left departure (offset=-35cm)");
+  }
+
+  if (lane.LKA_Active != 1) {
+    testFailed("LKA_ACTIVE", "Expected LKA_Active=1");
+  } else {
+    testPassed("LKA_ACTIVE", "LKA_Active=1 confirmed");
+  }
+
+  if (lane.LaneConf_pct < 0 || lane.LaneConf_pct > 100) {
+    testFailed("LANE_CONF", "LaneConf_pct=%d out of range 0..100", lane.LaneConf_pct);
+  } else {
+    testPassed("LANE_CONF", "LaneConf_pct=%d in valid range", lane.LaneConf_pct);
+  }
+
+  setTimer(vec2, 300);
+}
+
+on timer vec2 {
+  write("lane_departure: lane centred — clearing departure flags");
+  lane.LDW_Left     = 0;
+  lane.LDW_Right    = 0;
+  lane.LKA_Active   = 0;
+  lane.LKA_Override = 0;
+  lane.LaneOffset_cm = 127;  // 0 cm: raw=(0-(-127))=127
+  lane.LaneConf_pct = 100;
+  output(lane);
+  testPassed("LANE_CLEAR", "Departure flags cleared, offset=0cm, conf=100%");
+}

@@ -1,0 +1,15 @@
+{
+  "runner": "xcp_server",
+  "check": "loopback",
+  "mem_size": 256,
+  "unlock_cal": true,
+  "steps": [
+    {"connect": true},
+    {"get_status": {"expect_len": 7}},
+    {"short_download": {"addr": "0x10", "data": "DEADBEEF"}},
+    {"short_upload":   {"addr": "0x10", "length": 4, "expect_data": "DEADBEEF"}},
+    {"short_download": {"addr": "0x20", "data": "CAFEBABE01020304"}},
+    {"short_upload":   {"addr": "0x20", "length": 8, "expect_data": "CAFEBABE01020304"}},
+    {"disconnect": true}
+  ]
+}

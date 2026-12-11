@@ -1,0 +1,15 @@
+{
+  "runner": "annotation_enrich",
+  "check": "enrich",
+  "annotations": [
+    {"signal": "speed", "description": "Vehicle speed", "unit": "km/h", "min_nominal": 0.0, "max_nominal": 250.0}
+  ],
+  "snapshot": [
+    {"name": "speed", "value": 100},
+    {"name": "rpm", "value": 3000}
+  ],
+  "checks": [
+    {"name": "speed", "description": "Vehicle speed", "unit": "km/h"},
+    {"name": "rpm", "value": 3000}
+  ]
+}

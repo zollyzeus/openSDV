@@ -1,0 +1,9 @@
+{
+  "runner": "someip_header",
+  "check": "roundtrip",
+  "frames": [
+    {"service": 257, "method": 1, "payload": "68656c6c6f", "expect_len": 21},
+    {"service": 4660, "method": 2, "payload": "deadbeef"},
+    {"service": 291, "method": 15, "payload": ""}
+  ]
+}

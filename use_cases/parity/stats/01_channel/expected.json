@@ -1,0 +1,18 @@
+{
+  "runner": "stats",
+  "check": "channel",
+  "bitrate": 500000,
+  "frames": [
+    {"id": 256, "data": "00000000", "time": 0.000, "message": "Engine"},
+    {"id": 512, "data": "0000000000000000", "time": 0.005},
+    {"id": 256, "data": "00000000", "time": 0.010},
+    {"id": 256, "data": "00000000", "time": 0.020}
+  ],
+  "snapshot_at": 0.025,
+  "expect_total_frames": 4,
+  "expect_message_count": 2,
+  "expect_messages": [
+    {"id": 256, "count": 3, "dlc": 4, "cycle_ms_avg_approx": 10.0, "cycle_ms_tol": 1.0},
+    {"id": 512, "count": 1, "dlc": 8}
+  ]
+}

@@ -1,0 +1,133 @@
+VF_ID,Category,Short_Name,Description,ASIL,SOME_IP_Service,CAN_Message,Cycle_ms,Test_Cases,SWC
+VF-001,PWR,Speedometer,Display vehicle speed 0–260 km/h with ≤50 ms latency ASIL-B,B,0x0101,0x1A0,10,8,SpeedoSWC
+VF-002,PWR,Tachometer,Display engine RPM 0–8000 with needle smoothing,A,0x0101,0x0C0,10,6,GaugeSWC
+VF-003,PWR,Fuel Gauge,Display fuel level 0–100% with low-fuel warning <10%,A,0x0102,0x2A0,100,5,GaugeSWC
+VF-004,PWR,Coolant Temp,Display coolant temperature −40 to 130°C with overheat warning >115°C,A,0x0102,0x0C0,100,6,GaugeSWC
+VF-005,PWR,Oil Pressure,Warn on oil pressure <100 mbar with ASIL-B validation,B,0x0102,0x0C0,100,7,WarningManagerSWC
+VF-006,PWR,Oil Level,Display oil level OK/Low/Min with low-level chime,A,0x0102,0x0C0,100,4,WarningManagerSWC
+VF-007,PWR,Battery Voltage,Display 12V batt voltage; warn <11.5 V or >15.5 V,A,0x0102,0x2A0,100,5,WarningManagerSWC
+VF-008,PWR,Gear Indicator,Display current gear P/R/N/D/1–8 from TCU,QM,0x0101,0x1D0,10,4,DisplayManagerSWC
+VF-009,PWR,Drive Mode,Display Eco/Normal/Sport mode from drive-mode switch,QM,0x0101,0x280,100,3,DisplayManagerSWC
+VF-010,PWR,Odometer,Display total distance with 0.1 km resolution; NvM-persisted,QM,0x0101,0x2A0,1000,5,SpeedoSWC
+VF-011,PWR,Trip Computer A,Trip A distance, fuel consumption, avg speed; reset by user,QM,0x0101,0x2A0,1000,5,SpeedoSWC
+VF-012,PWR,Trip Computer B,Trip B with same metrics as VF-011,QM,0x0101,0x2A0,1000,5,SpeedoSWC
+VF-013,SAF,Seatbelt Driver,Warn if driver seatbelt unfastened when power_mode≥IGN,B,0x0103,0x150,20,8,TelltalesSWC
+VF-014,SAF,Seatbelt Passenger,Warn if passenger belt unfastened with speed >20 km/h,A,0x0103,0x150,20,6,TelltalesSWC
+VF-015,SAF,Parking Brake,Display parking-brake engaged telltale; interlock with speed,B,0x0103,0x150,20,7,TelltalesSWC
+VF-016,SAF,ABS Telltale,Display ABS fault telltale and log DTC,B,0x0103,0x232,20,8,TelltalesSWC
+VF-017,SAF,ESC Telltale,Display ESC active/off telltale; inhibit on rough terrain mode,B,0x0103,0x232,20,7,TelltalesSWC
+VF-018,SAF,SRS Airbag,Display SRS fault telltale and deploy status,B,0x0103,0x150,20,9,TelltalesSWC
+VF-019,SAF,Brake Fault,Warn on hydraulic brake system fault with high-priority chime,B,0x0103,0x150,20,8,TelltalesSWC
+VF-020,SAF,Tire Pressure FL,Display FL tire pressure 0–400 kPa; warn <200 kPa; critical <100 kPa,B,0x0105,0x380,500,8,TelltalesSWC
+VF-021,SAF,Tire Pressure FR,Display FR tire pressure with same thresholds as VF-020,B,0x0105,0x380,500,8,TelltalesSWC
+VF-022,SAF,Tire Pressure RL,Display RL tire pressure,A,0x0105,0x380,500,6,TelltalesSWC
+VF-023,SAF,Tire Pressure RR,Display RR tire pressure,A,0x0105,0x380,500,6,TelltalesSWC
+VF-024,SAF,TPMS System Fault,Warn on TPMS sensor loss or communication fault,A,0x0105,0x232,500,5,TelltalesSWC
+VF-025,SAF,Stability Control,Display stability control active state with flashing icon,A,0x0103,0x150,20,5,TelltalesSWC
+VF-026,SAF,Hill Start Assist,Display HSA active indicator,QM,0x0103,0x232,100,3,TelltalesSWC
+VF-027,SAF,Trailer Stability,Warn on trailer-sway detection event,A,0x0103,0x150,100,5,TelltalesSWC
+VF-028,SAF,Lane Keep Aid,Display LKA active state from ADAS,A,0x0106,0x280,20,6,TelltalesSWC
+VF-029,SAF,Door Open FL,Warn on FL door open while speed >5 km/h,B,0x0104,0x2A0,50,7,TelltalesSWC
+VF-030,SAF,Door Open FR,Warn on FR door open,A,0x0104,0x2A0,50,5,TelltalesSWC
+VF-031,SAF,Door Open RL,Warn on RL door open,A,0x0104,0x2A0,50,5,TelltalesSWC
+VF-032,SAF,Door Open RR,Warn on RR door open,A,0x0104,0x2A0,50,5,TelltalesSWC
+VF-033,SAF,Hood Ajar,Warn on bonnet not fully latched with speed guard,B,0x0104,0x2A0,50,6,TelltalesSWC
+VF-034,SAF,Trunk Ajar,Warn on boot/tailgate not latched,A,0x0104,0x2A0,50,4,TelltalesSWC
+VF-035,BDY,Theme Selection,Switch between Classic/Sport/EV display themes; persist to NvM,QM,0x0108,0x280,100,4,DisplayManagerSWC
+VF-036,BDY,Turn Signal Left,Animate left turn arrow with 1 Hz flash; hazard detection,QM,0x0104,0x2A0,50,4,TelltalesSWC
+VF-037,BDY,Turn Signal Right,Animate right turn arrow with 1 Hz flash,QM,0x0104,0x2A0,50,4,TelltalesSWC
+VF-038,BDY,High Beam,Display high-beam active indicator,QM,0x0104,0x2A0,50,3,TelltalesSWC
+VF-039,BDY,Low Beam,Display low-beam active indicator,QM,0x0104,0x2A0,50,3,TelltalesSWC
+VF-040,BDY,Hazard Lights,Display hazard-lights active with 1 Hz blink on both arrows,QM,0x0104,0x2A0,50,5,TelltalesSWC
+VF-041,BDY,Rear Fog,Display rear fog lamp active indicator,QM,0x0104,0x232,50,3,TelltalesSWC
+VF-042,BDY,Front Fog,Display front fog lamp active indicator,QM,0x0104,0x232,50,3,TelltalesSWC
+VF-043,BDY,Auto Headlights,Indicate headlight-auto mode active,QM,0x0104,0x2A0,100,3,TelltalesSWC
+VF-044,BDY,Ambient Lighting,Show ambient light zone selection from IVI; animate on change,QM,0x0108,none,500,3,DisplayManagerSWC
+VF-045,BDY,Window Position,Display window open/close status for all 4 doors,QM,0x0104,0x2A0,100,4,DisplayManagerSWC
+VF-046,BDY,Wiper Status,Display front-wiper speed level / auto mode,QM,0x0104,0x2A0,100,3,DisplayManagerSWC
+VF-047,BDY,Rear Defroster,Display rear defroster active state with auto-off countdown,QM,0x0104,0x2A0,100,3,DisplayManagerSWC
+VF-048,BDY,Seat Heater,Display seat-heater level (0–3) for driver and passenger,QM,0x0108,none,500,4,DisplayManagerSWC
+VF-049,BDY,Exterior Temp,Display outside air temperature from ambient sensor,QM,0x0102,0x2A0,1000,3,DisplayManagerSWC
+VF-050,BDY,Date and Time,Display date and time from RTC; sync with Telematics NTP,QM,0x0109,none,1000,5,DisplayManagerSWC
+VF-051,BDY,Compass,Display cardinal compass bearing from IMU,QM,0x0109,none,500,4,DisplayManagerSWC
+VF-052,ADS,Cruise Control,Display CC set speed; active/suspended/off state,A,0x0106,0x1B0,20,8,TelltalesSWC
+VF-053,ADS,Adaptive CC,Display ACC target vehicle distance; gap level 1–4,A,0x0106,0x1B0,20,8,TelltalesSWC
+VF-054,ADS,Lane Departure Warn,Display LDW alert (left/right) with flashing bar,A,0x0106,0x280,20,6,TelltalesSWC
+VF-055,ADS,Forward Collision Warn,Display FCW alert with TTC countdown and high-priority chime,B,0x0106,0x280,20,9,TelltalesSWC
+VF-056,ADS,AEB Active,Display AEB intervention telltale and log event,B,0x0106,0x280,20,8,TelltalesSWC
+VF-057,ADS,Blind Spot Left,Display BSD warning indicator left A-pillar,A,0x0106,0x280,20,6,TelltalesSWC
+VF-058,ADS,Blind Spot Right,Display BSD warning indicator right A-pillar,A,0x0106,0x280,20,6,TelltalesSWC
+VF-059,ADS,Traffic Sign Recognition,Display current speed-limit sign from camera feed,A,0x0106,0x280,500,7,TelltalesSWC
+VF-060,ADS,Rear Cross Traffic,Warn on rear CTA detection during reverse,A,0x0106,0x280,100,5,TelltalesSWC
+VF-061,ADS,360 Camera,Display rear/side camera feed on demand from IVI; park-assist grid,QM,0x0108,none,33,4,DisplayManagerSWC
+VF-062,ADS,Park Sensor Front,Display front park-sensor proximity bars 0–5,QM,0x0106,0x280,100,4,DisplayManagerSWC
+VF-063,ADS,Park Sensor Rear,Display rear proximity bars with acoustic guide,QM,0x0106,0x280,100,4,DisplayManagerSWC
+VF-064,NAV,Navigation Guidance,Display next turn arrow and distance from IVI navigation,QM,0x0108,0x23A,500,5,DisplayManagerSWC
+VF-065,NAV,Speed-Limit Overlay,Overlay TSR speed limit on navigation map,A,0x0108,0x23A,500,4,DisplayManagerSWC
+VF-066,NAV,POI Distance,Display distance to next programmed POI,QM,0x0108,none,1000,3,DisplayManagerSWC
+VF-067,NAV,ETA Display,Show ETA from IVI navigation in IC info cluster,QM,0x0108,0x23A,1000,3,DisplayManagerSWC
+VF-068,NAV,Road Name,Display current and next road name string from IVI,QM,0x0108,none,1000,3,DisplayManagerSWC
+VF-069,SYS,MIL Lamp,Malfunction Indicator Lamp — OBD-II compliant; persist DTC,B,0x0102,0x280,100,9,TelltalesSWC
+VF-070,SYS,Service Reminder,Display service-due countdown in km; NvM-persisted,QM,0x0102,none,1000,5,DisplayManagerSWC
+VF-071,SYS,Welcome Animation,Needle sweep 0→max→0 on IGN_ON; ≤1200 ms total,QM,0x0107,0x510,0,7,PowerStateSWC
+VF-072,SYS,Exit Animation,Smooth gauge return on IGN_OFF within 500 ms,QM,0x0107,0x510,0,5,PowerStateSWC
+VF-073,SYS,Power Mode Display,Show Power/ACC/IGN/RUN/START mode icon,A,0x0107,0x510,10,6,PowerStateSWC
+VF-074,SYS,Software Version,Display software version on demand (DID 0xF189),QM,0x010A,none,0,3,DisplayManagerSWC
+VF-075,SYS,VIN Display,Display 17-char VIN on demand (OBD-II Mode 09 PID 02),QM,0x010A,none,0,4,DisplayManagerSWC
+VF-076,SYS,Diagnostic Mode,Enter diagnostic menu via hidden key-combo; show DTCs,QM,0x010A,none,0,6,DisplayManagerSWC
+VF-077,SYS,Brightness Control,Manual and auto brightness 0–100%; auto from ambient sensor,QM,0x0107,none,100,4,DisplayManagerSWC
+VF-078,SYS,NvM Persistence,SoC, odometer, trip-data, settings survive power cycle,QM,none,none,0,8,PowerStateSWC
+VF-079,SYS,Language/Units,Switch km/h↔mph, °C↔°F, L/100km↔mpg; persist to NvM,QM,0x0107,none,0,6,DisplayManagerSWC
+VF-080,SYS,Multi-Function Display,Rotate through info pages via stalk button: trip/fuel/nav/EV,QM,0x0108,none,100,5,DisplayManagerSWC
+VF-081,SYS,Warning Manager,Priority 1–4 chime and telltale arbitration per VF-086,B,0x0103,none,10,10,WarningManagerSWC
+VF-082,SYS,DTC Logging,Log all ASIL-A/B faults to DEM; accessible via UDS SID 0x19,A,0x010A,none,0,8,WarningManagerSWC
+VF-083,SYS,E2E Protection,Profile-2 CRC on all ASIL-B CAN PDUs; Profile-7 on SOME/IP,B,none,none,0,10,SpeedoSWC
+VF-084,SYS,NM State Display,Show CanNm/UdpNm bus state (Normal/Prepare Sleep/Sleep),QM,0x010A,none,100,4,DisplayManagerSWC
+VF-085,SYS,Multicore OS,3-core OSEK scheduling; core 0=safety, core 1=display, core 2=comms,B,none,none,0,8,PowerStateSWC
+VF-086,SYS,Warning Priority,4-level priority: Safety-Critical > Safety > Driver-Info > Info,B,0x0103,none,10,10,WarningManagerSWC
+VF-087,PFM,Speedo Timing,Speed signal to display update ≤50 ms end-to-end,B,0x0101,0x1A0,10,6,SpeedoSWC
+VF-088,PFM,Boot Time,First display frame within 2 s of IGN_ON (ASIL-B coldstart),B,none,none,0,8,PowerStateSWC
+VF-089,PFM,Frame Rate,IC display renders at ≥60 fps at 1920×720 during normal operation,QM,none,none,16,5,DisplayManagerSWC
+VF-090,PFM,SOME/IP Latency,CAN event → SOME/IP event publish within 5 ms in Zonal Controller,A,0x0101,0x1A0,10,6,SpeedoSWC
+VF-091,PFM,Day/Night Mode,Auto-transition <200 ms on ambient-light change,QM,0x0107,none,100,4,DisplayManagerSWC
+VF-092,PFM,IGN-ON Sequence,Power-mode transitions: OFF→ACC→IGN→RUN within defined timing,A,0x0107,0x510,10,8,PowerStateSWC
+VF-093,PFM,Signal Timeout,Detect stale signals >500 ms and show signal-invalid indication,A,0x0103,none,10,7,TelltalesSWC
+VF-094,PFM,CAN Bus Recovery,Recover from vcan0 bus-off within 100 ms,A,none,none,0,6,PowerStateSWC
+VF-095,PFM,Wake-on-CAN,IC vECU wakes from sleep on CAN activity within 20 ms,A,none,none,0,5,PowerStateSWC
+VF-096,PFM,Sleep Transition,Enter sleep within 500 ms of power_mode=OFF with no CAN activity,A,none,none,0,5,PowerStateSWC
+VF-097,PFM,Quick Boot Asset,Pre-rendered first-frame asset displayed <500 ms (before RTOS ready),B,none,none,0,6,PowerStateSWC
+VF-098,PFM,Rendering Budget,Single frame render completes in <16 ms (60 fps budget compliance),QM,none,none,16,4,DisplayManagerSWC
+VF-099,PFM,SOME/IP SD,Service discovery announce within 1 s of network-up,QM,none,none,0,4,DisplayManagerSWC
+VF-100,PFM,OBD-II Compliance,Respond to Mode 01/09 PIDs within 50 ms (ISO 15765-4),A,0x010A,none,0,8,DisplayManagerSWC
+VF-101,EV,SoC Gauge,Display HV battery SoC 0–100% at 200 ms; low <15% / critical <5% warn,A,0x010B,0x600,200,8,EV_PowerSWC
+VF-102,EV,Charge Status,Display charge state Idle/AC/AC-L2/DC/V2G/Fault + power (kW),A,0x010B,0x600,200,7,EV_PowerSWC
+VF-103,EV,Electric Range,Display eRange km with plausibility vs DTE ±20%; timeout 2 s,A,0x010B,0x244,200,6,EV_PowerSWC
+VF-104,EV,Regen Power Flow,Display regen power bar signed −50 kW to +50 kW at 20 ms,QM,0x010B,0x244,20,5,EV_PowerSWC
+VF-105,EV,EV Ready Telltale,Green EV-ready / amber not-ready telltale (HV interlock ASIL-B),B,0x010B,0x244,20,8,EV_PowerSWC
+VF-106,EV,HV Thermal Warning,Two-stage HV thermal: yellow 95°C / red 105°C + chime ASIL-B,B,0x010B,0x600,20,9,EV_PowerSWC
+VF-107,EV,Plug-In Reminder,Warn on IGN_OFF with SoC <20% and charge cable not connected,A,0x010B,none,0,5,EV_PowerSWC
+VF-108,EV,Energy Flow Diagram,Animated energy-flow diagram: motor / regen / charge / grid,QM,0x010B,none,200,4,EV_PowerSWC
+VF-109,EV,V2G Status,Display Vehicle-to-Grid export state and current power (charge_state=4),QM,0x010B,0x600,500,4,EV_PowerSWC
+VF-110,SEC,SecOC,AUTOSAR SecOC CMAC-AES-128; 3 failures → alert ≤100 ms (R155 Cl 7.3.4),B,0x0101/0103/0107,none,10,20,SecOC_SWC
+VF-111,SEC,UN R155 Logging,Log SecOC violations to DEM DTC + NvM for UN R155 audit trail,B,none,none,0,8,SecOC_SWC
+VF-112,SEC,FvM Reset,Freshness Value Manager reset on SecOC failure (AUTOSAR FvM),B,none,none,0,5,SecOC_SWC
+VF-113,SEC,DID 0xDA11,Live SecOC counter read-out via UDS SID 0x22 DID 0xDA11,A,0x010A,none,0,4,SecOC_SWC
+VF-114,SEC,CryptoSWC,CMAC-AES-128 key management; key storage in SHE/HSM module,B,none,none,0,6,SecOC_SWC
+VF-115,SEC,OTA Security,Signed OTA update package validation (ECDSA-256) before apply,A,0x0109,none,0,8,DisplayManagerSWC
+VF-116,V2X,eCall,EU Reg 2015/758 automatic eCall; TriggerECall SOME/IP method; MSD→PSAP,B,0x010C,none,0,24,V2X_SWC
+VF-117,V2X,GLOSA,Green Light Optimal Speed Advisory from C-V2X; 500 ms cycle; 2 s TTL,A,0x010C,none,500,10,V2X_SWC
+VF-118,V2X,Road Hazard IMA,In-road hazard alert from C-V2X; on-detect; 2 s TTL; hazard icon,A,0x010C,none,0,8,V2X_SWC
+VF-119,AUT,AUTOSAR E2E P2,E2E Profile 2 CAN CRC+SQC on all ASIL-B messages,B,none,none,0,8,SpeedoSWC
+VF-120,AUT,AUTOSAR E2E P7,E2E Profile 7 on SOME/IP Safety warnings + VehicleDynamics,B,none,none,0,8,SpeedoSWC
+VF-121,AUT,AUTOSAR NM,CanNm + UdpNm bus management; sleep/wake state machine,A,none,none,0,6,PowerStateSWC
+VF-122,AUT,AUTOSAR NvM,Multi-block structured NvM write-all on shutdown within 100 ms,A,none,none,0,6,PowerStateSWC
+VF-123,AUT,AUTOSAR DEM,Diagnostic Event Manager for all ASIL-A/B SWCs,A,none,none,0,8,WarningManagerSWC
+VF-124,AUT,AUTOSAR DCM,Diagnostic Communication Manager UDS SID 0x10/11/19/22/27/2E/31,A,none,none,0,10,DisplayManagerSWC
+VF-125,AUT,AUTOSAR ComM,ComM channel management; request/release for vcan0 + Ethernet,A,none,none,0,5,PowerStateSWC
+VF-126,SEC,CryptoMAC_Verify,AES-128-CMAC MAC verification per PDU within 10ms ASIL-B UN R155 Clause 7.3.4,B,0x010C,0x0C0,10,5,CryptoSWC
+VF-127,SEC,CryptoMAC_Fail_DTC,MAC verify failure logs DTC 0xC1E501 within 30ms (3x10ms) ASIL-B,B,0x010C,0x0C0,10,4,CryptoSWC
+VF-128,SEC,CryptoKey_Rotation,AES-128 key rotation every 1000 IGN cycles written to NvM block 0x07 ASIL-B,B,0x010C,0x0C0,100,4,CryptoSWC
+VF-129,SEC,CryptoMAC_Const_Time,Constant-time MAC comparison prevents timing side-channel ASIL-B,B,0x010C,0x0C0,10,3,CryptoSWC
+VF-130,HVC,HVAC Temp Setpoint,Display cabin temperature setpoint 16-30C from HVAC control,QM,0x010D,0x24E,500,4,HVACSWC
+VF-131,HVC,HVAC Fan Speed,Display HVAC fan speed level 0-7,QM,0x010D,0x24E,500,3,HVACSWC
+VF-132,HVC,HVAC AC State,Display A/C compressor on/off indicator,QM,0x010D,0x24E,500,3,HVACSWC

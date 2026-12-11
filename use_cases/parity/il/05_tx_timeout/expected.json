@@ -1,0 +1,15 @@
+{
+  "runner": "il",
+  "check": "tx_timeout",
+  "messages": [
+    {
+      "name": "SafetyMsg",
+      "can_id": 1024,
+      "dlc": 8,
+      "mode": "cyclic",
+      "period_ms": 50.0,
+      "tx_timeout_ms": 100.0
+    }
+  ],
+  "expect_tx_timeout": ["SafetyMsg"]
+}

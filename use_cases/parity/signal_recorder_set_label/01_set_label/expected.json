@@ -1,0 +1,5 @@
+{
+  "runner": "signal_recorder_set_label",
+  "check": "set_label",
+  "label": "my_session"
+}

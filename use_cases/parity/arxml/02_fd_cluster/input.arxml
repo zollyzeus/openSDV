@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fx:FIBEX xmlns:fx="http://www.asam.net/xml/fbx"
+          xmlns:can="http://www.asam.net/xml/fbx/can"
+          VERSION="4.1.2">
+
+  <fx:CLUSTERS>
+    <fx:CLUSTER ID="CL_PT_FD">
+      <fx:SHORT-NAME>PT_CAN_FD</fx:SHORT-NAME>
+      <can:CAN-CLUSTER-PROPERTIES>
+        <can:BAUD-RATE>500000</can:BAUD-RATE>
+        <can:CAN-FD-BAUDRATE>2000000</can:CAN-FD-BAUDRATE>
+      </can:CAN-CLUSTER-PROPERTIES>
+      <fx:CHANNELS>
+        <fx:CHANNEL ID="CH_PT_FD"/>
+      </fx:CHANNELS>
+    </fx:CLUSTER>
+  </fx:CLUSTERS>
+
+  <fx:ECUS/>
+
+  <fx:FRAME-TRIGGERINGS>
+    <fx:FRAME-TRIGGERING ID="FT_FD_Data">
+      <fx:IDENTIFIER>0x200</fx:IDENTIFIER>
+      <fx:FRAME-REF ID-REF="FR_FD_Data"/>
+    </fx:FRAME-TRIGGERING>
+  </fx:FRAME-TRIGGERINGS>
+
+  <fx:FRAMES>
+    <fx:FRAME ID="FR_FD_Data">
+      <fx:SHORT-NAME>FD_Data</fx:SHORT-NAME>
+      <fx:BYTE-LENGTH>64</fx:BYTE-LENGTH>
+      <can:CAN-FRAME-SPEC>
+        <can:IS-FD>true</can:IS-FD>
+        <can:IS-BRS>true</can:IS-BRS>
+      </can:CAN-FRAME-SPEC>
+      <fx:PDU-INSTANCES>
+        <fx:PDU-INSTANCE ID="PI_FD">
+          <fx:PDU-REF ID-REF="PDU_FD"/>
+          <fx:BIT-POSITION>0</fx:BIT-POSITION>
+        </fx:PDU-INSTANCE>
+      </fx:PDU-INSTANCES>
+    </fx:FRAME>
+  </fx:FRAMES>
+
+  <fx:PDUS>
+    <fx:PDU ID="PDU_FD">
+      <fx:BYTE-LENGTH>64</fx:BYTE-LENGTH>
+    </fx:PDU>
+  </fx:PDUS>
+
+  <fx:SIGNALS/>
+
+</fx:FIBEX>

@@ -1,0 +1,11 @@
+{
+  "runner": "replay_create_delete",
+  "check": "create_delete",
+  "channel": "vcan0",
+  "frames": [
+    {"ts": 0.001, "id": "100", "data": "AA"},
+    {"ts": 0.002, "id": "200", "data": "BB"}
+  ],
+  "filename": "test.asc",
+  "expect_total_frames": 2
+}

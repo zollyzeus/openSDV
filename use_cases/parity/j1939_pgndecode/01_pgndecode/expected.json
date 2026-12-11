@@ -1,0 +1,21 @@
+{
+  "runner": "j1939_pgndecode",
+  "check": "pgndecode",
+  "tol": 1e-4,
+  "cases": [
+    {
+      "pgn": "0xF004",
+      "raw_hex": "0000008025000000",
+      "expect_signals": {
+        "EngineSpeed": 1200.0
+      }
+    },
+    {
+      "pgn": "0xFEF1",
+      "raw_hex": "0100000000000000",
+      "expect_signals": {
+        "CruiseControlActive": 1.0
+      }
+    }
+  ]
+}

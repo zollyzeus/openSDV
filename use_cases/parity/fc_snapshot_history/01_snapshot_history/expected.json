@@ -1,0 +1,12 @@
+{
+  "runner": "fc_snapshot_history",
+  "check": "snapshot_history",
+  "tx_errors": 32,
+  "expect_tec": 256,
+  "expect_state": "bus-off",
+  "expect_history_len": 2,
+  "check_history": [
+    {"state": "error-passive"},
+    {"state": "bus-off"}
+  ]
+}

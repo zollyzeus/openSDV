@@ -1,0 +1,13 @@
+{
+  "runner": "schedules",
+  "check": "classify",
+  "cases": [
+    {"can_id": "0x600", "expect": "LIN"},
+    {"can_id": "0x63F", "expect": "LIN"},
+    {"can_id": "0x700", "expect": "FlexRay"},
+    {"can_id": "0x7FF", "expect": "FlexRay"},
+    {"can_id": "0x100", "expect": "CAN"},
+    {"can_id": "0x000", "expect": "CAN"},
+    {"can_id": "0x5FF", "expect": "CAN"}
+  ]
+}

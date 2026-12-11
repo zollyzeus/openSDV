@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opensdv"
+version = "0.1.0"
+description = "Open-source SDV platform: CAN/LIN/FlexRay simulation, diagnostics, and test automation"
+requires-python = ">=3.11"
+readme = "README.md"
+license = { text = "AGPL-3.0-only" }
+dependencies = [
+    "flask>=3.0",
+    "flask-cors",
+    "flask-socketio",
+    "python-can",
+    "python-socketio",
+    "requests",
+    "prometheus_client",
+    "asammdf>=8",
+    "openpyxl",
+    "itsdangerous",
+    "canmatrix",
+    "mcp>=1.2,<2",
+]
+
+[project.optional-dependencies]
+fmu = ["pythonfmu>=0.7", "pythonfmu3>=0.3"]
+dev = ["pytest", "pytest-cov", "ruff", "mypy", "paramiko"]
+
+[tool.setuptools.packages.find]
+include = ["opensdv*"]
+
+[project.scripts]
+opensdv = "opensdv.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["opensdv/tests"]
+asyncio_mode = "strict"
+addopts = "--tb=short -q"
+markers = [
+    "ic_vf: IC vehicle-function acceptance gates (requires live QEMU IC vECU)",
+]
+
+[tool.coverage.run]
+source = ["opensdv"]
+omit = [
+    "opensdv/tests/*",
+    "opensdv/targets/*",
+    "*/migrations/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["F401", "F811", "F821", "F541", "E401"]
+ignore = ["E501"]

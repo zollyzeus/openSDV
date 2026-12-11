@@ -1,0 +1,10 @@
+{
+  "runner": "e2e_pdu_different",
+  "check": "pdu_different",
+  "payload": [1, 2],
+  "data_id": 16,
+  "profile": 2,
+  "counters": [0, 1, 2],
+  "expect_all_different": true,
+  "expect_pdu_len": 5
+}

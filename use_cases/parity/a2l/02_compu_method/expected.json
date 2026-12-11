@@ -1,0 +1,13 @@
+{
+  "runner": "a2l",
+  "measurements": ["EngineRPM", "CoolantTemp"],
+  "characteristics": ["Setpoint"],
+  "compu_methods": {
+    "RPM_linear": {"conv_type": "LINEAR"},
+    "TEMP_rat": {"conv_type": "RAT_FUNC"}
+  },
+  "conversions": [
+    {"method": "RPM_linear", "internal": 1000.0, "physical": 100.0, "tol": 0.001},
+    {"method": "TEMP_rat", "internal": 80.0, "physical": 40.0, "tol": 0.001}
+  ]
+}

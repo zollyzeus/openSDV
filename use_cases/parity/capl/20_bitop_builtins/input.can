@@ -1,0 +1,36 @@
+// Bit operation built-ins: getBit, setBit, clearBit; also isTimerActive and random
+variables {
+  int v = 0;
+  int r = 0;
+}
+
+on start {
+  // getBit: 0b1010 = 10 decimal
+  v = getBit(10, 1);
+  putValue("getbit_10_1", v);   // bit 1 is 1
+
+  v = getBit(10, 0);
+  putValue("getbit_10_0", v);   // bit 0 is 0
+
+  // setBit: 0b1000 | bit0 = 0b1001 = 9
+  v = setBit(8, 0);
+  putValue("setbit_8_0", v);
+
+  // clearBit: 0b1011 & ~bit1 = 0b1001 = 9
+  v = clearBit(11, 1);
+  putValue("clearbit_11_1", v);
+
+  // random: result must be in [0, 99]
+  r = random(100);
+  putValue("random_in_range", (r >= 0 && r < 100) ? 1 : 0);
+
+  // isTimerActive: before setTimer fires, timer is inactive
+  v = isTimerActive(tick);
+  putValue("timer_inactive_before", v);
+  setTimer(tick, 1000);
+  v = isTimerActive(tick);
+  putValue("timer_active_after_set", v);
+}
+
+on timer tick {
+}

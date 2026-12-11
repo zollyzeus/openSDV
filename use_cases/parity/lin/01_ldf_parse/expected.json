@@ -1,0 +1,25 @@
+{
+  "runner": "lin",
+  "check": "ldf_parse",
+  "expect_summary": {
+    "protocol":   "2.1",
+    "speed_kbps": 19.2,
+    "master":     "LIN_Master",
+    "slaves":     ["TempSensor", "SpeedSensor"]
+  },
+  "expect_signal_count": 3,
+  "expect_frame_count":  3,
+  "expect_schedule_counts": {"MainTable": 3},
+  "frame_bytes": [
+    {
+      "frame": "LampFrame",
+      "values": {"LampCmd": 3},
+      "expect_hex": "03"
+    },
+    {
+      "frame": "LampFrame",
+      "values": {},
+      "expect_hex": "00"
+    }
+  ]
+}

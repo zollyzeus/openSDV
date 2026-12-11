@@ -1,0 +1,15 @@
+# post_start_hyp.custom — hypervisor host post-start additions
+# Appended to standard post_startup.sh behavior via ifs-hyp.build
+
+# openSDV hackathon: auto-start the QNX CruiseControl ECU daemon on the HOST
+# (kept for standalone fallback — guests take over when qvm boots)
+if [ -x /proc/boot/qnx_cruise_ecu ]; then
+    echo "---> Starting openSDV QNX CruiseControl ECU (host, DoIP :13400, SOME/IP :30500)"
+    /proc/boot/qnx_cruise_ecu &
+fi
+
+# openSDV: start QNX Hypervisor guests (ECU + HMI)
+if [ -x /proc/boot/qvm ]; then
+    echo "---> Starting QNX Hypervisor guests (qvm)"
+    /proc/boot/qvm-start.sh &
+fi

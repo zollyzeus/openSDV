@@ -1,0 +1,10 @@
+{
+  "runner": "dbc_patch_signal_factor",
+  "check": "patch_factor",
+  "patches": [
+    {"msg_id": 801, "sig_name": "PSig", "factor": 2.5, "offset": 10.0}
+  ],
+  "checks": [
+    {"msg_id": 801, "sig_name": "PSig", "expect_factor": 2.5, "expect_offset": 10.0}
+  ]
+}

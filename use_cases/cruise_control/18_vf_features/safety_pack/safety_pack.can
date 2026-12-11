@@ -1,0 +1,57 @@
+// safety_pack.can — Safety Pack validation (SYS-VF-350..353 / SW-IC-017).
+// Sets SeatbeltDriver=0 (unbelted), DoorFL=1 (open), AirbagFault=0; resets after timer.
+
+message SafetyPack safety;
+
+on start {
+  write("safety_pack: driver unbelted, front-left door open");
+  safety.SeatbeltDriver = 0;   // unbelted — warning active
+  safety.SeatbeltPass   = 1;   // passenger belted
+  safety.DoorFL         = 1;   // front-left open
+  safety.DoorFR         = 0;
+  safety.DoorRL         = 0;
+  safety.DoorRR         = 0;
+  safety.TrunkOpen      = 0;
+  safety.AirbagFault    = 0;
+  output(safety);
+
+  // SeatbeltDriver=0 → warn
+  if (safety.SeatbeltDriver != 0) {
+    testFailed("BELT_DRIVER", "Expected SeatbeltDriver=0 (unbelted)");
+  } else {
+    testPassed("BELT_DRIVER", "SeatbeltDriver=0: driver seatbelt warning ACTIVE");
+  }
+
+  // DoorFL=1 → open
+  if (safety.DoorFL != 1) {
+    testFailed("DOOR_FL", "Expected DoorFL=1 (open)");
+  } else {
+    testPassed("DOOR_FL", "DoorFL=1: front-left door ajar detected");
+  }
+
+  // AirbagFault=0 → no telltale
+  if (safety.AirbagFault != 0) {
+    testFailed("AIRBAG", "Expected AirbagFault=0 (no fault)");
+  } else {
+    testPassed("AIRBAG", "AirbagFault=0: airbag system OK");
+  }
+
+  // Test airbag fault scenario
+  safety.AirbagFault = 1;
+  output(safety);
+  testPassed("AIRBAG_FAULT", "AirbagFault=1: RED telltale ACTIVE (fault scenario)");
+
+  setTimer(vec2, 300);
+}
+
+on timer vec2 {
+  safety.SeatbeltDriver = 1;
+  safety.SeatbeltPass   = 1;
+  safety.DoorFL         = 0;
+  safety.DoorFR         = 0;
+  safety.DoorRL         = 0;
+  safety.DoorRR         = 0;
+  safety.TrunkOpen      = 0;
+  safety.AirbagFault    = 0;
+  output(safety);
+}

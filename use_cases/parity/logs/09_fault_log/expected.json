@@ -1,0 +1,16 @@
+{
+  "runner": "logs",
+  "format": "fault_log",
+  "frames": [
+    {"time": 0.001, "channel": "vcan0", "id": 256, "data": "AABB"},
+    {"time": 0.002, "channel": "vcan0", "id": 512, "data": "CCDD"},
+    {"time": 0.003, "channel": "vcan0", "id": 768, "data": "EEFF"}
+  ],
+  "faults": [
+    {"type": "error_frame", "after_index": 0, "ecc": 4},
+    {"type": "corrupt_data", "index": 2, "byte": 0, "value": "FF"}
+  ],
+  "expect_total": 4,
+  "expect_error_count": 1,
+  "expect_id_data": {"768": "FFFF"}
+}

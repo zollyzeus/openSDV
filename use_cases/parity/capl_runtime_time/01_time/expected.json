@@ -1,0 +1,5 @@
+{
+  "runner": "capl_runtime_time",
+  "check": "time",
+  "expect_ns_gt_ms": true
+}

@@ -1,0 +1,13 @@
+{
+  "runner": "security_algo",
+  "check": "keys",
+  "expect_default_names": ["xor-demo"],
+  "register": [
+    {"name": "shift-algo", "op": "shift", "shift": 2, "mask": 48879}
+  ],
+  "key_checks": [
+    {"name": "xor-demo",  "seed": 57005, "expected_key": 33937},
+    {"name": "xor-demo",  "seed": 4660,  "expected_key": 18440},
+    {"name": "shift-algo","seed": 4660,  "expected_key": 63039}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "runner": "diag",
+  "check": "snapshot_read",
+  "dtcs": {
+    "0xC04387": {
+      "status": "0x2F",
+      "freeze_frames": {
+        "1": {
+          "0xF190": "4f50454e534456564e303030303030 31",
+          "0xF18C": "534e2d30303031"
+        }
+      }
+    }
+  },
+  "expect_snapshots": [
+    {"dtc": "0xC04387", "record_num": 1},
+    {"dtc": "0xC04387", "record_num": 255}
+  ]
+}

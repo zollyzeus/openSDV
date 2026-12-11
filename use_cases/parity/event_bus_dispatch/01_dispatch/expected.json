@@ -1,0 +1,29 @@
+{
+  "runner": "event_bus_dispatch",
+  "check": "dispatch",
+  "register_can": [
+    {"msg_id": 416},
+    {"msg_id": 432}
+  ],
+  "register_signal": [
+    {"name": "EngineRPM"}
+  ],
+  "publish_can": [
+    {"msg_id": 416, "data": [1, 2, 3, 4]},
+    {"msg_id": 432, "data": [5, 6, 7, 8]},
+    {"msg_id": 1024, "data": [9, 10]}
+  ],
+  "publish_signal": [
+    {"name": "EngineRPM", "value": 3500.0},
+    {"name": "VehicleSpeed", "value": 80.0}
+  ],
+  "expect_can_received": 2,
+  "expect_signal_received": 1,
+  "expect_can_events": [
+    {"index": 0, "msg_id": 416, "data": [1, 2, 3, 4]},
+    {"index": 1, "msg_id": 432, "data": [5, 6, 7, 8]}
+  ],
+  "expect_signal_events": [
+    {"index": 0, "name": "EngineRPM", "value": 3500.0}
+  ]
+}

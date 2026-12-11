@@ -1,0 +1,16 @@
+{
+  "runner": "tracefilter_or",
+  "frames": [
+    {"id": 256,  "data": "AABBCCDD", "channel": "vcan0"},
+    {"id": 512,  "data": "11223344", "channel": "vcan0"},
+    {"id": 768,  "data": "DEADBEEF", "channel": "vcan1"},
+    {"id": 1024, "data": "CAFEBABE", "channel": "vcan1"}
+  ],
+  "cases": [
+    {"expr": "id == 256 or id == 768",    "expect_count": 2, "expect_ids": [256, 768]},
+    {"expr": "id == 256 or id == 512",    "expect_count": 2, "expect_ids": [256, 512]},
+    {"expr": "id >= 512 and id <= 768",   "expect_count": 2, "expect_ids": [512, 768]},
+    {"expr": "id == 999",                 "expect_count": 0},
+    {"expr": "id == 256 or id == 512 or id == 768", "expect_count": 3}
+  ]
+}

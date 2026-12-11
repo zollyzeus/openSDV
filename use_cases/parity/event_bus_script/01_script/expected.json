@@ -1,0 +1,7 @@
+{
+  "runner": "event_bus_script",
+  "check": "script",
+  "expect_loaded_count": 1,
+  "expect_handler_count": 2,
+  "check_clear": true
+}

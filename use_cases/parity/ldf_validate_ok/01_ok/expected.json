@@ -1,0 +1,6 @@
+{
+  "runner": "ldf_validate_ok",
+  "check": "validate_ok",
+  "ldf_text": "LIN_description_file;\nLIN_protocol_version = \"2.1\";\nLIN_language_version = \"2.1\";\nLIN_speed = 19.2 kbps;\n\nNodes {\n  Master: BCM, 5 ms, 0.1 ms;\n  Slaves: ClimateControl, SeatControl;\n}\n\nSignals {\n  FanSpeed: 8, 0, BCM, ClimateControl;\n  SeatPos: 8, 0, BCM, SeatControl;\n}\n\nFrames {\n  ClimateFrame: 0x10, BCM, 1 {\n    FanSpeed, 0;\n  }\n  SeatFrame: 0x11, BCM, 1 {\n    SeatPos, 0;\n  }\n}\n",
+  "expect_slave_count": 2
+}

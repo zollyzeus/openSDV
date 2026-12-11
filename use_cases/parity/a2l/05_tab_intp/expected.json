@@ -1,0 +1,13 @@
+{
+  "runner": "a2l",
+  "measurements": ["CoolantTemp"],
+  "compu_methods": {
+    "TEMP_tab": {"conv_type": "TAB_INTP"}
+  },
+  "conversions": [
+    {"method": "TEMP_tab", "internal":   0.0, "physical":   0.0, "tol": 0.001},
+    {"method": "TEMP_tab", "internal":  50.0, "physical":  50.0, "tol": 0.001},
+    {"method": "TEMP_tab", "internal": 100.0, "physical": 100.0, "tol": 0.001},
+    {"method": "TEMP_tab", "internal": 150.0, "physical": 150.0, "tol": 0.001}
+  ]
+}

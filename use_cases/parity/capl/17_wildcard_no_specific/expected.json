@@ -1,0 +1,13 @@
+{
+  "runner": "capl",
+  "check": "execute",
+  "fire": [
+    {"event": "message", "id": 256,  "data": "0100000000000000"},
+    {"event": "message", "id": 512,  "data": "0200000000000000"},
+    {"event": "message", "id": 512,  "data": "0300000000000000"}
+  ],
+  "expect_sysvars": {
+    "wildcard_count": 3,
+    "specific_count": 2
+  }
+}

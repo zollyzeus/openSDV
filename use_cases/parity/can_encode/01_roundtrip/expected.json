@@ -1,0 +1,12 @@
+{
+  "runner": "can_encode",
+  "check": "roundtrip",
+  "frames": [
+    {"can_id": 416,  "data": "01020304",         "expect_frame_len": 16},
+    {"can_id": 257,  "data": "aabbccdd",         "expect_frame_len": 16},
+    {"can_id": 2047, "data": "deadbeef00000000", "expect_frame_len": 16}
+  ],
+  "fd_frames": [
+    {"can_id": 416, "data": "0102030405060708090a0b0c", "expect_frame_len": 72}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "runner": "doip_unpack_header",
+  "check": "unpack_header",
+  "checks": [
+    {"ptype": 1,     "payload": [17, 34],           "expect_ptype": 1,     "expect_plen": 2},
+    {"ptype": 5,     "payload": [1, 2, 3, 4],       "expect_ptype": 5,     "expect_plen": 4},
+    {"ptype": 32768, "payload": [170, 187, 204],     "expect_ptype": 32768, "expect_plen": 3}
+  ]
+}

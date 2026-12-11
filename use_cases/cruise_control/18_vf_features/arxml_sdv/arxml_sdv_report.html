@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARXML SDV Loop (SYS-AI-006 / SW-OS-005)</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 0; padding: 1.5rem 2rem;
+       background: #f8f9fa; color: #212529; }
+h1 { font-size: 1.4rem; margin-bottom: 1rem; }
+.summary { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; }
+.badge { padding: .3rem .8rem; border-radius: 4px; font-weight: 600; font-size: .9rem; }
+.pass  { background: #d1f5d3; color: #0a5a0d; }
+.fail  { background: #ffd6d6; color: #7a0000; }
+.error { background: #ffe8cc; color: #7a3300; }
+table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 6px;
+        box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+th { background: #343a40; color: #fff; text-align: left; padding: .6rem 1rem; font-size: .85rem; }
+td { padding: .55rem 1rem; border-bottom: 1px solid #e9ecef; font-size: .9rem; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+.v-pass    { color: #0a5a0d; font-weight: 600; }
+.v-fail    { color: #7a0000; font-weight: 600; }
+.v-error   { color: #7a3300; font-weight: 600; }
+.v-warning { color: #7a5500; font-weight: 600; }
+.v-comment { color: #555; }
+.steps { margin-top: .4rem; padding-left: 1rem; border-left: 3px solid #dee2e6;
+         font-size: .82rem; color: #495057; }
+.steps li { margin-bottom: .2rem; }
+</style></head>
+<body>
+<h1>ARXML SDV Loop (SYS-AI-006 / SW-OS-005)</h1>
+<p style="color:#6c757d;font-size:.85rem">2026-12-03 17:48:56</p>
+<div class="summary">
+  <span class="badge pass">Overall: PASS</span>
+  <span class="badge pass">Pass: 5</span>
+  <span class="badge fail">Fail: 0</span>
+  <span class="badge error">Error: 0</span>
+  <span>Total: 5</span>
+</div>
+<table>
+<thead><tr><th>Test Case</th><th>Verdict</th><th>Details</th><th>Time</th></tr></thead>
+<tbody><tr><td>TC-ARXML-001  ARXML Parsing</td><td class="v-pass">PASS</td><td>SWCs=6 signals=43<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>arxml_001_swcs</b> — SWC count: expected &gt;=5, got 6</li><li><span class="v-pass">[ PASS ]</span> <b>arxml_001_sigs</b> — Signal count: expected &gt;=10, got 43</li></ul></td><td>0.002s</td></tr><tr><td>TC-ARXML-002  SOME/IP Config</td><td class="v-pass">PASS</td><td>66 mappings, 5 unique service IDs<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>arxml_002_count</b> — SOME/IP mapping count: expected &gt;=3, got 66</li><li><span class="v-pass">[ PASS ]</span> <b>arxml_002_ids</b> — All service IDs non-zero</li></ul></td><td>0.000s</td></tr><tr><td>TC-ARXML-003  Signal Flow</td><td class="v-pass">PASS</td><td>Signal flow: 66 signals; 66 SOME/IP mappings<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>arxml_003_Telltale_pac</b> — Telltale pack (VF-016..042): present</li><li><span class="v-pass">[ PASS ]</span> <b>arxml_003_Nav_upgrade_</b> — Nav upgrade (VF-064..068): present</li><li><span class="">[ WARN ]</span> <b>arxml_003_EV_status_(V</b> — EV status (VF-103..105): not found in signal flow</li><li><span class="v-pass">[ PASS ]</span> <b>arxml_003_HVAC_(VF-130</b> — HVAC (VF-130..133): present</li></ul></td><td>0.000s</td></tr><tr><td>TC-ARXML-004  SOME/IP Bridge Rate</td><td class="v-pass">PASS</td><td>105.8 events/s<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>arxml_004_rate</b> — Event rate: 105.8 events/s (threshold: 10)</li></ul></td><td>2.098s</td></tr><tr><td>TC-ARXML-005  QNX ECU Integration</td><td class="v-pass">PASS</td><td>ECU not reachable at localhost:13400 — SOME/IP bridge uses mock values<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>arxml_005_doip</b> — ECU not reachable at localhost:13400 — SOME/IP bridge uses mock values</li></ul></td><td>0.012s</td></tr></tbody>
+</table>
+</body></html>

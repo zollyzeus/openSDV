@@ -1,0 +1,15 @@
+{
+  "runner": "il",
+  "check": "cyclic",
+  "messages": [
+    {
+      "name": "EngineStatus",
+      "can_id": 256,
+      "dlc": 8,
+      "mode": "cyclic",
+      "period_ms": 10.0
+    }
+  ],
+  "ticks": 10,
+  "expect_min_frames": 9
+}

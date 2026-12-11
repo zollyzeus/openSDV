@@ -1,0 +1,14 @@
+{
+  "runner": "node_eut",
+  "check": "eut",
+  "channel": "can0",
+  "nodes": [
+    {"name": "ECU_A", "role": "ECU"},
+    {"name": "ECU_B", "role": "ECU"}
+  ],
+  "eut_name": "ECU_B",
+  "checks": [
+    {"name": "ECU_A", "expect_role": "ECU"},
+    {"name": "ECU_B", "expect_role": "EUT"}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "runner": "ldf",
+  "check": "parse",
+  "expect_summary": {
+    "protocol": "2.1",
+    "speed_kbps": 19.2,
+    "master": "BCM",
+    "signals": 2,
+    "frames": 1
+  },
+  "expect_frame_bytes": [
+    {
+      "frame": "DoorCtrl",
+      "values": {"WindowPos": 50, "LockState": 1},
+      "expect_hex": "3201"
+    },
+    {
+      "frame": "DoorCtrl",
+      "values": {},
+      "expect_hex": "0000"
+    }
+  ],
+  "expect_schedule": [
+    {"table": "NormalTable", "expect_entry_count": 1}
+  ]
+}

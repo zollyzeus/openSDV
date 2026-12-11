@@ -1,0 +1,21 @@
+{
+  "runner": "can_io_advanced",
+  "check": "fd_flags",
+  "frames": [
+    {
+      "can_id": 416, "data": [1, 2, 3, 4, 5, 6, 7, 8],
+      "brs": false, "esi": false,
+      "expect_brs_bit": false, "expect_esi_bit": false
+    },
+    {
+      "can_id": 416, "data": [1, 2, 3, 4, 5, 6, 7, 8],
+      "brs": true, "esi": false,
+      "expect_brs_bit": true, "expect_esi_bit": false
+    },
+    {
+      "can_id": 432, "data": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "brs": true, "esi": true,
+      "expect_brs_bit": true, "expect_esi_bit": true
+    }
+  ]
+}

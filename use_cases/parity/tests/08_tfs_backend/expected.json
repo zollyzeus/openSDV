@@ -1,0 +1,10 @@
+{
+  "runner": "tests",
+  "check": "run",
+  "verdicts": {
+    "TC_UsesBackend":   "pass",
+    "TC_SumInTestcase": "pass"
+  },
+  "expect_write":   ["tc=backend step=1"],
+  "expect_sysvars": {"backend_ran": 42, "doubled": 84, "sum_result": 42}
+}

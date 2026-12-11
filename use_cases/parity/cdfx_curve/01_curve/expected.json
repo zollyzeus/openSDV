@@ -1,0 +1,14 @@
+{
+  "runner": "cdfx_curve",
+  "check": "curve",
+  "curves": [
+    {"name": "FuelMap", "x_axis": [0.0, 1000.0, 5000.0], "values": [0.5, 1.5, 3.0], "unit": "g/s"}
+  ],
+  "check_curves": [
+    {
+      "name": "FuelMap",
+      "expect_axis": [[0.0, 1000.0, 5000.0]],
+      "expect_values": [0.5, 1.5, 3.0]
+    }
+  ]
+}

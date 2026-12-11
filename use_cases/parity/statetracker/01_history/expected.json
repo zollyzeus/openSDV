@@ -1,0 +1,15 @@
+{
+  "runner": "statetracker",
+  "check": "history",
+  "updates": [
+    {"name": "RPM",   "value": 1500.0, "ts": 0.1},
+    {"name": "RPM",   "value": 2000.0, "ts": 0.2},
+    {"name": "RPM",   "value": 1800.0, "ts": 0.3},
+    {"name": "Speed", "value": 60.0,   "ts": 0.1},
+    {"name": "Speed", "value": 60.0,   "ts": 0.2}
+  ],
+  "checks": [
+    {"signal": "RPM",   "expect_value": 1800.0, "expect_history_count": 3, "expect_transition_count": 2},
+    {"signal": "Speed", "expect_value": 60.0,   "expect_history_count": 2, "expect_transition_count": 0}
+  ]
+}

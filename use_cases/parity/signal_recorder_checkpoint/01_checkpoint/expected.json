@@ -1,0 +1,14 @@
+{
+  "runner": "signal_recorder_checkpoint",
+  "check": "checkpoint",
+  "signals": ["speed"],
+  "steps": [
+    {"record": {"ts": 0.0, "values": {"speed": 0.0}}},
+    {"checkpoint": "phase_start"},
+    {"record": {"ts": 0.5, "values": {"speed": 50.0}}},
+    {"checkpoint": "phase_end"},
+    {"record": {"ts": 1.0, "values": {"speed": 100.0}}}
+  ],
+  "expect_checkpoint_count": 2,
+  "expect_checkpoint_labels": ["phase_start", "phase_end"]
+}

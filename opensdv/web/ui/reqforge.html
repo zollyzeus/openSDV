@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSDV reqforge</title>
+<style>
+:root { --bg:#f5f6f8; --card:#fff; --fg:#1c2330; --muted:#667085; --accent:#2563eb; --ok:#15803d; --bad:#b91c1c; --line:#e4e7ec; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f1115; --card:#171b22; --fg:#e6e9ef; --muted:#98a2b3; --accent:#60a5fa; --ok:#4ade80; --bad:#f87171; --line:#2a303b; } }
+:root[data-theme="dark"] { --bg:#0f1115; --card:#171b22; --fg:#e6e9ef; --muted:#98a2b3; --accent:#60a5fa; --ok:#4ade80; --bad:#f87171; --line:#2a303b; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 system-ui,sans-serif; }
+header { padding:10px 16px; border-bottom:1px solid var(--line); display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+header h1 { font-size:16px; margin:0; }
+header nav a { color:var(--accent); text-decoration:none; margin-right:12px; }
+header nav { margin-right:auto; }
+main { padding:16px; max-width:1100px; margin:0 auto; }
+button { padding:6px 12px; border:0; border-radius:6px; background:var(--accent); color:#fff; cursor:pointer; font-size:13px; }
+button.secondary { background:transparent; color:var(--accent); border:1px solid var(--line); }
+button.danger { background:#dc2626; }
+input, select, textarea { padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--fg); font-size:13px; }
+label { font-size:12px; color:var(--muted); display:block; margin-bottom:2px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; margin-bottom:16px; }
+.filters, .form-row { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px; align-items:end; }
+.field { display:flex; flex-direction:column; min-width:140px; }
+.field.grow { flex:1; min-width:220px; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; }
+.badge { display:inline-block; padding:1px 8px; border-radius:10px; font-size:11px; font-weight:600; }
+.badge.draft { background:var(--line); color:var(--muted); }
+.badge.approved, .badge.implemented { background:#dbeafe; color:#1e40af; }
+.badge.verified { background:#dcfce7; color:var(--ok); }
+.badge.deferred, .badge.rejected { background:#fee2e2; color:var(--bad); }
+#status-msg { font-size:12px; color:var(--muted); }
+#status-msg.err { color:var(--bad); }
+.links-cell span { display:inline-block; background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:0 5px; margin:1px; font-size:11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>OpenSDV</h1>
+  <nav><a href="/platform">Platform</a><a href="/canoe">CANoe</a><a href="/panel">Panel</a><a href="/reqforge">reqforge</a><a href="/help">Help</a></nav>
+  <span id="status-msg"></span>
+</header>
+<main>
+  <div class="card">
+    <h3 style="margin-top:0">New requirement</h3>
+    <div class="form-row">
+      <div class="field"><label>ID (optional)</label><input id="f-id" placeholder="auto"></div>
+      <div class="field"><label>Type</label><select id="f-type"></select></div>
+      <div class="field"><label>Verification</label><select id="f-vm"></select></div>
+      <div class="field"><label>Priority</label><input id="f-priority" value="P3" style="width:70px"></div>
+      <div class="field"><label>Status</label><select id="f-status"></select></div>
+      <div class="field grow"><label>Text</label><input id="f-text" placeholder="The system shall ..."></div>
+    </div>
+    <div class="form-row">
+      <div class="field grow"><label>Rationale</label><input id="f-rationale"></div>
+      <div class="field grow"><label>Links (type:ref, comma-separated, e.g. ecu:CruiseControl, test_file:test_cc.py)</label><input id="f-links"></div>
+      <button id="btn-create">Add requirement</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="filters">
+      <div class="field"><label>Type</label><select id="filt-type"><option value="">(any)</option></select></div>
+      <div class="field"><label>Status</label><select id="filt-status"><option value="">(any)</option></select></div>
+      <div class="field"><label>ECU</label><input id="filt-ecu" placeholder="e.g. CruiseControl"></div>
+      <div class="field grow"><label>Search text</label><input id="filt-q" placeholder="search id or text"></div>
+      <button id="btn-filter" class="secondary">Apply</button>
+      <button id="btn-export-csv" class="secondary">Export CSV</button>
+      <button id="btn-export-reqif" class="secondary">Export ReqIF</button>
+    </div>
+    <table>
+      <thead><tr><th>ID</th><th>Type</th><th>Text</th><th>Verif.</th><th>Priority</th><th>Status</th><th>Links</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Baselines</h3>
+    <div class="form-row">
+      <div class="field"><label>New baseline name</label><input id="bl-name" placeholder="cruise_control_v1"></div>
+      <button id="btn-baseline" class="secondary">Create baseline</button>
+    </div>
+    <table>
+      <thead><tr><th>Name</th><th>Created</th><th>Count</th><th></th></tr></thead>
+      <tbody id="baseline-rows"></tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+const AUTH_KEY = 'opensdv_token';
+let token = null;
+try { token = localStorage.getItem(AUTH_KEY); } catch {}
+const apiBase = '/api/v1/reqforge';
+
+async function api(path, opts = {}) {
+  const r = await fetch(apiBase + path, {
+    ...opts,
+    headers: { 'Authorization': token ? `Bearer ${token}` : '', 'Content-Type': 'application/json', ...(opts.headers || {}) }
+  });
+  if (!r.ok) {
+    const j = await r.json().catch(() => ({}));
+    throw new Error(j.error || r.statusText);
+  }
+  return r.headers.get('content-type')?.includes('json') ? r.json() : r.text();
+}
+
+function setStatus(msg, isErr) {
+  const el = document.getElementById('status-msg');
+  el.textContent = msg || '';
+  el.className = isErr ? 'err' : '';
+}
+
+function fillSelect(sel, values, withBlank) {
+  sel.innerHTML = (withBlank ? '<option value="">(any)</option>' : '') +
+    values.map(v => `<option value="${v}">${v}</option>`).join('');
+}
+
+function parseLinks(text) {
+  return (text || '').split(',').map(s => s.trim()).filter(Boolean).map(part => {
+    const [type, ...rest] = part.split(':');
+    return { type: type.trim(), ref: rest.join(':').trim() };
+  }).filter(l => l.type && l.ref);
+}
+
+let VOCAB = null;
+
+async function loadVocab() {
+  VOCAB = await api('/types');
+  fillSelect(document.getElementById('f-type'), VOCAB.types, false);
+  fillSelect(document.getElementById('f-vm'), VOCAB.verification_methods, false);
+  fillSelect(document.getElementById('f-status'), VOCAB.statuses, false);
+  fillSelect(document.getElementById('filt-type'), VOCAB.types, true);
+  fillSelect(document.getElementById('filt-status'), VOCAB.statuses, true);
+}
+
+async function loadRows() {
+  const params = new URLSearchParams();
+  const type = document.getElementById('filt-type').value;
+  const status = document.getElementById('filt-status').value;
+  const ecu = document.getElementById('filt-ecu').value.trim();
+  const q = document.getElementById('filt-q').value.trim();
+  if (type) params.set('type', type);
+  if (status) params.set('status', status);
+  if (ecu) params.set('ecu', ecu);
+  if (q) params.set('q', q);
+  const { requirements } = await api('/requirements?' + params.toString());
+  const tbody = document.getElementById('rows');
+  tbody.innerHTML = requirements.map(r => `
+    <tr>
+      <td><code>${r.id}</code></td>
+      <td>${r.type}</td>
+      <td>${r.text}</td>
+      <td>${r.verification_method}</td>
+      <td>${r.priority}</td>
+      <td><span class="badge ${r.status}">${r.status}</span></td>
+      <td class="links-cell">${r.links.map(l => `<span>${l.type}:${l.ref}</span>`).join('')}</td>
+      <td><button class="secondary" data-del="${r.id}">Delete</button></td>
+    </tr>`).join('');
+  tbody.querySelectorAll('[data-del]').forEach(btn => btn.onclick = async () => {
+    if (!confirm(`Delete ${btn.dataset.del}?`)) return;
+    try { await api('/requirements/' + btn.dataset.del, { method: 'DELETE' }); await loadRows(); }
+    catch (e) { setStatus(e.message, true); }
+  });
+}
+
+async function loadBaselines() {
+  const { baselines } = await api('/baselines');
+  document.getElementById('baseline-rows').innerHTML = baselines.map(b => `
+    <tr><td>${b.name}</td><td>${b.created_at}</td><td>${b.count}</td>
+    <td><a href="${apiBase}/baselines/${b.name}/diff" target="_blank">diff vs live</a></td></tr>`).join('');
+}
+
+document.getElementById('btn-create').onclick = async () => {
+  try {
+    const rec = await api('/requirements', {
+      method: 'POST',
+      body: JSON.stringify({
+        id: document.getElementById('f-id').value.trim() || undefined,
+        type: document.getElementById('f-type').value,
+        verification_method: document.getElementById('f-vm').value,
+        priority: document.getElementById('f-priority').value,
+        status: document.getElementById('f-status').value,
+        text: document.getElementById('f-text').value,
+        rationale: document.getElementById('f-rationale').value,
+        links: parseLinks(document.getElementById('f-links').value),
+      })
+    });
+    setStatus(`Added ${rec.id}`);
+    document.getElementById('f-id').value = '';
+    document.getElementById('f-text').value = '';
+    document.getElementById('f-rationale').value = '';
+    document.getElementById('f-links').value = '';
+    await loadRows();
+  } catch (e) { setStatus(e.message, true); }
+};
+
+document.getElementById('btn-filter').onclick = () => loadRows().catch(e => setStatus(e.message, true));
+
+async function downloadExport(path, filename) {
+  try {
+    const text = await api(path);
+    const blob = new Blob([typeof text === 'string' ? text : JSON.stringify(text)], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  } catch (e) { setStatus(e.message, true); }
+}
+document.getElementById('btn-export-csv').onclick = () => downloadExport('/export.csv', 'reqforge.csv');
+document.getElementById('btn-export-reqif').onclick = () => downloadExport('/export.reqif', 'reqforge.reqif');
+
+document.getElementById('btn-baseline').onclick = async () => {
+  const name = document.getElementById('bl-name').value.trim();
+  if (!name) return;
+  try {
+    await api('/baselines', { method: 'POST', body: JSON.stringify({ name }) });
+    document.getElementById('bl-name').value = '';
+    setStatus(`Baseline ${name} created`);
+    await loadBaselines();
+  } catch (e) { setStatus(e.message, true); }
+};
+
+(async () => {
+  try {
+    await loadVocab();
+    await loadRows();
+    await loadBaselines();
+  } catch (e) { setStatus(e.message, true); }
+})();
+</script>
+</body>
+</html>

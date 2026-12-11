@@ -1,0 +1,9 @@
+{
+  "runner": "can_bridge",
+  "check": "disturbance",
+  "iface": "vcan0",
+  "injections": [
+    {"type": "burst",   "can_id": "0x123", "data": "DEADBEEF", "count": 3, "expect_sent": 3},
+    {"type": "corrupt", "can_id": "0x200", "data": "AABB",     "byte_index": 0, "value": "0xFF", "expect_ok": true}
+  ]
+}

@@ -1,0 +1,13 @@
+/begin PROJECT ECU_Project ""
+  /begin MODULE ECU ""
+    /begin MEASUREMENT RPM "Engine speed" FLOAT32_IEEE 0 0 1 8000 0 8000
+      ECU_ADDRESS 0x10000
+    /end MEASUREMENT
+    /begin MEASUREMENT VehicleSpeed "Vehicle speed" FLOAT32_IEEE 0 0 1 300 0 300
+      ECU_ADDRESS 0x10004
+    /end MEASUREMENT
+    /begin MEASUREMENT ThrottlePos "Throttle position" UWORD 0 0 0.4 100 0 100
+      ECU_ADDRESS 0x10008
+    /end MEASUREMENT
+  /end MODULE
+/end PROJECT

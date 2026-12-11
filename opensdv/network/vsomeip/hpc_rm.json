@@ -1,0 +1,39 @@
+{
+    "unicast": "192.168.50.100",
+    "netmask": "255.255.255.0",
+    "logging": {
+        "level": "info",
+        "console": "true",
+        "file": { "enable": "false" }
+    },
+    "applications": [
+        {
+            "name": "opensdv-rm",
+            "id": "0x1000",
+            "max_dispatchers": "10",
+            "max_dispatch_time": "100"
+        }
+    ],
+    "routing": "opensdv-rm",
+    "service-discovery": {
+        "enable": "true",
+        "multicast": "224.244.224.245",
+        "port": "30490",
+        "protocol": "udp",
+        "initial_delay_min": "10",
+        "initial_delay_max": "100",
+        "repetitions_base_delay": "200",
+        "repetitions_max": "3",
+        "ttl": "3",
+        "cyclic_offer_delay": "1000",
+        "request_response_delay": "1500"
+    },
+    "services": [
+        {
+            "service": "0x1001",
+            "instance": "0x0001",
+            "unreliable": "30510",
+            "reliable": { "port": "30511", "enable-magic-cookies": "false" }
+        }
+    ]
+}

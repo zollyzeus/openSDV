@@ -1,0 +1,36 @@
+{
+  "runner": "preset_store",
+  "check": "snapshot",
+  "channel": "vcan0",
+  "nodes": [
+    {
+      "name": "ECU1",
+      "role": "ECU",
+      "tx_messages": [
+        {"name": "EngineData",   "id": 512, "dlc": 8, "data": "0000000000000000", "period_ms": 10}
+      ]
+    },
+    {
+      "name": "ECU2",
+      "role": "ECU",
+      "tx_messages": [
+        {"name": "VehicleSpeed", "id": 513, "dlc": 8, "data": "0000000000000000", "period_ms": 20}
+      ]
+    }
+  ],
+  "saves": [
+    {"name": "baseline",   "nodes": ["ECU1", "ECU2"]},
+    {"name": "ecu1_only",  "nodes": ["ECU1"]}
+  ],
+  "expect_preset_count": 2,
+  "expect_get": [
+    {"name": "baseline",  "node_count": 2},
+    {"name": "ecu1_only", "node_count": 1}
+  ],
+  "expect_diff": {
+    "a": "baseline",
+    "b": "ecu1_only",
+    "only_in_a_count": 1,
+    "only_in_b_count": 0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "runner": "daq_mf4",
+  "check": "record",
+  "measurements": ["RPM", "Speed"],
+  "samples": [
+    {"name": "RPM", "value": 1000.0, "timestamp": 0.0},
+    {"name": "RPM", "value": 2000.0, "timestamp": 0.1},
+    {"name": "Speed", "value": 80.0, "timestamp": 0.0}
+  ],
+  "expect_sample_counts": [
+    {"name": "RPM", "count": 2},
+    {"name": "Speed", "count": 1}
+  ],
+  "expect_first_sample": [
+    {"name": "RPM", "value": 1000.0},
+    {"name": "Speed", "value": 80.0}
+  ],
+  "expect_save": true
+}

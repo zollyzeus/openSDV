@@ -1,0 +1,12 @@
+{
+  "runner": "event_log_limit",
+  "check": "limit",
+  "entries": [
+    {"message": "msg1", "level": "INFO"},
+    {"message": "msg2", "level": "INFO"},
+    {"message": "msg3", "level": "INFO"},
+    {"message": "msg4", "level": "INFO"}
+  ],
+  "limit": 2,
+  "expect_count": 2
+}

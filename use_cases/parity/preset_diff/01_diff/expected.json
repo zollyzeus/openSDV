@@ -1,0 +1,10 @@
+{
+  "runner": "preset_diff",
+  "check": "diff",
+  "preset_a": "config_a",
+  "preset_b": "config_b",
+  "nodes_a": ["ecu_gateway", "ecu_body"],
+  "nodes_b": ["ecu_body", "ecu_powertrain"],
+  "expect_only_in_a": ["ecu_gateway"],
+  "expect_only_in_b": ["ecu_powertrain"]
+}

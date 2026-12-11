@@ -1,0 +1,26 @@
+on start {
+  char buf[64];
+  char greeting[32];
+  int speed = 120;
+
+  snprintf(buf, 64, "speed=%d km/h", speed);
+  write("%s", buf);
+
+  /* strlen */
+  putValue("buf_len", strlen(buf));
+
+  /* strcpy + strcat */
+  strcpy(greeting, "hello");
+  strcat(greeting, " world");
+  putValue("greeting_len", strlen(greeting));
+
+  /* strcmp */
+  char a[8];
+  char b[8];
+  strcpy(a, "abc");
+  strcpy(b, "abc");
+  putValue("cmp_eq", strcmp(a, b));
+
+  /* strstr — 1-based offset */
+  putValue("strstr_offset", strstr(buf, "km/h"));
+}

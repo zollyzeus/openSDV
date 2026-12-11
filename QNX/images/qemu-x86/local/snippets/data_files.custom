@@ -1,0 +1,4 @@
+# local/snippets/data_files.custom
+# Placeholder for local list of files to add to data partition
+# openSDV hackathon: QNX CruiseControl ECU daemon
+[perms=755] /data/opt/bin/qnx_cruise_ecu = /tmp/qnx_cruise_ecu_build

@@ -1,0 +1,52 @@
+// diagnostics.can — Diagnostic Extension validation (SYS-VF-400..404 / SW-DIAG-001..005).
+// Tests UDS services: session control, ReadDID, SecurityAccess, RoutineControl.
+// Runs in openSDV's CAPL-compatible interpreter against the QNX ECU via DoIP.
+
+variables {
+  int session_resp;
+  int did_resp;
+  int sa_seed;
+  int sa_key;
+  int routine_resp;
+}
+
+on start {
+  write("diagnostics: starting UDS diagnostic test sequence");
+
+  // ── 1. Session transition: Default → Extended ─────────────────────────────
+  session_resp = uds_send("1003");   // DiagnosticSessionControl extendedDiagnosticSession
+  if (session_resp != 0x50) {
+    testFailed("DIAG_SESSION", "ExtendedSession response 0x%02X, expected 0x50", session_resp);
+  } else {
+    testPassed("DIAG_SESSION", "Session transition default→extended: response 0x50 (positive)");
+  }
+
+  // ── 2. ReadDID 0x0200: LaneCalibOffset ────────────────────────────────────
+  did_resp = uds_read_did(0x0200);
+  if (did_resp < 0) {
+    testFailed("DIAG_READ_DID", "ReadDID 0x0200 failed (NRC=0x%02X)", -did_resp);
+  } else {
+    testPassed("DIAG_READ_DID", "ReadDID 0x0200 (LaneCalibOffset) returned 0x%04X", did_resp);
+  }
+
+  // ── 3. SecurityAccess SA level 0x01 (seed → key = seed XOR 0xA5) ─────────
+  sa_seed = uds_sa_request_seed(0x01);
+  if (sa_seed < 0) {
+    testFailed("DIAG_SECURITY", "SA seed request failed");
+  } else {
+    sa_key = sa_seed ^ 0xA5;
+    if (uds_sa_send_key(0x01, sa_key) == 0) {
+      testPassed("DIAG_SECURITY", "SA level 0x01: seed=0x%02X key=0x%02X accepted", sa_seed, sa_key);
+    } else {
+      testFailed("DIAG_SECURITY", "SA key 0x%02X rejected for seed 0x%02X", sa_key, sa_seed);
+    }
+  }
+
+  // ── 4. RoutineControl 0x0103: TripReset ───────────────────────────────────
+  routine_resp = uds_routine_control(0x0103, 0x01);  // 0x01 = startRoutine
+  if (routine_resp < 0) {
+    testFailed("DIAG_ROUTINE", "RoutineControl 0x0103 (TripReset) failed (NRC=0x%02X)", -routine_resp);
+  } else {
+    testPassed("DIAG_ROUTINE", "RoutineControl 0x0103 (TripReset) accepted in extended session");
+  }
+}

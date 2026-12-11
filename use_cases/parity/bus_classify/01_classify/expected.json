@@ -1,0 +1,13 @@
+{
+  "runner": "bus_classify",
+  "check": "classify",
+  "cases": [
+    {"can_id": 64,   "expect": "CAN"},
+    {"can_id": 512,  "expect": "CAN"},
+    {"can_id": 1536, "expect": "LIN"},
+    {"can_id": 1600, "expect": "LIN"},
+    {"can_id": 1792, "expect": "FlexRay"},
+    {"can_id": 1920, "expect": "FlexRay"},
+    {"can_id": 2047, "expect": "FlexRay"}
+  ]
+}

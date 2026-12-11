@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>OpenSDV run {{ run_id }}</title>
+<style>body{font:14px system-ui,sans-serif;margin:24px;color:#1c2330}table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid #e4e7ec;padding:6px;text-align:left;vertical-align:top}
+.pass{color:#15803d}.fail,.error{color:#b91c1c}.inconclusive{color:#b45309}pre{white-space:pre-wrap;margin:0;font-size:12px}</style></head>
+<body><h1>V&amp;V run {{ run_id }}: <span class="{{ verdict }}">{{ verdict|upper }}</span></h1>
+<p>{{ name }} · started {{ started_text }}
+· {{ duration_s }} s</p>
+<table><thead><tr><th>Step</th><th>Status</th><th>Seconds</th><th>Detail</th></tr></thead><tbody>
+{% for s in steps %}<tr><td>{{ s.name }}</td><td class="{{ s.status }}">{{ s.status }}</td><td>{{ s.get('duration_s', '') }}</td><td><pre>{{ s.get('detail') or '' }}</pre></td></tr>
+{% endfor %}</tbody></table>
+<h2>Test scripts</h2><table><thead><tr><th>Script</th><th>Status</th><th>Output</th></tr></thead><tbody>
+{% for t in tests %}<tr><td>{{ t.script }}</td><td class="{{ t.status }}">{{ t.status }}</td><td><pre>{{ (t.output or '')[-1500:] }}</pre></td></tr>
+{% endfor %}</tbody></table><h2>Fault injection</h2><pre>{{ faults_json }}</pre>
+</body></html>

@@ -1,0 +1,12 @@
+{
+  "runner": "diag",
+  "check": "extended_data",
+  "dtcs": {
+    "0xC04387": "0x2F",
+    "0xC04388": "0x09"
+  },
+  "expect_ext_data": [
+    {"dtc": "0xC04387", "ext_num": 255},
+    {"dtc": "0xC04388", "ext_num": 255}
+  ]
+}

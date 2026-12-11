@@ -1,0 +1,13 @@
+{
+  "runner": "fault_confinement_snapshot",
+  "check": "snapshot",
+  "tx_errors": 16,
+  "rx_errors": 0,
+  "expect_snapshot": {
+    "tec": 128,
+    "rec": 0,
+    "state": "error-passive"
+  },
+  "recover": true,
+  "expect_state_after_recover": "error-active"
+}

@@ -1,0 +1,18 @@
+{
+  "runner": "audit_since",
+  "check": "since",
+  "steps": [
+    {"kind": "record", "action": "open_project",      "actor": "user1", "details": {"project": "VehicleNet"}},
+    {"kind": "record", "action": "start_measurement", "actor": "user1"},
+    {"kind": "checkpoint", "name": "after_start"},
+    {"kind": "sleep_ms", "ms": 5},
+    {"kind": "record", "action": "stop_measurement",  "actor": "user1", "details": {"duration": 42.5}},
+    {"kind": "record", "action": "export_recording",  "actor": "user1"}
+  ],
+  "queries": [
+    {"expect_count": 4},
+    {"since_checkpoint": "after_start", "expect_count": 2,
+     "expect_actions": ["export_recording", "stop_measurement"]},
+    {"action": "measurement", "expect_count": 2}
+  ]
+}

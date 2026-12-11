@@ -1,0 +1,13 @@
+{
+  "runner": "derived",
+  "check": "evaluate",
+  "comment": "PowerKW enabled, Disabled rule is off — only PowerKW should appear in result",
+  "rules": [
+    {"name": "PowerKW", "expr": "rpm * torque / 9549", "enabled": true},
+    {"name": "Disabled", "expr": "rpm + 1", "enabled": false}
+  ],
+  "snapshot": {"rpm": 3000.0, "torque": 100.0},
+  "expect": {"PowerKW": 31.42},
+  "expect_absent": ["Disabled"],
+  "tol": 0.5
+}

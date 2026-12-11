@@ -1,0 +1,14 @@
+{
+  "runner": "dem_confirm",
+  "check": "confirm",
+  "register_dtcs": [
+    {"code": "P0200", "fail_threshold": 2, "pass_threshold": 3}
+  ],
+  "events": [
+    {"code": "P0200", "event": "failed"},
+    {"code": "P0200", "event": "failed"}
+  ],
+  "checks": [
+    {"code": "P0200", "expect_active": true, "expect_confirmed": true}
+  ]
+}

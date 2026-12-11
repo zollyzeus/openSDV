@@ -1,0 +1,17 @@
+{
+  "runner": "ldf_encode",
+  "check": "encode",
+  "ldf_text": "LIN_description_file;\nLIN_protocol_version = \"2.1\";\nLIN_language_version = \"2.1\";\nLIN_speed = 19.2 kbps;\n\nNodes {\n    Master: Master, 5 ms, 0.1 ms;\n    Slaves: Slave1;\n}\n\nSignals {\n    Speed: 8, 0, Master, Slave1;\n    Gear: 4, 0, Master, Slave1;\n}\n\nFrames {\n    StatusFrame: 0x10, Master, 2 {\n        Speed, 0;\n        Gear, 8;\n    }\n}\n",
+  "frame_cases": [
+    {
+      "frame": "StatusFrame",
+      "values": {"Speed": 100, "Gear": 3},
+      "expect_hex": "6403"
+    },
+    {
+      "frame": "StatusFrame",
+      "values": {"Speed": 0, "Gear": 0},
+      "expect_hex": "0000"
+    }
+  ]
+}

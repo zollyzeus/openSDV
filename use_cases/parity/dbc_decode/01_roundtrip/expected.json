@@ -1,0 +1,22 @@
+{
+  "runner": "dbc_decode",
+  "check": "roundtrip",
+  "dbc_text": "VERSION \"\"\nNS_ :\nBS_:\nBU_:\nBO_ 416 TestMsg: 4 Vector__XXX\n SG_ Speed : 0|8@1+ (1,0) [0|255] \"km/h\" Vector__XXX\n SG_ Gear : 8|4@1+ (1,0) [0|15] \"\" Vector__XXX\n",
+  "tol": 1e-6,
+  "cases": [
+    {
+      "frame_id": 416,
+      "raw_hex": "64030000",
+      "expect_signals": {"Speed": 100.0, "Gear": 3.0},
+      "encode_values": {"Speed": 100, "Gear": 3},
+      "expect_encode_hex": "64030000"
+    },
+    {
+      "frame_id": 416,
+      "raw_hex": "ff0f0000",
+      "expect_signals": {"Speed": 255.0, "Gear": 15.0},
+      "encode_values": {"Speed": 255, "Gear": 15},
+      "expect_encode_hex": "ff0f0000"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "runner": "panels",
+  "check": "project_config",
+  "expect_channels": ["vcan0"],
+  "expect_panels":   ["Main"]
+}

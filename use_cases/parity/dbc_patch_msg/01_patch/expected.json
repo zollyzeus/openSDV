@@ -1,0 +1,12 @@
+{
+  "runner": "dbc_patch_msg",
+  "dbc_text": "VERSION \"\"\n\nNS_ :\n\nBS_:\n\nBU_:\n\nBO_ 416 EngineStatus: 8 Vector__XXX\n SG_ RPM : 0|16@1+ (0.5,0) [0|8000] \"rpm\" Vector__XXX\n\nBO_ 512 BrakeStatus: 8 BECU\n SG_ Pressure : 0|8@1+ (1,0) [0|100] \"bar\" BECU\n\n",
+  "patch_ops": [
+    {"msg_name": "EngineStatus", "dlc": 4, "name": "EngineData"},
+    {"msg_name": "BrakeStatus",  "sender": "BCM"}
+  ],
+  "checks": [
+    {"msg_name": "EngineData",   "expect": {"dlc": 4, "name": "EngineData"}},
+    {"msg_name": "BrakeStatus",  "expect": {"sender": "BCM"}}
+  ]
+}

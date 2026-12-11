@@ -1,0 +1,10 @@
+{
+  "runner": "signal_recorder_row_count",
+  "check": "row_count",
+  "signal_names": ["speed", "rpm"],
+  "entries": [
+    {"signals": {"speed": 50.0, "rpm": 2000.0}},
+    {"signals": {"speed": 60.0, "rpm": 2200.0}}
+  ],
+  "expect_row_count": 4
+}

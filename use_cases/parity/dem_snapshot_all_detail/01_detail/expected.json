@@ -1,0 +1,14 @@
+{
+  "runner": "dem_snapshot_all_detail",
+  "check": "snapshot_all_detail",
+  "register_dtcs": [
+    {"code": "U0001", "fail_threshold": 1, "pass_threshold": 2}
+  ],
+  "events": [
+    {"code": "U0001", "event": "failed"},
+    {"code": "U0001", "event": "failed"}
+  ],
+  "check_snapshot": {
+    "U0001": {"fail_count": 2, "confirmed": true, "active": true}
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "runner": "calibration",
+  "check": "cdfx_roundtrip",
+  "scalars": [
+    {"name": "Setpoint", "value": 1500.0, "unit": "rpm"},
+    {"name": "Gain", "value": 0.75, "unit": ""}
+  ],
+  "curves": [
+    {"name": "SpeedCurve", "axis": [0.0, 50.0, 100.0], "values": [0.0, 60.0, 120.0], "unit": "km/h"}
+  ]
+}

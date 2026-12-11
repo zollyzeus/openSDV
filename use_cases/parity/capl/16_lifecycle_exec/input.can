@@ -1,0 +1,28 @@
+// Lifecycle execute: verify preStart → start → stopMeasurement → preStop fire in order
+variables {
+  int seq = 0;
+}
+
+on preStart {
+  seq = seq + 1;
+  putValue("prestart_seq", seq);
+  write("preStart seq=%d", seq);
+}
+
+on start {
+  seq = seq + 1;
+  putValue("start_seq", seq);
+  write("start seq=%d", seq);
+}
+
+on stopMeasurement {
+  seq = seq + 1;
+  putValue("stopmeas_seq", seq);
+  write("stopMeasurement seq=%d", seq);
+}
+
+on preStop {
+  seq = seq + 1;
+  putValue("prestop_seq", seq);
+  write("preStop seq=%d", seq);
+}

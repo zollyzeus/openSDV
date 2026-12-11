@@ -1,0 +1,24 @@
+// Sprint 1: ternary operator, on message *, variables {} block, #define
+#define THRESHOLD 50
+
+variables {
+  int counter;
+  msTimer poll;
+}
+
+on start {
+  int x;
+  x = counter > THRESHOLD ? 1 : 0;
+  write("x=%d", x);
+  setTimer(poll, 100);
+}
+
+on message * {
+  counter = counter + 1;
+}
+
+on timer poll {
+  int state;
+  state = counter > 0 ? 1 : 0;
+  write("state=%d", state);
+}

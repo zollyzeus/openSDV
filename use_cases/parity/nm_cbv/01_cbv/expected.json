@@ -1,0 +1,18 @@
+{
+  "runner": "nm_cbv",
+  "check": "cbv",
+  "nm_id": 5,
+  "repeat_message_time_ms": 100,
+  "nm_timeout_ms": 200,
+  "wait_bus_sleep_time_ms": 100,
+  "cycle_ms": 10,
+  "expect_initial_cbv": 0,
+  "request_network": true,
+  "expect_rmr_bit": true,
+  "expect_cbv_after_request": 16,
+  "expect_snapshot": {
+    "nm_id": 5,
+    "state": "repeat-message",
+    "network_requested": true
+  }
+}

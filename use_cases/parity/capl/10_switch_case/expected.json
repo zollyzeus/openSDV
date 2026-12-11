@@ -1,0 +1,6 @@
+{
+  "runner": "capl",
+  "check": "execute",
+  "fire": [{"event": "start"}],
+  "expect_sysvars": {"switch_result": 20, "ternary_result": 100}
+}

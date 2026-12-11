@@ -1,0 +1,10 @@
+{
+  "runner": "capl",
+  "check": "execute",
+  "fire": [
+    {"event": "start"},
+    {"event": "timer", "name": "heartbeat"},
+    {"event": "timer", "name": "heartbeat"}
+  ],
+  "expect_sysvars": {"ticks": 2}
+}

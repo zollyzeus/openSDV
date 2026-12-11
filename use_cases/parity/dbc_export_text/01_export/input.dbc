@@ -1,0 +1,11 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_:
+
+BO_ 600 ExportMsg: 4 Vector__XXX
+ SG_ ExportSig : 0|16@1+ (0.1,0) [0|100] "pct" Vector__XXX
+

@@ -1,0 +1,6 @@
+{
+  "runner": "logs",
+  "format": "capl_measurement",
+  "capl": "variables { }\non start {\n  startMeasurement();\n}\non stopMeasurement {\n  stopMeasurement();\n}\n",
+  "expect_translate": ["_rt.start_measurement()", "_rt.stop_measurement()"]
+}

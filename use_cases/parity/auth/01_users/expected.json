@@ -1,0 +1,13 @@
+{
+  "runner": "auth",
+  "check": "users",
+  "create_users": [
+    {"username": "alice", "password": "secret123", "role": "admin"},
+    {"username": "bob", "password": "password456", "role": "viewer"}
+  ],
+  "expect_verify": [
+    {"username": "alice", "password": "secret123", "expect_role": "admin"},
+    {"username": "bob", "password": "password456", "expect_role": "viewer"},
+    {"username": "alice", "password": "wrongpass12345"}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "runner": "traffic_profile_multi",
+  "check": "multi",
+  "add_profiles": [
+    {"_alias": "p1", "id": "1A0", "data": "DEADBEEF01020304", "rate_fps": 10.0},
+    {"_alias": "p2", "id": "2B0", "data": "CAFEBABE",         "rate_fps": 50.0},
+    {"_alias": "p3", "id": "300", "data": "AABBCCDD",         "rate_fps": 100.0}
+  ],
+  "expect_count": 3,
+  "expect_profiles": [
+    {"profile": "p1", "fields": {"id": "0x1a0", "rate_fps": 10.0}},
+    {"profile": "p2", "fields": {"id": "0x2b0", "rate_fps": 50.0}},
+    {"profile": "p3", "fields": {"id": "0x300", "rate_fps": 100.0}}
+  ],
+  "remove": ["p3"],
+  "expect_count_after_remove": 2
+}

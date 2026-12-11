@@ -1,0 +1,12 @@
+{
+  "runner": "dbc",
+  "frames": [
+    {"name": "ExtBodyStatus", "can_id": 2566844416, "length": 8},
+    {"name": "ExtGateway",    "can_id": 2566844672, "length": 4}
+  ],
+  "signals": [
+    {"name": "DoorFL",    "frame": "ExtBodyStatus"},
+    {"name": "Ignition",  "frame": "ExtBodyStatus"},
+    {"name": "NetStatus", "frame": "ExtGateway"}
+  ]
+}

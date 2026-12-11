@@ -1,0 +1,15 @@
+{
+  "runner": "webhooks",
+  "check": "crud",
+  "steps": [
+    {"add": {"alias": "hook_all",  "url": "https://example.com/webhook", "events": ["*"]}},
+    {"add": {"alias": "hook_can",  "url": "https://example.com/can",     "events": ["can.frame"]}},
+    {"add": {"alias": "hook_diag", "url": "https://example.com/diag",    "events": ["diag.dtc"]}},
+    {"check_list_count": 3},
+    {"check_hook": {"alias": "hook_can", "expect": {"events": ["can.frame"]}}},
+    {"remove": "hook_diag"},
+    {"check_list_count": 2},
+    {"remove": "hook_all"},
+    {"check_list_count": 1}
+  ]
+}

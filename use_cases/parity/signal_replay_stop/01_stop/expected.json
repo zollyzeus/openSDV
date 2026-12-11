@@ -1,0 +1,12 @@
+{
+  "runner": "signal_replay_stop",
+  "check": "stop",
+  "csv_rows": [
+    {"time": 0.000, "signal": "speed", "value": 50.0},
+    {"time": 1.000, "signal": "speed", "value": 60.0},
+    {"time": 2.000, "signal": "speed", "value": 70.0},
+    {"time": 3.000, "signal": "speed", "value": 80.0}
+  ],
+  "speed": 0.01,
+  "wait_before_stop_ms": 50
+}

@@ -1,0 +1,37 @@
+// Sprint 2: testcase with testStep* built-ins — translate check
+#define ECU_TIMEOUT_MS 500
+
+variables {
+  int frameCount;
+}
+
+testcase TC_01_NM_WakeUp() {
+  int result;
+  testStepComment("setup", "Sending NM wake-up frame");
+  result = testWaitForMessage(0x200, ECU_TIMEOUT_MS);
+  if (result == 1) {
+    testStepPass("check_nm", "NM wake-up frame received");
+  } else {
+    testStepFail("check_nm", "NM wake-up frame not received within timeout");
+  }
+}
+
+testcase TC_02_SignalRange() {
+  float rpm;
+  testStepComment("setup", "Reading engine RPM signal");
+  rpm = $EngineRPM;
+  if (rpm >= 0.0) {
+    testStepPass("range_ok", "RPM signal in valid range");
+  } else {
+    testStepFail("range_ko", "RPM signal out of range");
+  }
+}
+
+testfunction Helper_ResetECU() {
+  testStepComment("helper", "ECU reset requested");
+}
+
+on start {
+  frameCount = 0;
+  write("test module loaded, timeout=%d", ECU_TIMEOUT_MS);
+}

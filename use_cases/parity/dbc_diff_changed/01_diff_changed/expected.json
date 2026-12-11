@@ -1,0 +1,13 @@
+{
+  "runner": "dbc_diff_changed",
+  "check": "diff_changed",
+  "dbc_a": "VERSION \"\"\nNS_ :\nBS_:\nBU_:\nBO_ 100 MsgA: 2 Vector__XXX\n SG_ SigA : 0|8@1+ (1,0) [0|255] \"\" Vector__XXX\n",
+  "dbc_b": "VERSION \"\"\nNS_ :\nBS_:\nBU_:\nBO_ 100 MsgA: 2 Vector__XXX\n SG_ SigA : 0|8@1+ (2,0) [0|255] \"\" Vector__XXX\n SG_ SigB : 8|8@1+ (1,0) [0|255] \"\" Vector__XXX\n",
+  "expect_counts": {
+    "added_count": 1,
+    "removed_count": 0,
+    "changed_count": 1
+  },
+  "expect_added_signals": ["SigB"],
+  "expect_changed_signals": ["SigA"]
+}

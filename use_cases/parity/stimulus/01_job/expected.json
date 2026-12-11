@@ -1,0 +1,18 @@
+{
+  "runner": "stimulus",
+  "check": "job",
+  "name": "BurstTest",
+  "loop": false,
+  "steps": [
+    {"delay_ms": 0, "id": "0x200", "data": "DEADBEEF"},
+    {"delay_ms": 0, "id": "0x201", "data": "CAFEBABE"},
+    {"delay_ms": 0, "id": "0x200", "data": "01020304"}
+  ],
+  "expect": {
+    "status": "done",
+    "frames_sent": 3,
+    "runs_completed": 1,
+    "total_steps": 3,
+    "loop": false
+  }
+}

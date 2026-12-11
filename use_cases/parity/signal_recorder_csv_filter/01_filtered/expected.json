@@ -1,0 +1,12 @@
+{
+  "runner": "signal_recorder_csv_filter",
+  "check": "filtered",
+  "signal_names": ["speed", "rpm", "temp"],
+  "entries": [
+    {"signals": {"speed": 50.0, "rpm": 2000.0, "temp": 85.0}},
+    {"signals": {"speed": 60.0, "rpm": 2200.0, "temp": 87.0}},
+    {"signals": {"speed": 70.0, "rpm": 2400.0, "temp": 90.0}}
+  ],
+  "filter_signals": ["speed"],
+  "expect_min_lines": 3
+}

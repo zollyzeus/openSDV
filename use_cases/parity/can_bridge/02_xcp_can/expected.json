@@ -1,0 +1,11 @@
+{
+  "runner": "can_bridge",
+  "check": "xcp_can",
+  "iface": "vcan0",
+  "cmd_id": "0x630",
+  "res_id": "0x631",
+  "operations": [
+    {"action": "connect", "expect_max_cto_ge": 8},
+    {"action": "disconnect"}
+  ]
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "type": "gauge",
+    "sysvar": "VehicleSpeed",
+    "bindType": "signal",
+    "label": "Vehicle Speed",
+    "unit": "km/h",
+    "min": 0,
+    "max": 200,
+    "x": 0, "y": 0
+  },
+  {
+    "type": "gauge",
+    "sysvar": "ActualSpeed",
+    "bindType": "signal",
+    "label": "Actual Speed",
+    "unit": "km/h",
+    "min": 0,
+    "max": 200,
+    "x": 180, "y": 0
+  },
+  {
+    "type": "gauge",
+    "sysvar": "EngineRPM",
+    "bindType": "signal",
+    "label": "Engine RPM",
+    "unit": "rpm",
+    "min": 0,
+    "max": 6000,
+    "x": 360, "y": 0
+  },
+  {
+    "type": "scope",
+    "sysvar": "VehicleSpeed",
+    "bindType": "signal",
+    "label": "Speed trace",
+    "unit": "km/h",
+    "min": 0,
+    "max": 200,
+    "x": 0, "y": 180
+  },
+  {
+    "type": "scope",
+    "sysvar": "EngineRPM",
+    "bindType": "signal",
+    "label": "RPM trace",
+    "unit": "rpm",
+    "min": 0,
+    "max": 6000,
+    "x": 180, "y": 180
+  },
+  {
+    "type": "scatter",
+    "sysvar": "VehicleSpeed",
+    "signalY": "EngineRPM",
+    "bindType": "signal",
+    "label": "Speed vs RPM",
+    "min": 0,
+    "max": 200,
+    "x": 360, "y": 180
+  },
+  {
+    "type": "gauge",
+    "sysvar": "CC_HMI_SetSpeed",
+    "bindType": "signal",
+    "label": "CC Set Speed",
+    "unit": "km/h",
+    "min": 0,
+    "max": 160,
+    "x": 0, "y": 360
+  },
+  {
+    "type": "gauge",
+    "sysvar": "CCActive",
+    "bindType": "signal",
+    "label": "CC Active",
+    "unit": "",
+    "min": 0,
+    "max": 1,
+    "x": 180, "y": 360
+  },
+  {
+    "type": "gauge",
+    "sysvar": "GearPos",
+    "bindType": "signal",
+    "label": "Gear",
+    "unit": "",
+    "min": 0,
+    "max": 7,
+    "x": 360, "y": 360
+  }
+]

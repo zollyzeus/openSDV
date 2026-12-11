@@ -1,0 +1,11 @@
+{
+  "runner": "traffic_profile_remove",
+  "check": "remove",
+  "add_profiles": [
+    {"_alias": "p1", "id": "0x100", "data": "deadbeef", "rate_fps": 5.0},
+    {"_alias": "p2", "id": "0x200", "data": "cafebabe", "rate_fps": 10.0},
+    {"_alias": "p3", "id": "0x300", "data": "11223344", "rate_fps": 2.0}
+  ],
+  "remove_aliases": ["p1", "p3"],
+  "expect_count": 1
+}

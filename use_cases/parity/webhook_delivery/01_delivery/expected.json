@@ -1,0 +1,15 @@
+{
+  "runner": "webhook_delivery",
+  "check": "delivery",
+  "hook": {
+    "url": "http://localhost:19999/hook",
+    "events": ["signal.update", "dtc.set"],
+    "max_retries": 2
+  },
+  "expect_hook_fields": {
+    "max_retries": 2
+  },
+  "expect_delivery_event": "test",
+  "expect_deliveries_min": 1,
+  "check_remove": true
+}

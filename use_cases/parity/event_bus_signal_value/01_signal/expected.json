@@ -1,0 +1,15 @@
+{
+  "runner": "event_bus_signal_value",
+  "check": "signal_value",
+  "register_signals": ["speed", "rpm"],
+  "publish": [
+    {"name": "speed", "value": 120},
+    {"name": "rpm",   "value": 3000},
+    {"name": "speed", "value": 60}
+  ],
+  "expect_received": [
+    ["speed", 120],
+    ["rpm",   3000],
+    ["speed", 60]
+  ]
+}

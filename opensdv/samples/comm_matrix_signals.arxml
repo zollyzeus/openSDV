@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ARXML sample with I-SIGNAL/PDU signal mapping. EngineStatus frame carries two signals
+     (RPM and CoolantTemp); BrakeStatus carries BrakePressure. The CAN cluster baudrate is
+     500 kbps for PT_CAN.  Sender/receiver mapping is included so derive-vecu tests still pass. -->
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>Comm</SHORT-NAME>
+      <ELEMENTS>
+
+        <!-- CAN cluster -->
+        <CAN-CLUSTER>
+          <SHORT-NAME>PT_CAN</SHORT-NAME>
+          <BAUDRATE>500000</BAUDRATE>
+        </CAN-CLUSTER>
+
+        <!-- I-SIGNALs -->
+        <I-SIGNAL>
+          <SHORT-NAME>RPM_sig</SHORT-NAME>
+          <LENGTH>16</LENGTH>
+          <INIT-VALUE><NUMERICAL-INIT-VALUE><VALUE>0</VALUE></NUMERICAL-INIT-VALUE></INIT-VALUE>
+        </I-SIGNAL>
+        <I-SIGNAL>
+          <SHORT-NAME>CoolantTemp_sig</SHORT-NAME>
+          <LENGTH>8</LENGTH>
+          <INIT-VALUE><NUMERICAL-INIT-VALUE><VALUE>0</VALUE></NUMERICAL-INIT-VALUE></INIT-VALUE>
+        </I-SIGNAL>
+        <I-SIGNAL>
+          <SHORT-NAME>BrakePressure_sig</SHORT-NAME>
+          <LENGTH>8</LENGTH>
+          <INIT-VALUE><NUMERICAL-INIT-VALUE><VALUE>0</VALUE></NUMERICAL-INIT-VALUE></INIT-VALUE>
+        </I-SIGNAL>
+
+        <!-- I-SIGNAL-I-PDUs -->
+        <I-SIGNAL-I-PDU>
+          <SHORT-NAME>EngineStatus_PDU</SHORT-NAME>
+          <LENGTH>8</LENGTH>
+          <I-SIGNAL-TO-PDU-MAPPINGS>
+            <I-SIGNAL-TO-I-PDU-MAPPING>
+              <I-SIGNAL-REF DEST="I-SIGNAL">/Comm/RPM_sig</I-SIGNAL-REF>
+              <START-POSITION>0</START-POSITION>
+              <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+            </I-SIGNAL-TO-I-PDU-MAPPING>
+            <I-SIGNAL-TO-I-PDU-MAPPING>
+              <I-SIGNAL-REF DEST="I-SIGNAL">/Comm/CoolantTemp_sig</I-SIGNAL-REF>
+              <START-POSITION>16</START-POSITION>
+              <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+            </I-SIGNAL-TO-I-PDU-MAPPING>
+          </I-SIGNAL-TO-PDU-MAPPINGS>
+        </I-SIGNAL-I-PDU>
+        <I-SIGNAL-I-PDU>
+          <SHORT-NAME>BrakeStatus_PDU</SHORT-NAME>
+          <LENGTH>4</LENGTH>
+          <I-SIGNAL-TO-PDU-MAPPINGS>
+            <I-SIGNAL-TO-I-PDU-MAPPING>
+              <I-SIGNAL-REF DEST="I-SIGNAL">/Comm/BrakePressure_sig</I-SIGNAL-REF>
+              <START-POSITION>0</START-POSITION>
+              <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+            </I-SIGNAL-TO-I-PDU-MAPPING>
+          </I-SIGNAL-TO-PDU-MAPPINGS>
+        </I-SIGNAL-I-PDU>
+
+        <!-- FRAMEs with PDU-TO-FRAME-MAPPINGS -->
+        <FRAME>
+          <SHORT-NAME>EngineStatus</SHORT-NAME>
+          <FRAME-LENGTH>8</FRAME-LENGTH>
+          <PDU-TO-FRAME-MAPPINGS>
+            <PDU-TO-FRAME-MAPPING>
+              <PDU-REF DEST="I-SIGNAL-I-PDU">/Comm/EngineStatus_PDU</PDU-REF>
+            </PDU-TO-FRAME-MAPPING>
+          </PDU-TO-FRAME-MAPPINGS>
+        </FRAME>
+        <FRAME>
+          <SHORT-NAME>BrakeStatus</SHORT-NAME>
+          <FRAME-LENGTH>4</FRAME-LENGTH>
+          <PDU-TO-FRAME-MAPPINGS>
+            <PDU-TO-FRAME-MAPPING>
+              <PDU-REF DEST="I-SIGNAL-I-PDU">/Comm/BrakeStatus_PDU</PDU-REF>
+            </PDU-TO-FRAME-MAPPING>
+          </PDU-TO-FRAME-MAPPINGS>
+        </FRAME>
+
+        <!-- CAN-FRAME-TRIGGERINGs -->
+        <CAN-FRAME-TRIGGERING>
+          <SHORT-NAME>EngineStatus_Trig</SHORT-NAME>
+          <IDENTIFIER>291</IDENTIFIER>
+          <FRAME-REF DEST="FRAME">/Comm/EngineStatus</FRAME-REF>
+          <FRAME-PORT-REFS>
+            <FRAME-PORT-REF DEST="FRAME-PORT">/Comm/Engine_ECU/PT_CAN_Conn/EngineStatus_Tx</FRAME-PORT-REF>
+          </FRAME-PORT-REFS>
+        </CAN-FRAME-TRIGGERING>
+        <CAN-FRAME-TRIGGERING>
+          <SHORT-NAME>BrakeStatus_Trig</SHORT-NAME>
+          <IDENTIFIER>1110</IDENTIFIER>
+          <FRAME-REF DEST="FRAME">/Comm/BrakeStatus</FRAME-REF>
+          <FRAME-PORT-REFS>
+            <FRAME-PORT-REF DEST="FRAME-PORT">/Comm/Brake_ECU/PT_CAN_Conn/BrakeStatus_Tx</FRAME-PORT-REF>
+          </FRAME-PORT-REFS>
+        </CAN-FRAME-TRIGGERING>
+
+        <!-- ECU-INSTANCEs -->
+        <ECU-INSTANCE>
+          <SHORT-NAME>Engine_ECU</SHORT-NAME>
+          <CONNECTORS>
+            <COMMUNICATION-CONNECTOR>
+              <SHORT-NAME>PT_CAN_Conn</SHORT-NAME>
+              <ECU-COMM-PORT-INSTANCES>
+                <FRAME-PORT>
+                  <SHORT-NAME>EngineStatus_Tx</SHORT-NAME>
+                  <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                </FRAME-PORT>
+              </ECU-COMM-PORT-INSTANCES>
+            </COMMUNICATION-CONNECTOR>
+          </CONNECTORS>
+        </ECU-INSTANCE>
+        <ECU-INSTANCE>
+          <SHORT-NAME>Brake_ECU</SHORT-NAME>
+          <CONNECTORS>
+            <COMMUNICATION-CONNECTOR>
+              <SHORT-NAME>PT_CAN_Conn</SHORT-NAME>
+              <ECU-COMM-PORT-INSTANCES>
+                <FRAME-PORT>
+                  <SHORT-NAME>BrakeStatus_Tx</SHORT-NAME>
+                  <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                </FRAME-PORT>
+              </ECU-COMM-PORT-INSTANCES>
+            </COMMUNICATION-CONNECTOR>
+          </CONNECTORS>
+        </ECU-INSTANCE>
+
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

@@ -1,0 +1,14 @@
+/*
+ * Corpus case: on message handler with signal access.
+ * Tests: on message <id>, this.id, write() built-in.
+ */
+variables {
+  int lastId = 0;
+  int frameCount = 0;
+}
+
+on message 0x100 {
+  lastId = this.id;
+  frameCount++;
+  write("rx 0x%X #%d", lastId, frameCount);
+}

@@ -1,0 +1,15 @@
+variables {
+  int speed = 0;
+}
+
+on start {
+  speed = 0;
+}
+
+on key 'a' {
+  speed = speed + 1;
+}
+
+on key 's' {
+  speed = 0;
+}

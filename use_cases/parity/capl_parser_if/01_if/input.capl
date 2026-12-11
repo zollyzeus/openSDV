@@ -1,0 +1,9 @@
+variables {
+  int speed = 0;
+}
+
+on start {
+  if (speed > 0) {
+    speed = speed + 10;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "runner": "fault_confinement_rx",
+  "check": "rx_error",
+  "rx_errors": 9,
+  "tx_errors": 0,
+  "expect_snapshot": {
+    "tec": 0,
+    "rec": 9,
+    "state": "error-active"
+  }
+}

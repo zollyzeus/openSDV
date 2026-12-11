@@ -1,0 +1,40 @@
+{
+  "name": "ExampleECU",
+  "dids": [
+    {
+      "id": "0xF190",
+      "name": "VIN",
+      "length": 17,
+      "encoding": "ascii",
+      "default": "OPENSDVVIN0000001"
+    },
+    {
+      "id": "0xF18C",
+      "name": "SerialNumber",
+      "length": 7,
+      "encoding": "ascii",
+      "default": "SN-0001"
+    },
+    {
+      "id": "0xF101",
+      "name": "SoftwareVersion",
+      "length": 4,
+      "encoding": "hex",
+      "default": "01020304"
+    }
+  ],
+  "dtcs": [
+    {
+      "code": "0xC04387",
+      "name": "EngineOverTemp",
+      "description": "Engine over-temperature detected",
+      "status": "0x09"
+    },
+    {
+      "code": "0xC04388",
+      "name": "BrakePressureLow",
+      "description": "Brake pressure below threshold",
+      "status": "0x01"
+    }
+  ]
+}

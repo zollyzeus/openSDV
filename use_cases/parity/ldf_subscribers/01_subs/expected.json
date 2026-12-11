@@ -1,0 +1,16 @@
+{
+  "runner": "ldf_subscribers",
+  "check": "subscribers",
+  "check_signals": [
+    {
+      "name": "SpeedCmd",
+      "expect_publisher": "Master",
+      "expect_subscribers": ["Slave1", "Slave2"]
+    },
+    {
+      "name": "StatusFb",
+      "expect_publisher": "Slave1",
+      "expect_subscribers": ["Master"]
+    }
+  ]
+}

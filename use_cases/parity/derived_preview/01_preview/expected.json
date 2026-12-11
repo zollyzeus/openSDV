@@ -1,0 +1,9 @@
+{
+  "runner": "derived_preview",
+  "check": "preview",
+  "checks": [
+    {"expr": "a + b", "values": {"a": 10.0, "b": 5.0}, "expect": 15.0, "tolerance": 0.001},
+    {"expr": "a * b", "values": {"a": 3.0, "b": 4.0}, "expect": 12.0, "tolerance": 0.001},
+    {"expr": "a - b", "values": {"a": 100.0, "b": 37.5}, "expect": 62.5, "tolerance": 0.001}
+  ]
+}

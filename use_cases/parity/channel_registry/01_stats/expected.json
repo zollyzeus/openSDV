@@ -1,0 +1,22 @@
+{
+  "runner": "channel_registry",
+  "check": "stats",
+  "dispatch": [
+    {"id": 512,  "channel": "vcan0", "data": "DEADBEEF", "dlc": 4},
+    {"id": 512,  "channel": "vcan0", "data": "CAFEBABE", "dlc": 4},
+    {"id": 513,  "channel": "vcan0", "data": "11223344", "dlc": 4},
+    {"id": 768,  "channel": "vcan1", "data": "AABBCCDD", "dlc": 4}
+  ],
+  "checks": [
+    {
+      "channel": "vcan0",
+      "expect_total_frames": 3,
+      "expect_message_stats": {"0x200": 2, "0x201": 1}
+    },
+    {
+      "channel": "vcan1",
+      "expect_total_frames": 1,
+      "expect_message_stats": {"0x300": 1}
+    }
+  ]
+}

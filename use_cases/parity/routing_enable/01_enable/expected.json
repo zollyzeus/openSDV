@@ -1,0 +1,19 @@
+{
+  "runner": "routing_enable",
+  "check": "enable",
+  "add_routes": [
+    {"_alias": "r1", "src_channel": "vcan0", "dst_channel": "vcan1"},
+    {"_alias": "r2", "src_channel": "vcan0", "dst_channel": "vcan2"},
+    {"_alias": "r3", "src_channel": "vcan1", "dst_channel": "vcan0"}
+  ],
+  "set_enabled": [
+    {"route": "r2", "enabled": false},
+    {"route": "r3", "enabled": false}
+  ],
+  "expect_enabled": [
+    {"route": "r1", "enabled": true},
+    {"route": "r2", "enabled": false},
+    {"route": "r3", "enabled": false}
+  ],
+  "remove": ["r1", "r2", "r3"]
+}

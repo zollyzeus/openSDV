@@ -1,0 +1,19 @@
+{
+  "runner": "dbc_signal",
+  "check": "signals",
+  "operations": [
+    {"op": "patch_signal",  "message": "EngineStatus", "signal": "RPM", "factor": 1.0, "unit": "RPM"},
+    {"op": "add_message",   "msg_id": 512, "name": "BrakeInfo", "dlc": 4, "sender": "BCM"},
+    {"op": "remove_signal", "message": "EngineStatus", "signal": "Gear"},
+    {"op": "remove_message","message": "VehicleSpeed"}
+  ],
+  "expect_signals": [
+    {"message": "EngineStatus", "signal": "RPM",      "fields": {"factor": 1.0, "unit": "RPM"}},
+    {"message": "EngineStatus", "signal": "Throttle", "fields": {"factor": 1.0}}
+  ],
+  "expect_messages": [
+    {"name": "EngineStatus", "present": true},
+    {"name": "BrakeInfo",    "present": true},
+    {"name": "VehicleSpeed", "present": false}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "runner": "channel_message_stats",
+  "check": "message_stats",
+  "channel": "vcan0",
+  "dispatch": [
+    {"id": 256, "data": [1, 2, 3, 4]},
+    {"id": 256, "data": [5, 6, 7, 8]},
+    {"id": 512, "data": [9, 10]}
+  ],
+  "expect_entries": 2,
+  "checks": [
+    {"id": 256, "expect_count": 2},
+    {"id": 512, "expect_count": 1}
+  ]
+}

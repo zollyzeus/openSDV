@@ -1,0 +1,626 @@
+{
+  "_comment": "SOME/IP Service Definitions — openSDV IC Cluster SDV Architecture",
+  "_version": "1.0",
+  "_network": "Automotive Ethernet 100Base-T1 / SOME/IP over UDP multicast",
+  "_sd_multicast": "239.0.0.1:30490",
+
+  "services": [
+
+    {
+      "service_id": "0x0101",
+      "service_name": "VehicleDynamics",
+      "provider_node": "ZonalCtrl_A_Front",
+      "subscriber_nodes": ["IC_vECU", "IVI_HPC", "Telematics_HPC"],
+      "source": "PowertrainECU + ChassisECU via CAN vcan0",
+      "description": "Real-time vehicle speed, RPM, gear, wheel speeds — feeds VF-001,002,003,007,008,011",
+      "methods": [],
+      "events": [
+        {
+          "event_id": "0x8001",
+          "name": "VehicleDynamics_Event",
+          "eventgroup_id": "0x0001",
+          "cycle_ms": 10,
+          "payload": {
+            "VehicleSpeed_kmh":   {"type": "uint16", "factor": 0.01, "unit": "km/h", "range": "0–360"},
+            "EngineRPM":          {"type": "uint16", "factor": 0.25, "unit": "RPM",  "range": "0–8000"},
+            "WheelSpeed_FL_kmh":  {"type": "uint16", "factor": 0.01, "unit": "km/h"},
+            "WheelSpeed_FR_kmh":  {"type": "uint16", "factor": 0.01, "unit": "km/h"},
+            "WheelSpeed_RL_kmh":  {"type": "uint16", "factor": 0.01, "unit": "km/h"},
+            "WheelSpeed_RR_kmh":  {"type": "uint16", "factor": 0.01, "unit": "km/h"},
+            "TransmissionGear":   {"type": "uint8",  "values": {"0":"P","1":"R","2":"N","3":"D","4":"M1","5":"M2","6":"M3","7":"M4"}},
+            "ShiftPosition":      {"type": "int8",   "values": {"-2":"P","-1":"R","0":"N","1":"D"}},
+            "DriveMode":          {"type": "uint8",  "values": {"0":"Normal","1":"Eco","2":"Comfort","3":"Sport","4":"Track","5":"OffRoad"}},
+            "FuelConsumptionInst":{"type": "uint16", "factor": 0.01, "unit": "L/100km"},
+            "FuelConsumptionAvg": {"type": "uint16", "factor": 0.01, "unit": "L/100km"},
+            "OdometerTotal_km":   {"type": "uint32", "factor": 0.001, "unit": "km"},
+            "TripDistA_km":       {"type": "uint16", "factor": 0.1,  "unit": "km"},
+            "TripDistB_km":       {"type": "uint16", "factor": 0.1,  "unit": "km"}
+          }
+        }
+      ],
+      "fields": []
+    },
+
+    {
+      "service_id": "0x0102",
+      "service_name": "PowertrainStatus",
+      "provider_node": "ZonalCtrl_A_Front",
+      "subscriber_nodes": ["IC_vECU", "Telematics_HPC"],
+      "source": "PowertrainECU via CAN 0x0C0, 0x280",
+      "description": "Engine health, fuel, battery — feeds VF-005,006,012,013,014,015,016,035",
+      "methods": [],
+      "events": [
+        {
+          "event_id": "0x8001",
+          "name": "PowertrainStatus_Event",
+          "eventgroup_id": "0x0001",
+          "cycle_ms": 100,
+          "payload": {
+            "CoolantTemp_degC":    {"type": "int16",  "factor": 1,     "unit": "°C",   "range": "-40–215"},
+            "OilPressure_mbar":    {"type": "uint16", "factor": 4,     "unit": "mbar"},
+            "OilLevel":            {"type": "uint8",  "values": {"0":"OK","1":"Low","2":"Min"}},
+            "FuelLevel_pct":       {"type": "uint8",  "factor": 0.4,   "unit": "%",    "range": "0–100"},
+            "DistanceToEmpty_km":  {"type": "uint16", "factor": 0.1,   "unit": "km"},
+            "BatteryVoltage_mV":   {"type": "uint16", "factor": 1,     "unit": "mV"},
+            "ChargingStatus":      {"type": "uint8",  "values": {"0":"NotCharging","1":"Charging","2":"Fault"}},
+            "MIL_Request":         {"type": "uint8",  "values": {"0":"Off","1":"On","2":"Flash"}},
+            "FuelCapStatus":       {"type": "uint8",  "values": {"0":"OK","1":"LooseCap","2":"Open"}},
+            "WaterInFuel":         {"type": "boolean"}
+          }
+        }
+      ],
+      "fields": []
+    },
+
+    {
+      "service_id": "0x0103",
+      "service_name": "SafetyWarnings",
+      "provider_node": "ZonalCtrl_A_Front",
+      "subscriber_nodes": ["IC_vECU", "Telematics_HPC"],
+      "source": "ChassisECU + BrakeECU via CAN 0x150",
+      "description": "ASIL-B safety telltale events — VF-017,018,019,029,030",
+      "is_safety_critical": true,
+      "asil": "B",
+      "methods": [],
+      "events": [
+        {
+          "event_id": "0x8001",
+          "name": "SafetyWarnings_Event",
+          "eventgroup_id": "0x0001",
+          "cycle_ms": 20,
+          "payload": {
+            "ABS_Fault":         {"type": "boolean"},
+            "ABS_Active":        {"type": "boolean"},
+            "ESC_Active":        {"type": "boolean"},
+            "ESC_Off":           {"type": "boolean"},
+            "SRS_Fault":         {"type": "boolean"},
+            "AirbagEnabled":     {"type": "boolean"},
+            "BrakeFault":        {"type": "boolean"},
+            "BrakeFluidLevel_pct":{"type": "uint8"},
+            "ParkingBrake":      {"type": "boolean"},
+            "SteeringFault":     {"type": "boolean"}
+          }
+        }
+      ],
+      "fields": []
+    },
+
+    {
+      "service_id": "0x0104",
+      "service_name": "BodyStatus",
+      "provider_node": "ZonalCtrl_B_Rear",
+      "subscriber_nodes": ["IC_vECU", "IVI_HPC"],
+      "source": "BCM + DoorSensors via LIN 0x30-0x33 → Zonal gateway",
+      "description": "Doors, windows, lights, seatbelt — VF-020,021,027,028,031,032,033,034,037,038,041",
+      "methods": [],
+      "events": [
+        {
+          "event_id": "0x8001",
+          "name": "BodyStatus_Event",
+          "eventgroup_id": "0x0001",
+          "cycle_ms": 50,
+          "payload": {
+            "Door_FL_Open":        {"type": "boolean"},
+            "Door_FR_Open":        {"type": "boolean"},
+            "Door_RL_Open":        {"type": "boolean"},
+            "Door_RR_Open":        {"type": "boolean"},
+            "Hood_Open":           {"type": "boolean"},
+            "Trunk_Open":          {"type": "boolean"},
+            "ChildLock_RL":        {"type": "boolean"},
+            "ChildLock_RR":        {"type": "boolean"},
+            "Window_FL_pct":       {"type": "uint8", "unit": "%"},
+            "Window_FR_pct":       {"type": "uint8", "unit": "%"},
+            "TurnSignal_Left":     {"type": "boolean"},
+            "TurnSignal_Right":    {"type": "boolean"},
+            "HazardLight":         {"type": "boolean"},
+            "HighBeam_On":         {"type": "boolean"},
+            "LowBeam_On":          {"type": "boolean"},
+            "FogLight_Front":      {"type": "boolean"},
+            "FogLight_Rear":       {"type": "boolean"},
+            "DimmingLevel":        {"type": "uint8", "range": "0–100"},
+            "AmbientTemp_degC":    {"type": "int8",  "range": "-40–87"},
+            "ExteriorLightStatus": {"type": "uint8"}
+          }
+        },
+        {
+          "event_id": "0x8002",
+          "name": "SeatbeltStatus_Event",
+          "eventgroup_id": "0x0002",
+          "cycle_ms": 200,
+          "payload": {
+            "SeatbeltDriver":    {"type": "boolean", "values": {"false":"Belted","true":"Unbelted"}},
+            "SeatbeltPassenger": {"type": "boolean"},
+            "SeatOccupancy_D":   {"type": "boolean"},
+            "SeatOccupancy_P":   {"type": "boolean"},
+            "SeatOccupancy_RL":  {"type": "boolean"},
+            "SeatOccupancy_RR":  {"type": "boolean"}
+          }
+        }
+      ],
+      "fields": []
+    },
+
+    {
+      "service_id": "0x0105",
+      "service_name": "TPMS_Status",
+      "provider_node": "ZonalCtrl_B_Rear",
+      "subscriber_nodes": ["IC_vECU", "Telematics_HPC"],
+      "source": "TPMS_ECU via CAN 0x380",
+      "description": "Tire pressures — VF-025, VF-026",
+      "methods": [],
+      "events": [
+        {
+          "event_id": "0x8001",
+          "name": "TPMS_Event",
+          "eventgroup_id": "0x0001",
+          "cycle_ms": 500,
+          "payload": {
+            "TirePressure_FL_kPa": {"type": "uint16", "factor": 1},
+            "TirePressure_FR_kPa": {"type": "uint16", "factor": 1},
+            "TirePressure_RL_kPa": {"type": "uint16", "factor": 1},
+            "TirePressure_RR_kPa": {"type": "uint16", "factor": 1},
+            "TireTemp_FL_degC":    {"type": "int8"},
+            "TireTemp_FR_degC":    {"type": "int8"},
+            "TireTemp_RL_degC":    {"type": "int8"},
+            "TireTemp_RR_degC":    {"type": "int8"},
+            "TPMS_Warning":        {"type": "uint8", "values": {"0":"OK","1":"LowPressure","2":"Flat","3":"Sensor_Fault"}}
+          }
+        }
+      ],
+      "fields": []
+    },
+
+    {
+      "service_id": "0x0106",
+      "service_name": "ADAS_Status",
+      "provider_node": "ZonalCtrl_A_Front",
+      "subscriber_nodes": ["IC_vECU", "IVI_HPC"],
+      "source": "ADAS_ECU via CAN",
+      "description": "CC, ACC, LKA, FCW, BSD, DMS — VF-046 to VF-060",
+      "methods": [],
+      "events": [
+        {
+          "event_id": "0x8001",
+          "name": "ADAS_Event",
+          "eventgroup_id": "0x0001",
+          "cycle_ms": 20,
+          "payload": {
+            "CC_Active":          {"type": "boolean"},
+            "CC_SetSpeed_kmh":    {"type": "uint8"},
+            "CC_State":           {"type": "uint8", "values": {"0":"Off","1":"Standby","2":"Active","3":"Override","4":"Fault"}},
+            "ACC_GapLevel":       {"type": "uint8", "range": "1–5"},
+            "ACC_TargetDist_m":   {"type": "uint16", "factor": 0.1},
+            "LKA_Active":         {"type": "boolean"},
+            "LKA_Status":         {"type": "uint8"},
+            "LDW_Left":           {"type": "boolean"},
+            "LDW_Right":          {"type": "boolean"},
+            "FCW_Warning":        {"type": "boolean"},
+            "FCW_TTC_ms":         {"type": "uint16"},
+            "AEB_Active":         {"type": "boolean"},
+            "AEB_Triggered":      {"type": "boolean"},
+            "BSD_Left":           {"type": "boolean"},
+            "BSD_Right":          {"type": "boolean"},
+            "RCTA_Left":          {"type": "boolean"},
+            "RCTA_Right":         {"type": "boolean"},
+            "DMS_Drowsy":         {"type": "boolean"},
+            "DMS_Alert":          {"type": "uint8"},
+            "HOW_Status":         {"type": "uint8"},
+            "TSR_SpeedLimit_kmh": {"type": "uint8"},
+            "TSR_SignType":        {"type": "uint8"},
+            "PDC_Front_cm":       {"type": "uint8"},
+            "PDC_Rear_cm":        {"type": "uint8"}
+          }
+        }
+      ],
+      "fields": []
+    },
+
+    {
+      "service_id": "0x0107",
+      "service_name": "PowerMode",
+      "provider_node": "ZonalCtrl_C_Cabin",
+      "subscriber_nodes": ["IC_vECU", "IVI_HPC", "Telematics_HPC"],
+      "source": "BCM via CAN 0x510",
+      "description": "Ignition/power state machine — VF-071,072,073,095,096,097",
+      "asil": "B",
+      "methods": [
+        {
+          "method_id": "0x0001",
+          "name": "RequestPowerMode",
+          "is_reliable": true,
+          "in_params": {"TargetMode": "uint8"},
+          "out_params": {"Accepted": "boolean", "CurrentMode": "uint8"}
+        }
+      ],
+      "events": [
+        {
+          "event_id": "0x8001",
+          "name": "PowerMode_Event",
+          "eventgroup_id": "0x0001",
+          "cycle_ms": 10,
+          "payload": {
+            "PowerMode":    {"type": "uint8", "values": {"0":"Off","1":"Accessory","2":"Ignition","3":"Run","4":"Cranking"}},
+            "IgnitionState":{"type": "boolean"},
+            "EcuReady":     {"type": "boolean"},
+            "WakeUpSource": {"type": "uint8", "values": {"0":"None","1":"CAN","2":"LIN","3":"Timer","4":"Remote"}},
+            "VehicleTime_s":{"type": "uint32"}
+          }
+        }
+      ],
+      "fields": [
+        {
+          "field_id": "0x0001",
+          "name": "CurrentPowerMode",
+          "type": "uint8",
+          "notifier": true,
+          "getter": true,
+          "setter": false
+        }
+      ]
+    },
+
+    {
+      "service_id": "0x0108",
+      "service_name": "IVI_HMI",
+      "provider_node": "IVI_HPC",
+      "subscriber_nodes": ["IC_vECU"],
+      "source": "Infotainment HPC — internal Ethernet IPC",
+      "description": "Nav, media, phone, voice — VF-061 to VF-070",
+      "methods": [],
+      "events": [
+        {
+          "event_id": "0x8001",
+          "name": "Navigation_Event",
+          "eventgroup_id": "0x0001",
+          "cycle_ms": 500,
+          "payload": {
+            "Nav_Active":         {"type": "boolean"},
+            "Nav_Direction":      {"type": "uint8", "values": {"0":"None","1":"TurnRight","2":"TurnLeft","3":"Straight","4":"UTurn","5":"Arrive"}},
+            "Nav_Distance_m":     {"type": "uint32"},
+            "Nav_StreetName":     {"type": "string", "max_length": 32},
+            "Nav_DestName":       {"type": "string", "max_length": 32},
+            "Nav_ETA_epoch_s":    {"type": "uint32"},
+            "Nav_SpeedLimit_kmh": {"type": "uint8"}
+          }
+        },
+        {
+          "event_id": "0x8002",
+          "name": "Media_Event",
+          "eventgroup_id": "0x0002",
+          "cycle_ms": 1000,
+          "payload": {
+            "Media_Active":    {"type": "boolean"},
+            "Media_Source":    {"type": "uint8", "values": {"0":"None","1":"BT","2":"USB","3":"Radio","4":"Streaming"}},
+            "Media_Track":     {"type": "string", "max_length": 48},
+            "Media_Artist":    {"type": "string", "max_length": 32},
+            "Media_Album":     {"type": "string", "max_length": 32},
+            "Audio_Volume":    {"type": "uint8", "range": "0–100"},
+            "Radio_Freq_kHz":  {"type": "uint32"},
+            "Radio_Station":   {"type": "string", "max_length": 16}
+          }
+        },
+        {
+          "event_id": "0x8003",
+          "name": "Phone_Event",
+          "eventgroup_id": "0x0003",
+          "cycle_ms": 0,
+          "trigger": "on_change",
+          "payload": {
+            "Phone_CallActive":  {"type": "boolean"},
+            "Phone_CallerID":    {"type": "string", "max_length": 32},
+            "Phone_CallDuration_s": {"type": "uint16"},
+            "BT_Connected":      {"type": "boolean"},
+            "CarPlay_Active":    {"type": "boolean"},
+            "AndroidAuto_Active":{"type": "boolean"}
+          }
+        }
+      ],
+      "fields": []
+    },
+
+    {
+      "service_id": "0x0109",
+      "service_name": "Telematics",
+      "provider_node": "Telematics_HPC",
+      "subscriber_nodes": ["IC_vECU", "ZonalCtrl_A_Front"],
+      "source": "Telematics module — 4G/5G/V2X",
+      "description": "OTA progress, remote diagnostics — VF-069,070,085",
+      "methods": [
+        {
+          "method_id": "0x0001",
+          "name": "GetOTAStatus",
+          "in_params": {},
+          "out_params": {"State": "uint8", "Progress_pct": "uint8", "Version": "string"}
+        }
+      ],
+      "events": [
+        {
+          "event_id": "0x8001",
+          "name": "Telematics_Event",
+          "eventgroup_id": "0x0001",
+          "cycle_ms": 5000,
+          "payload": {
+            "OTA_Active":      {"type": "boolean"},
+            "OTA_Progress_pct":{"type": "uint8"},
+            "OTA_State":       {"type": "uint8", "values": {"0":"Idle","1":"Downloading","2":"Verifying","3":"Installing","4":"Complete","5":"Failed"}},
+            "Signal_Strength": {"type": "uint8"},
+            "Network_Type":    {"type": "uint8", "values": {"0":"None","1":"LTE","2":"5G","3":"V2X"}},
+            "GPS_Valid":       {"type": "boolean"},
+            "GPS_Lat":         {"type": "float32"},
+            "GPS_Lon":         {"type": "float32"}
+          }
+        }
+      ],
+      "fields": []
+    },
+
+    {
+      "service_id": "0x010B",
+      "service_name": "ChargeManagement",
+      "provider_node": "ZonalCtrl_A_Front",
+      "subscriber_nodes": ["IC_vECU", "IVI_HPC", "Telematics_HPC"],
+      "source": "BMS_ECU + ChargingECU via CAN",
+      "description": "EV charging state, power, SoC, HV thermal — VF-101,102,103,105,106,107,108",
+      "is_safety_critical": true,
+      "asil": "A",
+      "methods": [
+        {
+          "method_id": "0x0001",
+          "name": "RequestChargeSession",
+          "is_reliable": true,
+          "in_params": {"TargetSoC_pct": "uint8", "DepartureTime_epoch": "uint32"},
+          "out_params": {"Accepted": "boolean", "EstChargeTime_s": "uint32", "ErrorCode": "uint8"}
+        },
+        {
+          "method_id": "0x0002",
+          "name": "StopCharging",
+          "is_reliable": true,
+          "in_params": {},
+          "out_params": {"Accepted": "boolean"}
+        }
+      ],
+      "events": [
+        {
+          "event_id": "0x8001",
+          "name": "ChargeStatus_Event",
+          "eventgroup_id": "0x0001",
+          "cycle_ms": 200,
+          "payload": {
+            "Charge_State":          {"type": "uint8", "values": {"0":"Idle","1":"AC_L1","2":"AC_L2","3":"DC_Fast","4":"V2G","5":"Fault"}},
+            "Charge_Power_W":        {"type": "uint32", "unit": "W"},
+            "Charge_ETA_s":          {"type": "uint32", "unit": "s"},
+            "ChargePlug_Type":       {"type": "uint8",  "values": {"0":"None","1":"Type1","2":"Type2","3":"CCS","4":"CHAdeMO","5":"NACS"}},
+            "ChargePlug_Connected":  {"type": "boolean"},
+            "HVBatt_SoC_pct":        {"type": "uint8",  "unit": "%"},
+            "HVBatt_SoC_Confidence": {"type": "uint8",  "unit": "%"},
+            "HVBatt_Temp_Max_C":     {"type": "int8",   "unit": "°C"},
+            "HVBatt_Temp_Min_C":     {"type": "int8",   "unit": "°C"},
+            "HVBatt_Voltage_V":      {"type": "uint16", "factor": 0.1, "unit": "V"},
+            "HVBatt_Current_A":      {"type": "int16",  "factor": 0.1, "unit": "A"},
+            "HV_Interlock_OK":       {"type": "boolean"},
+            "EV_Ready_Flag":         {"type": "boolean"},
+            "Regen_Power_W":         {"type": "int16",  "unit": "W", "note": "positive=regen, negative=traction"},
+            "ERange_km":             {"type": "uint16", "unit": "km"},
+            "ERange_Confidence":     {"type": "uint8",  "unit": "%"},
+            "Motor_Power_W":         {"type": "int32",  "unit": "W"},
+            "AuxLoad_W":             {"type": "uint16", "unit": "W"},
+            "ChargeSched_Active":    {"type": "boolean"},
+            "ChargeSched_Depart":    {"type": "uint32", "unit": "epoch_s"},
+            "ThermalRunaway_Flag":   {"type": "boolean"}
+          }
+        }
+      ],
+      "fields": [
+        {
+          "field_id": "0x0001",
+          "name": "CurrentSoC",
+          "type": "uint8",
+          "notifier": true,
+          "getter": true,
+          "setter": false
+        },
+        {
+          "field_id": "0x0002",
+          "name": "ChargeSessionActive",
+          "type": "boolean",
+          "notifier": true,
+          "getter": true,
+          "setter": true
+        }
+      ]
+    },
+
+    {
+      "service_id": "0x010C",
+      "service_name": "V2X_Service",
+      "provider_node": "Telematics_HPC",
+      "subscriber_nodes": ["IC_vECU", "ADAS_ECU"],
+      "source": "C-V2X PC5 / ETSI ITS-G5 / DSRC 5.9 GHz",
+      "description": "V2X infrastructure messages — eCall, GLOSA, road hazard, intersection — VF-116,117,118",
+      "asil": "B",
+      "methods": [
+        {
+          "method_id": "0x0001",
+          "name": "TriggerECall",
+          "is_reliable": true,
+          "in_params": {
+            "ECall_Type": "uint8",
+            "ForceManual": "boolean",
+            "GNSSOvr_Lat": "float32",
+            "GNSSOvr_Lon": "float32"
+          },
+          "out_params": {
+            "Accepted": "boolean",
+            "ECall_State": "uint8",
+            "PSAP_Connected": "boolean"
+          }
+        },
+        {
+          "method_id": "0x0002",
+          "name": "CancelECall",
+          "is_reliable": true,
+          "in_params": {},
+          "out_params": {"Accepted": "boolean"}
+        }
+      ],
+      "events": [
+        {
+          "event_id": "0x8001",
+          "name": "ECall_Event",
+          "eventgroup_id": "0x0001",
+          "cycle_ms": 0,
+          "trigger": "on_change",
+          "ttl_s": 30,
+          "asil": "B",
+          "payload": {
+            "ECall_State":       {"type": "uint8", "values": {"0":"Idle","1":"Triggered","2":"Connecting","3":"Connected","4":"MSD_Sent","5":"Completed","6":"Fault"}},
+            "ECall_MSD_Sent":    {"type": "boolean"},
+            "ECall_TestMode":    {"type": "boolean"},
+            "ECall_Type":        {"type": "uint8", "values": {"0":"Manual","1":"Automatic_Crash","2":"Automatic_Rollover"}},
+            "PSAP_Connected":    {"type": "boolean"},
+            "Call_Duration_s":   {"type": "uint16"}
+          }
+        },
+        {
+          "event_id": "0x8002",
+          "name": "GLOSA_Event",
+          "eventgroup_id": "0x0002",
+          "cycle_ms": 500,
+          "ttl_s": 2,
+          "payload": {
+            "GLOSA_Active":           {"type": "boolean"},
+            "GLOSA_Target_kmh":       {"type": "uint8",  "unit": "km/h"},
+            "GLOSA_PhaseTime_s":      {"type": "uint8",  "unit": "s"},
+            "GLOSA_Phase":            {"type": "uint8",  "values": {"0":"Green","1":"Yellow","2":"Red"}},
+            "GLOSA_Intersection_ID":  {"type": "uint32"},
+            "GLOSA_Dist_m":           {"type": "uint16", "unit": "m"},
+            "GLOSA_Confidence":       {"type": "uint8",  "unit": "%"}
+          }
+        },
+        {
+          "event_id": "0x8003",
+          "name": "RoadHazard_Event",
+          "eventgroup_id": "0x0003",
+          "cycle_ms": 0,
+          "trigger": "on_detect",
+          "ttl_s": 2,
+          "payload": {
+            "Hazard_Active":    {"type": "boolean"},
+            "Hazard_Type":      {"type": "uint8", "values": {"0":"None","1":"SlipperyRoad","2":"AccidentAhead","3":"RoadWork","4":"ObstacleOnRoad","5":"EmergencyVehicle"}},
+            "Hazard_Dist_m":    {"type": "uint16", "unit": "m"},
+            "Hazard_Confidence":{"type": "uint8",  "unit": "%"},
+            "Hazard_Lat":       {"type": "float32"},
+            "Hazard_Lon":       {"type": "float32"}
+          }
+        }
+      ],
+      "fields": []
+    },
+
+    {
+      "service_id": "0x010A",
+      "service_name": "Diagnostics_DoIP",
+      "provider_node": "IC_vECU",
+      "subscriber_nodes": ["DiagTester"],
+      "protocol": "DoIP over TCP/UDP",
+      "doip_logical_address": "0x0E00",
+      "description": "UDS over DoIP — VF-073,079,080,083,084,085",
+      "uds_sids": ["0x10","0x11","0x14","0x19","0x22","0x23","0x27","0x28","0x2E","0x2F","0x31","0x34","0x36","0x37","0x3E","0x85","0xDA03","0xDA04"],
+      "methods": [],
+      "events": []
+    }
+  ],
+
+  "nodes": [
+    {
+      "name": "IC_vECU",
+      "type": "HPC_Domain",
+      "ip": "192.168.10.10",
+      "eth_iface": "eth0",
+      "someip_port_udp": 30501,
+      "someip_port_tcp": 30501,
+      "doip_port": 13400,
+      "sim_backend": "QEMU arm-virt",
+      "gdb_port": 1235
+    },
+    {
+      "name": "IVI_HPC",
+      "type": "HPC_Domain",
+      "ip": "192.168.10.11",
+      "eth_iface": "eth0",
+      "someip_port_udp": 30502,
+      "sim_backend": "Python simulator (ivi_simulator.py)"
+    },
+    {
+      "name": "Telematics_HPC",
+      "type": "HPC_Domain",
+      "ip": "192.168.10.12",
+      "eth_iface": "eth0",
+      "someip_port_udp": 30503,
+      "sim_backend": "Python simulator (telematics_simulator.py)"
+    },
+    {
+      "name": "ZonalCtrl_A_Front",
+      "type": "Zonal_Controller",
+      "ip": "192.168.10.20",
+      "eth_iface": "eth0",
+      "can_iface": "vcan0",
+      "someip_port_udp": 30510,
+      "legacy_ecus": ["PowertrainECU","ChassisECU","ADAS_ECU"],
+      "sim_backend": "Python (zonal_controller_a.py)"
+    },
+    {
+      "name": "ZonalCtrl_B_Rear",
+      "type": "Zonal_Controller",
+      "ip": "192.168.10.21",
+      "eth_iface": "eth0",
+      "can_iface": "vcan0",
+      "lin_iface": "vlin0",
+      "someip_port_udp": 30511,
+      "legacy_ecus": ["BodyECU","TPMS_ECU","BCM"],
+      "sim_backend": "Python (zonal_controller_b.py)"
+    },
+    {
+      "name": "ZonalCtrl_C_Cabin",
+      "type": "Zonal_Controller",
+      "ip": "192.168.10.22",
+      "eth_iface": "eth0",
+      "can_iface": "vcan0",
+      "lin_iface": "vlin1",
+      "someip_port_udp": 30512,
+      "legacy_ecus": ["BCM","SeatECU","HVAC_ECU"],
+      "sim_backend": "Python (zonal_controller_c.py)"
+    }
+  ],
+
+  "sd_config": {
+    "multicast_group": "239.0.0.1",
+    "sd_port": 30490,
+    "initial_delay_min_ms": 10,
+    "initial_delay_max_ms": 100,
+    "repetitions_base_delay_ms": 200,
+    "repetitions_max": 3,
+    "ttl_s": 3,
+    "cyclic_offer_delay_ms": 1000
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "runner": "capl_runtime_fmt",
+  "check": "fmt",
+  "checks": [
+    {"template": "RPM: %.1f", "args": [3000.5], "expect": "RPM: 3000.5"},
+    {"template": "x=%d y=%d", "args": [10, 20], "expect": "x=10 y=20"},
+    {"template": "Name: %s", "args": ["Engine"], "expect": "Name: Engine"}
+  ]
+}

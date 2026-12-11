@@ -1,0 +1,22 @@
+{
+  "runner": "capl",
+  "check": "execute",
+  "fire": [
+    {"event": "prestart"},
+    {"event": "start"},
+    {"event": "stop_measurement"},
+    {"event": "prestop"}
+  ],
+  "expect_write": [
+    "preStart seq=1",
+    "start seq=2",
+    "stopMeasurement seq=3",
+    "preStop seq=4"
+  ],
+  "expect_sysvars": {
+    "prestart_seq": 1,
+    "start_seq": 2,
+    "stopmeas_seq": 3,
+    "prestop_seq": 4
+  }
+}

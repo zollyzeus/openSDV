@@ -1,0 +1,11 @@
+{
+  "runner": "diag",
+  "check": "udsoncan",
+  "dtcs": {
+    "0xC04387": "0x09",
+    "0xC04388": "0x2F",
+    "0xC04389": "0x20"
+  },
+  "expect_dtc_count": 3,
+  "expect_dtc_codes": ["0xC04387", "0xC04388", "0xC04389"]
+}

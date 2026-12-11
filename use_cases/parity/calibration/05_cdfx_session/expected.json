@@ -1,0 +1,12 @@
+{
+  "runner": "calibration",
+  "check": "cdfx_session",
+  "writes": [
+    {"name": "Setpoint", "physical": 1500.0},
+    {"name": "IdleRPM",  "physical":  800.0}
+  ],
+  "expect_values": [
+    {"name": "Setpoint", "physical": 1500.0, "tol": 0.5},
+    {"name": "IdleRPM",  "physical":  800.0, "tol": 0.5}
+  ]
+}

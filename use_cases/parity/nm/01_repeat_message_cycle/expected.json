@@ -1,0 +1,20 @@
+{
+  "runner": "nm",
+  "check": "state_cycle",
+  "nodes": {"ecu1": 1},
+  "repeat_message_time_ms": 100,
+  "wait_bus_sleep_time_ms": 100,
+  "steps": [
+    {"action": "request_network", "node": "ecu1"},
+    {"assert_state": "ecu1", "expected": "repeat-message"},
+    {"sleep_ms": 120},
+    {"tick": true},
+    {"assert_state": "ecu1", "expected": "normal-operation"},
+    {"action": "release_network", "node": "ecu1"},
+    {"tick": true},
+    {"assert_state": "ecu1", "expected": "ready-sleep"},
+    {"sleep_ms": 120},
+    {"tick": true},
+    {"assert_state": "ecu1", "expected": "bus-sleep"}
+  ]
+}

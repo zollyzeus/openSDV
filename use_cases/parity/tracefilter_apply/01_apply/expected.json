@@ -1,0 +1,14 @@
+{
+  "runner": "tracefilter_apply",
+  "check": "apply",
+  "frames": [
+    {"id": 416,  "dlc": 8, "data": "0102030405060708"},
+    {"id": 432,  "dlc": 4, "data": "01020304"},
+    {"id": 1792, "dlc": 1, "data": "ff"},
+    {"id": 512,  "dlc": 2, "data": "0102"}
+  ],
+  "expr": "id >= 0x1A0 and dlc >= 4",
+  "expect_count": 2,
+  "expect_ids": [416, 432],
+  "expect_not_ids": [1792, 512]
+}

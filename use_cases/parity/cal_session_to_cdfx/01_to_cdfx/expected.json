@@ -1,0 +1,11 @@
+{
+  "runner": "cal_session_to_cdfx",
+  "check": "to_cdfx",
+  "write_steps": [
+    {"name": "Setpoint", "value": 2000.0}
+  ],
+  "expect_names": ["Setpoint"],
+  "check_values": [
+    {"name": "Setpoint", "value": 2000.0}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "runner": "edge_detector_history",
+  "check": "history",
+  "rules": [
+    {"signal": "speed", "threshold": 80.0, "direction": "rising"}
+  ],
+  "updates": [
+    {"signal": "speed", "value": 50},
+    {"signal": "speed", "value": 90},
+    {"signal": "speed", "value": 55}
+  ],
+  "expect_edge_count": 1,
+  "checks": [
+    {"index": 0, "signal": "speed", "direction": "rising"}
+  ]
+}

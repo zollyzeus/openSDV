@@ -1,0 +1,31 @@
+# V&V run {{ run_id }}: {{ verdict|upper }}
+
+**Bench:** {{ name }}
+**Date:** {{ started_text }}
+**Duration:** {{ duration_s }} s
+
+## Steps
+
+| Step | Status | s | Detail |
+|------|--------|---|--------|
+{% for s in steps -%}
+| {{ s.name }} | {{ s.status }} | {{ s.get("duration_s", "") }} | {{ s.get("detail", "") }} |
+{% endfor %}
+
+## Test scripts
+
+{% for t in tests -%}
+- `{{ t.script }}`: {{ t.status }}{% if t.output %}
+  ```
+  {{ t.output[-400:] }}
+  ```
+{% endif %}
+{% else -%}
+*(no scripts)*
+{% endfor %}
+
+## Fault injection
+
+```json
+{{ faults_json }}
+```

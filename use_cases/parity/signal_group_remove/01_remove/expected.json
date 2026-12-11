@@ -1,0 +1,11 @@
+{
+  "runner": "signal_group_remove",
+  "check": "remove",
+  "add_groups": [
+    {"_alias": "g1", "name": "group1", "signals": ["speed", "rpm"]},
+    {"_alias": "g2", "name": "group2", "signals": ["throttle", "brake"]},
+    {"_alias": "g3", "name": "group3", "signals": ["temp"]}
+  ],
+  "remove_aliases": ["g1"],
+  "expect_count": 2
+}

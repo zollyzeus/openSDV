@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FIBEX VERSION="4.1">
+  <CLUSTERS>
+    <CLUSTER ID="CAN_Cluster">
+      <BAUD-RATE>500000</BAUD-RATE>
+      <CHANNEL ID="CAN_Ch1"/>
+    </CLUSTER>
+  </CLUSTERS>
+  <ECUS>
+    <ECU ID="ECU1">
+      <CONNECTORS>
+        <CONNECTOR>
+          <CHANNEL-REF ID-REF="CAN_Ch1"/>
+          <OUTPUTS>
+            <OUTPUT-PORT>
+              <FRAME-TRIGGERING-REF ID-REF="RPM_Frame_Trig"/>
+            </OUTPUT-PORT>
+          </OUTPUTS>
+        </CONNECTOR>
+      </CONNECTORS>
+    </ECU>
+  </ECUS>
+  <FRAME-TRIGGERINGS>
+    <FRAME-TRIGGERING ID="RPM_Frame_Trig">
+      <IDENTIFIER>256</IDENTIFIER>
+      <FRAME-REF ID-REF="RPM_Frame"/>
+    </FRAME-TRIGGERING>
+  </FRAME-TRIGGERINGS>
+  <FRAMES>
+    <FRAME ID="RPM_Frame">
+      <BYTE-LENGTH>4</BYTE-LENGTH>
+      <PDU-INSTANCES>
+        <PDU-INSTANCE>
+          <PDU-REF ID-REF="RPM_PDU"/>
+          <BIT-POSITION>0</BIT-POSITION>
+        </PDU-INSTANCE>
+      </PDU-INSTANCES>
+    </FRAME>
+  </FRAMES>
+  <PDUS>
+    <PDU ID="RPM_PDU">
+      <BYTE-LENGTH>4</BYTE-LENGTH>
+      <SIGNAL-INSTANCES>
+        <SIGNAL-INSTANCE>
+          <SIGNAL-REF ID-REF="RPM_Sig"/>
+          <BIT-POSITION>0</BIT-POSITION>
+        </SIGNAL-INSTANCE>
+      </SIGNAL-INSTANCES>
+    </PDU>
+  </PDUS>
+  <SIGNALS>
+    <SIGNAL ID="RPM_Sig">
+      <BIT-LENGTH>16</BIT-LENGTH>
+      <CODING-REF ID-REF="RPM_Coding"/>
+    </SIGNAL>
+  </SIGNALS>
+  <CODINGS>
+    <CODING ID="RPM_Coding">
+      <COMPU-METHOD>
+        <CATEGORY>LINEAR</CATEGORY>
+        <COMPU-RATIONAL-COEFFS>
+          <COMPU-NUMERATOR><V>0</V><V>0.25</V></COMPU-NUMERATOR>
+          <COMPU-DENOMINATOR><V>1</V></COMPU-DENOMINATOR>
+        </COMPU-RATIONAL-COEFFS>
+      </COMPU-METHOD>
+    </CODING>
+  </CODINGS>
+</FIBEX>

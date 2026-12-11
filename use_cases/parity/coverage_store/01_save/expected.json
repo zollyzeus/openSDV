@@ -1,0 +1,35 @@
+{
+  "runner": "coverage_store",
+  "check": "save",
+  "reports": [
+    {
+      "project": "ECU_Firmware",
+      "run_id": "run_001",
+      "report": {
+        "summary": {"total": 100, "covered": 85, "pct": 85.0},
+        "requirements": [
+          {"req_id": "REQ-001", "status": "covered"},
+          {"req_id": "REQ-002", "status": "covered"},
+          {"req_id": "REQ-003", "status": "uncovered"}
+        ],
+        "unknown": []
+      }
+    },
+    {
+      "project": "ECU_Firmware",
+      "run_id": "run_002",
+      "report": {
+        "summary": {"total": 100, "covered": 90, "pct": 90.0},
+        "requirements": [
+          {"req_id": "REQ-001", "status": "covered"},
+          {"req_id": "REQ-002", "status": "covered"},
+          {"req_id": "REQ-003", "status": "covered"}
+        ],
+        "unknown": []
+      }
+    }
+  ],
+  "expect_latest_project": "ECU_Firmware",
+  "expect_latest_pct": 90.0,
+  "expect_history_count": 2
+}

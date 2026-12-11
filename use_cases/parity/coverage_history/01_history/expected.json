@@ -1,0 +1,21 @@
+{
+  "runner": "coverage_history",
+  "check": "history",
+  "saves": [
+    {
+      "project_name": "proj_v1",
+      "units": [{"name": "test_a", "passed": true, "requirements": ["REQ-001"]}],
+      "requirement_ids": ["REQ-001", "REQ-002"]
+    },
+    {
+      "project_name": "proj_v2",
+      "units": [
+        {"name": "test_a", "passed": true, "requirements": ["REQ-001"]},
+        {"name": "test_b", "passed": true, "requirements": ["REQ-002"]}
+      ],
+      "requirement_ids": ["REQ-001", "REQ-002"]
+    }
+  ],
+  "expect_history_len": 2,
+  "expect_latest_project": "proj_v2"
+}

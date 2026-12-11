@@ -1,0 +1,13 @@
+{
+  "runner": "diag",
+  "check": "severity_dtc",
+  "dtcs": {
+    "0xC04387": "0x09"
+  },
+  "severity": {
+    "0xC04387": {"severity": "0x20", "func_unit": "0x01"}
+  },
+  "expect_severity": [
+    {"dtc": "0xC04387", "severity": "0x20", "func_unit": "0x01", "status": "0x09"}
+  ]
+}

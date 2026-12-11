@@ -1,0 +1,17 @@
+{
+  "runner": "tracefilter",
+  "check": "filter",
+  "frames": [
+    {"id": 512,  "channel": "vcan0", "data": "DEADBEEF01020304", "dlc": 8},
+    {"id": 513,  "channel": "vcan0", "data": "CAFEBABE00000000", "dlc": 8},
+    {"id": 256,  "channel": "vcan1", "data": "0102030405060708", "dlc": 8},
+    {"id": 512,  "channel": "vcan1", "data": "1122334455667788", "dlc": 8}
+  ],
+  "cases": [
+    {"expr": "id == 0x200",           "expect_count": 2, "expect_ids": [512, 512]},
+    {"expr": "channel == vcan0",      "expect_count": 2},
+    {"expr": "id == 0x200 and channel == vcan0", "expect_count": 1, "expect_ids": [512]},
+    {"expr": "id >= 0x200",           "expect_count": 3},
+    {"expr": "data contains DEAD",    "expect_count": 1}
+  ]
+}

@@ -1,0 +1,49 @@
+# openSDV hackathon: QNX HMI guest configuration (5-guest hypervisor)
+# Guest runs ic_qnx_screen (QNX Screen API, 800x480 virtual display)
+# Guest IP: 192.168.10.2/30 (virtio-net to ECU hub at 192.168.10.1)
+
+system opensdv-hmi
+
+# 512 MB (reduced from 1G to fit 5 guests in 4G QEMU)
+ram 0xa0000
+rom 0xc0000,0x40000
+ram 511M
+cpu
+cpu
+
+# HMI guest IFS (embedded in host /proc/boot by ifs-hyp.build)
+load /proc/boot/guest-hmi.ifs
+
+vdev ioapic
+        intr apic
+        name myioapic
+
+vdev ser8250
+        hostdev >-
+        intr myioapic:4
+
+vdev virtio-console
+
+vdev timer8254
+        intr myioapic:0
+vdev mc146818
+vdev shmem
+vdev pckeyboard
+
+# Virtio-net to ECU hub (ECU-side link name: link_hmi)
+vdev virtio-net
+        peer /dev/qvm/opensdv-ecu/link_hmi
+        peerfeats 0x00007fc3
+        loc pci:0:2
+        name guest_link
+
+vdev 8259
+        loc 0x20
+vdev 8259
+        loc 0xa0
+
+vdev hpet
+        intr myioapic:2
+
+vdev wdt-ib700
+vdev smmu

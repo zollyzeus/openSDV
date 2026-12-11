@@ -1,0 +1,17 @@
+{
+  "runner": "events",
+  "check": "pubsub",
+  "subscribe": ["can.frame", "diag.dtc"],
+  "emit": [
+    {"event": "can.frame", "payload": {"id": 512,  "data": "DEADBEEF"}},
+    {"event": "can.frame", "payload": {"id": 513,  "data": "CAFEBABE"}},
+    {"event": "diag.dtc",  "payload": {"code": 12600199, "status": 9}},
+    {"event": "other.evt", "payload": {"x": 1}}
+  ],
+  "expect_handler_count": 3,
+  "expect_backlog": [
+    {"event": "can.frame", "expect_count": 2},
+    {"event": "diag.dtc",  "expect_count": 1},
+    {"event": "other.evt", "expect_count": 1}
+  ]
+}

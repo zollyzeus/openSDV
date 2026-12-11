@@ -1,0 +1,10 @@
+/* Sprint 2: verdict aggregation into HTML + JUnit XML reports. */
+testcase TC_ReportPass() {
+  testStepPass("s1", "always passes");
+  testStepComment("note", "nominal path");
+}
+
+testcase TC_ReportFail() {
+  testStepPass("s1", "first step passes");
+  testStepFail("s2", "second step always fails");
+}

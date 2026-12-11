@@ -1,0 +1,9 @@
+{
+  "runner": "derived",
+  "check": "preview",
+  "comment": "angular_velocity = rpm * (2*pi/60) ≈ rpm * 0.001047 * 100",
+  "expr": "rpm * 0.001047",
+  "values": {"rpm": 3000.0},
+  "expect": 3.141,
+  "tol": 0.001
+}

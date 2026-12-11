@@ -1,0 +1,14 @@
+{
+  "runner": "gateway_test_transform",
+  "check": "test_transform",
+  "rule_spec": {
+    "src": "vcan0",
+    "dst": "vcan1",
+    "transform": [
+      {"offset": 0, "mask": 240, "value": 10}
+    ]
+  },
+  "input_hex": "BBCCDDEE",
+  "expect_output": "baccddee",
+  "expect_ops": 1
+}

@@ -1,0 +1,10 @@
+{
+  "runner": "dtc_clear_all",
+  "check": "clear_all",
+  "observations": [
+    {"code": "0x0100", "description": "Fault A"},
+    {"code": "0x0200", "description": "Fault B"},
+    {"code": "0x0300", "description": "Fault C"}
+  ],
+  "expect_before_count": 3
+}

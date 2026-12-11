@@ -1,0 +1,30 @@
+#!/bin/sh
+# S25-can-hil — bring up FlexCAN with transceiver enable fix
+# iMX6Q kernel 3.0.35 bug: GPIO1_2 and GPIO1_4 go HIGH on ifup,
+# putting the CAN transceiver into standby (TX disabled). Clear them.
+
+BIN=/opt/hil/bin
+
+case "$1" in
+    start)
+        echo "Starting CAN HIL..."
+        ip link set can0 down 2>/dev/null
+        $BIN/set_can_loopback can0 500000
+        ip link set can0 up
+        $BIN/devmem_write 0x0209C000 clearbit 2
+        $BIN/devmem_write 0x0209C000 clearbit 4
+        echo "CAN HIL: can0 up at 500kbps (transceiver enabled)"
+        # Ensure SSH is running
+        if ! cat /var/run/dropbear.pid 2>/dev/null | xargs kill -0 2>/dev/null; then
+            /usr/sbin/dropbear
+        fi
+        ;;
+    stop)
+        ip link set can0 down 2>/dev/null
+        echo "CAN HIL: can0 down"
+        ;;
+    *)
+        echo "Usage: $0 {start|stop}"
+        exit 1
+        ;;
+esac

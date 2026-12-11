@@ -1,0 +1,13 @@
+# Persistent runtime state (uploaded binaries, projects, saved run state, reports). Maps to the
+# opensdv-data volume in docker-compose.opensdv.yml. Set storageClassName for your cluster.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: opensdv-data
+  labels:
+    app.kubernetes.io/name: opensdv
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 10Gi

@@ -1,0 +1,9 @@
+{
+  "runner": "someip_response_payload",
+  "check": "response_payload",
+  "service": 4660,
+  "method": 1,
+  "payload": [65, 66, 67],
+  "expect_type": 128,
+  "expect_service": 4660
+}

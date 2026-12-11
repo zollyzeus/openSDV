@@ -1,0 +1,11 @@
+{
+  "runner": "cdfx_scalar_missing",
+  "check": "scalar_missing",
+  "scalars": [
+    {"name": "Kp", "value": 2.5}
+  ],
+  "checks": [
+    {"name": "Kp",          "expect_value": 2.5},
+    {"name": "NonExistent", "expect_value": null}
+  ]
+}

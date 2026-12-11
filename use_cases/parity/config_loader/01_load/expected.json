@@ -1,0 +1,13 @@
+{
+  "runner": "config_loader",
+  "check": "load",
+  "expect_section_counts": {
+    "alerts": 2,
+    "channels": 1
+  },
+  "expect_values": {
+    "alerts.0.id": "rpm_high",
+    "alerts.1.severity": "critical",
+    "channels.0.name": "vcan0"
+  }
+}

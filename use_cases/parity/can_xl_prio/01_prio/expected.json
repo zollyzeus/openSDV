@@ -1,0 +1,8 @@
+{
+  "runner": "can_xl_prio",
+  "check": "xl_prio",
+  "checks": [
+    {"prio": 5,  "data": [1, 2, 3], "sdt": 0, "af": 0, "expect_sdt": 0},
+    {"prio": 10, "data": [4, 5, 6], "sdt": 1, "af": 0, "expect_sdt": 1}
+  ]
+}

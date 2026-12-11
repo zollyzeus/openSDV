@@ -1,0 +1,999 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_4-0-3.xsd">
+  <ADMIN-DATA>
+    <LANGUAGE>EN</LANGUAGE>
+    <USED-LANGUAGES>
+      <L-10 L="EN">English</L-10>
+    </USED-LANGUAGES>
+  </ADMIN-DATA>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       DATA TYPES
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>DataTypes</SHORT-NAME>
+      <ELEMENTS>
+        <SW-BASE-TYPE>
+          <SHORT-NAME>uint8_base</SHORT-NAME>
+          <CATEGORY>FIXED_LENGTH</CATEGORY>
+          <BASE-TYPE-SIZE>8</BASE-TYPE-SIZE>
+          <BASE-TYPE-ENCODING>NONE</BASE-TYPE-ENCODING>
+        </SW-BASE-TYPE>
+        <IMPLEMENTATION-DATA-TYPE>
+          <SHORT-NAME>uint8</SHORT-NAME>
+          <CATEGORY>VALUE</CATEGORY>
+          <SW-DATA-DEF-PROPS>
+            <SW-DATA-DEF-PROPS-VARIANTS>
+              <SW-DATA-DEF-PROPS-CONDITIONAL>
+                <BASE-TYPE-REF DEST="SwBaseType">/DataTypes/uint8_base</BASE-TYPE-REF>
+              </SW-DATA-DEF-PROPS-CONDITIONAL>
+            </SW-DATA-DEF-PROPS-VARIANTS>
+          </SW-DATA-DEF-PROPS>
+        </IMPLEMENTATION-DATA-TYPE>
+        <IMPLEMENTATION-DATA-TYPE>
+          <SHORT-NAME>uint16</SHORT-NAME>
+          <CATEGORY>VALUE</CATEGORY>
+        </IMPLEMENTATION-DATA-TYPE>
+        <IMPLEMENTATION-DATA-TYPE>
+          <SHORT-NAME>float32</SHORT-NAME>
+          <CATEGORY>VALUE</CATEGORY>
+        </IMPLEMENTATION-DATA-TYPE>
+        <IMPLEMENTATION-DATA-TYPE>
+          <SHORT-NAME>boolean</SHORT-NAME>
+          <CATEGORY>VALUE</CATEGORY>
+        </IMPLEMENTATION-DATA-TYPE>
+        <!-- CC-specific types -->
+        <IMPLEMENTATION-DATA-TYPE>
+          <SHORT-NAME>CcState_T</SHORT-NAME>
+          <CATEGORY>VALUE</CATEGORY>
+          <!-- 0=INACTIVE 1=ACTIVE 2=OVERRIDE 3=FAULT 4=RESUME -->
+        </IMPLEMENTATION-DATA-TYPE>
+        <IMPLEMENTATION-DATA-TYPE>
+          <SHORT-NAME>CcHmiCmd_T</SHORT-NAME>
+          <CATEGORY>VALUE</CATEGORY>
+          <!-- 0=NOP 1=SET 2=RESUME 3=CANCEL 4=ACCEL 5=DECEL -->
+        </IMPLEMENTATION-DATA-TYPE>
+        <IMPLEMENTATION-DATA-TYPE>
+          <SHORT-NAME>Speed_T</SHORT-NAME>
+          <CATEGORY>VALUE</CATEGORY>
+          <!-- km/h * 10 as uint16 -->
+        </IMPLEMENTATION-DATA-TYPE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+
+    <!-- ═══ SOFTWARE COMPONENTS ══════════════════════════════════════════════ -->
+    <AR-PACKAGE>
+      <SHORT-NAME>SWC</SHORT-NAME>
+      <ELEMENTS>
+
+        <!-- ─── CruiseControl SWC ─────────────────────────────────────────── -->
+        <APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>CC_Controller</SHORT-NAME>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_VehicleSpeed</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_VehicleSpeed</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_BrakePedal</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_BrakePedal</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_CC_HMI</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_CC_HMI</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <!-- Added during Phase 4 RTE codegen: CruiseControl.c already reads
+                 g_can_bus.actual_speed to build the IC_Display frame (SW-CC-008), but this SWC
+                 never declared a port for it - another real gap the generator surfaced. -->
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_ActualSpeed</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_ActualSpeed</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <!-- SW-CC-014 / SYS-REQ-009: ABSFault from the body/brake side is the dependent-ECU fault input. -->
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_TelltalePack2</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_TelltalePack2</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PPort_CC_Command</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_CC_Command</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PPort_IC_Display</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_IC_Display</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+          </PORTS>
+          <INTERNAL-BEHAVIORS>
+            <SWC-INTERNAL-BEHAVIOR>
+              <SHORT-NAME>CC_Controller_IB</SHORT-NAME>
+              <RUNNABLES>
+                <RUNNABLE-ENTITY>
+                  <SHORT-NAME>CC_Init</SHORT-NAME>
+                  <MINIMUM-START-INTERVAL>0</MINIMUM-START-INTERVAL>
+                  <CAN-BE-INVOKED-CONCURRENTLY>false</CAN-BE-INVOKED-CONCURRENTLY>
+                  <SYMBOL>CruiseControl_Init</SYMBOL>
+                </RUNNABLE-ENTITY>
+                <RUNNABLE-ENTITY>
+                  <SHORT-NAME>CC_Run</SHORT-NAME>
+                  <MINIMUM-START-INTERVAL>10</MINIMUM-START-INTERVAL>
+                  <CAN-BE-INVOKED-CONCURRENTLY>false</CAN-BE-INVOKED-CONCURRENTLY>
+                  <SYMBOL>CruiseControl_Run</SYMBOL>
+                </RUNNABLE-ENTITY>
+              </RUNNABLES>
+              <EVENTS>
+                <INIT-EVENT>
+                  <SHORT-NAME>IE_CC_Init</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RunnableEntity">/SWC/CC_Controller/CC_Controller_IB/CC_Init</START-ON-EVENT-REF>
+                </INIT-EVENT>
+              </EVENTS>
+              <TIMING-EVENTS>
+                <TIMING-EVENT>
+                  <SHORT-NAME>TE_CC_Run_10ms</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RunnableEntity">/SWC/CC_Controller/CC_Controller_IB/CC_Run</START-ON-EVENT-REF>
+                  <PERIOD>0.01</PERIOD>
+                </TIMING-EVENT>
+              </TIMING-EVENTS>
+            </SWC-INTERNAL-BEHAVIOR>
+          </INTERNAL-BEHAVIORS>
+        </APPLICATION-SW-COMPONENT-TYPE>
+
+        <!-- ─── SteeringController SWC ───────────────────────────────────── -->
+        <APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>Steering_Actuator</SHORT-NAME>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_CC_Command</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_CC_Command</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_VehicleSpeed</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_VehicleSpeed</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <!-- Added during Phase 4 RTE codegen: SteeringController.c already reads
+                 g_can_bus.brake_pedal (SW-SC-002's braking response), but this SWC never
+                 declared a port for it - another real gap the generator surfaced. -->
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_BrakePedal</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_BrakePedal</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PPort_ActualSpeed</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_ActualSpeed</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+          </PORTS>
+        </APPLICATION-SW-COMPONENT-TYPE>
+
+        <!-- ─── InstrumentCluster SWC ────────────────────────────────────── -->
+        <APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>IC_Renderer</SHORT-NAME>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_IC_Display</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_IC_Display</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_ActualSpeed</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_ActualSpeed</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <!-- VF feature signal ports (SW-IC-006 through SW-IC-010) -->
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_TelltalePack2</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_TelltalePack2</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_NavExtended</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_NavExtended</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_EVStatus</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_EVStatus</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_HVACStatus</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_HVACStatus</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_GearPRNDL</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_GearPRNDL</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <!-- Sub-menu feature R-ports (SW-IC-012..018) -->
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_LaneStatus</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_LaneStatus</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_MediaStatus</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_MediaStatus</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_WarningPack</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_WarningPack</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_TripData</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_TripData</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_MaintenanceStatus</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_MaintenanceStatus</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_SafetyPack</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_SafetyPack</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_VehicleInfo</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_VehicleInfo</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+          </PORTS>
+        </APPLICATION-SW-COMPONENT-TYPE>
+
+        <!-- ─── HeadUnit SWC ─────────────────────────────────────────────── -->
+        <APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>HU_CC_Interface</SHORT-NAME>
+          <PORTS>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PPort_CC_HMI</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_CC_HMI</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <!-- SW-HU-004: NavExtended (CAN 0x23A, DLC 5) -->
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PPort_NavExtended</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_NavExtended</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <!-- SW-HU-005: HVACStatus (CAN 0x24E, DLC 3) -->
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PPort_HVACStatus</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_HVACStatus</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <!-- SW-HU-006: MediaStatus (CAN 0x2C6, DLC 4) -->
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PPort_MediaStatus</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_MediaStatus</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <!-- SW-HU-007: MaintenanceStatus (CAN 0x2E4, DLC 4) -->
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PPort_MaintenanceStatus</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_MaintenanceStatus</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <!-- SW-HU-008: WarningPack round-robin (CAN 0x2D0, DLC 4) -->
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PPort_WarningPack</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_WarningPack</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+          </PORTS>
+        </APPLICATION-SW-COMPONENT-TYPE>
+
+        <!-- ─── BodyControl SWC ──────────────────────────────────────────── -->
+        <APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>BCM_Sensors</SHORT-NAME>
+          <PORTS>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PPort_VehicleSpeed</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_VehicleSpeed</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PPort_BrakePedal</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_BrakePedal</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <!-- Added during Phase 4 RTE codegen: BodyControl.c already reads
+                 g_can_bus.actual_speed once its ramp profile ends (SW-BCM-003), but this SWC
+                 never declared a port for it - another real gap the generator surfaced. -->
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RPort_ActualSpeed</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_ActualSpeed</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <!-- SW-BCM-005: TelltaleMask2 (CAN 0x232, DLC 1) -->
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PPort_TelltalePack2</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_TelltalePack2</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <!-- SW-BCM-006: IC_Extended incl. GearPos for PRNDL -->
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PPort_GearPRNDL</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_GearPRNDL</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <!-- SW-BCM-007: SafetyPack (CAN 0x2EE, DLC 2) -->
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PPort_SafetyPack</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_SafetyPack</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <!-- SW-BCM-008: VehicleInfo (CAN 0x2F8, DLC 4) -->
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PPort_VehicleInfo</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_VehicleInfo</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <!-- SW-BCM-009: LaneStatus (CAN 0x2BC, DLC 3) -->
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PPort_LaneStatus</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_LaneStatus</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <!-- SW-BCM-010: TripData accumulator (CAN 0x2DA, DLC 8) -->
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PPort_TripData</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_TripData</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+          </PORTS>
+        </APPLICATION-SW-COMPONENT-TYPE>
+
+        <!-- ─── CruiseControl SWC — EV Status extension ──────────────────── -->
+        <!-- SW-CC-011: EVStatus (CAN 0x244, DLC 4) published by CC ECU -->
+        <!-- Note: CC_Controller already has PPort_CC_Command and PPort_IC_Display;
+             EVStatus is a new provide port added for the EV battery feature. -->
+
+        <!-- PowerStateSWC — VF-071/072/073/078/085/088/092/094/095/096/097/121/122/125 -->
+        <APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>PowerStateSWC</SHORT-NAME>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>RpPowerMode</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_PowerMode</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PpPowerModeDisplay</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_PowerModeDisplay</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PpNvMRequest</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="ClientServerInterface">/Interfaces/CSI_NvM_WriteBlock</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PpNM_State</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="SenderReceiverInterface">/Interfaces/SRI_NM_State</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+          </PORTS>
+          <INTERNAL-BEHAVIORS>
+            <SWC-INTERNAL-BEHAVIOR>
+              <SHORT-NAME>PowerStateSWC_IB</SHORT-NAME>
+              <RUNNABLES>
+                <RUNNABLE-ENTITY>
+                  <SHORT-NAME>RE_PowerState_Init</SHORT-NAME>
+                  <MINIMUM-START-INTERVAL>0</MINIMUM-START-INTERVAL>
+                </RUNNABLE-ENTITY>
+                <RUNNABLE-ENTITY>
+                  <SHORT-NAME>RE_PowerState_10ms</SHORT-NAME>
+                  <MINIMUM-START-INTERVAL>0</MINIMUM-START-INTERVAL>
+                </RUNNABLE-ENTITY>
+                <!-- RE_NM_State and RE_NvM_WriteAll are event-triggered (NM state change, IGN-OFF) and are
+                     invoked in-process by RE_PowerState_10ms; they have no timing event of their own. -->
+                <RUNNABLE-ENTITY>
+                  <SHORT-NAME>RE_NM_State</SHORT-NAME>
+                  <MINIMUM-START-INTERVAL>0</MINIMUM-START-INTERVAL>
+                </RUNNABLE-ENTITY>
+                <RUNNABLE-ENTITY>
+                  <SHORT-NAME>RE_NvM_WriteAll</SHORT-NAME>
+                  <MINIMUM-START-INTERVAL>0</MINIMUM-START-INTERVAL>
+                </RUNNABLE-ENTITY>
+              </RUNNABLES>
+              <EVENTS>
+                <TIMING-EVENT>
+                  <SHORT-NAME>TE_10ms_PowerState</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RunnableEntity">/SWC/PowerStateSWC/PowerStateSWC_IB/RE_PowerState_10ms</START-ON-EVENT-REF>
+                  <PERIOD>0.01</PERIOD>
+                </TIMING-EVENT>
+                <INIT-EVENT>
+                  <SHORT-NAME>IE_PowerState_Init</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RunnableEntity">/SWC/PowerStateSWC/PowerStateSWC_IB/RE_PowerState_Init</START-ON-EVENT-REF>
+                </INIT-EVENT>
+              </EVENTS>
+            </SWC-INTERNAL-BEHAVIOR>
+          </INTERNAL-BEHAVIORS>
+        </APPLICATION-SW-COMPONENT-TYPE>
+
+      </ELEMENTS>
+    </AR-PACKAGE>
+
+    <!-- ═══ INTERFACES ═══════════════════════════════════════════════════════ -->
+    <AR-PACKAGE>
+      <SHORT-NAME>Interfaces</SHORT-NAME>
+      <ELEMENTS>
+        <CLIENT-SERVER-INTERFACE>
+          <SHORT-NAME>CSI_NvM_WriteBlock</SHORT-NAME>
+          <OPERATIONS>
+            <CLIENT-SERVER-OPERATION>
+              <SHORT-NAME>WriteBlock</SHORT-NAME>
+              <ARGUMENTS>
+                <ARGUMENT-DATA-PROTOTYPE>
+                  <SHORT-NAME>BlockId</SHORT-NAME>
+                  <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+                  <DIRECTION>IN</DIRECTION>
+                </ARGUMENT-DATA-PROTOTYPE>
+              </ARGUMENTS>
+            </CLIENT-SERVER-OPERATION>
+          </OPERATIONS>
+        </CLIENT-SERVER-INTERFACE>
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_VehicleSpeed</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>VehicleSpeed</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/Speed_T</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_BrakePedal</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>BrakePedal</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_CC_Command</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>CCActive</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>CC_SetSpeed</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>CC_State</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/CcState_T</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>CC_WarningLevel</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_CC_HMI</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>CC_HMI_Command</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/CcHmiCmd_T</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>CC_HMI_SetSpeed</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_ActualSpeed</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>ActualSpeed</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/Speed_T</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_IC_Display</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>IC_CC_State</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/CcState_T</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>IC_SetSpeed</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <!-- Added during Phase 4 RTE codegen: the DBC's IC_Display message (02_network_db/
+                 cruise_control.dbc) carries IC_ActualSpeed, and CruiseControl.c already writes
+                 g_can_bus.ic_actual_speed, but this interface never declared the data element -
+                 a real gap the ARXML-to-RTE generator surfaced by needing a port-access stub for
+                 every signal actually produced. -->
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>IC_ActualSpeed</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>IC_Warning</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_PowerMode</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>PowerMode</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_PowerModeDisplay</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>PowerModeDisplay</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_NM_State</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>NM_State</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+
+        <!-- ═══ VF Feature Signal Interfaces (added for SW-IC-006..010) ════ -->
+
+        <!-- SRI_TelltalePack2 — VF-016/017/024/026/041/042: TelltaleMask2 CAN 0x232 -->
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_TelltalePack2</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>ABSFault</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>ESCActive</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>TPMSFault</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>HSAActive</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>RearFog</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>FrontFog</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+
+        <!-- SRI_NavExtended — VF-064/065/067/068: NavExtended CAN 0x23A, DLC 5 -->
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_NavExtended</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>NavMode2</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>SpeedLimit</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>ETASeconds</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint16</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <!-- VF-068: NavDistance_m — DLC>=5 backward-compatible extension -->
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>NavDistance_m</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint16</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+
+        <!-- SRI_EVStatus — VF-103/104/105: EVStatus CAN 0x244 -->
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_EVStatus</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>ERange_km</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint16</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>EVReady</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>RegenPower_kW</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+
+        <!-- SRI_HVACStatus — VF-130/131/132/133: HVACStatus CAN 0x24E, DLC 3 -->
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_HVACStatus</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>HvacSetpoint_C</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>HvacFanSpeed</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>HvacAcOn</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <!-- VF-133: AmbientTemp_C — DLC>=3 backward-compatible extension -->
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>AmbientTemp_C</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+
+        <!-- SRI_GearPRNDL — VF-200/201/202: gear position from IC_Extended CAN 0x231 -->
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_GearPRNDL</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>GearPos</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+
+        <!-- ═══ Sub-Menu Feature Signal Interfaces (SW-IC-012..018) ════════ -->
+
+        <!-- SRI_LaneStatus — VF-300..303: LaneStatus CAN 0x2BC (700) -->
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_LaneStatus</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>LDW_Left</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>LDW_Right</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>LKA_Active</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>LKA_Override</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>LaneOffset_cm</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>LaneConf_pct</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+
+        <!-- SRI_MediaStatus — VF-310..313: MediaStatus CAN 0x2C6 (710) -->
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_MediaStatus</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>MediaSource</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>MediaPlayState</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>MediaVolume</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>MediaTrackID</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint16</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+
+        <!-- SRI_WarningPack — VF-320..323: WarningPack CAN 0x2D0 (720) -->
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_WarningPack</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>WarnActive</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>WarnPriority</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>WarnCode</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>WarnAckReq</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>WarnBlink</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>WarnCategory</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>WarnCount</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>WarnIndex</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+
+        <!-- SRI_TripData — VF-330..333: TripData CAN 0x2DA (730) -->
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_TripData</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>TripDist_m</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint16</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>AvgSpeed_kph</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>FuelEcon_dL100</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>TripTime_s</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint16</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+
+        <!-- SRI_MaintenanceStatus — VF-340..342: MaintenanceStatus CAN 0x2E4 (740) -->
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_MaintenanceStatus</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>ServiceDue_km</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint16</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>OilLife_pct</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>NextSvcType</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+
+        <!-- SRI_SafetyPack — VF-350..353: SafetyPack CAN 0x2EE (750) -->
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_SafetyPack</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>SeatbeltDriver</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>SeatbeltPass</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>DoorFL</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>DoorFR</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>DoorRL</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>DoorRR</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>TrunkOpen</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>AirbagFault</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/boolean</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+
+        <!-- SRI_VehicleInfo — VF-360..361: VehicleInfo CAN 0x2F8 (760) -->
+        <SENDER-RECEIVER-INTERFACE>
+          <SHORT-NAME>SRI_VehicleInfo</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>Odometer_km</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint16</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+            <VARIABLE-DATA-PROTOTYPE>
+              <SHORT-NAME>Heading_deg</SHORT-NAME>
+              <TYPE-TREF DEST="ImplementationDataType">/DataTypes/uint16</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+
+      </ELEMENTS>
+    </AR-PACKAGE>
+
+    <!-- ═══ ECU INSTANCES ════════════════════════════════════════════════════ -->
+    <AR-PACKAGE>
+      <SHORT-NAME>ECU_Instances</SHORT-NAME>
+      <ELEMENTS>
+        <ECU-INSTANCE>
+          <SHORT-NAME>CruiseControl_ECU</SHORT-NAME>
+          <COM-CONTROLLERS>
+            <COM-CONTROLLER>
+              <SHORT-NAME>CAN_Controller_0</SHORT-NAME>
+            </COM-CONTROLLER>
+          </COM-CONTROLLERS>
+        </ECU-INSTANCE>
+        <ECU-INSTANCE>
+          <SHORT-NAME>SteeringController_ECU</SHORT-NAME>
+          <COM-CONTROLLERS>
+            <COM-CONTROLLER>
+              <SHORT-NAME>CAN_Controller_0</SHORT-NAME>
+            </COM-CONTROLLER>
+          </COM-CONTROLLERS>
+        </ECU-INSTANCE>
+        <ECU-INSTANCE>
+          <SHORT-NAME>InstrumentCluster_ECU</SHORT-NAME>
+          <COM-CONTROLLERS>
+            <COM-CONTROLLER>
+              <SHORT-NAME>CAN_Controller_0</SHORT-NAME>
+            </COM-CONTROLLER>
+          </COM-CONTROLLERS>
+        </ECU-INSTANCE>
+        <ECU-INSTANCE>
+          <SHORT-NAME>HeadUnit_ECU</SHORT-NAME>
+          <COM-CONTROLLERS>
+            <COM-CONTROLLER>
+              <SHORT-NAME>CAN_Controller_0</SHORT-NAME>
+            </COM-CONTROLLER>
+          </COM-CONTROLLERS>
+        </ECU-INSTANCE>
+        <ECU-INSTANCE>
+          <SHORT-NAME>BodyControl_ECU</SHORT-NAME>
+          <COM-CONTROLLERS>
+            <COM-CONTROLLER>
+              <SHORT-NAME>CAN_Controller_0</SHORT-NAME>
+            </COM-CONTROLLER>
+          </COM-CONTROLLERS>
+        </ECU-INSTANCE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+
+    <!-- ═══ CAN CLUSTER ══════════════════════════════════════════════════════ -->
+    <AR-PACKAGE>
+      <SHORT-NAME>Topology</SHORT-NAME>
+      <ELEMENTS>
+        <CAN-CLUSTER>
+          <SHORT-NAME>CAN_Bus_0</SHORT-NAME>
+          <CAN-CLUSTER-VARIANTS>
+            <CAN-CLUSTER-CONDITIONAL>
+              <BAUDRATE>500000</BAUDRATE>
+              <PHYSICAL-CHANNELS>
+                <CAN-PHYSICAL-CHANNEL>
+                  <SHORT-NAME>CAN_Channel_0</SHORT-NAME>
+                  <COMM-CONNECTORS>
+                    <COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                      <COMMUNICATION-CONNECTOR-REF DEST="CommunicationConnector">/ECU_Instances/CruiseControl_ECU/CAN_Controller_0</COMMUNICATION-CONNECTOR-REF>
+                    </COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                    <COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                      <COMMUNICATION-CONNECTOR-REF DEST="CommunicationConnector">/ECU_Instances/SteeringController_ECU/CAN_Controller_0</COMMUNICATION-CONNECTOR-REF>
+                    </COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                    <COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                      <COMMUNICATION-CONNECTOR-REF DEST="CommunicationConnector">/ECU_Instances/InstrumentCluster_ECU/CAN_Controller_0</COMMUNICATION-CONNECTOR-REF>
+                    </COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                    <COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                      <COMMUNICATION-CONNECTOR-REF DEST="CommunicationConnector">/ECU_Instances/HeadUnit_ECU/CAN_Controller_0</COMMUNICATION-CONNECTOR-REF>
+                    </COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                    <COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                      <COMMUNICATION-CONNECTOR-REF DEST="CommunicationConnector">/ECU_Instances/BodyControl_ECU/CAN_Controller_0</COMMUNICATION-CONNECTOR-REF>
+                    </COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                  </COMM-CONNECTORS>
+                </CAN-PHYSICAL-CHANNEL>
+              </PHYSICAL-CHANNELS>
+            </CAN-CLUSTER-CONDITIONAL>
+          </CAN-CLUSTER-VARIANTS>
+        </CAN-CLUSTER>
+      </ELEMENTS>
+    </AR-PACKAGE>
+
+    <!-- ═══ BSW MODULE CONFIGURATION ═════════════════════════════════════════
+         Describes the hand-written modules under 06_src/BSW (ComStack/Can_Com,
+         OS/Os_Hooks, MCAL/syscalls) in the same AUTOSAR shape a real BSW
+         configuration tool would export, so the mapping from this ARXML to
+         06_src/BSW is traceable rather than implicit. Added in Phase 4 of the
+         openSDV roadmap alongside the RTE generator. -->
+    <AR-PACKAGE>
+      <SHORT-NAME>BswModules</SHORT-NAME>
+      <ELEMENTS>
+        <BSW-MODULE-DESCRIPTION>
+          <SHORT-NAME>Can_Com</SHORT-NAME>
+          <MODULE-ID>80</MODULE-ID>
+          <DESC>
+            <L-2 L="EN">Communication stack (AUTOSAR Com layer equivalent): owns the shared
+            g_can_bus signal buffer every Application-layer SWC reads/writes through its
+            generated RTE stubs. Implementation: 06_src/BSW/ComStack/Can_Com.c.</L-2>
+          </DESC>
+          <MODULE-REF DEST="ImplementationModule">/BswModules/Can_Com_Impl</MODULE-REF>
+        </BSW-MODULE-DESCRIPTION>
+        <BSW-MODULE-DESCRIPTION>
+          <SHORT-NAME>Os_Hooks</SHORT-NAME>
+          <MODULE-ID>1</MODULE-ID>
+          <DESC>
+            <L-2 L="EN">OS layer: startup/idle/error hooks for the runnable scheduling each
+            vECU's main loop drives. Implementation: 06_src/BSW/OS/Os_Hooks.c.</L-2>
+          </DESC>
+          <MODULE-REF DEST="ImplementationModule">/BswModules/Os_Hooks_Impl</MODULE-REF>
+        </BSW-MODULE-DESCRIPTION>
+        <BSW-MODULE-DESCRIPTION>
+          <SHORT-NAME>Mcal_Syscalls</SHORT-NAME>
+          <MODULE-ID>255</MODULE-ID>
+          <DESC>
+            <L-2 L="EN">MCAL layer: newlib syscall stubs (_sbrk, _write, ...) for the
+            freestanding/semihosted builds. Implementation: 06_src/BSW/MCAL/syscalls.c.</L-2>
+          </DESC>
+          <MODULE-REF DEST="ImplementationModule">/BswModules/Mcal_Syscalls_Impl</MODULE-REF>
+        </BSW-MODULE-DESCRIPTION>
+
+        <IMPLEMENTATION>
+          <SHORT-NAME>Can_Com_Impl</SHORT-NAME>
+          <PROGRAMMING-LANGUAGE>C</PROGRAMMING-LANGUAGE>
+          <CODE-DESCRIPTORS>
+            <CODE>
+              <SHORT-NAME>Can_Com_Code</SHORT-NAME>
+              <ARTIFACT-DESCRIPTORS>
+                <AUTOSAR-ENGINEERING-OBJECT>
+                  <SHORT-LABEL>06_src/BSW/ComStack/Can_Com.c</SHORT-LABEL>
+                  <CATEGORY>SWSRC</CATEGORY>
+                </AUTOSAR-ENGINEERING-OBJECT>
+              </ARTIFACT-DESCRIPTORS>
+            </CODE>
+          </CODE-DESCRIPTORS>
+        </IMPLEMENTATION>
+        <IMPLEMENTATION>
+          <SHORT-NAME>Os_Hooks_Impl</SHORT-NAME>
+          <PROGRAMMING-LANGUAGE>C</PROGRAMMING-LANGUAGE>
+          <CODE-DESCRIPTORS>
+            <CODE>
+              <SHORT-NAME>Os_Hooks_Code</SHORT-NAME>
+              <ARTIFACT-DESCRIPTORS>
+                <AUTOSAR-ENGINEERING-OBJECT>
+                  <SHORT-LABEL>06_src/BSW/OS/Os_Hooks.c</SHORT-LABEL>
+                  <CATEGORY>SWSRC</CATEGORY>
+                </AUTOSAR-ENGINEERING-OBJECT>
+              </ARTIFACT-DESCRIPTORS>
+            </CODE>
+          </CODE-DESCRIPTORS>
+        </IMPLEMENTATION>
+        <IMPLEMENTATION>
+          <SHORT-NAME>Mcal_Syscalls_Impl</SHORT-NAME>
+          <PROGRAMMING-LANGUAGE>C</PROGRAMMING-LANGUAGE>
+          <CODE-DESCRIPTORS>
+            <CODE>
+              <SHORT-NAME>Mcal_Syscalls_Code</SHORT-NAME>
+              <ARTIFACT-DESCRIPTORS>
+                <AUTOSAR-ENGINEERING-OBJECT>
+                  <SHORT-LABEL>06_src/BSW/MCAL/syscalls.c</SHORT-LABEL>
+                  <CATEGORY>SWSRC</CATEGORY>
+                </AUTOSAR-ENGINEERING-OBJECT>
+              </ARTIFACT-DESCRIPTORS>
+            </CODE>
+          </CODE-DESCRIPTORS>
+        </IMPLEMENTATION>
+      </ELEMENTS>
+    </AR-PACKAGE>
+
+  </AR-PACKAGES>
+</AUTOSAR>

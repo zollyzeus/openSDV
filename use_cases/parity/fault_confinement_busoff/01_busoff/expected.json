@@ -1,0 +1,11 @@
+{
+  "runner": "fault_confinement_busoff",
+  "check": "busoff",
+  "tx_errors": 32,
+  "expect_snapshot": {
+    "tec": 256,
+    "rec": 0,
+    "state": "bus-off"
+  },
+  "expect_history_len": 2
+}

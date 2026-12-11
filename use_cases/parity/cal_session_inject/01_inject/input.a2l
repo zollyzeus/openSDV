@@ -1,0 +1,23 @@
+/begin PROJECT Sprint5_Cal ""
+/begin MODULE ECU ""
+
+/begin COMPU_METHOD RPM_linear "" LINEAR "" "rpm"
+  COEFFS 0 0.1 0 0 0 1
+/end COMPU_METHOD
+
+/begin RECORD_LAYOUT scalar_u16
+  FNC_VALUES 1 UWORD
+/end RECORD_LAYOUT
+
+/begin MEASUREMENT EngineRPM "Engine speed" UWORD
+  COMPU_METHOD RPM_linear
+  ECU_ADDRESS 0x40000000
+/end MEASUREMENT
+
+/begin CHARACTERISTIC Setpoint "Speed setpoint" VALUE 0x40000010 scalar_u16
+  COMPU_METHOD RPM_linear
+  DATATYPE UWORD
+/end CHARACTERISTIC
+
+/end MODULE
+/end PROJECT

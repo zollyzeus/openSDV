@@ -1,0 +1,37 @@
+{
+  "runner": "fibex_model",
+  "check": "build",
+  "frames": [
+    {
+      "name": "EngineStatus",
+      "can_id": 256,
+      "length": 8,
+      "signals": [
+        {"name": "RPM",      "bit_position": 0,  "bit_length": 16, "factor": 0.5,  "offset": 0.0},
+        {"name": "Throttle", "bit_position": 16, "bit_length": 8,  "factor": 1.0,  "offset": 0.0}
+      ]
+    },
+    {
+      "name": "VehicleSpeed",
+      "can_id": 257,
+      "length": 4,
+      "signals": [
+        {"name": "Speed", "bit_position": 0, "bit_length": 16, "factor": 0.1, "offset": 0.0}
+      ]
+    }
+  ],
+  "ecus": [
+    {"name": "EngineECU", "tx_frames": ["EngineStatus"], "rx_frames": ["VehicleSpeed"]},
+    {"name": "BECU",      "tx_frames": ["VehicleSpeed"],  "rx_frames": []}
+  ],
+  "expect_frame_count": 2,
+  "expect_ecu_count": 2,
+  "expect_frame_signals": [
+    {"can_id": 256, "signals": ["RPM", "Throttle"]},
+    {"can_id": 257, "signals": ["Speed"]}
+  ],
+  "expect_ecu_tx": [
+    {"name": "EngineECU", "tx_frames": ["EngineStatus"]},
+    {"name": "BECU",      "tx_frames": ["VehicleSpeed"]}
+  ]
+}

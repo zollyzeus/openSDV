@@ -1,0 +1,26 @@
+{
+  "runner": "doip_routing",
+  "check": "routing",
+  "packets": [
+    {
+      "ptype": "T_ROUTING_REQ",
+      "payload": [14, 128, 0, 0, 0, 0],
+      "expect_payload_len": 6
+    },
+    {
+      "ptype": "T_ALIVE_REQ",
+      "payload": [],
+      "expect_payload_len": 0
+    },
+    {
+      "ptype": "T_ALIVE_RESP",
+      "payload": [],
+      "expect_payload_len": 0
+    },
+    {
+      "ptype": "T_ROUTING_RESP",
+      "payload": [14, 128, 0, 0, 0, 0, 0],
+      "expect_payload_len": 7
+    }
+  ]
+}

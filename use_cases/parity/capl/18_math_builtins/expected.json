@@ -1,0 +1,18 @@
+{
+  "runner": "capl",
+  "check": "execute",
+  "fire": [{"event": "start"}],
+  "expect_sysvars": {
+    "abs_neg7":    7,
+    "min_3_9":     3,
+    "max_3_9":     9,
+    "sqrt_9":      3.0,
+    "pow_2_10":    1024.0,
+    "ceil_1_1":    2,
+    "floor_1_9":   1,
+    "round_2_5":   3,
+    "fabs_neg4_5": 4.5,
+    "log_e_int":   1000,
+    "exp_0":       1.0
+  }
+}

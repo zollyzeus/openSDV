@@ -1,0 +1,20 @@
+{
+  "runner": "j1939_eff",
+  "check": "eff",
+  "is_29bit_checks": [
+    {"id": "0x000001A0", "expect": false},
+    {"id": "0x80000000", "expect": true},
+    {"id": "0x8CF004FE", "expect": true},
+    {"id": "0x7FFFFFFF", "expect": false}
+  ],
+  "parse_checks": [
+    {
+      "id": "0x8CF004FE",
+      "fields": {"pgn": 61444, "sa": 254, "priority": 3}
+    }
+  ],
+  "pgn_table_lookups": [
+    {"pgn": 61444, "name": "EEC1"},
+    {"pgn": 61443, "name": "EEC2"}
+  ]
+}

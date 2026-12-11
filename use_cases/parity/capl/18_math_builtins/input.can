@@ -1,0 +1,43 @@
+// Math built-ins: abs, min, max, pow, sqrt, ceil, floor, round, sin, cos, fabs, log, exp
+variables {
+  float r = 0.0;
+  int   i = 0;
+}
+
+on start {
+  // Integer arithmetic helpers
+  i = abs(-7);
+  putValue("abs_neg7", i);
+
+  i = min(3, 9);
+  putValue("min_3_9", i);
+
+  i = max(3, 9);
+  putValue("max_3_9", i);
+
+  // Floating-point
+  r = sqrt(9.0);
+  putValue("sqrt_9", r);
+
+  r = pow(2.0, 10.0);
+  putValue("pow_2_10", r);
+
+  r = ceil(1.1);
+  putValue("ceil_1_1", r);
+
+  r = floor(1.9);
+  putValue("floor_1_9", r);
+
+  r = round(2.5);
+  putValue("round_2_5", r);
+
+  r = fabs(-4.5);
+  putValue("fabs_neg4_5", r);
+
+  // log(e) == 1; exp(1) == e; use scaled integer comparison via write
+  r = log(2.718281828);
+  putValue("log_e_int", round(r * 1000));
+
+  r = exp(0.0);
+  putValue("exp_0", r);
+}

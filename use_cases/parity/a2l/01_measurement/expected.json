@@ -1,0 +1,11 @@
+{
+  "runner": "a2l",
+  "measurements": ["engine_rpm", "vehicle_speed"],
+  "characteristics": ["speed_setpoint", "throttle_gain"],
+  "addresses": {
+    "engine_rpm": "0x40000100",
+    "vehicle_speed": "0x40000104",
+    "speed_setpoint": "0x4000010C",
+    "throttle_gain": "0x40000110"
+  }
+}

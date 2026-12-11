@@ -1,0 +1,12 @@
+{
+  "runner": "signal_recorder_to_json",
+  "check": "to_json",
+  "signal_names": ["speed", "rpm"],
+  "entries": [
+    {"signals": {"speed": 50.0, "rpm": 2000.0}},
+    {"signals": {"speed": 60.0, "rpm": 2200.0}},
+    {"signals": {"speed": 70.0, "rpm": 2400.0}}
+  ],
+  "expect_state": "recording",
+  "expect_min_rows": 6
+}

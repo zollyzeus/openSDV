@@ -1,0 +1,14 @@
+{
+  "runner": "dbc_patch_signal_msg",
+  "check": "patch_signal_msg",
+  "patches": [
+    {
+      "msg_id": 300,
+      "sig_name": "BrakePressure",
+      "kwargs": {"factor": 0.5, "maximum": 200.0}
+    }
+  ],
+  "check_signals": [
+    {"name": "BrakePressure", "factor": 0.5}
+  ]
+}

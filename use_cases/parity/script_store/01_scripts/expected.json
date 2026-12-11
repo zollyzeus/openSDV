@@ -1,0 +1,12 @@
+{
+  "runner": "script_store",
+  "check": "scripts",
+  "add_scripts": [
+    {"_alias": "startup", "filename": "startup_check.py",  "source": "print('startup')"},
+    {"_alias": "teardown","filename": "teardown_check.py", "source": "print('teardown')"},
+    {"_alias": "helper",  "filename": "helper_utils.py",   "source": "TIMEOUT = 30"}
+  ],
+  "expect_count": 3,
+  "expect_script_names": ["startup_check.py", "teardown_check.py", "helper_utils.py"],
+  "clear_all": true
+}

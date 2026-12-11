@@ -1,0 +1,20 @@
+{
+  "runner": "diag",
+  "check": "dem_snapshot",
+  "fail_threshold": 3,
+  "pass_threshold": 2,
+  "age_threshold": 5,
+  "dtcs": {
+    "0xC04387": {
+      "did_snapshot": {"0xF190": "4f50454e534456564e303030303030 31"}
+    }
+  },
+  "events": [
+    {"dtc": "0xC04387", "event": "failed"},
+    {"dtc": "0xC04387", "event": "failed"},
+    {"dtc": "0xC04387", "event": "failed"}
+  ],
+  "expect_confirmed": ["0xC04387"],
+  "expect_freeze_frame": ["0xC04387"],
+  "expect_0x04_response": true
+}

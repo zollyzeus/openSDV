@@ -1,0 +1,24 @@
+{
+  "runner": "plugins",
+  "check": "registry",
+  "register": [
+    {"extension_point": "decoder", "name": "can_basic", "obj": "basic_decoder"},
+    {"extension_point": "decoder", "name": "can_extended", "obj": "extended_decoder"},
+    {"extension_point": "encoder", "name": "can_basic", "obj": "basic_encoder"}
+  ],
+  "expect_has": [
+    {"extension_point": "decoder", "name": "can_basic", "expected": true},
+    {"extension_point": "decoder", "name": "missing", "expected": false},
+    {"extension_point": "encoder", "name": "can_basic", "expected": true}
+  ],
+  "expect_list": [
+    {"extension_point": "decoder", "names": ["can_basic", "can_extended"]},
+    {"extension_point": "encoder", "names": ["can_basic"]}
+  ],
+  "unregister": [
+    {"extension_point": "decoder", "name": "can_extended"}
+  ],
+  "expect_list_after_unregister": [
+    {"extension_point": "decoder", "names": ["can_basic"]}
+  ]
+}

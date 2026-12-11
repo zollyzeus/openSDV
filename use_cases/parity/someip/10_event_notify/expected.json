@@ -1,0 +1,10 @@
+{
+  "runner": "someip",
+  "check": "event_notify",
+  "service_id": "0x0106",
+  "eventgroup_id": "0x0001",
+  "event_id": "0x8001",
+  "publish_count": 3,
+  "payload": "01503200",
+  "expect_received_min": 2
+}

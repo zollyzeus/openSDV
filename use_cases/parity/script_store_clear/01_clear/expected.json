@@ -1,0 +1,9 @@
+{
+  "runner": "script_store_clear",
+  "check": "clear",
+  "scripts": [
+    {"filename": "test_alpha.py", "text": "x = 1"},
+    {"filename": "test_beta.py", "text": "y = 2"}
+  ],
+  "expect_before_count": 2
+}

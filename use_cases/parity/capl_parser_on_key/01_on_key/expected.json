@@ -1,0 +1,5 @@
+{
+  "runner": "capl_parser_on_key",
+  "check": "on_key",
+  "expect_in_tree": ["on_key", "on_start", "speed"]
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maintenance Sub-Menu (VF-340..342)</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 0; padding: 1.5rem 2rem;
+       background: #f8f9fa; color: #212529; }
+h1 { font-size: 1.4rem; margin-bottom: 1rem; }
+.summary { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; }
+.badge { padding: .3rem .8rem; border-radius: 4px; font-weight: 600; font-size: .9rem; }
+.pass  { background: #d1f5d3; color: #0a5a0d; }
+.fail  { background: #ffd6d6; color: #7a0000; }
+.error { background: #ffe8cc; color: #7a3300; }
+table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 6px;
+        box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+th { background: #343a40; color: #fff; text-align: left; padding: .6rem 1rem; font-size: .85rem; }
+td { padding: .55rem 1rem; border-bottom: 1px solid #e9ecef; font-size: .9rem; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+.v-pass    { color: #0a5a0d; font-weight: 600; }
+.v-fail    { color: #7a0000; font-weight: 600; }
+.v-error   { color: #7a3300; font-weight: 600; }
+.v-warning { color: #7a5500; font-weight: 600; }
+.v-comment { color: #555; }
+.steps { margin-top: .4rem; padding-left: 1rem; border-left: 3px solid #dee2e6;
+         font-size: .82rem; color: #495057; }
+.steps li { margin-bottom: .2rem; }
+</style></head>
+<body>
+<h1>Maintenance Sub-Menu (VF-340..342)</h1>
+<p style="color:#6c757d;font-size:.85rem">2026-12-03 17:48:54</p>
+<div class="summary">
+  <span class="badge pass">Overall: PASS</span>
+  <span class="badge pass">Pass: 4</span>
+  <span class="badge fail">Fail: 0</span>
+  <span class="badge error">Error: 0</span>
+  <span>Total: 4</span>
+</div>
+<table>
+<thead><tr><th>Test Case</th><th>Verdict</th><th>Details</th><th>Time</th></tr></thead>
+<tbody><tr><td>TC-MAINT-001  ServiceDue_km Range</td><td class="v-pass">PASS</td><td>Range 0..65535 km validated<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>maint_001_0</b> — service_due=0 km in [0, 65535]</li><li><span class="v-pass">[ PASS ]</span> <b>maint_001_500</b> — service_due=500 km in [0, 65535]</li><li><span class="v-pass">[ PASS ]</span> <b>maint_001_1200</b> — service_due=1200 km in [0, 65535]</li><li><span class="v-pass">[ PASS ]</span> <b>maint_001_12500</b> — service_due=12500 km in [0, 65535]</li><li><span class="v-pass">[ PASS ]</span> <b>maint_001_65535</b> — service_due=65535 km in [0, 65535]</li></ul></td><td>0.000s</td></tr><tr><td>TC-MAINT-002  OilLife_pct Range</td><td class="v-pass">PASS</td><td>Oil life range 0..100% validated<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>maint_002_0</b> — oil_life=0% in [0, 100]</li><li><span class="v-pass">[ PASS ]</span> <b>maint_002_12</b> — oil_life=12% in [0, 100]</li><li><span class="v-pass">[ PASS ]</span> <b>maint_002_15</b> — oil_life=15% in [0, 100]</li><li><span class="v-pass">[ PASS ]</span> <b>maint_002_50</b> — oil_life=50% in [0, 100]</li><li><span class="v-pass">[ PASS ]</span> <b>maint_002_72</b> — oil_life=72% in [0, 100]</li><li><span class="v-pass">[ PASS ]</span> <b>maint_002_100</b> — oil_life=100% in [0, 100]</li></ul></td><td>0.000s</td></tr><tr><td>TC-MAINT-003  NextSvcType Encoding</td><td class="v-pass">PASS</td><td>8 service types validated: [&#x27;OilFilter&#x27;, &#x27;TireRotation&#x27;, &#x27;BrakeFluid&#x27;, &#x27;AirFilter&#x27;, &#x27;Inspection&#x27;, &#x27;BrakeDisc&#x27;, &#x27;Coolant&#x27;, &#x27;Full&#x27;]<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>maint_003_0</b> — type=0 → &#x27;OilFilter&#x27;</li><li><span class="v-pass">[ PASS ]</span> <b>maint_003_1</b> — type=1 → &#x27;TireRotation&#x27;</li><li><span class="v-pass">[ PASS ]</span> <b>maint_003_2</b> — type=2 → &#x27;BrakeFluid&#x27;</li><li><span class="v-pass">[ PASS ]</span> <b>maint_003_3</b> — type=3 → &#x27;AirFilter&#x27;</li><li><span class="v-pass">[ PASS ]</span> <b>maint_003_4</b> — type=4 → &#x27;Inspection&#x27;</li><li><span class="v-pass">[ PASS ]</span> <b>maint_003_5</b> — type=5 → &#x27;BrakeDisc&#x27;</li><li><span class="v-pass">[ PASS ]</span> <b>maint_003_6</b> — type=6 → &#x27;Coolant&#x27;</li><li><span class="v-pass">[ PASS ]</span> <b>maint_003_7</b> — type=7 → &#x27;Full&#x27;</li></ul></td><td>0.000s</td></tr><tr><td>TC-MAINT-004  Urgent Flag</td><td class="v-pass">PASS</td><td>Urgent when service&lt;1000km or oil&lt;15%<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>maint_004_1200</b> — due=1200km oil=12% → URGENT</li><li><span class="v-pass">[ PASS ]</span> <b>maint_004_500</b> — due=500km oil=50% → URGENT (due&lt;1000)</li><li><span class="v-pass">[ PASS ]</span> <b>maint_004_8000</b> — due=8000km oil=12% → URGENT (oil&lt;15%)</li><li><span class="v-pass">[ PASS ]</span> <b>maint_004_8000</b> — due=8000km oil=72% → OK</li><li><span class="v-pass">[ PASS ]</span> <b>maint_004_0</b> — due=0km oil=0% → URGENT (overdue)</li></ul></td><td>0.000s</td></tr></tbody>
+</table>
+</body></html>

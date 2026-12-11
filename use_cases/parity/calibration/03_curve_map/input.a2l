@@ -1,0 +1,19 @@
+/begin PROJECT Sprint5_CurveMap ""
+/begin MODULE ECU ""
+
+/begin RECORD_LAYOUT scalar_f32
+  FNC_VALUES 1 FLOAT32_IEEE ROW_DIR DIRECT
+/end RECORD_LAYOUT
+
+/begin CHARACTERISTIC ThrottleCurve "Throttle vs pedal curve" CURVE 0x40000010 scalar_f32
+  LOWER_LIMIT 0
+  UPPER_LIMIT 100
+/end CHARACTERISTIC
+
+/begin CHARACTERISTIC TorqueMap "Torque vs rpm/throttle map" MAP 0x40000080 scalar_f32
+  LOWER_LIMIT 0
+  UPPER_LIMIT 400
+/end CHARACTERISTIC
+
+/end MODULE
+/end PROJECT

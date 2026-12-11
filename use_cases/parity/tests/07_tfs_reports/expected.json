@@ -1,0 +1,7 @@
+{
+  "runner": "tests",
+  "check": "report",
+  "expect_html_contains": ["TC_ReportPass", "TC_ReportFail", "PASS", "FAIL"],
+  "expect_junit_testcases": 2,
+  "expect_junit_failures": 1
+}

@@ -1,0 +1,44 @@
+services:
+
+  # ---- KUKSA Databroker (N2) ----
+  # VSS signal hub — gRPC port 55555
+  kuksa-databroker:
+    image: ghcr.io/eclipse-kuksa/kuksa-databroker:latest
+    container_name: opensdv-kuksa
+    restart: unless-stopped
+    network_mode: host
+    command: ["--insecure", "--port", "55555"]
+
+  # ---- vsomeip Routing Manager (N2) ----
+  # Built locally from COVESA source — first build takes ~5 min.
+  vsomeip-rm:
+    build:
+      context: ./vsomeip
+      dockerfile: Dockerfile
+    container_name: opensdv-vsomeip-rm
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./vsomeip/hpc_rm.json:/etc/vsomeip/vsomeip.json:ro
+    environment:
+      VSOMEIP_CONFIGURATION: /etc/vsomeip/vsomeip.json
+      VSOMEIP_APPLICATION_NAME: opensdv-rm
+    depends_on:
+      - kuksa-databroker
+
+  # ---- KUKSA ↔ IC UART bridge ----
+  # Waits 10 s for databroker to be ready, then subscribes to VSS paths
+  # and feeds them to the QEMU IC ECU unix socket at /tmp/cc_ic_uart.sock.
+  kuksa-ic-bridge:
+    image: python:3.12-slim
+    container_name: opensdv-kuksa-ic-bridge
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./kuksa:/app:ro
+      - /tmp:/tmp
+    working_dir: /app
+    command: >
+      sh -c "sleep 10 && pip install 'kuksa-client>=0.4.0' --quiet && python feed_ic_signals.py"
+    depends_on:
+      - kuksa-databroker

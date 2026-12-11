@@ -1,0 +1,21 @@
+{
+  "runner": "node_script",
+  "check": "script",
+  "steps": [
+    {"check_has_script": false},
+    {
+      "set_script": "def on_tick(index, data, ctx):\n    return bytes([0xDE, 0xAD, 0xBE, 0xEF, 0, 0, 0, 0])\n"
+    },
+    {"check_has_script": true},
+    {"clear_script": true},
+    {"check_has_script": false},
+    {
+      "set_script": "def broken +++",
+      "expect_error": "SyntaxError"
+    },
+    {
+      "set_script": "x = 1\n",
+      "expect_error": "ValueError"
+    }
+  ]
+}

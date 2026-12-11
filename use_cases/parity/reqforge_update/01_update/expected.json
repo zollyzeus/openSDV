@@ -1,0 +1,20 @@
+{
+  "runner": "reqforge_update",
+  "check": "update",
+  "add": [
+    {"_alias": "r1", "text": "Boot time shall be less than 2 seconds", "type": "functional",  "verification_method": "test",    "status": "draft"},
+    {"_alias": "r2", "text": "System shall support CAN FD frames",     "type": "network-db",  "verification_method": "test",    "status": "approved"},
+    {"_alias": "r3", "text": "DTC codes shall persist across resets",   "type": "functional",  "verification_method": "inspect", "status": "draft"}
+  ],
+  "updates": [
+    {"alias": "r1", "status": "approved"},
+    {"alias": "r3", "priority": "P1"}
+  ],
+  "expect_fields": [
+    {"alias": "r1", "fields": {"status": "approved"}},
+    {"alias": "r3", "fields": {"priority": "P1"}}
+  ],
+  "delete": ["r2"],
+  "expect_deleted": ["r2"],
+  "check_export_csv": true
+}

@@ -1,0 +1,24 @@
+{
+  "runner": "annotations",
+  "check": "enrich",
+  "bulk_annotations": [
+    {"name": "RPM",   "description": "Engine speed",    "unit": "rpm", "min_nominal": 600.0, "max_nominal": 6000.0},
+    {"name": "Speed", "description": "Vehicle speed",   "unit": "km/h"}
+  ],
+  "snapshot": {
+    "RPM":   {"value": 3000.0},
+    "Speed": {"value": 80.0}
+  },
+  "expect_enriched": {
+    "RPM": {
+      "description": "Engine speed",
+      "unit": "rpm",
+      "min_nominal": 600.0,
+      "max_nominal": 6000.0
+    },
+    "Speed": {
+      "description": "Vehicle speed",
+      "unit": "km/h"
+    }
+  }
+}

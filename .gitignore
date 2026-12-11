@@ -1,0 +1,114 @@
+# Python virtual environment
+venv/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# System
+.DS_Store
+.env
+.env.local
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Build artifacts
+*.o
+*.a
+*.elf
+*.hex
+*.bin
+
+# Temporary files
+*.tmp
+*.bak
+
+# Runtime state
+use_cases/**/.sdv_stack_pids
+*.pids
+
+# Screenshot dumps (not part of source)
+opensdv/image/
+
+# Generated demo videos (uploaded to YouTube; keep locally only)
+use_cases/cruise_control/13_demo/videos/
+
+# QNX ECU build artifacts (derived; rebuild with QNX/ecu/Makefile + mkqnximage)
+QNX/ecu/qnx_cruise_ecu
+QNX/images/qemu-x86/output/
+QNX/images/qemu-x86/qemu.log
+QNX/images/qemu-x86/*.sock
+
+# Never commit QNX image SSH host keys / shadow file, even throwaway VM ones
+QNX/images/qemu-x86/local/misc_files/
+QNX/images/qemu-x86/local/ssh-ident
+
+# --- QNX-owned or SDK-generated content (never redistribute; rebuild from your own SDP 8.0) ---
+*.ifs
+*.sym
+QNX/hypervisor/src/
+QNX/hypervisor/prebuilt/
+QNX/hypervisor/install/
+QNX/hypervisor/images/
+QNX/hypervisor/binary_files_with_symbols/
+QNX/hypervisor/manifest
+QNX/hypervisor/source.xml
+QNX/hypervisor/readme.txt
+QNX/images/qemu-x86/hyp_qemu.log
+procnto*
+
+# QNX ECU / head-unit binaries built by the Makefiles
+QNX/ecu/ic_qnx_screen
+QNX/ecu/linux_bcm_ecu
+QNX/ecu/qnx_bcm
+QNX/ecu/qnx_ecu_client
+QNX/ecu/qnx_gateway
+QNX/ecu/qnx_ivi
+QNX/ecu/qnx_powertrain
+QNX/ecu/qnx_tcu
+QNX/hu/qnx_hu
+QNX/hu/qnx_hu_host
+QNX/hu/hu_core_test
+use_cases/cruise_control/09_vecu/ic_display/ic_hil_openhmi
+use_cases/cruise_control/09_vecu/ic_display/.backup_*/
+
+# --- Demo video / deck production (outputs and working files; keep locally) ---
+use_cases/cruise_control/13_demo/_*/
+use_cases/cruise_control/13_demo/_*.log
+use_cases/cruise_control/13_demo/audio_*/
+use_cases/cruise_control/13_demo/clips/
+use_cases/cruise_control/13_demo/live/
+use_cases/cruise_control/13_demo/slides_live/
+use_cases/cruise_control/13_demo/video_build/
+use_cases/cruise_control/13_demo/*.mp4
+use_cases/cruise_control/13_demo/*.pptx
+use_cases/cruise_control/13_demo/*.pdf
+use_cases/cruise_control/13_demo/*(Copy)*
+use_cases/cruise_control/13_demo/.~lock.*
+.~lock.*
+
+# --- Local-only material ---
+Claude_artifacts/
+use_cases/FigmaReferenceDesigns/
+docs/AUDIT_FINAL.md
+*.mp4
+*.mp3
+*.pptx

@@ -1,0 +1,10 @@
+VERSION ""
+NS_ :
+BS_:
+BU_:
+BO_ 100 EngineStatus: 8 Vector__XXX
+ SG_ RPM : 0|16@1+ (1,0) [0|8000] "rpm" Vector__XXX
+BO_ 200 BrakeStatus: 4 Vector__XXX
+ SG_ BrakePressure : 0|16@1+ (0.1,0) [0|300] "bar" Vector__XXX
+BO_ 300 GearStatus: 2 Vector__XXX
+ SG_ Gear : 0|4@1+ (1,0) [0|8] "" Vector__XXX

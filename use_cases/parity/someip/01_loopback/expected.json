@@ -1,0 +1,16 @@
+{
+  "runner": "someip",
+  "check": "loopback",
+  "service_id": 4660,
+  "method_id": 1,
+  "requests": [
+    {
+      "payload": "010203",
+      "expect_response": "020304"
+    },
+    {
+      "payload": "ff0a",
+      "expect_response": "000b"
+    }
+  ]
+}

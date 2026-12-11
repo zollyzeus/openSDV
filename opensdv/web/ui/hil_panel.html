@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIL Signal Injector</title>
+<style>
+:root {
+  --bg:#0f1115; --card:#171b22; --fg:#e6e9ef; --muted:#98a2b3;
+  --accent:#3b82f6; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+  --line:#2a303b; --can-green:#00ff88;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  background:var(--bg); color:var(--fg);
+  font:14px/1.5 'SF Mono',ui-monospace,monospace;
+  min-height:100vh; display:flex; flex-direction:column;
+}
+
+/* ── header ── */
+header {
+  background:var(--card); border-bottom:1px solid var(--line);
+  padding:10px 20px; display:flex; align-items:center; gap:16px;
+}
+.logo { font-size:13px; font-weight:700; color:var(--can-green); letter-spacing:.05em; }
+.logo span { color:var(--muted); font-weight:400; }
+#conn-dot { width:8px; height:8px; border-radius:50%; background:var(--bad); flex-shrink:0; }
+#conn-dot.ok { background:var(--ok); }
+#conn-label { font-size:12px; color:var(--muted); }
+.hdr-right { margin-left:auto; display:flex; gap:10px; align-items:center; }
+.btn { padding:5px 14px; border-radius:6px; border:0; cursor:pointer; font:13px/1 inherit; }
+.btn-primary { background:var(--accent); color:#fff; }
+.btn-ghost { background:transparent; color:var(--muted); border:1px solid var(--line); }
+.btn-ghost:hover { color:var(--fg); border-color:var(--muted); }
+#fb-btn { background:#1e293b; color:var(--can-green); border:1px solid var(--can-green)44; font-size:12px; }
+#fb-btn:hover { background:#0f1f30; }
+
+/* ── layout ── */
+.main { flex:1; display:grid; grid-template-columns:1fr 480px; gap:0; overflow:hidden; }
+.controls { padding:20px; overflow-y:auto; display:flex; flex-direction:column; gap:16px; }
+.preview-col { border-left:1px solid var(--line); display:flex; flex-direction:column; }
+
+/* ── cards ── */
+.card {
+  background:var(--card); border:1px solid var(--line); border-radius:10px;
+  padding:14px 16px;
+}
+.card-title {
+  font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:12px; display:flex; align-items:center; gap:8px;
+}
+.card-title::after { content:''; flex:1; height:1px; background:var(--line); }
+
+/* ── slider rows ── */
+.sig-row {
+  display:grid; grid-template-columns:110px 1fr 72px 44px;
+  align-items:center; gap:10px; margin-bottom:10px;
+}
+.sig-row:last-child { margin-bottom:0; }
+.sig-label { font-size:12px; color:var(--muted); }
+input[type=range] {
+  -webkit-appearance:none; appearance:none;
+  width:100%; height:4px; border-radius:2px;
+  background:var(--line); outline:none; cursor:pointer;
+  accent-color:var(--accent);
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance:none; width:14px; height:14px;
+  border-radius:50%; background:var(--accent); cursor:pointer;
+}
+.sig-num {
+  font-size:16px; font-weight:700; text-align:right;
+  font-variant-numeric:tabular-nums; color:var(--fg);
+}
+.sig-unit { font-size:10px; color:var(--muted); }
+
+/* ── gear selector ── */
+.gear-row { display:flex; gap:6px; flex-wrap:wrap; }
+.gear-btn {
+  width:40px; height:40px; border-radius:8px; border:1px solid var(--line);
+  background:transparent; color:var(--muted); cursor:pointer;
+  font:600 15px inherit; transition:all .15s;
+}
+.gear-btn:hover { border-color:var(--accent); color:var(--fg); }
+.gear-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+
+/* ── toggle buttons (telltales) ── */
+.tt-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(90px,1fr)); gap:8px; }
+.tt-btn {
+  padding:8px 6px; border-radius:8px; border:1px solid var(--line);
+  background:transparent; color:var(--muted); cursor:pointer;
+  font:11px inherit; text-align:center; transition:all .15s; line-height:1.4;
+}
+.tt-btn:hover { border-color:var(--warn); }
+.tt-btn.active { background:#78350f; border-color:var(--warn); color:var(--warn); font-weight:700; }
+.tt-btn.active.green { background:#14532d; border-color:var(--ok); color:var(--ok); }
+.tt-btn.active.red   { background:#450a0a; border-color:var(--bad); color:var(--bad); }
+
+/* ── CC buttons ── */
+.cc-row { display:flex; gap:8px; flex-wrap:wrap; }
+.cc-btn {
+  padding:8px 16px; border-radius:8px; border:1px solid var(--line);
+  background:transparent; color:var(--muted); cursor:pointer;
+  font:12px inherit; transition:all .15s;
+}
+.cc-btn:hover { border-color:var(--accent); color:var(--fg); }
+.cc-btn.active { background:var(--accent)22; border-color:var(--accent); color:var(--accent); font-weight:700; }
+
+/* ── CAN log ── */
+.preview-col header {
+  border-bottom:1px solid var(--line); padding:10px 16px;
+  font-size:11px; color:var(--muted); display:flex; align-items:center; gap:8px;
+  background:transparent;
+}
+#can-log {
+  flex:1; overflow-y:auto; padding:8px 12px;
+  font-size:11px; font-family:inherit; background:var(--bg);
+}
+.log-line { padding:2px 0; border-bottom:1px solid var(--line)44; display:flex; gap:8px; }
+.log-ts   { color:var(--muted); flex-shrink:0; }
+.log-id   { color:var(--can-green); font-weight:700; min-width:36px; }
+.log-data { color:#94a3b8; }
+.log-sig  { color:var(--fg); flex:1; }
+.log-err  { color:var(--bad); }
+
+/* ── FB preview ── */
+#fb-preview-wrap {
+  border-top:1px solid var(--line); padding:12px;
+  display:flex; flex-direction:column; gap:8px;
+}
+#fb-preview-wrap h4 { font-size:11px; color:var(--muted); }
+#fb-img { width:100%; border-radius:6px; border:1px solid var(--line)88; display:none; }
+#fb-status { font-size:11px; color:var(--muted); }
+
+/* ── preset buttons ── */
+.preset-row { display:flex; gap:8px; flex-wrap:wrap; }
+.preset-btn {
+  padding:6px 14px; border-radius:20px; border:1px solid var(--line);
+  background:transparent; color:var(--muted); cursor:pointer;
+  font:12px inherit; transition:all .15s;
+}
+.preset-btn:hover { border-color:var(--accent); color:var(--fg); }
+
+/* scrollbar */
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--line); border-radius:2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="logo">openSDV <span>HIL Signal Injector</span></span>
+  <span id="conn-dot"></span>
+  <span id="conn-label">connecting…</span>
+  <div class="hdr-right">
+    <button class="btn btn-ghost" id="fb-btn" onclick="captureHIL()">📷 Capture HIL</button>
+    <button class="btn btn-ghost" onclick="clearLog()">Clear log</button>
+  </div>
+</header>
+
+<div class="main">
+
+<!-- ── left: controls ── -->
+<div class="controls">
+
+  <!-- presets -->
+  <div class="card">
+    <div class="card-title">Quick presets</div>
+    <div class="preset-row">
+      <button class="preset-btn" onclick="applyPreset('idle')">🅿 Idle / Park</button>
+      <button class="preset-btn" onclick="applyPreset('city')">🏙 City 50</button>
+      <button class="preset-btn" onclick="applyPreset('highway')">🛣 Highway 90</button>
+      <button class="preset-btn" onclick="applyPreset('cc_on')">🎯 CC Active</button>
+      <button class="preset-btn" onclick="applyPreset('warning')">⚠️ All telltales</button>
+    </div>
+  </div>
+
+  <!-- speed / RPM -->
+  <div class="card">
+    <div class="card-title">Drivetrain</div>
+    <div class="sig-row">
+      <span class="sig-label">Vehicle speed</span>
+      <input type="range" id="sl-speed" min="0" max="180" step="1" value="0"
+             oninput="updateNum('speed',this.value,'v-speed');debounceSend()">
+      <span class="sig-num" id="v-speed">0</span>
+      <span class="sig-unit">km/h</span>
+    </div>
+    <div class="sig-row">
+      <span class="sig-label">Engine RPM</span>
+      <input type="range" id="sl-rpm" min="0" max="6000" step="50" value="0"
+             oninput="updateNum('rpm',this.value,'v-rpm');debounceSend()">
+      <span class="sig-num" id="v-rpm">0</span>
+      <span class="sig-unit">rpm</span>
+    </div>
+    <div class="sig-row" style="margin-top:4px">
+      <span class="sig-label">Gear</span>
+      <div class="gear-row" style="grid-column:2/-1">
+        <button class="gear-btn active" id="g0" onclick="setGear(0)">P</button>
+        <button class="gear-btn" id="g1" onclick="setGear(1)">R</button>
+        <button class="gear-btn" id="g2" onclick="setGear(2)">N</button>
+        <button class="gear-btn" id="g3" onclick="setGear(3)">D</button>
+        <button class="gear-btn" id="g4" onclick="setGear(4)">1</button>
+        <button class="gear-btn" id="g5" onclick="setGear(5)">2</button>
+        <button class="gear-btn" id="g6" onclick="setGear(6)">3</button>
+        <button class="gear-btn" id="g7" onclick="setGear(7)">4</button>
+        <button class="gear-btn" id="g8" onclick="setGear(8)">5</button>
+        <button class="gear-btn" id="g9" onclick="setGear(9)">6</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- cruise control -->
+  <div class="card">
+    <div class="card-title">Cruise control</div>
+    <div class="sig-row" style="margin-bottom:12px">
+      <span class="sig-label">Set speed</span>
+      <input type="range" id="sl-ccspd" min="0" max="180" step="1" value="90"
+             oninput="updateNum('ccspd',this.value,'v-ccspd');debounceSend()">
+      <span class="sig-num" id="v-ccspd">90</span>
+      <span class="sig-unit">km/h</span>
+    </div>
+    <div class="cc-row">
+      <button class="cc-btn" onclick="sendCC(0)">IDLE</button>
+      <button class="cc-btn" onclick="sendCC(1)">SET</button>
+      <button class="cc-btn" onclick="sendCC(2)">RESUME</button>
+      <button class="cc-btn" onclick="sendCC(3)">CANCEL</button>
+      <button class="cc-btn" onclick="sendCC(4)">ACCEL +</button>
+      <button class="cc-btn" onclick="sendCC(5)">DECEL −</button>
+    </div>
+  </div>
+
+  <!-- HVAC & ambient -->
+  <div class="card">
+    <div class="card-title">HVAC</div>
+    <div class="sig-row">
+      <span class="sig-label">Setpoint</span>
+      <input type="range" id="sl-hvac" min="16" max="30" step="0.5" value="22"
+             oninput="updateNum('hvac',this.value,'v-hvac');markHvac();debounceSend()">
+      <span class="sig-num" id="v-hvac">22</span>
+      <span class="sig-unit">°C</span>
+    </div>
+    <div class="sig-row">
+      <span class="sig-label">Fan speed</span>
+      <input type="range" id="sl-fan" min="0" max="5" step="1" value="2"
+             oninput="updateNum('fan',this.value,'v-fan');markHvac();debounceSend()">
+      <span class="sig-num" id="v-fan">2</span>
+      <span class="sig-unit">/ 5</span>
+    </div>
+    <div class="sig-row">
+      <span class="sig-label">A/C</span>
+      <div style="grid-column:2/-1; display:flex; gap:8px">
+        <button class="tt-btn" id="tt-ac" onclick="toggleTT('ac','green')">A/C OFF</button>
+        <span class="sig-label" style="margin:auto 0">Ambient</span>
+        <input type="range" id="sl-amb" min="-20" max="50" step="1" value="26"
+               style="width:80px" oninput="updateNum('amb',this.value,'v-amb');markHvac();debounceSend()">
+        <span class="sig-num" id="v-amb">26</span>
+        <span class="sig-unit">°C</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- telltales -->
+  <div class="card">
+    <div class="card-title">Telltales & turn signals</div>
+    <div class="tt-grid">
+      <button class="tt-btn" id="tt-left"  onclick="toggleTT('left','green')">◀ Left</button>
+      <button class="tt-btn" id="tt-right" onclick="toggleTT('right','green')">Right ▶</button>
+      <button class="tt-btn" id="tt-hbeam" onclick="toggleTT('hbeam','green')">High beam</button>
+      <button class="tt-btn" id="tt-door"  onclick="toggleTT('door','warn')">Door open</button>
+      <button class="tt-btn" id="tt-fuel"  onclick="toggleTT('fuel','warn')">Fuel low</button>
+      <button class="tt-btn" id="tt-eco"   onclick="toggleTT('eco','green')">ECO</button>
+      <button class="tt-btn" id="tt-music" onclick="toggleTT('music','green')">Music</button>
+      <!-- tt_mask (IC_Extended bit flags) -->
+      <button class="tt-btn" id="tt-abs"   onclick="toggleMask(0,'warn')">ABS</button>
+      <button class="tt-btn" id="tt-esc"   onclick="toggleMask(1,'warn')">ESC</button>
+      <button class="tt-btn" id="tt-tpms"  onclick="toggleMask(2,'warn')">TPMS</button>
+      <button class="tt-btn" id="tt-hsa"   onclick="toggleMask(3,'warn')">HSA</button>
+      <button class="tt-btn" id="tt-rrfog" onclick="toggleMask(4,'warn')">Rear fog</button>
+      <button class="tt-btn" id="tt-frfog" onclick="toggleMask(5,'green')">Front fog</button>
+      <button class="tt-btn" id="tt-sbd"   onclick="toggleMask(6,'warn')">Seatbelt D</button>
+      <button class="tt-btn" id="tt-sbp"   onclick="toggleMask(7,'warn')">Seatbelt P</button>
+      <button class="tt-btn" id="tt-ce"    onclick="toggleMask(10,'red')">Check eng</button>
+    </div>
+  </div>
+
+  <!-- EV -->
+  <div class="card">
+    <div class="card-title">EV / Range</div>
+    <div class="sig-row">
+      <span class="sig-label">EV range</span>
+      <input type="range" id="sl-evr" min="0" max="400" step="5" value="212"
+             oninput="updateNum('evr',this.value,'v-evr');debounceSend()">
+      <span class="sig-num" id="v-evr">212</span>
+      <span class="sig-unit">km</span>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="tt-btn" id="tt-evready" onclick="toggleTT('evready','green')">EV READY</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── right: FB preview + CAN log ── -->
+<div class="preview-col">
+  <header>
+    <span>CAN log</span>
+    <span id="frame-count" style="color:var(--can-green);font-weight:700">0</span>
+    <span>frames sent</span>
+  </header>
+  <div id="can-log"></div>
+
+  <div id="fb-preview-wrap">
+    <h4>HIL framebuffer (Sabre Lite /dev/fb0)</h4>
+    <img id="fb-img" alt="HIL framebuffer">
+    <span id="fb-status">Press "Capture HIL" to fetch display</span>
+  </div>
+</div>
+
+</div><!-- .main -->
+
+<script>
+const API = 'http://127.0.0.1:9201';
+const HIL_API = 'http://127.0.0.1:9202';  // fb capture proxy
+
+// ── state ──────────────────────────────────────────────────────────────────
+const state = {
+  speed:0, rpm:0, gear:0, ccspd:90,
+  hvac:22, fan:2, ac:false, amb:26,
+  left_turn:false, right_turn:false, hbeam:false, door:false,
+  fuel:false, eco:false, music:false, evready:false,
+  evr:212, tt_mask:0
+};
+let frameCount = 0;
+let debTimer = null;
+
+// ── connectivity check ──────────────────────────────────────────────────────
+async function checkConn() {
+  try {
+    const r = await fetch(API, {signal:AbortSignal.timeout(2000)});
+    if (r.ok) {
+      document.getElementById('conn-dot').className = 'ok';
+      document.getElementById('conn-label').textContent = 'CAN server ready (vcan0)';
+      return true;
+    }
+  } catch {}
+  document.getElementById('conn-dot').className = '';
+  document.getElementById('conn-label').textContent = 'CAN server offline — start hil_can_server.py';
+  return false;
+}
+checkConn();
+setInterval(checkConn, 5000);
+
+// ── helpers ─────────────────────────────────────────────────────────────────
+function updateNum(key, val, domId) {
+  const n = Number(val);
+  state[key] = n;
+  document.getElementById(domId).textContent = Number.isInteger(n) ? n : n.toFixed(1);
+}
+
+function setGear(g) {
+  state.gear = g;
+  document.querySelectorAll('.gear-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('g'+g).classList.add('active');
+  sendNow();
+}
+
+const ttMap = {left:'left_turn',right:'right_turn',hbeam:'high_beam',
+               door:'door_open',fuel:'fuel_low',eco:'eco_on',music:'music_on',
+               ac:'hvac_ac', evready:'evready'};
+function toggleTT(id, color) {
+  const btn = document.getElementById('tt-'+id);
+  const active = !btn.classList.contains('active');
+  btn.classList.toggle('active', active);
+  btn.classList.toggle(color, active);
+  const key = ttMap[id] || id;
+  state[key] = active;
+  if (id === 'left')   btn.textContent = active ? '◀ LEFT ON' : '◀ Left';
+  if (id === 'right')  btn.textContent = active ? 'RIGHT ON ▶' : 'Right ▶';
+  if (id === 'hbeam')  btn.textContent = active ? '◈ HIGH BEAM' : 'High beam';
+  if (id === 'ac')     btn.textContent = active ? 'A/C ON' : 'A/C OFF';
+  if (id === 'evready')btn.textContent = active ? '⚡ EV READY' : 'EV READY';
+  if (id === 'ac') markHvac();
+  sendNow();
+}
+
+const maskBtns = {0:'abs',1:'esc',2:'tpms',3:'hsa',4:'rrfog',5:'frfog',6:'sbd',7:'sbp',10:'ce'};
+function toggleMask(bit, color) {
+  const id = maskBtns[bit];
+  const btn = document.getElementById('tt-'+id);
+  const active = !btn.classList.contains('active');
+  btn.classList.toggle('active', active);
+  btn.classList.toggle(color, active);
+  if (active) state.tt_mask |= (1 << bit);
+  else        state.tt_mask &= ~(1 << bit);
+  sendNow();
+}
+
+// ── shared HVAC state ───────────────────────────────────────────────────────
+// HVAC values go to the CAN server only when an HVAC control was just used (otherwise a stale
+// panel value would overwrite a change made on the head unit), and the server's shared state is
+// polled so head-unit changes show up here (panel <-> head unit <-> cluster stay in sync).
+let hvacDirty = false, lastHvacEdit = 0, lastHvacRev = -1;
+function markHvac() { hvacDirty = true; lastHvacEdit = Date.now(); }
+
+async function pollHvac() {
+  try {
+    const r = await fetch(API, {signal: AbortSignal.timeout(1500)});
+    const d = await r.json();
+    const h = d.hvac;
+    if (!h || h.rev === lastHvacRev) return;
+    if (hvacDirty || Date.now() - lastHvacEdit < 1000) return;   // user is editing: don't fight
+    lastHvacRev = h.rev;
+    state.hvac = h.temp; state.fan = h.fan; state.hvac_ac = !!h.ac;
+    document.getElementById('sl-hvac').value = h.temp; updateNum('hvac', h.temp, 'v-hvac');
+    document.getElementById('sl-fan').value  = h.fan;  updateNum('fan',  h.fan,  'v-fan');
+    const btn = document.getElementById('tt-ac');
+    btn.classList.toggle('active', !!h.ac); btn.classList.toggle('green', !!h.ac);
+    btn.textContent = h.ac ? 'A/C ON' : 'A/C OFF';
+  } catch (e) {}
+}
+setInterval(pollHvac, 500);
+
+function debounceSend() {
+  clearTimeout(debTimer);
+  debTimer = setTimeout(sendNow, 60);
+}
+
+// ── CAN send ─────────────────────────────────────────────────────────────────
+async function sendNow() {
+  const body = {
+    speed: state.speed,
+    rpm:   state.rpm,
+    gear:  state.gear,
+    cc_set_speed: state.ccspd,
+    left_turn:   state.left_turn  || false,
+    right_turn:  state.right_turn || false,
+    high_beam:   state.high_beam  || false,
+    door_open:   state.door_open  || false,
+    fuel_low:    state.fuel_low   || false,
+    eco_on:      state.eco_on     || false,
+    music_on:    state.music_on   || false,
+    ev_range_km: state.evr,
+    ev_ready:    state.evready || false,
+    tt_mask:     state.tt_mask,
+  };
+  if (hvacDirty) {
+    body.hvac_setpoint = state.hvac;
+    body.hvac_fan = state.fan;
+    body.hvac_ac_on = state.hvac_ac || false;
+    body.ambient_temp = state.amb;
+    hvacDirty = false;
+  }
+
+  try {
+    const r = await fetch(API, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(2000)
+    });
+    const d = await r.json();
+    if (d.ok) {
+      frameCount += d.frames.length;
+      document.getElementById('frame-count').textContent = frameCount;
+      logFrames(d.frames);
+    } else {
+      logErr(d.error);
+    }
+  } catch(e) {
+    logErr(e.message);
+  }
+}
+
+function sendCC(cmd) {
+  const labels = ['IDLE','SET','RESUME','CANCEL','ACCEL','DECEL'];
+  document.querySelectorAll('.cc-btn').forEach((b,i) => b.classList.toggle('active', i===cmd));
+  fetch(API, {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({cc_command: cmd, cc_set_speed: state.ccspd}),
+    signal: AbortSignal.timeout(2000)
+  }).then(r=>r.json()).then(d=>{
+    if (d.ok) { frameCount+=d.frames.length; document.getElementById('frame-count').textContent=frameCount; logFrames(d.frames); }
+    else logErr(d.error);
+  }).catch(e=>logErr(e.message));
+}
+
+// ── log ──────────────────────────────────────────────────────────────────────
+const SIG_NAMES = {
+  '0C8':'VehicleSpeed','0C9':'ActualSpeed','1F4':'CC_HMI',
+  '230':'IC_HMI_Status','231':'IC_Extended','232':'TelltalesMask2',
+  '23A':'NavExtended','244':'EVStatus','24E':'HVACStatus'
+};
+function logFrames(frames) {
+  const log = document.getElementById('can-log');
+  const ts = new Date().toTimeString().slice(0,8);
+  for (const f of frames) {
+    const [id, data] = f.split('#');
+    const name = SIG_NAMES[id] || '';
+    const line = document.createElement('div');
+    line.className = 'log-line';
+    line.innerHTML = `<span class="log-ts">${ts}</span><span class="log-id">${id}</span><span class="log-data">${data}</span><span class="log-sig">${name}</span>`;
+    log.appendChild(line);
+  }
+  log.scrollTop = log.scrollHeight;
+}
+function logErr(msg) {
+  const log = document.getElementById('can-log');
+  const line = document.createElement('div');
+  line.className = 'log-line log-err';
+  line.textContent = `✗ ${msg}`;
+  log.appendChild(line);
+  log.scrollTop = log.scrollHeight;
+}
+function clearLog() {
+  document.getElementById('can-log').innerHTML = '';
+  frameCount = 0;
+  document.getElementById('frame-count').textContent = '0';
+}
+
+// ── presets ───────────────────────────────────────────────────────────────────
+function applyPreset(name) {
+  const p = {
+    idle:    {speed:0,  rpm:0,    gear:0, ccspd:90},
+    city:    {speed:50, rpm:1800, gear:3},
+    highway: {speed:90, rpm:2400, gear:8},
+    cc_on:   {speed:90, rpm:2400, gear:8, ccspd:90},
+    warning: {tt_mask:0x7FF, left_turn:true, right_turn:true, fuel_low:true, door_open:true},
+  }[name];
+  if (!p) return;
+  Object.assign(state, p);
+  // sync sliders
+  if ('speed' in p) { document.getElementById('sl-speed').value=p.speed; document.getElementById('v-speed').textContent=p.speed; }
+  if ('rpm'   in p) { document.getElementById('sl-rpm').value=p.rpm;   document.getElementById('v-rpm').textContent=p.rpm;   }
+  if ('ccspd' in p) { document.getElementById('sl-ccspd').value=p.ccspd; document.getElementById('v-ccspd').textContent=p.ccspd; }
+  if ('gear'  in p) setGear(p.gear);
+  if (name === 'warning') {
+    ['left','right','fuel','door'].forEach(id => {
+      const b = document.getElementById('tt-'+id);
+      b.classList.add('active');
+      b.classList.add(id==='door'||id==='fuel' ? 'warn' : 'green');
+    });
+    for (let bit=0; bit<11; bit++) {
+      const id = maskBtns[bit];
+      if (id) { const b=document.getElementById('tt-'+id); b.classList.add('active'); b.classList.add('warn'); }
+    }
+  }
+  if (name === 'cc_on') sendCC(1);
+  else sendNow();
+}
+
+// ── HIL framebuffer capture ───────────────────────────────────────────────────
+async function captureHIL() {
+  const btn = document.getElementById('fb-btn');
+  const status = document.getElementById('fb-status');
+  const img = document.getElementById('fb-img');
+  btn.textContent = '⏳ Capturing…';
+  btn.disabled = true;
+  status.textContent = 'SSH → Sabre Lite → /dev/fb0…';
+  try {
+    const r = await fetch(`${HIL_API}/capture`, {signal: AbortSignal.timeout(20000)});
+    if (!r.ok) throw new Error(await r.text());
+    const blob = await r.blob();
+    img.src = URL.createObjectURL(blob);
+    img.style.display = 'block';
+    status.textContent = `Captured ${new Date().toTimeString().slice(0,8)}`;
+  } catch(e) {
+    status.textContent = `Capture failed: ${e.message}`;
+  }
+  btn.textContent = '📷 Capture HIL';
+  btn.disabled = false;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "runner": "pretrigger_cap",
+  "check": "cap",
+  "max_frames": 4,
+  "frames": [
+    {"time": 0.0, "id": 416, "data": "aa"},
+    {"time": 0.1, "id": 416, "data": "bb"},
+    {"time": 0.2, "id": 416, "data": "cc"},
+    {"time": 0.3, "id": 416, "data": "dd"},
+    {"time": 0.4, "id": 416, "data": "ee"},
+    {"time": 0.5, "id": 416, "data": "ff"}
+  ],
+  "expect_buffer_len": 4,
+  "expect_frozen_count": 4,
+  "expect_empty_after_clear": true
+}

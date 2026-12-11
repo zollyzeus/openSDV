@@ -1,0 +1,10 @@
+{
+  "runner": "cal_session_inject",
+  "check": "inject",
+  "inject_steps": [
+    {"name": "EngineRPM", "internal_value": 1500.0}
+  ],
+  "checks": [
+    {"name": "EngineRPM", "expect_physical": 150.0}
+  ]
+}

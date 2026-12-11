@@ -1,0 +1,15 @@
+{
+  "runner": "capl_math",
+  "check": "math",
+  "cases": [
+    {"op": "div",    "a": 10,  "b": 3,  "expect": 3},
+    {"op": "div",    "a": 15,  "b": 5,  "expect": 3},
+    {"op": "mod",    "a": 10,  "b": 3,  "expect": 1},
+    {"op": "mod",    "a": 20,  "b": 7,  "expect": 6},
+    {"op": "snprintf", "n": 32, "fmt": "val=%d spd=%d", "args": [42, 100], "expect": "val=42 spd=100"},
+    {"op": "aget",   "array": [10, 20, 30], "index": 1,  "expect": 20},
+    {"op": "aget",   "array": [5,  15, 25], "index": 2,  "expect": 25},
+    {"op": "aset",   "array": [10, 20, 30], "index": 1, "value": 99, "expect": [10, 99, 30]},
+    {"op": "fmt",    "template": "x=%d y=%d", "args": [3, 7], "expect": "x=3 y=7"}
+  ]
+}

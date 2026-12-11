@@ -1,0 +1,14 @@
+{
+  "runner": "audit",
+  "check": "query",
+  "records": [
+    {"action": "user.login",  "actor": "alice", "details": {"ip": "10.0.0.1"}},
+    {"action": "config.save", "actor": "alice", "details": {}},
+    {"action": "user.login",  "actor": "bob",   "details": {"ip": "10.0.0.2"}}
+  ],
+  "queries": [
+    {"expect_count": 3},
+    {"action": "login", "expect_count": 2},
+    {"limit": 1, "expect_count": 1, "expect_actions": ["user.login"]}
+  ]
+}

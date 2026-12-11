@@ -1,0 +1,13 @@
+{
+  "runner": "annotation_list",
+  "check": "list",
+  "bulk_specs": [
+    {"signal": "speed", "description": "Vehicle speed km/h", "unit": "km/h"},
+    {"signal": "rpm", "description": "Engine RPM", "unit": "rpm"}
+  ],
+  "expect_count": 2,
+  "checks": [
+    {"signal": "speed", "unit": "km/h"},
+    {"signal": "rpm", "description": "Engine RPM"}
+  ]
+}

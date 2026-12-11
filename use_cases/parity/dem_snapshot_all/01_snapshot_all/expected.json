@@ -1,0 +1,19 @@
+{
+  "runner": "dem_snapshot_all",
+  "check": "snapshot_all",
+  "register_dtcs": [
+    {"code": 786688, "fail_threshold": 1},
+    {"code": 787200, "fail_threshold": 2},
+    {"code": 787712, "fail_threshold": 1}
+  ],
+  "steps": [
+    {"action": "report", "code": 786688, "event": "failed"},
+    {"action": "report", "code": 787200, "event": "failed"}
+  ],
+  "expect_dtcs": [
+    {"code": 786688, "active": true, "confirmed": true},
+    {"code": 787200, "active": false, "confirmed": false},
+    {"code": 787712, "active": false, "confirmed": false}
+  ],
+  "expect_total_dtcs": 3
+}

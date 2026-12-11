@@ -1,0 +1,17 @@
+/*
+ * Corpus case: CAPL test module with testcase blocks.
+ * Tests: testcase keyword, testStep, basic verdict flow.
+ * Note: Sprint 0 checks parse-only; full execution is Sprint 2.
+ */
+variables {
+  int testSpeed = 0;
+}
+
+testcase TC_SpeedRange() {
+  testStep("Step 1", "Check speed is in valid range");
+  if (testSpeed >= 0 && testSpeed <= 300) {
+    testStepPass("Speed in range: %d km/h", testSpeed);
+  } else {
+    testStepFail("Speed out of range: %d km/h", testSpeed);
+  }
+}

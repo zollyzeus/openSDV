@@ -1,0 +1,18 @@
+{
+  "runner": "edge_detector_add",
+  "check": "add",
+  "rules": [
+    {"signal": "speed", "threshold": 60.0, "direction": "rising"},
+    {"signal": "speed", "threshold": 30.0, "direction": "falling"}
+  ],
+  "expect_rule_count": 2,
+  "observations": [
+    {"signal": "speed", "value": 25.0},
+    {"signal": "speed", "value": 70.0},
+    {"signal": "speed", "value": 20.0}
+  ],
+  "expect_history_count": 2,
+  "history_checks": [
+    {"index": 0, "direction": "falling", "threshold": 30.0}
+  ]
+}

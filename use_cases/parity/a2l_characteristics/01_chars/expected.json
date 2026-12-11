@@ -1,0 +1,6 @@
+{
+  "runner": "a2l_characteristics",
+  "check": "characteristics",
+  "characteristics": ["Setpoint", "Gain", "Offset"],
+  "expect_count": 3
+}

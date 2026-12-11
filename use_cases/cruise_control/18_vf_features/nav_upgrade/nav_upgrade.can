@@ -1,0 +1,25 @@
+// nav_upgrade.can — turn-by-turn navigation upgrade (VF-064/065/067/068).
+// Sends two NavExtended (CAN 570, DLC=5) vectors:
+//   vector 1: non-straight maneuver, speed-limit, ETA, distance (VF-068 new)
+//   vector 2: back to straight, all overlays hidden
+// NavDistance_m is packed at bits[28|12] in byte 3-4 (DLC>=5 extension).
+message NavExtended nav;
+
+on start {
+  write("nav_upgrade: sending vector 1 (Roundabout, 50km/h, ETA 180s, dist 350m)");
+  nav.NavMode2      = 3;    // Roundabout
+  nav.SpeedLimit    = 50;
+  nav.ETASeconds    = 180;
+  nav.NavDistance_m = 350;  // VF-068: 350 m to next manoeuvre
+  output(nav);
+  setTimer(vec2, 300);
+}
+
+on timer vec2 {
+  write("nav_upgrade: sending vector 2 (Straight, all overlays hidden)");
+  nav.NavMode2      = 0;    // Straight
+  nav.SpeedLimit    = 0;    // 0 = hide badge
+  nav.ETASeconds    = 0;    // 0 = hide ETA
+  nav.NavDistance_m = 0;    // 0 = hide distance
+  output(nav);
+}

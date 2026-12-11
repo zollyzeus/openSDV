@@ -1,0 +1,10 @@
+{
+  "runner": "obdii_speed",
+  "check": "speed",
+  "checks": [
+    {"pid": 13, "value": 0,   "unit": "km/h"},
+    {"pid": 13, "value": 60,  "unit": "km/h"},
+    {"pid": 13, "value": 120, "unit": "km/h"},
+    {"pid": 13, "value": 200, "unit": "km/h"}
+  ]
+}

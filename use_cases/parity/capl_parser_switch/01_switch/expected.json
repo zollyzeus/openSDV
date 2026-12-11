@@ -1,0 +1,5 @@
+{
+  "runner": "capl_parser_switch",
+  "check": "switch",
+  "expect_in_tree": ["switch_stmt", "case_label", "default_label", "on_start"]
+}

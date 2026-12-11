@@ -1,0 +1,12 @@
+{
+  "runner": "tracefilter_or_channel",
+  "check": "or_channel",
+  "frames": [
+    {"id": 256, "channel": 1, "data": [1]},
+    {"id": 512, "channel": 2, "data": [2]},
+    {"id": 768, "channel": 3, "data": [3]}
+  ],
+  "expr": "id == 0x100 or channel == 2",
+  "expect_count": 2,
+  "expect_ids": [256, 512]
+}

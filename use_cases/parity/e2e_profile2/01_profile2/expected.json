@@ -1,0 +1,30 @@
+{
+  "runner": "e2e_profile2",
+  "check": "profile2",
+  "steps": [
+    {
+      "payload": [17, 34, 51, 68],
+      "data_id": 515,
+      "counter": 7,
+      "last_counter": 6,
+      "expect_status": "OK",
+      "expect_counter": 7,
+      "expect_payload": [17, 34, 51, 68]
+    },
+    {
+      "payload": [17, 34, 51, 68],
+      "data_id": 515,
+      "counter": 7,
+      "last_counter": 7,
+      "expect_status": "REPEATED"
+    },
+    {
+      "payload": [1, 2, 3, 4],
+      "data_id": 515,
+      "counter": 8,
+      "last_counter": 7,
+      "expect_status": "OK",
+      "expect_counter": 8
+    }
+  ]
+}

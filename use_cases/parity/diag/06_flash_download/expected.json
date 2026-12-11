@@ -1,0 +1,6 @@
+{
+  "runner": "diag",
+  "check": "flash_download",
+  "addr": "0x08000000",
+  "data": "deadbeefcafebabe0102030405060708"
+}

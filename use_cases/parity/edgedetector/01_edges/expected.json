@@ -1,0 +1,20 @@
+{
+  "runner": "edgedetector",
+  "check": "edges",
+  "steps": [
+    {"add_rule": {"signal": "RPM", "threshold": 1000.0, "direction": "rising",  "alias": "rpm_rise"}},
+    {"add_rule": {"signal": "RPM", "threshold": 500.0,  "direction": "falling", "alias": "rpm_fall"}},
+    {"check_rule_count": 2},
+    {"on_signal": {"name": "RPM", "value": 0.0}},
+    {"on_signal": {"name": "RPM", "value": 1500.0}},
+    {"check_history_count": 1},
+    {"check_last_edge": {"signal": "RPM", "direction": "rising", "threshold": 1000.0}},
+    {"on_signal": {"name": "RPM", "value": 400.0}},
+    {"check_history_count": 2},
+    {"check_last_edge": {"signal": "RPM", "direction": "falling", "threshold": 500.0}},
+    {"remove_rule": "rpm_fall"},
+    {"check_rule_count": 1},
+    {"on_signal": {"name": "RPM", "value": 1500.0}},
+    {"check_history_count": 3}
+  ]
+}

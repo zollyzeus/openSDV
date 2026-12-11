@@ -1,0 +1,22 @@
+{
+  "runner": "dtc_snapshot",
+  "check": "snapshot",
+  "observe": [
+    {"code": 4096,  "description": "Mass airflow sensor",  "source": "ECM"},
+    {"code": 8192,  "description": "O2 sensor bank 1",     "source": "ECM"},
+    {"code": 12288, "description": "Coolant temp sensor",  "source": "TCM"}
+  ],
+  "add_snapshots": [
+    {"code": 4096,  "data": {"RPM": 2500, "speed": 60, "throttle": 45}},
+    {"code": 8192,  "data": {"RPM": 3000, "speed": 80}}
+  ],
+  "expect_active_count": 3,
+  "history_limit": 100,
+  "expect_history_count": 3,
+  "expect_summary": {
+    "total_active": 3
+  },
+  "expect_snapshot_in_active": [
+    {"code": 4096, "first_snapshot": {"RPM": 2500, "speed": 60}}
+  ]
+}

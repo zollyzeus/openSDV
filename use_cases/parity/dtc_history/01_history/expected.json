@@ -1,0 +1,11 @@
+{
+  "runner": "dtc_history",
+  "check": "history",
+  "observations": [
+    {"code": 768, "description": "Random misfire", "source": "ecu"},
+    {"code": 768, "description": "Random misfire", "source": "ecu"},
+    {"code": 512, "description": "Knock sensor"}
+  ],
+  "expect_history_len": 3,
+  "expect_total_active": 2
+}

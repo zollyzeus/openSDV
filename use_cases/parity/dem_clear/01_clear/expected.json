@@ -1,0 +1,16 @@
+{
+  "runner": "dem_clear",
+  "check": "clear",
+  "fail_threshold": 2,
+  "pass_threshold": 2,
+  "register_dtcs": ["0xC01", "0xC02"],
+  "events": [
+    {"code": "0xC01", "status": "failed"},
+    {"code": "0xC01", "status": "failed"},
+    {"code": "0xC02", "status": "failed"}
+  ],
+  "new_drive_cycle": true,
+  "expect_active": ["0xC01"],
+  "expect_not_active": ["0xC02"],
+  "expect_confirmed": ["0xC01"]
+}

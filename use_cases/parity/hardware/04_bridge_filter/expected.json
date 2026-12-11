@@ -1,0 +1,10 @@
+{
+  "runner": "hardware",
+  "check": "bridge_filter",
+  "source": "vcan0",
+  "dest": "can0",
+  "filter_id": 512,
+  "filter_mask": 2047,
+  "expect_contains": ["-f 512:2047", "vcan0", "can0"],
+  "expect_not_contains": ["-f 0:"]
+}

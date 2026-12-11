@@ -1,0 +1,9 @@
+{
+  "runner": "odx_dtcs",
+  "check": "services",
+  "db_name": "somersault",
+  "expect_min_services": 5,
+  "service_checks": [
+    {"name": "session_start"}
+  ]
+}

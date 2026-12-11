@@ -1,0 +1,38 @@
+{
+  "_comment": "Network configuration (CANoe-style): which nodes exist, which are simulated vs real hardware, and who writes each node's messages. A message must have exactly ONE writer. 'driver' says who produces a simulated node's frames: 'panel' (tools/hil_can_server.py, the control panel) or 'e2e_sim' (run_multi_node_e2e.py node simulation). A node with mode 'real' is never written by software; its frames come from the hardware on the bus.",
+  "buses": {
+    "vcan0": {"kind": "virtual", "description": "SocketCAN virtual bus shared by tools on this host"},
+    "vcan1": {"kind": "virtual", "description": "SIL-only virtual bus (keeps simulated nodes off the HIL bus)"},
+    "can0":  {"kind": "physical", "adapter": "Kvaser Leaf Light v2", "bitrate": 500000, "bridge": "cangw vcan0 -> can0"},
+    "eth0":  {"kind": "ethernet", "protocol": "SOME/IP", "group": "239.0.0.1:30504"}
+  },
+  "profiles": {
+    "hil": {
+      "bus": "vcan0",
+      "nodes": {
+        "BodyControl":        {"mode": "simulated", "driver": "panel"},
+        "SteeringController": {"mode": "simulated", "driver": "panel"},
+        "HeadUnit":           {"mode": "simulated", "driver": "panel",
+                               "messages": {"HVACStatus": {"mode": "real", "via": "eth0", "target": "UDOO Neo 192.168.1.12", "gateway": "tools/hvac_hub.py"}}},
+        "CruiseControl":      {"mode": "simulated", "driver": "panel"},
+        "InstrumentCluster":  {"mode": "real", "via": "can0", "target": "Sabre Lite (ic_hil_openhmi)"},
+        "DiagTester":         {"mode": "absent"},
+        "GatewayECU":         {"mode": "absent"}
+      }
+    },
+    "sil": {
+      "bus": "vcan1",
+      "nodes": {
+        "BodyControl":        {"mode": "simulated", "driver": "e2e_sim",
+                               "messages": {"TelltaleMask2": {"mode": "simulated", "driver": "panel"}}},
+        "SteeringController": {"mode": "simulated", "driver": "e2e_sim"},
+        "HeadUnit":           {"mode": "simulated", "driver": "panel",
+                               "messages": {"HVACStatus": {"mode": "real", "via": "eth0", "target": "emulator ClimateHU", "gateway": "tools/hvac_hub.py"}}},
+        "CruiseControl":      {"mode": "simulated", "driver": "panel"},
+        "InstrumentCluster":  {"mode": "simulated", "driver": "qemu", "target": "ic_display.elf (QEMU arm virt)"},
+        "DiagTester":         {"mode": "absent"},
+        "GatewayECU":         {"mode": "absent"}
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "runner": "event_bus_timer_fires",
+  "check": "timer_fires",
+  "interval_ms": 100,
+  "ticks_ms": [50, 60, 100],
+  "expect_fire_count": 2
+}

@@ -1,0 +1,15 @@
+{
+  "runner": "tracefilter_colour",
+  "check": "colour",
+  "rules": [
+    {"expr": "id == 0x1A0", "colour": "#FF4444"},
+    {"expr": "id == 0x101", "colour": "#44FF44"},
+    {"expr": "id >= 0x700", "colour": "#4444FF"}
+  ],
+  "checks": [
+    {"can_id": 416,  "data": "01020304", "expect_colour": "#FF4444"},
+    {"can_id": 257,  "data": "aabbccdd", "expect_colour": "#44FF44"},
+    {"can_id": 1792, "data": "ff",       "expect_colour": "#4444FF"},
+    {"can_id": 512,  "data": "00",       "expect_colour": null}
+  ]
+}

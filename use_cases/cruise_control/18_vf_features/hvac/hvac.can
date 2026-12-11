@@ -1,0 +1,25 @@
+// hvac.can — HVAC / climate control (VF-130/131/132/133).
+// Sends two HVACStatus (CAN 590, DLC=3) vectors:
+//   vector 1: A/C cooling + ambient 26°C (default outdoor)
+//   vector 2: A/C off, low fan + ambient 32°C (hot day)
+// AmbientTemp_C (VF-133) is packed at bits[16|8] factor=1 offset=-40 (DLC>=3).
+message HVACStatus hvac;
+
+on start {
+  write("hvac: sending vector 1 (22C setpoint, fan 3, A/C on, ambient 26C)");
+  hvac.HvacSetpoint_C = 22;
+  hvac.HvacFanSpeed   = 3;
+  hvac.HvacAcOn       = 1;
+  hvac.AmbientTemp_C  = 26;  // VF-133: ambient temperature °C
+  output(hvac);
+  setTimer(vec2, 300);
+}
+
+on timer vec2 {
+  write("hvac: sending vector 2 (18C setpoint, fan 1, A/C off, ambient 32C)");
+  hvac.HvacSetpoint_C = 18;
+  hvac.HvacFanSpeed   = 1;
+  hvac.HvacAcOn       = 0;
+  hvac.AmbientTemp_C  = 32;  // hot day scenario
+  output(hvac);
+}

@@ -1,0 +1,20 @@
+{
+  "runner": "state_snapshot",
+  "check": "snapshot",
+  "update_batches": [
+    {"ts": 1.0, "signals": {"RPM": 3000.0, "Speed": 60.0, "Throttle": 30.0}},
+    {"ts": 2.0, "signals": {"RPM": 5000.0, "Speed": 80.0}},
+    {"ts": 3.0, "signals": {"RPM": 4000.0}}
+  ],
+  "expect_names": ["RPM", "Speed", "Throttle"],
+  "expect_snapshot": [
+    {"name": "RPM",      "value": 4000.0},
+    {"name": "Speed",    "value": 80.0},
+    {"name": "Throttle", "value": 30.0}
+  ],
+  "expect_history_len": [
+    {"name": "RPM",   "count": 3},
+    {"name": "Speed", "count": 2}
+  ],
+  "clear_and_check": true
+}

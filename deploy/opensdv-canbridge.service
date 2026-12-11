@@ -1,0 +1,27 @@
+# Brings up the Kvaser CAN box (can0, 500 kbit/s) and gateways the HIL bus vcan0 -> can0 so the
+# Sabre Lite cluster sees what tools write on vcan0. Starts whenever the Kvaser is plugged in
+# (BindsTo the can0 device unit), and stops when it is unplugged. vcan1 (SIL-only) is NOT bridged.
+# Install once (needs root):
+#   sudo cp deploy/opensdv-canbridge.service /etc/systemd/system/
+#   echo can_gw | sudo tee /etc/modules-load.d/opensdv-can.conf
+#   sudo systemctl daemon-reload && sudo systemctl enable --now opensdv-canbridge.service
+[Unit]
+Description=OpenSDV Kvaser can0 bring-up and vcan0 -> can0 gateway (HIL)
+Requires=opensdv-vcan.service
+After=opensdv-vcan.service sys-subsystem-net-devices-can0.device
+BindsTo=sys-subsystem-net-devices-can0.device
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=/sbin/modprobe can_gw
+ExecStartPre=-/sbin/ip link set can0 down
+ExecStartPre=/sbin/ip link set can0 type can bitrate 500000
+ExecStartPre=/sbin/ip link set can0 up
+# delete first so a restart never stacks duplicate rules
+ExecStartPre=-/usr/bin/cangw -D -s vcan0 -d can0
+ExecStart=/usr/bin/cangw -A -s vcan0 -d can0
+ExecStop=-/usr/bin/cangw -D -s vcan0 -d can0
+
+[Install]
+WantedBy=multi-user.target

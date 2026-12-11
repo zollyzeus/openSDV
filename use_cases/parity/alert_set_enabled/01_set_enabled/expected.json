@@ -1,0 +1,15 @@
+{
+  "runner": "alert_set_enabled",
+  "check": "set_enabled",
+  "rules": [
+    {"signal": "speed", "max": 150.0, "_alias": "speed_alert"},
+    {"signal": "rpm", "max": 7000.0, "_alias": "rpm_alert"}
+  ],
+  "operations": [
+    {"index": 0, "enabled": false}
+  ],
+  "checks": [
+    {"index": 0, "expect_enabled": false},
+    {"index": 1, "expect_enabled": true}
+  ]
+}

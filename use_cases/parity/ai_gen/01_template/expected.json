@@ -1,0 +1,18 @@
+{
+  "runner": "ai_gen",
+  "check": "template",
+  "message": {
+    "name": "EngineStatus",
+    "id_hex": "0x200",
+    "signals": [
+      {"name": "RPM", "unit": "rpm", "min": 0, "max": 8000},
+      {"name": "Throttle", "unit": "%", "min": 0, "max": 100}
+    ]
+  },
+  "goal": "check RPM and Throttle stay in range",
+  "expect_describe_contains": ["EngineStatus", "RPM", "Throttle", "0..8000"],
+  "expect_script_contains": ["bus", "RPM", "Throttle"],
+  "expect_unbounded_loops": ["while True: pass"],
+  "expect_no_unbounded_loops": ["x = 1\ny = 2"],
+  "expect_referenced_signals": ["RPM", "Throttle"]
+}

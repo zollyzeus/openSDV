@@ -1,0 +1,6 @@
+{
+  "runner": "capl",
+  "check": "execute",
+  "fire": [{"event": "start"}],
+  "expect_sysvars": {"rpm_read": 3000, "gear_read": 4, "rpm_plus_gear": 3004}
+}

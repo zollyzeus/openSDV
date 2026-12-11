@@ -1,0 +1,16 @@
+{
+  "runner": "annotation_bulk",
+  "check": "bulk",
+  "annotations": [
+    {"name": "RPM",      "unit": "rpm",   "description": "Engine RPM",      "min_nominal": 0.0,  "max_nominal": 8000.0},
+    {"name": "Speed",    "unit": "km/h",  "description": "Vehicle speed",   "min_nominal": 0.0,  "max_nominal": 250.0},
+    {"name": "Throttle", "unit": "%",     "description": "Throttle position","min_nominal": 0.0,  "max_nominal": 100.0}
+  ],
+  "expect_count": 3,
+  "expect_get": [
+    {"name": "RPM",   "fields": {"unit": "rpm",  "min_nominal": 0.0, "max_nominal": 8000.0}},
+    {"name": "Speed", "fields": {"unit": "km/h", "max_nominal": 250.0}}
+  ],
+  "remove": ["Throttle"],
+  "expect_count_after_remove": 2
+}

@@ -1,0 +1,9 @@
+{
+  "runner": "node_clone",
+  "check": "clone",
+  "channel": "can0",
+  "src_name": "ECU_Primary",
+  "src_role": "ECU",
+  "clone_name": "ECU_Primary_copy",
+  "expect_role": "ECU"
+}

@@ -1,0 +1,5 @@
+{
+  "runner": "capl_parser_while",
+  "check": "while",
+  "expect_while_count": 1
+}

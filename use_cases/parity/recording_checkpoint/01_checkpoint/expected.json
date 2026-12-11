@@ -1,0 +1,18 @@
+{
+  "runner": "recording_checkpoint",
+  "check": "checkpoint",
+  "records": [
+    {"t": 0.0, "signals": [{"name": "RPM", "value": 1000.0}, {"name": "Speed", "value": 50.0}]},
+    {"t": 0.5, "signals": [{"name": "RPM", "value": 2000.0}, {"name": "Speed", "value": 60.0}]},
+    {"t": 1.0, "signals": [{"name": "RPM", "value": 3000.0}, {"name": "Speed", "value": 70.0}]},
+    {"t": 1.5, "signals": [{"name": "RPM", "value": 4000.0}, {"name": "Speed", "value": 80.0}]}
+  ],
+  "checkpoints": ["phase1", "phase2"],
+  "label": "engine_test_01",
+  "expect_row_count": 8,
+  "expect_checkpoint_count": 2,
+  "expect_label": "engine_test_01",
+  "filtered_csv": [
+    {"signals": ["RPM"], "expect_min_lines": 2}
+  ]
+}

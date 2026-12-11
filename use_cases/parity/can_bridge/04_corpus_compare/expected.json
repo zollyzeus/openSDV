@@ -1,0 +1,11 @@
+{
+  "runner": "can_bridge",
+  "check": "corpus_compare",
+  "reference_frames": [
+    {"time": 0.001, "channel": "vcan0", "id": 256,  "data": "DEADBEEF"},
+    {"time": 0.002, "channel": "vcan0", "id": 512,  "data": "CAFEBABE"},
+    {"time": 0.003, "channel": "vcan0", "id": 256,  "data": "11223344"}
+  ],
+  "expect_match": true,
+  "expect_frame_count": 3
+}

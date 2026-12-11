@@ -1,0 +1,10 @@
+{
+  "runner": "reports_templates",
+  "check": "crud",
+  "save_templates": [
+    {"name": "test_summary_tpl",  "source": "<h1>{{ suite }}</h1><p>Verdict: {{ verdict }}</p>"},
+    {"name": "test_detail_tpl",   "source": "{% for step in steps %}{{ step.name }}: {{ step.verdict }}{% endfor %}"}
+  ],
+  "delete_templates": ["test_detail_tpl"],
+  "expect_builtin_name": "summary.md"
+}

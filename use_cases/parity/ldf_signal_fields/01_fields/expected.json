@@ -1,0 +1,8 @@
+{
+  "runner": "ldf_signal_fields",
+  "check": "signal_fields",
+  "ldf_text": "LIN_description_file;\nLIN_protocol_version = \"2.1\";\nLIN_language_version = \"2.1\";\nLIN_speed = 19.2 kbps;\n\nNodes {\n  Master: BCM, 5 ms, 0.1 ms;\n  Slaves: Sensor;\n}\n\nSignals {\n  Temp16: 16, 0, BCM, Sensor;\n}\n\nFrames {\n  DataFrame: 0x30, BCM, 2 {\n    Temp16, 0;\n  }\n}\n",
+  "check_signals": [
+    {"name": "Temp16", "size": 16, "publisher": "BCM"}
+  ]
+}

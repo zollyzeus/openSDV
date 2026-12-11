@@ -1,0 +1,16 @@
+{
+  "runner": "calibration",
+  "check": "vtab_compu_method",
+  "a2l": "/begin COMPU_VTAB gear_map \"\" TAB_VERB 4\n    0 \"Park\"\n    1 \"Drive\"\n    2 \"Reverse\"\n    3 \"Neutral\"\n/end COMPU_VTAB\n\n/begin COMPU_METHOD gear_method \"\" TAB_VERB \"\" \"gear\"\n    COMPU_TAB_REF gear_map\n/end COMPU_METHOD\n",
+  "expect_labels": [
+    {
+      "method": "gear_method",
+      "lookups": {
+        "0": "Park",
+        "1": "Drive",
+        "2": "Reverse",
+        "3": "Neutral"
+      }
+    }
+  ]
+}

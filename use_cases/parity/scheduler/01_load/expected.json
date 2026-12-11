@@ -1,0 +1,16 @@
+{
+  "runner": "rtsched",
+  "check": "load",
+  "tick_hz": 1000,
+  "tasks": [
+    {"name": "speed_log",    "period_ms": 100},
+    {"name": "can_node_tx",  "period_ms": 10},
+    {"name": "capl_handler", "period_ms": 100},
+    {"name": "lin_tick",     "period_ms": 200},
+    {"name": "someip_pub",   "period_ms": 50}
+  ],
+  "run_ms": 300,
+  "expect_all_ran": true,
+  "expect_no_errors": true,
+  "expect_jitter_hist_present": true
+}

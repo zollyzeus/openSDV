@@ -1,0 +1,13 @@
+{
+  "runner": "cdfx_names",
+  "check": "names",
+  "scalars": [
+    {"name": "Kp", "value": 1.5},
+    {"name": "Ki", "value": 0.5}
+  ],
+  "curves": [
+    {"name": "TorqueMap", "x_axis": [0.0, 100.0], "values": [10.0, 200.0]}
+  ],
+  "expect_names": ["Kp", "Ki", "TorqueMap"],
+  "expect_count": 3
+}

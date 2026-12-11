@@ -1,0 +1,13 @@
+{
+  "runner": "dbc_find_message",
+  "check": "find",
+  "find_by_name": [
+    {"name": "EngineStatus", "expect_id": 416, "expect_dlc": 8},
+    {"name": "VehicleSpeed", "expect_id": 257, "expect_dlc": 4}
+  ],
+  "find_by_id": [
+    {"msg_id": 416, "expect_name": "EngineStatus"},
+    {"msg_id": 257, "expect_name": "VehicleSpeed"}
+  ],
+  "expect_not_found": [999]
+}

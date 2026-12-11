@@ -1,0 +1,23 @@
+{
+  "runner": "cal_convert",
+  "check": "convert",
+  "tol": 1e-6,
+  "cases": [
+    {
+      "cm": {"conv_type": "LINEAR", "a": -40.0, "b": 0.1},
+      "raw": 1500.0, "phys": 110.0
+    },
+    {
+      "cm": {"conv_type": "LINEAR", "a": 0.0, "b": 0.25},
+      "raw": 2000.0, "phys": 500.0
+    },
+    {
+      "cm": {"conv_type": "IDENTICAL"},
+      "raw": 42.0, "phys": 42.0
+    },
+    {
+      "cm": {"conv_type": "LINEAR", "a": -273.15, "b": 1.0},
+      "raw": 300.0, "phys": 26.85
+    }
+  ]
+}

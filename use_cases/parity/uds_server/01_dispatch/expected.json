@@ -1,0 +1,17 @@
+{
+  "runner": "uds_server",
+  "check": "dispatch",
+  "set_dtcs": [
+    {"code": 13631489, "status": 9}
+  ],
+  "steps": [
+    {
+      "request": "3E00",
+      "expect_response": "7e00"
+    },
+    {
+      "request": "1901FF",
+      "expect_starts_with": "5901"
+    }
+  ]
+}

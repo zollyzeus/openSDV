@@ -1,0 +1,10 @@
+{
+  "runner": "capl",
+  "check": "execute",
+  "fire": [
+    {"event": "start"},
+    {"event": "message", "id": 256, "data": "0102030405060708"},
+    {"event": "message", "id": 512, "data": "aabbccdd"}
+  ],
+  "expect_sysvars": {"msg_count": 2, "saw_0x100": 1}
+}

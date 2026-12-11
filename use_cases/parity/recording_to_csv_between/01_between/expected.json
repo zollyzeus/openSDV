@@ -1,0 +1,16 @@
+{
+  "runner": "recording_to_csv_between",
+  "check": "to_csv_between",
+  "session_name": "between_test",
+  "events": [
+    {"type": "record", "signals": {"speed": 40.0}},
+    {"type": "checkpoint", "label": "phase_A"},
+    {"type": "record", "signals": {"speed": 50.0}},
+    {"type": "record", "signals": {"speed": 60.0}},
+    {"type": "checkpoint", "label": "phase_B"},
+    {"type": "record", "signals": {"speed": 70.0}}
+  ],
+  "from_label": "phase_A",
+  "to_label": "phase_B",
+  "expect_min_lines": 3
+}

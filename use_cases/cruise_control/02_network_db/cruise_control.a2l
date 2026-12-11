@@ -1,0 +1,154 @@
+ASAP2_VERSION 1 61
+
+/begin PROJECT CruiseControl_CC "openSDV Cruise Control ECU"
+
+  /begin HEADER "openSDV cruise control A2L — calibration + measurement"
+    VERSION "1.0.0"
+    PROJECT_NO CC_USECASE
+  /end HEADER
+
+  /begin MODULE CruiseControl "CruiseControl PID controller module"
+
+    /begin MOD_COMMON ""
+      BYTE_ORDER MSB_LAST
+      DATA_SIZE   WORD
+    /end MOD_COMMON
+
+    /* ── Record layouts ──────────────────────────────────────────── */
+    /begin RECORD_LAYOUT RL_Float
+      FNC_VALUES 1 FLOAT32_IEEE ROW_DIR DIRECT
+    /end RECORD_LAYOUT
+
+    /begin RECORD_LAYOUT RL_UWord
+      FNC_VALUES 1 UWORD ROW_DIR DIRECT
+    /end RECORD_LAYOUT
+
+    /begin RECORD_LAYOUT RL_UByte
+      FNC_VALUES 1 UBYTE ROW_DIR DIRECT
+    /end RECORD_LAYOUT
+
+    /* ── COMPU_METHOD: identity (1:1 no scaling) ─────────────────── */
+    /begin COMPU_METHOD CM_Identity "Linear 1:1 no conversion" RAT_FUNC "%6.3" "1"
+      COEFFS_LINEAR 1.0 0.0
+    /end COMPU_METHOD
+
+    /begin COMPU_METHOD CM_UWord "Linear 1:1 for integer words" RAT_FUNC "%d" "1"
+      COEFFS_LINEAR 1.0 0.0
+    /end COMPU_METHOD
+
+    /* ── CHARACTERISTIC: calibration parameters (writable via XCP) ─ */
+
+    /begin CHARACTERISTIC cc_kp "PID proportional gain" VALUE 0x40080000 RL_Float 0 CM_Identity 0.0 10.0
+      PHYS_UNIT "1/s"
+      ECU_ADDRESS_EXTENSION 0x00
+    /end CHARACTERISTIC
+
+    /begin CHARACTERISTIC cc_ki "PID integral gain" VALUE 0x40080004 RL_Float 0 CM_Identity 0.0 5.0
+      PHYS_UNIT "1/s^2"
+      ECU_ADDRESS_EXTENSION 0x00
+    /end CHARACTERISTIC
+
+    /begin CHARACTERISTIC cc_kd "PID derivative gain" VALUE 0x40080008 RL_Float 0 CM_Identity 0.0 2.0
+      PHYS_UNIT "s"
+      ECU_ADDRESS_EXTENSION 0x00
+    /end CHARACTERISTIC
+
+    /begin CHARACTERISTIC cc_min_speed "CC minimum activation speed" VALUE 0x4008000C RL_Float 0 CM_Identity 0.0 100.0
+      PHYS_UNIT "km/h"
+      ECU_ADDRESS_EXTENSION 0x00
+    /end CHARACTERISTIC
+
+    /begin CHARACTERISTIC cc_max_speed "CC maximum set speed" VALUE 0x40080010 RL_Float 0 CM_Identity 0.0 250.0
+      PHYS_UNIT "km/h"
+      ECU_ADDRESS_EXTENSION 0x00
+    /end CHARACTERISTIC
+
+    /begin CHARACTERISTIC cc_pid_integral_limit "PID integrator anti-windup limit" VALUE 0x40080014 RL_Float 0 CM_Identity 0.0 100.0
+      PHYS_UNIT ""
+      ECU_ADDRESS_EXTENSION 0x00
+    /end CHARACTERISTIC
+
+    /begin CHARACTERISTIC cc_speed_error_threshold "Speed error threshold for FAULT state" VALUE 0x40080018 RL_Float 0 CM_Identity 0.0 50.0
+      PHYS_UNIT "km/h"
+      ECU_ADDRESS_EXTENSION 0x00
+    /end CHARACTERISTIC
+
+    /begin CHARACTERISTIC nm_bus_sleep_timeout "NM bus-sleep timeout in ms" VALUE 0x40080100 RL_UWord 0 CM_UWord 0 10000
+      PHYS_UNIT "ms"
+      ECU_ADDRESS_EXTENSION 0x00
+    /end CHARACTERISTIC
+
+    /* ── MEASUREMENT: live signals (read-only via XCP) ──────────── */
+
+    /begin MEASUREMENT v_speed "Vehicle speed from VSS" FLOAT32_IEEE
+      READ_WRITE
+      ECU_ADDRESS 0x40080200
+      RESOLUTION 0.1
+      ACCURACY   0.5
+      LOWER_LIMIT 0.0
+      UPPER_LIMIT 300.0
+      PHYS_UNIT "km/h"
+    /end MEASUREMENT
+
+    /begin MEASUREMENT set_speed "CC target speed" FLOAT32_IEEE
+      READ_WRITE
+      ECU_ADDRESS 0x40080204
+      RESOLUTION 1.0
+      ACCURACY   1.0
+      LOWER_LIMIT 0.0
+      UPPER_LIMIT 250.0
+      PHYS_UNIT "km/h"
+    /end MEASUREMENT
+
+    /begin MEASUREMENT pid_output "PID controller output (throttle demand)" FLOAT32_IEEE
+      READ_WRITE
+      ECU_ADDRESS 0x40080208
+      RESOLUTION 0.01
+      ACCURACY   0.05
+      LOWER_LIMIT -100.0
+      UPPER_LIMIT 100.0
+      PHYS_UNIT "%"
+    /end MEASUREMENT
+
+    /begin MEASUREMENT rpm "Engine RPM" FLOAT32_IEEE
+      READ_WRITE
+      ECU_ADDRESS 0x4008020C
+      RESOLUTION 1.0
+      ACCURACY   10.0
+      LOWER_LIMIT 0.0
+      UPPER_LIMIT 8000.0
+      PHYS_UNIT "1/min"
+    /end MEASUREMENT
+
+    /begin MEASUREMENT engine_temp "Engine coolant temperature" FLOAT32_IEEE
+      READ_WRITE
+      ECU_ADDRESS 0x40080210
+      RESOLUTION 0.5
+      ACCURACY   1.0
+      LOWER_LIMIT -40.0
+      UPPER_LIMIT 150.0
+      PHYS_UNIT "degC"
+    /end MEASUREMENT
+
+    /begin MEASUREMENT cc_state "CC state machine state" UBYTE
+      READ_WRITE
+      ECU_ADDRESS 0x40080220
+      RESOLUTION 1
+      ACCURACY   0
+      LOWER_LIMIT 0
+      UPPER_LIMIT 15
+      /* 0=INACTIVE 1=ACTIVE 2=OVERRIDE 3=FAULT 4=RESUME */
+    /end MEASUREMENT
+
+    /begin MEASUREMENT dtc_count "Number of active DTCs" UBYTE
+      READ_WRITE
+      ECU_ADDRESS 0x40080224
+      RESOLUTION 1
+      ACCURACY   0
+      LOWER_LIMIT 0
+      UPPER_LIMIT 15
+    /end MEASUREMENT
+
+  /end MODULE
+
+/end PROJECT

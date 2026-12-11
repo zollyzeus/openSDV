@@ -1,0 +1,16 @@
+on message EngineStatus {
+  switch (val) {
+    case 0x01: output(EngineOn); break;
+    case 0x02: output(EngineOff); break;
+    default: output(EngineUnknown); break;
+  }
+}
+
+on timer speedTimer {
+  setTimer(speedTimer, 100);
+  output(SpeedDisplay);
+}
+
+on envVar IgnitionKey {
+  setTimer(speedTimer, 100);
+}

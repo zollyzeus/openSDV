@@ -1,0 +1,9 @@
+{
+  "runner": "hardware",
+  "check": "can_bridge_config",
+  "source": "vcan0",
+  "dest": "can0",
+  "bidirectional": true,
+  "expect_command_count": 2,
+  "expect_contains": ["vcan0", "can0", "cangw"]
+}

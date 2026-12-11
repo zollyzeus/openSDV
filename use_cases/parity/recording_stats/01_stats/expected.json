@@ -1,0 +1,12 @@
+{
+  "runner": "recording_stats",
+  "check": "stats",
+  "session_name": "parity_stats",
+  "entries": [
+    {"signals": {"speed": 50.0, "rpm": 2000.0}},
+    {"signals": {"speed": 60.0, "rpm": 2200.0}},
+    {"signals": {"speed": 70.0, "rpm": 2500.0}}
+  ],
+  "expect_signal_count": 2,
+  "expect_frame_count": 6
+}

@@ -1,0 +1,11 @@
+{
+  "runner": "a2l_store_remove",
+  "check": "remove",
+  "add_a2ls": [
+    {"name": "engine_a2l", "characteristics": ["EngineRPM", "Throttle"]},
+    {"name": "body_a2l", "characteristics": ["DoorStatus"]},
+    {"name": "hvac_a2l", "characteristics": ["TempSetpoint"]}
+  ],
+  "remove_names": ["body_a2l"],
+  "expect_count": 2
+}

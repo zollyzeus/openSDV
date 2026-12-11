@@ -1,0 +1,11 @@
+{
+  "runner": "measurement_trigger",
+  "check": "trigger",
+  "trigger_id": 256,
+  "frames": [
+    {"id": 512, "data": [1, 2, 3]},
+    {"id": 256, "data": [4, 5, 6]}
+  ],
+  "expect_triggered": true,
+  "expect_frame_count": 2
+}

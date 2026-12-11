@@ -1,0 +1,35 @@
+{
+  "runner": "tfs_report",
+  "check": "html_junit",
+  "suite_name": "CAN TFS Suite",
+  "results": [
+    {
+      "name": "tc_rpm_check",
+      "verdict": "pass",
+      "duration_s": 0.05,
+      "steps": [
+        {"id": "step_1", "verdict": "pass", "message": "RPM within range"}
+      ]
+    },
+    {
+      "name": "tc_speed_check",
+      "verdict": "fail",
+      "duration_s": 0.1,
+      "steps": [
+        {"id": "step_1", "verdict": "fail", "message": "Speed exceeded limit"}
+      ]
+    },
+    {
+      "name": "tc_brake_check",
+      "verdict": "pass",
+      "duration_s": 0.03,
+      "steps": [
+        {"id": "step_1", "verdict": "pass", "message": "Brake pressure nominal"}
+      ]
+    }
+  ],
+  "expect_html_pass_text": "PASS",
+  "expect_html_fail_text": "FAIL",
+  "expect_junit_tests": 3,
+  "expect_junit_failures": 1
+}

@@ -1,0 +1,7 @@
+{
+  "runner": "job_queue_submit",
+  "check": "submit",
+  "kind": "compute",
+  "return_value": 99,
+  "expect_list_count": 1
+}

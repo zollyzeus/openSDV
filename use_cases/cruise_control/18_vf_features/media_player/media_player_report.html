@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Media Player Sub-Menu (VF-310..313)</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 0; padding: 1.5rem 2rem;
+       background: #f8f9fa; color: #212529; }
+h1 { font-size: 1.4rem; margin-bottom: 1rem; }
+.summary { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; }
+.badge { padding: .3rem .8rem; border-radius: 4px; font-weight: 600; font-size: .9rem; }
+.pass  { background: #d1f5d3; color: #0a5a0d; }
+.fail  { background: #ffd6d6; color: #7a0000; }
+.error { background: #ffe8cc; color: #7a3300; }
+table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 6px;
+        box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+th { background: #343a40; color: #fff; text-align: left; padding: .6rem 1rem; font-size: .85rem; }
+td { padding: .55rem 1rem; border-bottom: 1px solid #e9ecef; font-size: .9rem; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+.v-pass    { color: #0a5a0d; font-weight: 600; }
+.v-fail    { color: #7a0000; font-weight: 600; }
+.v-error   { color: #7a3300; font-weight: 600; }
+.v-warning { color: #7a5500; font-weight: 600; }
+.v-comment { color: #555; }
+.steps { margin-top: .4rem; padding-left: 1rem; border-left: 3px solid #dee2e6;
+         font-size: .82rem; color: #495057; }
+.steps li { margin-bottom: .2rem; }
+</style></head>
+<body>
+<h1>Media Player Sub-Menu (VF-310..313)</h1>
+<p style="color:#6c757d;font-size:.85rem">2026-12-03 17:48:53</p>
+<div class="summary">
+  <span class="badge pass">Overall: PASS</span>
+  <span class="badge pass">Pass: 4</span>
+  <span class="badge fail">Fail: 0</span>
+  <span class="badge error">Error: 0</span>
+  <span>Total: 4</span>
+</div>
+<table>
+<thead><tr><th>Test Case</th><th>Verdict</th><th>Details</th><th>Time</th></tr></thead>
+<tbody><tr><td>TC-MED-001  MediaSource Encoding</td><td class="v-pass">PASS</td><td>5 source values validated: [&#x27;BT&#x27;, &#x27;USB&#x27;, &#x27;Radio&#x27;, &#x27;AUX&#x27;, &#x27;Stream&#x27;]<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>med_001_0</b> — MediaSource=0 → &#x27;BT&#x27;</li><li><span class="v-pass">[ PASS ]</span> <b>med_001_1</b> — MediaSource=1 → &#x27;USB&#x27;</li><li><span class="v-pass">[ PASS ]</span> <b>med_001_2</b> — MediaSource=2 → &#x27;Radio&#x27;</li><li><span class="v-pass">[ PASS ]</span> <b>med_001_3</b> — MediaSource=3 → &#x27;AUX&#x27;</li><li><span class="v-pass">[ PASS ]</span> <b>med_001_4</b> — MediaSource=4 → &#x27;Stream&#x27;</li></ul></td><td>0.000s</td></tr><tr><td>TC-MED-002  MediaPlayState Encoding</td><td class="v-pass">PASS</td><td>4 play states validated: [&#x27;Stopped&#x27;, &#x27;Playing&#x27;, &#x27;Paused&#x27;, &#x27;FF&#x27;]<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>med_002_0</b> — MediaPlayState=0 → &#x27;Stopped&#x27;</li><li><span class="v-pass">[ PASS ]</span> <b>med_002_1</b> — MediaPlayState=1 → &#x27;Playing&#x27;</li><li><span class="v-pass">[ PASS ]</span> <b>med_002_2</b> — MediaPlayState=2 → &#x27;Paused&#x27;</li><li><span class="v-pass">[ PASS ]</span> <b>med_002_3</b> — MediaPlayState=3 → &#x27;FF&#x27;</li></ul></td><td>0.000s</td></tr><tr><td>TC-MED-003  MediaVolume Range</td><td class="v-pass">PASS</td><td>Volume range 0..63 validated for [0, 10, 32, 50, 63]<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>med_003_0</b> — volume=0 in [0, 63]</li><li><span class="v-pass">[ PASS ]</span> <b>med_003_10</b> — volume=10 in [0, 63]</li><li><span class="v-pass">[ PASS ]</span> <b>med_003_32</b> — volume=32 in [0, 63]</li><li><span class="v-pass">[ PASS ]</span> <b>med_003_50</b> — volume=50 in [0, 63]</li><li><span class="v-pass">[ PASS ]</span> <b>med_003_63</b> — volume=63 in [0, 63]</li></ul></td><td>0.000s</td></tr><tr><td>TC-MED-004  MediaTrackID Range</td><td class="v-pass">PASS</td><td>TrackID range 0..8191 validated for [0, 1, 100, 4000, 8191]<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>med_004_0</b> — track_id=0 in [0, 8191]</li><li><span class="v-pass">[ PASS ]</span> <b>med_004_1</b> — track_id=1 in [0, 8191]</li><li><span class="v-pass">[ PASS ]</span> <b>med_004_100</b> — track_id=100 in [0, 8191]</li><li><span class="v-pass">[ PASS ]</span> <b>med_004_4000</b> — track_id=4000 in [0, 8191]</li><li><span class="v-pass">[ PASS ]</span> <b>med_004_8191</b> — track_id=8191 in [0, 8191]</li></ul></td><td>0.000s</td></tr></tbody>
+</table>
+</body></html>

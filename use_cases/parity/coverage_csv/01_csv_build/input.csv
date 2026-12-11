@@ -1,0 +1,6 @@
+id,title
+REQ-SYS-001,Vehicle speed must be measured accurately
+REQ-SYS-002,Engine RPM must be reported within 50ms
+REQ-SYS-003,Fault codes must be stored persistently
+REQ-SYS-004,CAN bus errors must be counted and reported
+REQ-SYS-005,Measurement session must be resumable

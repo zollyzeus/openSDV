@@ -1,0 +1,10 @@
+{
+  "runner": "dbc_list_signals",
+  "dbc_text": "VERSION \"\"\n\nNS_ :\n\nBS_:\n\nBU_:\n\nBO_ 416 EngineStatus: 8 Vector__XXX\n SG_ RPM : 0|16@1+ (0.5,0) [0|8000] \"rpm\" Vector__XXX\n SG_ Throttle : 16|8@1+ (1,0) [0|100] \"%\" Vector__XXX\n\nBO_ 512 BrakeStatus: 4 BECU\n SG_ Pressure : 0|8@1+ (1,0) [0|100] \"bar\" BECU\n\n",
+  "expect_signal_count": 3,
+  "signal_checks": [
+    {"name": "RPM",      "expect": {"message": "EngineStatus", "unit": "rpm",  "factor": 0.5}},
+    {"name": "Throttle", "expect": {"message": "EngineStatus", "unit": "%",    "factor": 1.0}},
+    {"name": "Pressure", "expect": {"message": "BrakeStatus",  "unit": "bar",  "factor": 1.0}}
+  ]
+}

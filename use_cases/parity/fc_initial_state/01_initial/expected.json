@@ -1,0 +1,7 @@
+{
+  "runner": "fc_initial_state",
+  "check": "initial",
+  "expect_state": "error-active",
+  "expect_tec": 0,
+  "expect_rec": 0
+}

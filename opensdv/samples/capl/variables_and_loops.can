@@ -1,0 +1,36 @@
+// CAPL subset example: global and local variables, arrays, while, for with break and continue,
+// a user function, and typed storage (a byte wraps, as in CAPL). Sends one Response (0x200) at start:
+// Status = wrapped byte (300 -> 44), Counter = sum of squares 1..4 (30).
+message Response resp;
+int squares[4];
+byte wrapped;
+
+int square(int x) {
+  return x * x;
+}
+
+on start {
+  int i = 0;
+  int total = 0;
+  while (i < 4) {
+    squares[i] = square(i + 1);
+    i++;
+  }
+  for (i = 0; i < 10; i++) {
+    if (i == 1) {
+      continue;
+    }
+    if (i == 4) {
+      break;
+    }
+    total += 0;
+  }
+  for (i = 0; i < 4; i++) {
+    total = total + squares[i];
+  }
+  wrapped = 300;
+  resp.Status = wrapped;
+  resp.Counter = total;
+  output(resp);
+  write("sent status=%d counter=%d", wrapped, total);
+}

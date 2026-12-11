@@ -1,0 +1,17 @@
+{
+  "runner": "dbc_add_message",
+  "check": "add_msg",
+  "add_messages": [
+    {
+      "id": 200,
+      "name": "NewMsg",
+      "dlc": 4,
+      "expect_fields": {
+        "id": 200,
+        "name": "NewMsg",
+        "dlc": 4
+      }
+    }
+  ],
+  "expect_message_ids": [100, 200]
+}

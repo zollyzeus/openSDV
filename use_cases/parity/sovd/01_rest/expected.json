@@ -1,0 +1,19 @@
+{
+  "runner": "sovd",
+  "check": "rest",
+  "known_dids": [61840, 61580],
+  "requests": [
+    {
+      "path": "/sovd/v1/capabilities",
+      "method": "GET",
+      "expect_status": 200,
+      "expect_body_contains": {"category": "node"}
+    },
+    {
+      "path": "/sovd/v1/data-oriented-services",
+      "method": "GET",
+      "expect_status": 200,
+      "expect_body_contains": {"items": null}
+    }
+  ]
+}

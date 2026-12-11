@@ -1,0 +1,16 @@
+{
+  "runner": "channel_fps",
+  "check": "fps",
+  "bitrate": 500000,
+  "frames": [
+    {"id": "0x1A0", "data": "01020304", "dlc": 4, "t": 0.0},
+    {"id": "0x1A0", "data": "05060708", "dlc": 4, "t": 0.1},
+    {"id": "0x1B0", "data": "0a0b",     "dlc": 2, "t": 0.2},
+    {"id": "0x1A0", "data": "09000000", "dlc": 4, "t": 0.3},
+    {"id": "0x1B0", "data": "ff00",     "dlc": 2, "t": 0.4},
+    {"id": "0x1A0", "data": "01010101", "dlc": 4, "t": 0.5}
+  ],
+  "snapshot_at": 1.0,
+  "expect_fps": 6.0,
+  "fps_tolerance": 0.5
+}

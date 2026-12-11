@@ -1,0 +1,26 @@
+// Sprint 1: string functions, snprintf, timeNowNS, file I/O
+variables {
+  char logPath[128];
+  char lineBuf[256];
+}
+
+on start {
+  int h;
+  long tns;
+  int n;
+
+  tns = timeNowNS();
+  snprintf(logPath, 128, "trace_%d.txt", tns);
+
+  strcpy(lineBuf, "openSDV trace");
+  n = strlen(lineBuf);
+  write("path=%s len=%d", logPath, n);
+
+  if (strcmp(lineBuf, "openSDV trace") == 0) {
+    write("string match ok");
+  }
+
+  h = fileOpen(logPath, "w");
+  fileWrite(h, "started at %d ns\n", tns);
+  fileClose(h);
+}

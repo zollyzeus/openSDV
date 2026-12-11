@@ -1,0 +1,13 @@
+{
+  "runner": "hardware",
+  "check": "hardware_describe",
+  "hw_type": "KvaserLeafLight",
+  "expect_keys": ["interface", "bitrate", "listen_only", "present", "state",
+                  "hardware", "usb_id", "fd_capable", "plugged_in"],
+  "expect_values": {
+    "interface":  "can0",
+    "bitrate":    500000,
+    "fd_capable": false,
+    "usb_id":     "0bfd:0120"
+  }
+}

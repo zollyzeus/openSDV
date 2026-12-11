@@ -1,0 +1,5 @@
+{
+  "runner": "dbc_export_text",
+  "check": "export_text",
+  "expect_in_text": ["BO_", "ExportMsg", "ExportSig", "SG_"]
+}

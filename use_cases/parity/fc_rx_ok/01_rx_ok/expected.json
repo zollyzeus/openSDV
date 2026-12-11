@@ -1,0 +1,8 @@
+{
+  "runner": "fc_rx_ok",
+  "check": "rx_ok",
+  "rx_errors": 5,
+  "expect_rec_before": 5,
+  "rx_oks": 3,
+  "expect_rec_after": 2
+}

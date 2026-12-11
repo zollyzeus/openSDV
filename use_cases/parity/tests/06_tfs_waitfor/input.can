@@ -1,0 +1,27 @@
+/* Sprint 2: testWaitFor* built-ins.
+   testWaitForTimeout: real wait (short, 20ms).
+   testWaitForMessage/Signal stubs return 0 (not received). */
+testcase TC_WaitTimeout() {
+  testWaitForTimeout(20);
+  testStepPass("after_wait", "20ms timeout elapsed");
+}
+
+testcase TC_WaitMessage() {
+  int r;
+  r = testWaitForMessage(0x200, 20);
+  if (r == 0) {
+    testStepPass("stub_zero", "message wait stub returned 0 as expected");
+  } else {
+    testStepFail("stub_nonzero", "unexpected stub return value");
+  }
+}
+
+testcase TC_WaitSignal() {
+  int r;
+  r = testWaitForSignalInRange("EngineRPM", 0, 8000, 20);
+  if (r == 0) {
+    testStepPass("stub_zero", "signal wait stub returned 0 as expected");
+  } else {
+    testStepFail("stub_fail", "unexpected stub return value");
+  }
+}

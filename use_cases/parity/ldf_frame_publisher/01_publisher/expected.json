@@ -1,0 +1,8 @@
+{
+  "runner": "ldf_frame_publisher",
+  "check": "frame_publisher",
+  "check_frames": [
+    {"name": "MasterFrame", "expect_publisher": "Master"},
+    {"name": "SlaveFrame",  "expect_publisher": "Slave1"}
+  ]
+}

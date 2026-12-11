@@ -1,0 +1,19 @@
+{
+  "runner": "edge_detector",
+  "check": "edges",
+  "rules": [
+    {"_alias": "rpm_rise",   "signal": "RPM",   "direction": "rising",  "threshold": 1000.0},
+    {"_alias": "speed_fall", "signal": "Speed", "direction": "falling", "threshold": 50.0}
+  ],
+  "expect_rule_count": 2,
+  "signal_events": [
+    {"signal": "RPM",   "value": 500.0},
+    {"signal": "RPM",   "value": 1500.0},
+    {"signal": "Speed", "value": 80.0},
+    {"signal": "Speed", "value": 30.0},
+    {"signal": "RPM",   "value": 800.0},
+    {"signal": "RPM",   "value": 2000.0}
+  ],
+  "expect_history_count": 3,
+  "expect_history_signals": ["RPM", "Speed"]
+}

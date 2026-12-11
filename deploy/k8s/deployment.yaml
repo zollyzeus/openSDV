@@ -1,0 +1,86 @@
+# openSDV platform (Dockerfile.opensdv) as a single-replica Deployment.
+#
+# WHY hostNetwork: the platform attaches to the host's SocketCAN interface (vcan0, created on the node
+# with `modprobe vcan` and `ip link add dev vcan0 type vcan`). A SocketCAN socket only sees interfaces
+# in the network namespace it is opened in. Kubernetes has no first-class equivalent of Docker's
+# `network_mode: host`; `hostNetwork: true` is the closest equivalent: the pod shares the node's
+# network namespace, so vcan0 and the loopback ports the protocol stacks use are visible.
+#
+# TRADEOFFS (not a clean solution):
+#   - The pod binds port 9000 on every node it runs on. Two pods, or any other service on port 9000,
+#     collide. Keep replicas at 1 and use strategy Recreate (below) so an update does not start a
+#     second copy while the first still holds the port.
+#   - The pod is not isolated by the cluster network: NetworkPolicy does not apply to hostNetwork pods,
+#     and the process sees every host interface. Restrict access at the node or firewall level.
+#   - Scheduling is pinned to nodes that have vcan loaded, via the label below. The pod cannot create
+#     vcan0 itself; the node must be prepared first (a host-level prerequisite, same as Compose).
+#   - Pod DNS needs dnsPolicy ClusterFirstWithHostNet to still resolve cluster names.
+#
+# Prerequisites on the target node (not provisioned by this manifest):
+#   sudo modprobe vcan && sudo ip link add dev vcan0 type vcan && sudo ip link set up vcan0
+#   kubectl label node <node-name> opensdv.io/vcan=true
+#
+# The image reference is a placeholder: build Dockerfile.opensdv, push it to a registry the cluster
+# can pull from, and set the image below.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opensdv
+  labels:
+    app.kubernetes.io/name: opensdv
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate  # hostNetwork binds port 9000 on the node: never run two copies at once
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: opensdv
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: opensdv
+    spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      nodeSelector:
+        opensdv.io/vcan: "true"
+      containers:
+        - name: opensdv
+          image: registry.example.com/opensdv:latest  # placeholder: set to your pushed image
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 9000
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: opensdv-config
+          securityContext:
+            capabilities:
+              add: ["NET_ADMIN"]  # interface checks inside the container, as in docker-compose.opensdv.yml
+          resources:
+            requests:
+              cpu: "1"
+              memory: 2Gi
+            limits:
+              memory: 6Gi  # each MCU/MPU vECU runs its own Renode or QEMU process
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            failureThreshold: 5
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: opensdv-data

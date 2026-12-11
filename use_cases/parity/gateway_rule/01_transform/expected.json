@@ -1,0 +1,14 @@
+{
+  "runner": "gateway_rule",
+  "check": "transform",
+  "rule_spec": {
+    "src": "0x1A0",
+    "dst": "0x2A0",
+    "ids": [416]
+  },
+  "transforms": [
+    {"data": "01020304", "expect_output": "01020304", "expect_ops": 0},
+    {"data": "deadbeef", "expect_output": "deadbeef", "expect_ops": 0}
+  ],
+  "expect_rule_src": "0x1A0"
+}

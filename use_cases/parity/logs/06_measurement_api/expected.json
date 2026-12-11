@@ -1,0 +1,16 @@
+{
+  "runner": "logs",
+  "format": "measurement",
+  "steps": [
+    {"action": "check_state", "state": "stopped"},
+    {"action": "start"},
+    {"action": "check_state", "state": "running"},
+    {"action": "push_frame", "id": 256, "data": "aabb"},
+    {"action": "push_frame", "id": 512, "data": "ccdd"},
+    {"action": "push_frame", "id": 256, "data": "eeff"},
+    {"action": "check_frame_count", "count": 3},
+    {"action": "stop"},
+    {"action": "check_state", "state": "stopped"},
+    {"action": "check_duration_gt", "threshold": 0.0}
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "runner": "reqforge_rtm",
+  "requirements": [
+    {"id": "REQ-001", "text": "Engine must start within 2s", "type": "functional",  "vm": "test",    "priority": "P1"},
+    {"id": "REQ-002", "text": "Speed must not exceed 200",   "type": "performance", "vm": "test",    "priority": "P2"},
+    {"id": "REQ-003", "text": "Network timeout < 100ms",     "type": "network-db",  "vm": "analyze", "priority": "P3"}
+  ],
+  "add_links": [
+    {"from": "REQ-001", "link_type": "test_file",  "to": "tests/test_engine.py"},
+    {"from": "REQ-001", "link_type": "impl_file",  "to": "src/engine.c"},
+    {"from": "REQ-001", "link_type": "ecu",        "to": "EngineECU"},
+    {"from": "REQ-002", "link_type": "test_file",  "to": "tests/test_speed.py"}
+  ],
+  "expect_row_count": 3,
+  "row_checks": [
+    {
+      "id": "REQ-001",
+      "expect": {
+        "Phase": "functional",
+        "Priority": "P1",
+        "Test File": "tests/test_engine.py",
+        "Impl File(s)": "src/engine.c"
+      }
+    },
+    {
+      "id": "REQ-002",
+      "expect": {
+        "Phase": "performance",
+        "Priority": "P2",
+        "Test File": "tests/test_speed.py"
+      }
+    },
+    {
+      "id": "REQ-003",
+      "expect": {
+        "Phase": "network-db",
+        "Test File": ""
+      }
+    }
+  ]
+}

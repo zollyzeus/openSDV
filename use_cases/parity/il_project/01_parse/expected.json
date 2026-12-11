@@ -1,0 +1,28 @@
+{
+  "runner": "il_project",
+  "check": "parse",
+  "spec": {
+    "name": "TestProject",
+    "channels": [
+      {
+        "channel": "vcan0",
+        "tick_ms": 2.0,
+        "tx_messages": {
+          "EngineData": {"id": "0x200", "signals": {"RPM": 0, "Throttle": 0}}
+        },
+        "rx_message_names": ["VehicleSpeed"]
+      }
+    ],
+    "panels": []
+  },
+  "expect_name": "TestProject",
+  "expect_channel_count": 1,
+  "expect_channels": [
+    {
+      "channel": "vcan0",
+      "tick_ms": 2.0,
+      "expect_tx_count": 1,
+      "expect_rx_count": 1
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "runner": "hardware",
+  "check": "sbc_cluster_encode",
+  "encodings": [
+    {
+      "fn": "ic_display",
+      "args": [80.0, 2000, 3],
+      "expect_hex": "500fa06000000000"
+    },
+    {
+      "fn": "ic_display",
+      "args": [0.0, 0, 0],
+      "expect_hex": "0000000000000000"
+    },
+    {
+      "fn": "ic_extended",
+      "args": [12345.6, 42.0, 75.0],
+      "expect_hex": "01e24001a44b0000"
+    },
+    {
+      "fn": "nm_heartbeat",
+      "args": [5],
+      "expect_hex": "0500000000000000"
+    }
+  ]
+}

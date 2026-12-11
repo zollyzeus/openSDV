@@ -1,0 +1,11 @@
+{
+  "runner": "webhook_remove",
+  "check": "remove",
+  "add_hooks": [
+    {"_alias": "h1", "url": "http://localhost:9001/a", "events": ["can_rx"]},
+    {"_alias": "h2", "url": "http://localhost:9002/b", "events": ["signal_update"]},
+    {"_alias": "h3", "url": "http://localhost:9003/c", "events": ["can_rx"]}
+  ],
+  "remove_aliases": ["h2"],
+  "expect_count": 2
+}

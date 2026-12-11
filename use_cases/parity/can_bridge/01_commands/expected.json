@@ -1,0 +1,27 @@
+{
+  "runner": "can_bridge",
+  "bridges": [
+    {
+      "source": "vcan0",
+      "dest": "vcan1",
+      "bidirectional": true,
+      "expect_describe": {
+        "source": "vcan0",
+        "dest": "vcan1",
+        "bidirectional": true
+      },
+      "cangw_cmd_contains": ["vcan0", "vcan1"]
+    },
+    {
+      "source": "can0",
+      "dest": "vcan0",
+      "bidirectional": false,
+      "expect_describe": {
+        "source": "can0",
+        "dest": "vcan0",
+        "bidirectional": false
+      },
+      "cangw_cmd_contains": ["can0", "vcan0"]
+    }
+  ]
+}

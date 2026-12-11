@@ -1,0 +1,11 @@
+{
+  "runner": "capl_runtime_str",
+  "check": "str_ops",
+  "checks": [
+    {"op": "str_cat",  "a": "hello",       "b": " world",  "expect": "hello world"},
+    {"op": "str_cmp",  "a": "abc",          "b": "abc",     "expect": 0},
+    {"op": "str_cmp",  "a": "abc",          "b": "abd",     "expect": -1},
+    {"op": "str_len",  "s": "hello",                        "expect": 5},
+    {"op": "str_str",  "haystack": "hello world", "needle": "world", "expect": 7}
+  ]
+}

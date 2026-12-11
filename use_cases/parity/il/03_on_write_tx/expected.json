@@ -1,0 +1,20 @@
+{
+  "runner": "il",
+  "check": "on_write",
+  "messages": [
+    {
+      "name": "VehicleData",
+      "can_id": 512,
+      "dlc": 8,
+      "mode": "on_write",
+      "period_ms": 100.0,
+      "signals": [
+        {"name": "Speed", "init_value": 0.0}
+      ]
+    }
+  ],
+  "writes": [
+    {"message": "VehicleData", "signal": "Speed", "value": 60.0}
+  ],
+  "expect_frames": 1
+}

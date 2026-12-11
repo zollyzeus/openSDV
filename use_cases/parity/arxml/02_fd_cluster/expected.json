@@ -1,0 +1,9 @@
+{
+  "runner": "arxml",
+  "clusters": 1,
+  "frames": 1,
+  "frame_names": ["FT_FD_Data"],
+  "fd_baud_rate": 2000000,
+  "frame_fd": true,
+  "frame_brs": true
+}

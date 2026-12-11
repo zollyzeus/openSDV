@@ -1,0 +1,294 @@
+VERSION ""
+
+NS_ :
+    NS_DESC_
+    CM_
+    BA_DEF_
+    BA_
+    VAL_
+    CAT_DEF_
+    CAT_
+    FILTER
+    BA_DEF_DEF_
+    EV_DATA_
+    ENVVAR_DATA_
+    SGTYPE_
+    SGTYPE_VAL_
+    BA_DEF_SGTYPE_
+    BA_DEF_SGTYPE_VAL_
+    BA_DEF_DEF_REL_
+    BA_DEF_REL_
+    BA_DEF_DEF_REL_
+    SGTYPE_VAL_
+
+BS_:
+
+BU_: CruiseControl SteeringController InstrumentCluster HeadUnit BodyControl DiagTester GatewayECU
+
+BO_ 200 VehicleSpeed: 4 BodyControl
+ SG_ VehicleSpeed : 0|16@1+ (0.1,0) [0|200] "km/h" CruiseControl,SteeringController,InstrumentCluster
+
+BO_ 300 BrakePedal: 1 BodyControl
+ SG_ BrakePedal : 0|1@1+ (1,0) [0|1] "" CruiseControl
+
+BO_ 100 CC_Command: 4 CruiseControl
+ SG_ CCActive     : 0|1@1+ (1,0) [0|1] "" SteeringController,InstrumentCluster
+ SG_ CC_SetSpeed  : 1|8@1+ (1,0) [0|200] "km/h" SteeringController,InstrumentCluster
+ SG_ CC_State     : 9|4@1+ (1,0) [0|15] "" InstrumentCluster
+ SG_ CC_WarningLevel : 13|2@1+ (1,0) [0|3] "" InstrumentCluster
+
+BO_ 500 CC_HMI: 2 HeadUnit
+ SG_ CC_HMI_Command : 0|4@1+ (1,0) [0|15] "" CruiseControl
+ SG_ CC_HMI_SetSpeed : 4|8@1+ (1,0) [0|255] "km/h" CruiseControl
+
+BO_ 201 ActualSpeed: 4 SteeringController
+ SG_ ActualSpeed : 0|16@1+ (0.1,0) [0|200] "km/h" CruiseControl,InstrumentCluster
+
+BO_ 512 IC_Display: 4 CruiseControl
+ SG_ IC_CC_State    : 0|4@1+ (1,0) [0|15] "" InstrumentCluster
+ SG_ IC_SetSpeed    : 4|8@1+ (1,0) [0|255] "km/h" InstrumentCluster
+ SG_ IC_ActualSpeed : 12|8@1+ (0.5,0) [0|200] "km/h" InstrumentCluster
+ SG_ IC_Warning     : 20|2@1+ (1,0) [0|3] "" InstrumentCluster
+
+BO_ 1792 UDS_Req: 8 DiagTester
+ SG_ UDS_SID    : 0|8@1+  (1,0) [0|255] "" CruiseControl,InstrumentCluster
+ SG_ UDS_SubFunc: 8|8@1+  (1,0) [0|255] "" CruiseControl,InstrumentCluster
+ SG_ UDS_Data1  : 16|8@1+ (1,0) [0|255] "" CruiseControl,InstrumentCluster
+ SG_ UDS_Data2  : 24|8@1+ (1,0) [0|255] "" CruiseControl,InstrumentCluster
+ SG_ UDS_Data3  : 32|8@1+ (1,0) [0|255] "" CruiseControl,InstrumentCluster
+ SG_ UDS_Data4  : 40|8@1+ (1,0) [0|255] "" CruiseControl,InstrumentCluster
+ SG_ UDS_Data5  : 48|8@1+ (1,0) [0|255] "" CruiseControl,InstrumentCluster
+ SG_ UDS_Data6  : 56|8@1+ (1,0) [0|255] "" CruiseControl,InstrumentCluster
+
+BO_ 1800 UDS_Resp: 8 CruiseControl
+ SG_ UDS_RespSID : 0|8@1+  (1,0) [0|255] "" DiagTester
+ SG_ UDS_RespDID1: 8|8@1+  (1,0) [0|255] "" DiagTester
+ SG_ UDS_RespDID2: 16|8@1+ (1,0) [0|255] "" DiagTester
+ SG_ UDS_RespData: 24|8@1+ (1,0) [0|255] "" DiagTester
+
+BO_ 2015 NM_CruiseControl: 8 CruiseControl
+ SG_ NM_NodeID   : 0|8@1+  (1,0) [0|255] "" GatewayECU
+ SG_ NM_CBV      : 8|8@1+  (1,0) [0|255] "" GatewayECU
+ SG_ NM_UserData : 16|48@1+(1,0) [0|0]   "" GatewayECU
+
+BO_ 2016 NM_InstrumentCluster: 8 InstrumentCluster
+ SG_ NM_NodeID   : 0|8@1+  (1,0) [0|255] "" GatewayECU
+ SG_ NM_CBV      : 8|8@1+  (1,0) [0|255] "" GatewayECU
+ SG_ NM_UserData : 16|48@1+(1,0) [0|0]   "" GatewayECU
+
+BO_ 2017 NM_BodyControl: 8 BodyControl
+ SG_ NM_NodeID   : 0|8@1+  (1,0) [0|255] "" GatewayECU
+ SG_ NM_CBV      : 8|8@1+  (1,0) [0|255] "" GatewayECU
+ SG_ NM_UserData : 16|48@1+(1,0) [0|0]   "" GatewayECU
+
+BO_ 600 DTC_Status: 2 CruiseControl
+ SG_ DTC_Active  : 0|1@1+  (1,0) [0|1] "" InstrumentCluster,DiagTester
+ SG_ DTC_Count   : 1|4@1+  (1,0) [0|15] "" InstrumentCluster,DiagTester
+ SG_ DTC_Code1   : 5|11@1+ (1,0) [0|2047] "" DiagTester
+
+BO_ 601 XCP_DTO: 8 CruiseControl
+ SG_ XCP_PID    : 0|8@1+  (1,0) [0|255] "" DiagTester
+ SG_ XCP_Data   : 8|56@1+ (1,0) [0|0]   "" DiagTester
+
+BO_ 602 XCP_CRO: 8 DiagTester
+ SG_ XCP_CMD    : 0|8@1+  (1,0) [0|255] "" CruiseControl
+ SG_ XCP_Data   : 8|56@1+ (1,0) [0|0]   "" CruiseControl
+
+BO_ 560 IC_HMI_Status: 2 HeadUnit
+ SG_ DoorOpen  : 0|1@1+ (1,0) [0|1]  "" InstrumentCluster
+ SG_ FuelLow   : 1|1@1+ (1,0) [0|1]  "" InstrumentCluster
+ SG_ LeftTurn  : 2|1@1+ (1,0) [0|1]  "" InstrumentCluster
+ SG_ RightTurn : 3|1@1+ (1,0) [0|1]  "" InstrumentCluster
+ SG_ HighBeam  : 4|1@1+ (1,0) [0|1]  "" InstrumentCluster
+ SG_ MusicOn   : 5|1@1+ (1,0) [0|1]  "" InstrumentCluster
+ SG_ EcoOn     : 6|1@1+ (1,0) [0|1]  "" InstrumentCluster
+ SG_ NavMode   : 8|4@1+ (1,0) [0|15] "" InstrumentCluster
+
+BO_ 561 IC_Extended: 4 BodyControl
+ SG_ EngineRPM     : 0|16@1+ (1,0) [0|8000] "rpm" InstrumentCluster
+ SG_ GearPos       : 16|4@1+ (1,0) [0|15]   ""    InstrumentCluster
+ SG_ TelltalesMask : 20|11@1+ (1,0) [0|2047] ""   InstrumentCluster
+
+BO_ 562 TelltaleMask2: 1 BodyControl
+ SG_ ABSFault   : 0|1@1+ (1,0) [0|1] "" InstrumentCluster
+ SG_ ESCActive  : 1|1@1+ (1,0) [0|1] "" InstrumentCluster
+ SG_ TPMSFault  : 2|1@1+ (1,0) [0|1] "" InstrumentCluster
+ SG_ HSAActive  : 3|1@1+ (1,0) [0|1] "" InstrumentCluster
+ SG_ RearFog    : 4|1@1+ (1,0) [0|1] "" InstrumentCluster
+ SG_ FrontFog   : 5|1@1+ (1,0) [0|1] "" InstrumentCluster
+
+BO_ 570 NavExtended: 5 HeadUnit
+ SG_ NavMode2       : 0|4@1+  (1,0)  [0|6]    ""    InstrumentCluster
+ SG_ SpeedLimit     : 4|8@1+  (1,0)  [0|250]  "km/h" InstrumentCluster
+ SG_ ETASeconds     : 12|16@1+ (1,0)  [0|65535] "s"  InstrumentCluster
+ SG_ NavDistance_m  : 28|12@1+ (1,0)  [0|4095]  "m"  InstrumentCluster
+
+BO_ 580 EVStatus: 4 CruiseControl
+ SG_ ERange_km     : 0|12@1+ (1,0)   [0|4095] "km" InstrumentCluster
+ SG_ EVReady       : 12|1@1+ (1,0)   [0|1]    ""   InstrumentCluster
+ SG_ RegenPower_kW : 13|7@1+ (1,-50) [-50|50] "kW" InstrumentCluster
+
+BO_ 590 HVACStatus: 3 HeadUnit
+ SG_ HvacSetpoint_C : 0|8@1+  (1,0)   [16|30]  "degC" InstrumentCluster
+ SG_ HvacFanSpeed   : 8|4@1+  (1,0)   [0|7]    ""     InstrumentCluster
+ SG_ HvacAcOn       : 12|1@1+ (1,0)   [0|1]    ""     InstrumentCluster
+ SG_ AmbientTemp_C  : 16|8@1+ (1,-40) [-40|85] "degC" InstrumentCluster
+
+CM_ BU_ DiagTester "External UDS/OBD-II tester ≡ Vector CANalyzer/CANoe diagnostic tester";
+CM_ BU_ GatewayECU "CAN-to-Ethernet gateway providing DoIP access ≡ GW ECU in real vehicle";
+CM_ BU_ CruiseControl "PID speed controller and CC state machine ECU";
+CM_ BU_ SteeringController "Throttle/brake actuator with vehicle dynamics model";
+CM_ BU_ InstrumentCluster "Virtual instrument cluster display ECU";
+CM_ BU_ HeadUnit "Driver HMI for cruise control activation and speed setting";
+CM_ BU_ BodyControl "Body control module: VSS and brake pedal publisher";
+
+CM_ SG_ 200 VehicleSpeed "Vehicle speed from VSS in km/h, factor 0.1, raw uint16";
+CM_ SG_ 300 BrakePedal "Brake pedal state: 0=released, 1=pressed";
+CM_ SG_ 100 CCActive "CC activation flag: 0=inactive, 1=active";
+CM_ SG_ 100 CC_SetSpeed "Target speed in km/h (integer)";
+CM_ SG_ 100 CC_State "CC state: 0=INACTIVE, 1=ACTIVE, 2=OVERRIDE, 3=FAULT, 4=RESUME";
+CM_ SG_ 100 CC_WarningLevel "Warning: 0=none, 1=saturation, 2=speed_error, 3=fault";
+CM_ SG_ 500 CC_HMI_Command "HMI command: 0=NOP, 1=SET, 2=RESUME, 3=CANCEL, 4=ACCEL, 5=DECEL";
+CM_ SG_ 500 CC_HMI_SetSpeed "Speed set by HMI in km/h";
+CM_ SG_ 201 ActualSpeed "Actual vehicle speed from steering controller, factor 0.1";
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 10000;
+BA_DEF_ SG_ "GenSigSendType" STRING;
+
+BA_ "GenMsgCycleTime" BO_ 200 10;
+BA_ "GenMsgCycleTime" BO_ 300 10;
+BA_ "GenMsgCycleTime" BO_ 100 10;
+BA_ "GenMsgCycleTime" BO_ 500 100;
+BA_ "GenMsgCycleTime" BO_ 201 10;
+BA_ "GenMsgCycleTime" BO_ 512 20;
+BA_ "GenMsgCycleTime" BO_ 600 100;
+BA_ "GenMsgCycleTime" BO_ 601 10;
+BA_ "GenMsgCycleTime" BO_ 560 20;
+BA_ "GenMsgCycleTime" BO_ 561 10;
+BA_ "GenMsgCycleTime" BO_ 2015 20;
+BA_ "GenMsgCycleTime" BO_ 2016 20;
+BA_ "GenMsgCycleTime" BO_ 2017 20;
+BA_ "GenMsgCycleTime" BO_ 562 50;
+BA_ "GenMsgCycleTime" BO_ 570 500;
+BA_ "GenMsgCycleTime" BO_ 580 200;
+BA_ "GenMsgCycleTime" BO_ 590 500;
+
+VAL_ 300 BrakePedal 0 "Released" 1 "Pressed" ;
+VAL_ 100 CCActive 0 "Inactive" 1 "Active" ;
+VAL_ 100 CC_State 0 "INACTIVE" 1 "ACTIVE" 2 "OVERRIDE" 3 "FAULT" 4 "RESUME" ;
+VAL_ 100 CC_WarningLevel 0 "None" 1 "Saturation" 2 "SpeedError" 3 "Fault" ;
+VAL_ 500 CC_HMI_Command 0 "NOP" 1 "SET" 2 "RESUME" 3 "CANCEL" 4 "ACCEL" 5 "DECEL" ;
+VAL_ 570 NavMode2 0 "Straight" 1 "Left" 2 "Right" 3 "Roundabout" 4 "UTurn" 5 "Merge" ;
+CM_ SG_ 570 NavDistance_m "Distance to next manoeuvre in metres; 0=not provided. DLC>=5 (backward-compatible extension).";
+CM_ SG_ 590 AmbientTemp_C "Ambient outside temperature; factor=1 offset=-40, raw 0==-40C, 128==88C. DLC>=3 extension.";
+
+BO_ 700 LaneStatus: 3 BodyControl
+ SG_ LDW_Left       : 0|1@1+ (1,0)    [0|1]      ""    InstrumentCluster
+ SG_ LDW_Right      : 1|1@1+ (1,0)    [0|1]      ""    InstrumentCluster
+ SG_ LKA_Active     : 2|1@1+ (1,0)    [0|1]      ""    InstrumentCluster
+ SG_ LKA_Override   : 3|1@1+ (1,0)    [0|1]      ""    InstrumentCluster
+ SG_ LaneOffset_cm  : 8|8@1+ (1,-127) [-127|127] "cm"  InstrumentCluster
+ SG_ LaneConf_pct   : 16|7@1+ (1,0)   [0|100]    "%"   InstrumentCluster
+
+BO_ 710 MediaStatus: 4 HeadUnit
+ SG_ MediaSource    : 0|3@1+  (1,0) [0|7]    ""   InstrumentCluster
+ SG_ MediaPlayState : 3|2@1+  (1,0) [0|3]    ""   InstrumentCluster
+ SG_ MediaVolume    : 5|6@1+  (1,0) [0|63]   ""   InstrumentCluster
+ SG_ MediaTrackID   : 11|13@1+ (1,0) [0|8191] ""  InstrumentCluster
+
+BO_ 720 WarningPack: 4 HeadUnit
+ SG_ WarnActive     : 0|1@1+  (1,0) [0|1]   ""  InstrumentCluster
+ SG_ WarnPriority   : 1|2@1+  (1,0) [0|3]   ""  InstrumentCluster
+ SG_ WarnCode       : 3|8@1+  (1,0) [0|255] ""  InstrumentCluster
+ SG_ WarnAckReq     : 11|1@1+ (1,0) [0|1]   ""  InstrumentCluster
+ SG_ WarnBlink      : 12|1@1+ (1,0) [0|1]   ""  InstrumentCluster
+ SG_ WarnCategory   : 13|3@1+ (1,0) [0|7]   ""  InstrumentCluster
+ SG_ WarnCount      : 16|4@1+ (1,0) [0|15]  ""  InstrumentCluster
+ SG_ WarnIndex      : 20|4@1+ (1,0) [0|15]  ""  InstrumentCluster
+
+BO_ 730 TripData: 8 BodyControl
+ SG_ TripDist_m     : 0|20@1+  (1,0)   [0|1048575] "m"       InstrumentCluster
+ SG_ AvgSpeed_kph   : 20|8@1+  (1,0)   [0|255]     "km/h"    InstrumentCluster
+ SG_ FuelEcon_dL100 : 28|8@1+  (0.1,0) [0|25.5]    "L/100km" InstrumentCluster
+ SG_ TripTime_s     : 36|20@1+ (1,0)   [0|1048575] "s"       InstrumentCluster
+
+BO_ 740 MaintenanceStatus: 4 HeadUnit
+ SG_ ServiceDue_km  : 0|16@1+ (1,0) [0|65535] "km" InstrumentCluster
+ SG_ OilLife_pct    : 16|7@1+ (1,0) [0|100]   "%"  InstrumentCluster
+ SG_ NextSvcType    : 23|3@1+ (1,0) [0|7]     ""   InstrumentCluster
+
+BO_ 750 SafetyPack: 2 BodyControl
+ SG_ SeatbeltDriver : 0|1@1+ (1,0) [0|1] "" InstrumentCluster
+ SG_ SeatbeltPass   : 1|1@1+ (1,0) [0|1] "" InstrumentCluster
+ SG_ DoorFL         : 2|1@1+ (1,0) [0|1] "" InstrumentCluster
+ SG_ DoorFR         : 3|1@1+ (1,0) [0|1] "" InstrumentCluster
+ SG_ DoorRL         : 4|1@1+ (1,0) [0|1] "" InstrumentCluster
+ SG_ DoorRR         : 5|1@1+ (1,0) [0|1] "" InstrumentCluster
+ SG_ TrunkOpen      : 6|1@1+ (1,0) [0|1] "" InstrumentCluster
+ SG_ AirbagFault    : 7|1@1+ (1,0) [0|1] "" InstrumentCluster
+
+BO_ 760 VehicleInfo: 4 BodyControl
+ SG_ Odometer_km    : 0|23@1+ (1,0) [0|8388607] "km"  InstrumentCluster
+ SG_ Heading_deg    : 23|9@1+ (1,0) [0|359]     "deg" InstrumentCluster
+
+CM_ SG_ 700 LDW_Left      "Lane Departure Warning left: 1=active when LaneOffset_cm < -20";
+CM_ SG_ 700 LDW_Right     "Lane Departure Warning right: 1=active when LaneOffset_cm > +20";
+CM_ SG_ 700 LKA_Active    "Lane-Keep Assist active: 1=LKA providing steering correction";
+CM_ SG_ 700 LKA_Override  "LKA driver override: 1=driver steering overrides LKA";
+CM_ SG_ 700 LaneOffset_cm "Lateral offset from lane centre in cm; factor=1 offset=-127, raw 0==-127cm";
+CM_ SG_ 700 LaneConf_pct  "Lane detection confidence 0..100%";
+CM_ SG_ 710 MediaSource    "Media source: 0=BT 1=USB 2=Radio 3=AUX 4=Stream";
+CM_ SG_ 710 MediaPlayState "Play state: 0=Stopped 1=Playing 2=Paused 3=FF";
+CM_ SG_ 710 MediaVolume    "Volume level 0..63";
+CM_ SG_ 710 MediaTrackID   "Current track/station ID 0..8191";
+CM_ SG_ 720 WarnActive     "1 when at least one warning is active";
+CM_ SG_ 720 WarnPriority   "Active warning priority: 0=Info 1=Low 2=High 3=Critical";
+CM_ SG_ 720 WarnCode       "Warning code 0..255 (application-defined)";
+CM_ SG_ 720 WarnBlink      "1=blink the warning banner (set for Critical priority)";
+CM_ SG_ 720 WarnCategory   "0=ADAS 1=Safety 2=Power 3=Door 4=Service 5=Nav 6=Driver 7=Diag";
+CM_ SG_ 720 WarnCount      "Total number of active warnings (0..15)";
+CM_ SG_ 720 WarnIndex      "Index of currently displayed warning in round-robin (0..WarnCount-1)";
+CM_ SG_ 730 TripDist_m     "Trip A distance in metres since last reset; 20-bit, max ~1048 km";
+CM_ SG_ 730 AvgSpeed_kph   "Average speed since trip reset in km/h";
+CM_ SG_ 730 FuelEcon_dL100 "Fuel economy in L/100km; factor=0.1, raw 72=7.2 L/100km";
+CM_ SG_ 730 TripTime_s     "Elapsed trip time in seconds since reset; 20-bit, max ~291 hrs";
+CM_ SG_ 740 ServiceDue_km  "Distance until next scheduled service in km; 0=overdue";
+CM_ SG_ 740 OilLife_pct    "Engine oil life remaining 0..100%";
+CM_ SG_ 740 NextSvcType    "0=OilFilter 1=TireRotation 2=BrakeFluid 3=AirFilter 4=Inspection 5=BrakeDisc 6=Coolant 7=Full";
+CM_ SG_ 750 SeatbeltDriver "Driver seatbelt: 1=belted 0=unbelted (warning active when 0)";
+CM_ SG_ 750 SeatbeltPass   "Passenger seatbelt: 1=belted 0=unbelted";
+CM_ SG_ 750 DoorFL         "Front-left door: 1=ajar/open";
+CM_ SG_ 750 DoorFR         "Front-right door: 1=ajar/open";
+CM_ SG_ 750 DoorRL         "Rear-left door: 1=ajar/open";
+CM_ SG_ 750 DoorRR         "Rear-right door: 1=ajar/open";
+CM_ SG_ 750 TrunkOpen      "Boot/trunk: 1=open";
+CM_ SG_ 750 AirbagFault    "Airbag system fault: 1=fault (RED telltale)";
+CM_ SG_ 760 Odometer_km    "Total vehicle odometer in km; 23-bit max 8388607 km; monotonically increasing";
+CM_ SG_ 760 Heading_deg    "Vehicle heading 0..359 degrees; 0=North, 90=East";
+
+BA_ "GenMsgCycleTime" BO_ 700 100;
+BA_ "GenMsgCycleTime" BO_ 710 100;
+BA_ "GenMsgCycleTime" BO_ 720 100;
+BA_ "GenMsgCycleTime" BO_ 730 100;
+BA_ "GenMsgCycleTime" BO_ 740 100;
+BA_ "GenMsgCycleTime" BO_ 750 100;
+BA_ "GenMsgCycleTime" BO_ 760 1000;
+
+VAL_ 710 MediaSource    0 "BT" 1 "USB" 2 "Radio" 3 "AUX" 4 "Stream" ;
+VAL_ 710 MediaPlayState 0 "Stopped" 1 "Playing" 2 "Paused" 3 "FF" ;
+VAL_ 720 WarnPriority   0 "Info" 1 "Low" 2 "High" 3 "Critical" ;
+VAL_ 720 WarnCategory   0 "ADAS" 1 "Safety" 2 "Power" 3 "Door" 4 "Service" 5 "Nav" 6 "Driver" 7 "Diag" ;
+VAL_ 740 NextSvcType    0 "OilFilter" 1 "TireRotation" 2 "BrakeFluid" 3 "AirFilter" 4 "Inspection" 5 "BrakeDisc" 6 "Coolant" 7 "Full" ;
+
+CM_ BO_ 562 "SW-BCM-005: layout, sender and cycle time are the normative definition; checked by 07_unit_tests/test_requirements_dbc.py";
+CM_ BO_ 561 "SW-BCM-006: layout, sender and cycle time are the normative definition; checked by 07_unit_tests/test_requirements_dbc.py";
+CM_ BO_ 570 "SW-HU-004: layout, sender and cycle time are the normative definition; checked by 07_unit_tests/test_requirements_dbc.py";
+CM_ BO_ 590 "SW-HU-005: layout, sender and cycle time are the normative definition; checked by 07_unit_tests/test_requirements_dbc.py";
+CM_ BO_ 580 "SW-CC-011: layout, sender and cycle time are the normative definition; checked by 07_unit_tests/test_requirements_dbc.py";
+CM_ BO_ 750 "SW-BCM-007: layout, sender and cycle time are the normative definition; checked by 07_unit_tests/test_requirements_dbc.py";
+CM_ BO_ 760 "SW-BCM-008: layout, sender and cycle time are the normative definition; checked by 07_unit_tests/test_requirements_dbc.py";
+CM_ BO_ 700 "SW-BCM-009: layout, sender and cycle time are the normative definition; checked by 07_unit_tests/test_requirements_dbc.py";
+CM_ BO_ 730 "SW-BCM-010: layout, sender and cycle time are the normative definition; checked by 07_unit_tests/test_requirements_dbc.py";
+CM_ BO_ 710 "SW-HU-006: layout, sender and cycle time are the normative definition; checked by 07_unit_tests/test_requirements_dbc.py";
+CM_ BO_ 740 "SW-HU-007: layout, sender and cycle time are the normative definition; checked by 07_unit_tests/test_requirements_dbc.py";
+CM_ BO_ 720 "SW-HU-008: layout, sender and cycle time are the normative definition; checked by 07_unit_tests/test_requirements_dbc.py";

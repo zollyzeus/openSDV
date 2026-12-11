@@ -1,0 +1,9 @@
+{
+  "runner": "node_start_all",
+  "check": "start_all",
+  "channel": "vcan0",
+  "nodes": [
+    {"name": "ECU_P", "role": "ECU"},
+    {"name": "ECU_Q", "role": "ECU"}
+  ]
+}

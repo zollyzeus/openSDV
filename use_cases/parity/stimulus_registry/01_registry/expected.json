@@ -1,0 +1,26 @@
+{
+  "runner": "stimulus_registry",
+  "channel": "vcan0",
+  "jobs": [
+    {
+      "name": "engine_stim",
+      "steps": [
+        {"id": "0x1A0", "data": "01020304", "delay_ms": 20},
+        {"id": "0x1A0", "data": "05060708", "delay_ms": 20}
+      ]
+    },
+    {
+      "name": "speed_stim",
+      "steps": [
+        {"id": "0x101", "data": "0A00", "delay_ms": 20},
+        {"id": "0x101", "data": "1400", "delay_ms": 20}
+      ]
+    }
+  ],
+  "wait_ms": 50,
+  "expect_job_count": 2,
+  "get_checks": [
+    {"name": "engine_stim", "expect": {"name": "engine_stim", "total_steps": 2}},
+    {"name": "speed_stim",  "expect": {"name": "speed_stim",  "total_steps": 2}}
+  ]
+}

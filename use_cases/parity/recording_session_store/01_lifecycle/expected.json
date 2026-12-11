@@ -1,0 +1,32 @@
+{
+  "runner": "recording_session_store",
+  "check": "lifecycle",
+  "create_sessions": [
+    {"_alias": "sess_a", "name": "EngineRun01", "signal_names": ["RPM", "Speed"]},
+    {"_alias": "sess_b", "name": "BrakeTest01", "signal_names": ["BrakePressure"]}
+  ],
+  "record_entries": [
+    {
+      "session": "sess_a",
+      "entries": [
+        {"time": 0.0, "signals": {"RPM": 1000.0, "Speed": 50.0}},
+        {"time": 0.5, "signals": {"RPM": 2000.0, "Speed": 60.0}},
+        {"time": 1.0, "signals": {"RPM": 3000.0, "Speed": 70.0}}
+      ],
+      "checkpoints": ["phase1_end"],
+      "stop": true
+    }
+  ],
+  "set_tags": [
+    {"session": "sess_a", "tags": {"type": "engine_test", "run": "hot"}}
+  ],
+  "expect_session_count": 2,
+  "expect_stats": [
+    {"session": "sess_a", "signal_count": 2, "frame_count": 6}
+  ],
+  "expect_checkpoints": [
+    {"session": "sess_a", "count": 1}
+  ],
+  "delete_sessions": ["sess_b"],
+  "expect_count_after_delete": 1
+}

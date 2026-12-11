@@ -1,0 +1,27 @@
+LIN_description_file;
+LIN_protocol_version = "2.1";
+LIN_language_version = "2.1";
+LIN_speed = 19.2 kbps;
+
+Nodes {
+  Master: BCM, 5 ms, 0.1 ms;
+  Slaves: RearLeftDoor;
+}
+
+Signals {
+  WindowPos: 8, 0, BCM, RearLeftDoor;
+  LockState: 1, 0, BCM, RearLeftDoor;
+}
+
+Frames {
+  DoorCtrl: 0x20, BCM, 2 {
+    WindowPos, 0;
+    LockState, 8;
+  }
+}
+
+Schedule_tables {
+  NormalTable {
+    DoorCtrl delay 10 ms;
+  }
+}

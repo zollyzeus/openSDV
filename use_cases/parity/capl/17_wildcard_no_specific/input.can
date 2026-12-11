@@ -1,0 +1,16 @@
+// Wildcard execute: on message * fires for every frame regardless of ID;
+// also verifies specific handler and wildcard both fire for the same frame.
+variables {
+  int wildcard_count = 0;
+  int specific_count = 0;
+}
+
+on message * {
+  wildcard_count = wildcard_count + 1;
+  putValue("wildcard_count", wildcard_count);
+}
+
+on message 0x200 {
+  specific_count = specific_count + 1;
+  putValue("specific_count", specific_count);
+}

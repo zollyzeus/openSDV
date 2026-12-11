@@ -1,0 +1,5 @@
+{
+  "runner": "capl_parser_advanced",
+  "check": "advanced",
+  "expect_in_tree": ["switch_stmt", "on_timer", "on_envvar", "case_label", "default_label", "speedTimer", "IgnitionKey"]
+}

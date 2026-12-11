@@ -1,0 +1,17 @@
+{
+  "runner": "dem_confirmed_latches",
+  "check": "confirmed_latches",
+  "register_dtcs": [
+    {"code": "P0400", "fail_threshold": 2, "pass_threshold": 2}
+  ],
+  "events": [
+    {"code": "P0400", "event": "failed"},
+    {"code": "P0400", "event": "failed"},
+    {"drive_cycle": true},
+    {"code": "P0400", "event": "passed"},
+    {"code": "P0400", "event": "passed"}
+  ],
+  "checks": [
+    {"code": "P0400", "expect_active": false, "expect_confirmed": true}
+  ]
+}

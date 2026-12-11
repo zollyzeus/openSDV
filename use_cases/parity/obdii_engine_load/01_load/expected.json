@@ -1,0 +1,8 @@
+{
+  "runner": "obdii_engine_load",
+  "check": "engine_load",
+  "checks": [
+    {"pid": 4, "value": 0,   "unit": "%", "tolerance": 0.0},
+    {"pid": 4, "value": 100, "unit": "%", "tolerance": 0.0}
+  ]
+}

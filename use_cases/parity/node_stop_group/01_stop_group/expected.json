@@ -1,0 +1,13 @@
+{
+  "runner": "node_stop_group",
+  "check": "stop_group",
+  "channel": "vcan0",
+  "nodes": [
+    {"name": "ECU_X", "role": "ECU"},
+    {"name": "ECU_Y", "role": "ECU"},
+    {"name": "ECU_Z", "role": "ECU"}
+  ],
+  "start_names": ["ECU_X", "ECU_Y", "ECU_Z"],
+  "stop_names": ["ECU_X", "ECU_Y"],
+  "expect_stopped_count": 2
+}

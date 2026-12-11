@@ -1,0 +1,11 @@
+{
+  "runner": "gateway_remove",
+  "check": "remove",
+  "add_rules": [
+    {"_alias": "r1", "src": "vcan0", "dst": "vcan1", "transform": []},
+    {"_alias": "r2", "src": "vcan0", "dst": "vcan1", "transform": []},
+    {"_alias": "r3", "src": "vcan1", "dst": "vcan0", "transform": []}
+  ],
+  "remove_aliases": ["r2"],
+  "expect_count": 2
+}

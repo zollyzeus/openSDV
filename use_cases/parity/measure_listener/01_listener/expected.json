@@ -1,0 +1,8 @@
+{
+  "runner": "measure_listener",
+  "check": "listener",
+  "run_ms": 50,
+  "expect_events": ["start", "stop"],
+  "min_duration_ms": 25,
+  "max_duration_ms": 500
+}

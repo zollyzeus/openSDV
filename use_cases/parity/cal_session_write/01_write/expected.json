@@ -1,0 +1,10 @@
+{
+  "runner": "cal_session_write",
+  "check": "write",
+  "steps": [
+    {"action": "inject_value", "name": "EngineRPM", "value": 3000.0}
+  ],
+  "expect_measurements": [
+    {"name": "EngineRPM", "value": 300.0}
+  ]
+}

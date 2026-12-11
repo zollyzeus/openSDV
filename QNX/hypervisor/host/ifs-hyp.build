@@ -1,0 +1,256 @@
+###############################################################################
+# IFS Build file — QNX Hypervisor host (openSDV hackathon)
+#
+# Based on the standard QNX SDP 8.0 ifs.build, with:
+#   1. startup-hyp.sh replaces startup.sh (devb-ahci instead of devb-eide)
+#   2. QNX Hypervisor: qvm + qvm-vmx + 16 vdev DLLs
+#   3. Guest IFS images embedded in /proc/boot
+#   4. devb-ahci added, devb-eide removed
+#   5. QNX Screen stack for HMI (optional — host can run ic_qnx_screen standalone)
+#
+# Build:
+#   source ~/qnx800/qnxsdp-env.sh
+#   cd QNX/hypervisor && make all   # builds guest IFS images first
+#   cd QNX/images/qemu-x86 && make hyp
+###############################################################################
+
+[search=${QNX_TARGET}/x86_64:${QNX_TARGET}/x86_64/boot/sys:${QNX_TARGET}]
+
+[+dupignore]
+[+optional]
+
+[uid=0 gid=0 dperms=0555 perms=0555]
+
+# image=20m matches the standard ifs load address; [image=64m] caused mkifs
+# to skip the multiboot prefix, leaving no multiboot header in the output file
+[image=20m]
+[virtual=x86_64,multiboot ] boot = {
+    startup-x86 -Q enable -D8250..115200 -zz
+    PATH=/proc/boot:/system/bin
+    LD_LIBRARY_PATH=/proc/boot:/system/lib:/system/lib/dll
+    [+keeplinked uid=0 gid=0 perms=0700 ] LDQNX=/proc/boot/ldqnx-64.so.2 CONFIG_PATH=/proc/boot:/system/etc procnto-smp-instr -mr -d 0777 -u 0777
+}
+
+[+script] startup-script = {
+    TERM=qansi
+    HOME=/data/home/root
+    PCI_BKWD_COMPAT_MODULE=/proc/boot/pci_bkwd_compat.so
+    PCI_SLOG_MODULE=pci_slog2.so
+    PCI_CAP_MODULE_DIR=/proc/boot
+    setconf TIMEZONE UTC0
+    mount -uo noexec /dev/shmem
+    rtc hw
+    /proc/boot/startup.sh
+    display_msg "Startup complete"
+    uname -a
+    reopen /dev/ser1
+}
+
+# Hypervisor host startup (devb-ahci variant)
+startup.sh=QNX/hypervisor/host/startup-hyp.sh
+[perms=0755] mount_fs.sh=/tmp/qnx_hyp_build_stage/output/build/mount_fs.sh
+
+#############################################
+### Toybox
+#############################################
+toybox=usr/bin/toybox
+[type=link] cat=toybox
+[type=link] chmod=toybox
+[type=link] dd=toybox
+[type=link] echo=toybox
+[type=link] ln=toybox
+[type=link] ls=toybox
+[type=link] mkdir=toybox
+[type=link] mv=toybox
+[type=link] rm=toybox
+[type=link] grep=toybox
+[type=link] sleep=toybox
+
+#############################################
+### Utilities
+#############################################
+bin/on
+[type=link] waitfor=on
+[type=link] ability=on
+sbin/rtc
+bin/setfacl
+bin/ksh
+bin/pidin
+[type=link] sh=ksh
+bin/mount
+bin/umount
+usr/bin/getconf
+[type=link] setconf=getconf
+sbin/devc-ser8250
+bin/slog2info
+
+#############################################
+### Services (AHCI replaces eide)
+#############################################
+sbin/devb-ahci
+bin/slogger2
+sbin/fsevmgr
+
+#############################################
+### PCI
+#############################################
+
+[perms=0444] pci_server.cfg = {
+[buscfg]
+DO_BUS_CONFIG=no
+
+[envars]
+PCI_DEBUG_MODULE=pci_debug2.so
+PCI_HW_MODULE=pci_hw-Intel_x86.so
+PCI_HW_CONFIG_FILE=/proc/boot/pci_hw.cfg
+}
+
+# ICH9/q35 interrupt routing (AHCI at 00:1f.2, virtio at 00:03.0 etc.)
+[perms=0444] pci_hw.cfg = {
+[interrupts]
+B0:D31:F2    A    16
+B0:D31:F2    B    17
+B0:D31:F2    C    18
+B0:D31:F2    D    19
+B0:D3:F0     A    11
+B0:D3:F0     B    10
+B0:D3:F0     C    11
+B0:D3:F0     D    10
+}
+
+lib/dll/pci/pci_hw-Intel_x86.so
+lib/dll/pci/pci_slog2.so
+lib/dll/pci/pci_cap-0x01.so
+lib/dll/pci/pci_cap-0x05.so
+lib/dll/pci/pci_cap-0x10.so
+lib/dll/pci/pci_cap-0x11.so
+lib/dll/pci/pci_strings.so
+lib/dll/pci/pci_bkwd_compat.so
+lib/dll/pci/pci_debug2.so
+lib/libpci_hw_common.so.3.0
+sbin/pci-server
+
+#############################################
+### QNX Hypervisor: qvm + vdev DLLs
+#############################################
+sbin/qvm
+sbin/qvm-vmx
+
+# Virtual device DLLs (qvm loads these by name from LD_LIBRARY_PATH)
+lib/dll/vdev-8259.so
+lib/dll/vdev-hpet.so
+lib/dll/vdev-ioapic.so
+lib/dll/vdev-mc146818.so
+lib/dll/vdev-pci-dummy.so
+lib/dll/vdev-pckeyboard.so
+lib/dll/vdev-progress.so
+lib/dll/vdev-ser8250.so
+lib/dll/vdev-shmem.so
+lib/dll/vdev-smmu.so
+lib/dll/vdev-timer8254.so
+lib/dll/vdev-virtio-blk.so
+lib/dll/vdev-virtio-console.so
+lib/dll/vdev-virtio-entropy.so
+lib/dll/vdev-virtio-net.so
+lib/dll/vdev-wdt-ib700.so
+
+# qvm guest startup script
+[perms=0755] qvm-start.sh = QNX/hypervisor/qvm-start.sh
+
+# Guest qvmconf files (6 SDV domains: ADAS hub + 5 spokes)
+[perms=0444] opensdv-guest-adas.qvmconf = QNX/hypervisor/guest-adas/opensdv-guest-adas.qvmconf
+[perms=0444] opensdv-guest-cockpit.qvmconf = QNX/hypervisor/guest-cockpit/opensdv-guest-cockpit.qvmconf
+[perms=0444] opensdv-guest-body.qvmconf = QNX/hypervisor/guest-body/opensdv-guest-body.qvmconf
+[perms=0444] opensdv-guest-connectivity.qvmconf = QNX/hypervisor/guest-connectivity/opensdv-guest-connectivity.qvmconf
+[perms=0444] opensdv-guest-powertrain.qvmconf = QNX/hypervisor/guest-powertrain/opensdv-guest-powertrain.qvmconf
+[perms=0444] opensdv-guest-gateway.qvmconf = QNX/hypervisor/guest-gateway/opensdv-guest-gateway.qvmconf
+
+# Guest IFS images (built by: cd QNX/hypervisor && make all)
+[perms=0444] guest-adas.ifs = QNX/hypervisor/guest-adas/guest-adas.ifs
+[perms=0444] guest-cockpit.ifs = QNX/hypervisor/guest-cockpit/guest-cockpit.ifs
+[perms=0444] guest-body.ifs = QNX/hypervisor/guest-body/guest-body.ifs
+[perms=0444] guest-connectivity.ifs = QNX/hypervisor/guest-connectivity/guest-connectivity.ifs
+[perms=0444] guest-powertrain.ifs = QNX/hypervisor/guest-powertrain/guest-powertrain.ifs
+[perms=0444] guest-gateway.ifs = QNX/hypervisor/guest-gateway/guest-gateway.ifs
+
+#############################################
+### QNX Screen (for host standalone + guest HMI build)
+#############################################
+[+optional perms=0755] screen = ${QNX_TARGET}/x86_64/sbin/screen
+[+optional perms=0644] screen.conf = /tmp/qnx_screen.conf
+[+optional] libscreen.so.1 = ${QNX_TARGET}/x86_64/usr/lib/libscreen.so.1
+[+optional type=link] libscreen.so = libscreen.so.1
+[+optional] libWFD.so.1 = ${QNX_TARGET}/x86_64/usr/lib/libWFD.so.1
+[+optional] libscrmem.so.1 = ${QNX_TARGET}/x86_64/lib/libscrmem.so.1
+[+optional] libmemobj.so.1 = ${QNX_TARGET}/x86_64/lib/libmemobj.so.1
+[+optional] dll/screen-sw.so = ${QNX_TARGET}/x86_64/lib/dll/screen-sw.so
+[+optional] dll/screen-stdbuf.so = ${QNX_TARGET}/x86_64/lib/dll/screen-stdbuf.so
+
+#############################################
+### openSDV ECU + HMI binaries (host fallback)
+#############################################
+[perms=0755] qnx_cruise_ecu = /tmp/qnx_cruise_ecu_build
+[+optional perms=0755] ic_qnx_screen = /tmp/ic_qnx_screen_build
+
+#############################################
+### Miscellaneous
+#############################################
+[perms=0444] build/options=/tmp/qnx_hyp_build_stage/local/options
+[perms=0444] build/options.inc=/tmp/qnx_hyp_build_stage/output/inc/options.inc
+[perms=0444] build/ifs.build=QNX/hypervisor/host/ifs-hyp.build
+
+[perms=0444] build.date = output/build/build.date
+
+#############################################
+### Customization
+#############################################
+
+[-autolink]
+
+lib/libc.so.6
+usr/lib/ldqnx-64.so.2
+lib/libgcc_s.so.1
+lib/libm.so.3
+lib/libcam.so.2
+lib/dll/io-blk.so
+lib/dll/cam-disk.so
+lib/dll/fs-qnx6.so
+lib/dll/fs-dos.so
+lib/libslog2.so.1
+[type=link] libslog2.so=libslog2.so.1
+usr/lib/libcrypto.so.3
+lib/libsocket.so.4
+[type=link] libsocket.so=libsocket.so.4
+usr/lib/libz.so.2
+lib/libslog2shim.so.1
+lib/libsecpol.so.1
+lib/libpci.so.3.0
+lib/libjson.so.1
+lib/libslog2parse.so.1
+lib/libjail.so.1
+lib/libfsnotify.so.1
+
+usr/lib/libqcrypto.so.1.0
+lib/dll/qcrypto-openssl-3.so
+lib/libqh.so.1
+lib/libregex.so.1
+
+[uid=0 gid=0 perms=0444] qcrypto.conf={
+openssl-3 tags=*
+}
+
+[type=link] /bin/ksh=/proc/boot/ksh
+[type=link] /bin/sh=/proc/boot/ksh
+[type=link] /bin/cp=/proc/boot/toybox
+[type=link] /bin/rm=/proc/boot/toybox
+[type=link] /usr/bin/ssh=/system/bin/ssh
+[type=link] /tmp=/data/var/tmp
+[type=link] /usr/share/terminfo=/system/etc/terminfo
+[type=link] /etc=/data/var/etc
+[type=link] /var=/data/var
+
+#############################################
+### QTD
+#############################################
+qtd_public_key.pem=local/misc_files/qtd_public_key.pem
+fs-qtd.so=lib/dll/fs-qtd.so

@@ -1,0 +1,11 @@
+{
+  "runner": "cdfx_get_type",
+  "check": "get_type",
+  "scalars": [
+    {"name": "Kp", "value": 1.5}
+  ],
+  "checks": [
+    {"name": "Kp", "expect_type": "VALUE"},
+    {"name": "Missing", "expect_none": true}
+  ]
+}

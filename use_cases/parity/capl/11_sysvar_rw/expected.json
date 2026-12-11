@@ -1,0 +1,10 @@
+{
+  "runner": "capl",
+  "check": "execute",
+  "fire": [
+    {"event": "start"},
+    {"event": "sysvar", "name": "RPM_Request", "value": 1500},
+    {"event": "sysvar", "name": "RPM_Request", "value": 2000}
+  ],
+  "expect_sysvars": {"counter": 42, "doubled": 84, "trigger_count": 2}
+}

@@ -1,0 +1,14 @@
+{
+  "runner": "recording_checkpoints",
+  "check": "checkpoints",
+  "session_name": "chk_test",
+  "events": [
+    {"type": "record", "signals": {"speed": 50.0}},
+    {"type": "checkpoint", "label": "phase1_start"},
+    {"type": "record", "signals": {"speed": 60.0}},
+    {"type": "checkpoint", "label": "phase2_start"},
+    {"type": "record", "signals": {"speed": 70.0}}
+  ],
+  "expect_checkpoint_count": 2,
+  "expect_labels": ["phase1_start", "phase2_start"]
+}

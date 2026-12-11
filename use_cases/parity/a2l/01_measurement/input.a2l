@@ -1,0 +1,49 @@
+/begin PROJECT CruiseControl ""
+
+  /begin MODULE ECU ""
+
+    /begin RECORD_LAYOUT RecordU8
+      FNC_VALUES 1 UBYTE ROW_DIR DIRECT
+    /end RECORD_LAYOUT
+
+    /begin RECORD_LAYOUT RecordF32
+      FNC_VALUES 1 FLOAT32_IEEE ROW_DIR DIRECT
+    /end RECORD_LAYOUT
+
+    /begin MEASUREMENT engine_rpm ""
+      FLOAT32_IEEE
+      ECU_ADDRESS 0x40000100
+      DISPLAY_IDENTIFIER Engine.rpm
+      FORMAT "%.1f"
+      PHYS_UNIT "rpm"
+      LOWER_LIMIT 0
+      UPPER_LIMIT 8000
+    /end MEASUREMENT
+
+    /begin MEASUREMENT vehicle_speed ""
+      FLOAT32_IEEE
+      ECU_ADDRESS 0x40000104
+      FORMAT "%.2f"
+      PHYS_UNIT "km/h"
+      LOWER_LIMIT 0
+      UPPER_LIMIT 300
+    /end MEASUREMENT
+
+    /begin CHARACTERISTIC speed_setpoint ""
+      VALUE 0x4000010C RecordF32
+      FORMAT "%.1f"
+      PHYS_UNIT "km/h"
+      LOWER_LIMIT 0
+      UPPER_LIMIT 200
+    /end CHARACTERISTIC
+
+    /begin CHARACTERISTIC throttle_gain ""
+      VALUE 0x40000110 RecordF32
+      FORMAT "%.3f"
+      LOWER_LIMIT 0
+      UPPER_LIMIT 10
+    /end CHARACTERISTIC
+
+  /end MODULE
+
+/end PROJECT

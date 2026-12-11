@@ -1,0 +1,19 @@
+{
+  "runner": "signal_recorder",
+  "check": "record",
+  "record_frames": [
+    {"signals": {"RPM": 1000.0, "Speed": 50.0},  "ts": 0.0},
+    {"signals": {"RPM": 2000.0, "Speed": 60.0},  "ts": 0.5, "checkpoint": "phase1_end"},
+    {"signals": {"RPM": 3000.0, "Speed": 70.0},  "ts": 1.0},
+    {"signals": {"RPM": 2500.0, "Speed": 65.0},  "ts": 1.5, "checkpoint": "phase2_end"},
+    {"signals": {"RPM": 1500.0, "Speed": 55.0},  "ts": 2.0}
+  ],
+  "expect_row_count": 10,
+  "expect_checkpoint_count": 2,
+  "expect_checkpoint_labels": ["phase1_end", "phase2_end"],
+  "expect_csv": {
+    "data_rows": 10,
+    "header_cols": ["time", "signal", "value"]
+  },
+  "expect_state": "idle"
+}

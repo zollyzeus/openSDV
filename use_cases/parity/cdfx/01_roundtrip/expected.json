@@ -1,0 +1,16 @@
+{
+  "runner": "cdfx",
+  "check": "roundtrip",
+  "scalars": [
+    {"name": "IdleRPM", "value": 800.0, "unit": "rpm"},
+    {"name": "MaxBoost", "value": 1.5, "unit": "bar"}
+  ],
+  "curves": [
+    {"name": "ThrottleMap", "x_axis": [0, 50, 100], "y_axis": [0.0, 0.6, 1.0]}
+  ],
+  "expect_names": ["IdleRPM", "MaxBoost", "ThrottleMap"],
+  "expect_scalars": [
+    {"name": "IdleRPM", "value": 800.0},
+    {"name": "MaxBoost", "value": 1.5}
+  ]
+}

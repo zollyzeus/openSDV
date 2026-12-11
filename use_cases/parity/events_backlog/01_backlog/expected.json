@@ -1,0 +1,18 @@
+{
+  "runner": "events_backlog",
+  "check": "backlog",
+  "emit": [
+    {"event": "rpm_update",   "payload": {"value": 5000.0, "channel": "vcan0"}},
+    {"event": "rpm_update",   "payload": {"value": 6000.0, "channel": "vcan0"}},
+    {"event": "speed_update", "payload": {"value": 60.0}},
+    {"event": "rpm_update",   "payload": {"value": 7000.0, "channel": "vcan0"}},
+    {"event": "temp_update",  "payload": {"value": 85.0}}
+  ],
+  "expect_backlog": [
+    {"count": 5},
+    {"event": "rpm_update",   "count": 3, "check_first": [{"key": "value", "value": 5000.0}]},
+    {"event": "speed_update", "count": 1},
+    {"event": "temp_update",  "count": 1}
+  ],
+  "reset_and_check": true
+}

@@ -1,0 +1,598 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>openSDV Market Demos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap">
+<style>
+:root {
+  --bg:       #080b10;
+  --surface:  #101520;
+  --surface2: #161e2a;
+  --border:   #1c2535;
+  --fg:       #dce8f5;
+  --muted:    #5e738a;
+  --teal:     #2dd4bf;
+  --blue:     #60a5fa;
+  --amber:    #f59e0b;
+  --red:      #f87171;
+  --green:    #34d399;
+  --purple:   #a78bfa;
+  --orange:   #fb923c;
+  color-scheme: dark;
+  --font-head: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --bg: #f0f4f8; --surface: #fff; --surface2: #f8fafc; --border: #d1dbe8;
+  --fg: #111827; --muted: #64748b; --teal: #0d9488; --blue: #2563eb;
+  --amber: #d97706; color-scheme: light;
+}}
+:root[data-theme="light"] {
+  --bg: #f0f4f8; --surface: #fff; --surface2: #f8fafc; --border: #d1dbe8;
+  --fg: #111827; --muted: #64748b; --teal: #0d9488; --blue: #2563eb;
+  --amber: #d97706; color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 14px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+header {
+  position: sticky; top: env(safe-area-inset-top, 0px);
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  padding-block: 12px; display: flex; align-items: center;
+  justify-content: space-between; gap: 10px; z-index: 20;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); z-index: 21; background: var(--bg);
+}
+.logo { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+.nav-tabs { display: flex; gap: 4px; }
+.tab-btn {
+  font-family: var(--font-mono); font-size: 11px; padding: 4px 12px;
+  border: 1px solid var(--border); border-radius: 20px; background: transparent;
+  color: var(--muted); cursor: pointer; transition: all .15s;
+}
+.tab-btn:hover { border-color: var(--teal); color: var(--teal); }
+.tab-btn.active { background: color-mix(in srgb, var(--teal) 15%, transparent); border-color: var(--teal); color: var(--teal); }
+
+main { max-width: 1000px; margin: 0 auto; padding-block: 40px; }
+
+/* ── View: market overview ── */
+.market-hero { margin-bottom: 48px; text-align: center; }
+.market-hero h1 { font-family: var(--font-head); font-size: clamp(24px,4vw,40px); font-weight: 700; text-wrap: balance; margin-bottom: 12px; }
+.market-hero h1 em { font-style: normal; color: var(--teal); }
+.market-hero p { color: var(--muted); font-size: 14px; max-width: 560px; margin: 0 auto; }
+
+.gap-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 48px; }
+.gap-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: border-color .15s;
+}
+.gap-card:hover { border-color: color-mix(in srgb, var(--teal) 40%, transparent); }
+.gap-card.demo-1 { border-left: 3px solid var(--red); }
+.gap-card.demo-2 { border-left: 3px solid var(--blue); }
+.gap-card.demo-3 { border-left: 3px solid var(--amber); }
+.card-eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.card-title { font-family: var(--font-head); font-size: 15px; font-weight: 600; }
+.card-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.card-price { font-family: var(--font-mono); font-size: 11px; }
+.price-commercial { color: var(--red); }
+.price-oss { color: var(--green); }
+.card-btn {
+  align-self: flex-start; font-family: var(--font-mono); font-size: 11px;
+  padding: 5px 14px; border: 1px solid var(--border); border-radius: 20px;
+  background: transparent; color: var(--muted); cursor: pointer;
+  transition: all .15s; margin-top: auto;
+}
+.demo-1 .card-btn:hover { border-color: var(--red); color: var(--red); }
+.demo-2 .card-btn:hover { border-color: var(--blue); color: var(--blue); }
+.demo-3 .card-btn:hover { border-color: var(--amber); color: var(--amber); }
+
+/* ── View: storyboard ── */
+.demo-view { display: none; }
+.demo-view.active { display: block; }
+
+.demo-header { margin-bottom: 32px; }
+.demo-title { font-family: var(--font-head); font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.demo-subtitle { font-size: 13px; color: var(--muted); max-width: 600px; }
+
+.beat-timeline { display: flex; flex-direction: column; gap: 0; margin-bottom: 48px; }
+.beat {
+  display: grid; grid-template-columns: 80px 1fr;
+  gap: 0 20px; position: relative;
+}
+.beat + .beat { margin-top: 16px; }
+.beat::before {
+  content: ""; position: absolute; left: 80px; top: 0; bottom: -16px;
+  width: 1px; background: var(--border);
+}
+.beat:last-child::before { display: none; }
+.beat-num {
+  font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+  text-align: right; padding-right: 20px; padding-top: 2px;
+}
+.beat-body {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 16px 18px; padding-left: 24px; border-left-width: 2px;
+}
+.beat.demo-1 .beat-body { border-left-color: var(--red); }
+.beat.demo-2 .beat-body { border-left-color: var(--blue); }
+.beat.demo-3 .beat-body { border-left-color: var(--amber); }
+
+.beat-title { font-family: var(--font-head); font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.beat-desc { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+.beat-output {
+  font-family: var(--font-mono); font-size: 11px; color: var(--green);
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 6px;
+  padding: 10px 12px; white-space: pre-wrap; overflow-x: auto; line-height: 1.6;
+}
+.beat-command {
+  font-family: var(--font-mono); font-size: 11px; color: var(--amber);
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 6px;
+  padding: 8px 12px; margin-bottom: 8px; white-space: pre-wrap; overflow-x: auto;
+}
+
+.market-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--font-mono); font-size: 10px; border-radius: 20px;
+  padding: 2px 8px; margin-right: 4px; margin-bottom: 6px;
+}
+.mp-red    { background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red); }
+.mp-teal   { background: color-mix(in srgb, var(--teal) 15%, transparent); color: var(--teal); }
+.mp-blue   { background: color-mix(in srgb, var(--blue) 15%, transparent); color: var(--blue); }
+.mp-amber  { background: color-mix(in srgb, var(--amber) 15%, transparent); color: var(--amber); }
+.mp-green  { background: color-mix(in srgb, var(--green) 15%, transparent); color: var(--green); }
+
+/* checklist */
+.checklist { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; }
+.check-item {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; padding: 10px 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+  cursor: pointer; transition: border-color .1s; user-select: none;
+}
+.check-item:hover { border-color: var(--teal); }
+.check-item.checked { opacity: .6; }
+.check-item.checked .check-box { background: var(--teal); border-color: var(--teal); }
+.check-item.checked .check-box::after { content: "✓"; }
+.check-box {
+  width: 18px; height: 18px; border: 1px solid var(--border); border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: var(--bg); flex-shrink: 0;
+  transition: all .15s;
+}
+.check-label { flex: 1; }
+.check-label.line-through { text-decoration: line-through; }
+
+@media (max-width: 540px) {
+  .beat { grid-template-columns: 50px 1fr; }
+  .gap-cards { grid-template-columns: 1fr; }
+  .nav-tabs { overflow-x: auto; }
+  .tab-btn { white-space: nowrap; }
+}
+</style>
+
+<header>
+  <div class="logo"><div class="pulse"></div>openSDV Market Demos</div>
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showView('market')">Overview</button>
+    <button class="tab-btn" onclick="showView('security')">Security</button>
+    <button class="tab-btn" onclick="showView('vss')">VSS Gateway</button>
+    <button class="tab-btn" onclick="showView('arxml')">ARXML Loop</button>
+    <button class="tab-btn" onclick="showView('checklist')">Checklist</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ── Market overview ── -->
+<div id="view-market" class="demo-view active">
+  <div class="market-hero">
+    <h1>Three gaps. Three demos.<br><em>$340k/yr</em> in toolchain replaced.</h1>
+    <p>Each demo targets a specific commercial tool category with zero open-source
+    competition. Click a card to see the storyboard.</p>
+  </div>
+
+  <div class="gap-cards">
+    <div class="gap-card demo-1">
+      <div class="card-eyebrow">Gap #1 · Security</div>
+      <div class="card-title">ISO/SAE 21434 Cybersecurity Scanner</div>
+      <div class="card-desc">
+        6 UDS security tests → STRIDE threat map → TARA HTML report.
+        Every OEM shipping QNX must pass 21434 and produce a TARA for each ECU.
+        No OSS tool does this.
+      </div>
+      <div class="card-price">
+        <span class="price-commercial">$80–150k/yr</span> Escrypt EB Guard, Vector CANoe.Security<br>
+        <span class="price-oss">$0</span> openSDV seclib.py
+      </div>
+      <button class="card-btn" onclick="showView('security')">View storyboard →</button>
+    </div>
+
+    <div class="gap-card demo-2">
+      <div class="card-eyebrow">Gap #2 · SDV Architecture</div>
+      <div class="card-title">COVESA VSS Signal Gateway</div>
+      <div class="card-desc">
+        Query a QNX ECU by "Vehicle.Speed" instead of UDS DID 0x0101.
+        Bridges COVESA VSS paths to SOME/IP service IDs and UDS DIDs.
+        Adopted by BMW, Toyota, Rivian.
+      </div>
+      <div class="card-price">
+        <span class="price-commercial">$40k/yr</span> COVESA commercial tools<br>
+        <span class="price-oss">$0</span> openSDV vss_gateway.py
+      </div>
+      <button class="card-btn" onclick="showView('vss')">View storyboard →</button>
+    </div>
+
+    <div class="gap-card demo-3">
+      <div class="card-eyebrow">Gap #3 · AUTOSAR</div>
+      <div class="card-title">ARXML Zero-Hardware SDV Loop</div>
+      <div class="card-desc">
+        ARXML → auto-derive SOME/IP config → publish live ECU signals → signal-flow
+        visualization. No AUTOSAR license. No dSPACE. Full spec-to-running-system loop.
+      </div>
+      <div class="card-price">
+        <span class="price-commercial">$80–120k/yr</span> dSPACE VEOS + SystemDesk<br>
+        <span class="price-oss">$0</span> openSDV arxml_extractor.py
+      </div>
+      <button class="card-btn" onclick="showView('arxml')">View storyboard →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Security storyboard ── -->
+<div id="view-security" class="demo-view">
+  <div class="demo-header">
+    <div class="demo-title">ISO/SAE 21434 Cybersecurity Scanner</div>
+    <div class="demo-subtitle">
+      Demo script: <code style="font-family:var(--font-mono)">run_demo_security.sh</code> |
+      6 beats | ~3 min | QNX ECU live in QEMU
+    </div>
+    <div style="margin-top:10px">
+      <span class="market-pill mp-red">$80–150k gap</span>
+      <span class="market-pill mp-teal">3 days effort</span>
+      <span class="market-pill mp-amber">Automotive $4k prize</span>
+      <span class="market-pill mp-blue">Grand Prize differentiator</span>
+    </div>
+  </div>
+
+  <div class="beat-timeline">
+    <div class="beat demo-1">
+      <div class="beat-num">00:00</div>
+      <div class="beat-body">
+        <div class="beat-title">Market framing</div>
+        <div class="beat-desc">State the gap: ISO/SAE 21434 is mandatory by law. TARA audits cost $80–150k/yr commercially. Zero OSS alternatives.</div>
+        <div class="beat-output">Market gap:   Every OEM shipping QNX must pass ISO/SAE 21434 and
+              produce a TARA for each ECU.
+
+Commercial:   Escrypt EB Guard — $80–150k/yr per seat.
+
+openSDV:      6 UDS security tests → STRIDE threat map → TARA HTML report.
+              Against a live QNX SDP 8.0 ECU. Zero toolchain cost.</div>
+      </div>
+    </div>
+    <div class="beat demo-1">
+      <div class="beat-num">00:30</div>
+      <div class="beat-body">
+        <div class="beat-title">Confirm QNX ECU reachable</div>
+        <div class="beat-desc">DoIP TCP :13400 connection. ECU shows live speed/CC state.</div>
+        <div class="beat-command">python3 -c "from opensdv.mcp_qnx import qnx_ecu_status; print(qnx_ecu_status())"</div>
+        <div class="beat-output">QNX CruiseControl ECU — reachable via DoIP
+  vehicle_speed: 80 km/h  |  cc_enabled: False</div>
+      </div>
+    </div>
+    <div class="beat demo-1">
+      <div class="beat-num">01:00</div>
+      <div class="beat-body">
+        <div class="beat-title">Seed entropy check (TC_SEC_002)</div>
+        <div class="beat-desc">Request 3 consecutive SecurityAccess seeds. Static seeds allow replay attacks per 21434.</div>
+        <div class="beat-command">python3 -c "from opensdv.mcp_security import qnx_check_seed_entropy; print(qnx_check_seed_entropy(3))"</div>
+        <div class="beat-output">SecurityAccess seed entropy check (3 samples):
+  Seed 1: 0xA4F2  Seed 2: 0x2B91  Seed 3: 0xE73D
+  Result: seeds vary ✓  (static seed attack: MITIGATED)</div>
+      </div>
+    </div>
+    <div class="beat demo-1">
+      <div class="beat-num">01:30</div>
+      <div class="beat-body">
+        <div class="beat-title">Full 6-test suite</div>
+        <div class="beat-desc">TC_SEC_001–006 covering STRIDE-I/T/R/D/E. Saves security_tara_report.html.</div>
+        <div class="beat-command">cd use_cases/cruise_control/14_security && python3 run_security.py</div>
+        <div class="beat-output">  ✓ TC_SEC_001  SecurityAccess Timing                   PASS  (38 ms)
+  ✓ TC_SEC_002  Seed Randomness                           PASS  (12 ms)
+  ✓ TC_SEC_003  Unauthenticated WriteDID Rejection        PASS  (8 ms)
+  ✓ TC_SEC_004  TesterPresent Suppression                 PASS  (15 ms)
+  ✓ TC_SEC_005  Session Fence on RoutineControl           PASS  (22 ms)
+  ✓ TC_SEC_006  Graceful Session Timeout                  PASS  (6002 ms)
+
+Results: 6 PASS  0 FAIL  0 ERROR   0.4s + 6s timeout
+Report saved: security_tara_report.html</div>
+      </div>
+    </div>
+    <div class="beat demo-1">
+      <div class="beat-num">02:15</div>
+      <div class="beat-body">
+        <div class="beat-title">TARA HTML report</div>
+        <div class="beat-desc">Open security_tara_report.html in browser. TARA threat table + expandable test cards per 21434.</div>
+        <div class="beat-output">Report structure:
+  • TARA summary: Threat | STRIDE | Attack Vector | Defense | Result
+  • TC_SEC_001: timing side-channel (STRIDE-I) → PASS 38ms &lt; 500ms
+  • TC_SEC_003: unauth write → NRC 0x33 (securityAccessDenied) → PASS
+  • TC_SEC_005: session fence → NRC 0x22 in default → PASS</div>
+      </div>
+    </div>
+    <div class="beat demo-1">
+      <div class="beat-num">02:45</div>
+      <div class="beat-body">
+        <div class="beat-title">AI session-fence test via MCP</div>
+        <div class="beat-desc">Claude prompt: "Check if RoutineControl 0x0001 is gated behind extended session". Claude calls qnx_check_session_fence, openSDV verifies.</div>
+        <div class="beat-command">python3 -c "from opensdv.mcp_security import qnx_check_session_fence; print(qnx_check_session_fence('31'))"</div>
+        <div class="beat-output">Session fence test for SID 0x31 (RoutineControl):
+  Default session (0x01): SID 0x31 → NRC 0x22 conditionsNotCorrect ✓
+  Extended session (0x03): SID 0x31 → positive response ✓
+  Verdict: PROPERLY FENCED — RoutineControl requires extended session</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── VSS storyboard ── -->
+<div id="view-vss" class="demo-view">
+  <div class="demo-header">
+    <div class="demo-title">COVESA VSS Signal Gateway</div>
+    <div class="demo-subtitle">
+      Demo script: <code style="font-family:var(--font-mono)">run_demo_vss.sh</code> |
+      6 beats | ~2.5 min | COVESA VSS 4.0 paths → QNX ECU
+    </div>
+    <div style="margin-top:10px">
+      <span class="market-pill mp-blue">$40k gap</span>
+      <span class="market-pill mp-teal">2 days effort</span>
+      <span class="market-pill mp-amber">QNX Tech $3.5k prize</span>
+      <span class="market-pill mp-green">OEM-ready standard</span>
+    </div>
+  </div>
+
+  <div class="beat-timeline">
+    <div class="beat demo-2">
+      <div class="beat-num">00:00</div>
+      <div class="beat-body">
+        <div class="beat-title">Market framing</div>
+        <div class="beat-desc">COVESA VSS adopted by BMW, Toyota, Rivian. No OSS bridge to SOME/IP/UDS. $40k/yr commercial tools.</div>
+        <div class="beat-output">Market gap:   Every SDV team at BMW, Toyota, Rivian uses VSS paths like
+              "Vehicle.Speed" and "Vehicle.ADAS.CruiseControl.IsActive".
+              No OSS tool bridges VSS paths to SOME/IP or UDS DIDs.
+
+openSDV:      5-signal catalog → bidirectional bridge → query any QNX ECU
+              by signal name, not hex address.</div>
+      </div>
+    </div>
+    <div class="beat demo-2">
+      <div class="beat-num">00:30</div>
+      <div class="beat-body">
+        <div class="beat-title">VSS signal catalog</div>
+        <div class="beat-desc">Built-in COVESA VSS 4.0 catalog with UDS DID mappings for CC signals.</div>
+        <div class="beat-command">python3 -c "from opensdv.mcp_vss import vss_catalog; print(vss_catalog())"</div>
+        <div class="beat-output">COVESA VSS Signal Catalog (5 signals)
+  Vehicle.Speed                       uint16  km/h   DID 0x0101
+  Vehicle.ADAS.CruiseControl.IsActive bool           DID 0x0102 bit0
+  Vehicle.ADAS.CruiseControl.IsEnabled bool          DID 0x0102 bit1
+  Vehicle.ADAS.CruiseControl.SpeedSet uint16  km/h   DID 0x0102 [2:4]
+  Vehicle.TravelledDistance           float   km     (not mapped)</div>
+      </div>
+    </div>
+    <div class="beat demo-2">
+      <div class="beat-num">01:00</div>
+      <div class="beat-body">
+        <div class="beat-title">Live VSS snapshot from QNX ECU</div>
+        <div class="beat-desc">Reads DID 0x0101/0x0102 via DoIP, maps to VSS paths, returns structured snapshot.</div>
+        <div class="beat-command">python3 -c "from opensdv.mcp_vss import vss_snapshot; print(vss_snapshot())"</div>
+        <div class="beat-output">Vehicle Signal Snapshot  (COVESA VSS 4.0, QNX ECU)
+  Vehicle.Speed                       80 km/h    [DID 0x0101]
+  Vehicle.ADAS.CruiseControl.IsActive false      [DID 0x0102]
+  Vehicle.ADAS.CruiseControl.IsEnabled false     [DID 0x0102]
+  Vehicle.ADAS.CruiseControl.SpeedSet 80 km/h   [DID 0x0102]</div>
+      </div>
+    </div>
+    <div class="beat demo-2">
+      <div class="beat-num">01:30</div>
+      <div class="beat-body">
+        <div class="beat-title">Query individual signal by VSS path</div>
+        <div class="beat-desc">Natural-language readable API: signal path instead of hex DID address.</div>
+        <div class="beat-command">python3 -c "from opensdv.mcp_vss import vss_read; print(vss_read('Vehicle.Speed'))"</div>
+        <div class="beat-output">Vehicle.Speed = 80 km/h
+  source:    uds (DID 0x0101 via DoIP TCP :13400)
+  datatype:  uint16
+  timestamp: 2026-11-30T12:34:56Z</div>
+      </div>
+    </div>
+    <div class="beat demo-2">
+      <div class="beat-num">02:00</div>
+      <div class="beat-body">
+        <div class="beat-title">Claude queries vehicle by VSS via MCP</div>
+        <div class="beat-desc">LLM uses VSS paths — same vocabulary as the architecture spec. No hardcoded DIDs.</div>
+        <div class="beat-output">Claude: "Is cruise control active? What is the current speed?"
+→ vss_read("Vehicle.ADAS.CruiseControl.IsActive") → false
+→ vss_read("Vehicle.Speed") → 80 km/h
+Claude: "Cruise control is currently inactive. Vehicle speed is 80 km/h."</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ARXML storyboard ── -->
+<div id="view-arxml" class="demo-view">
+  <div class="demo-header">
+    <div class="demo-title">ARXML Zero-Hardware SDV Loop</div>
+    <div class="demo-subtitle">
+      Demo script: <code style="font-family:var(--font-mono)">run_demo_arxml.sh</code> |
+      6 beats | ~3 min | ARXML → SOME/IP → QNX ECU → signal viz
+    </div>
+    <div style="margin-top:10px">
+      <span class="market-pill mp-amber">$80–120k gap</span>
+      <span class="market-pill mp-teal">3 days effort</span>
+      <span class="market-pill mp-blue">Grand Prize differentiator</span>
+      <span class="market-pill mp-green">6 real SWCs, real ARXML</span>
+    </div>
+  </div>
+
+  <div class="beat-timeline">
+    <div class="beat demo-3">
+      <div class="beat-num">00:00</div>
+      <div class="beat-body">
+        <div class="beat-title">Market framing</div>
+        <div class="beat-desc">dSPACE VEOS at $80–120k/yr does this workflow. openSDV parses the same ARXML for free, against a live QNX ECU.</div>
+        <div class="beat-output">Market gap:   ARXML → configure AUTOSAR RTE → simulate in dSPACE VEOS
+              requires $80–120k/yr toolchain.
+
+openSDV:      ARXML → auto-derive SOME/IP config → publish live ECU signals.
+              CruiseControl_System.arxml: 6 SWCs, real signal interfaces.
+              No AUTOSAR license. No dSPACE.</div>
+      </div>
+    </div>
+    <div class="beat demo-3">
+      <div class="beat-num">00:30</div>
+      <div class="beat-body">
+        <div class="beat-title">Parse ARXML</div>
+        <div class="beat-desc">Load CruiseControl_System.arxml. Extractor finds 6 SWCs and their port interfaces.</div>
+        <div class="beat-command">python3 -c "from opensdv.arxml_extractor import ArxmlExtractor; e=ArxmlExtractor(); e.load('...'); print(e.summary())"</div>
+        <div class="beat-output">ARXML loaded: CruiseControl_System.arxml
+  6 SWC(s), 15 signal port(s), 8 SOME/IP mappings
+
+  CC_Controller       provides: SRI_CC_Command, SRI_CC_Status
+                      requires: SRI_VehicleSpeed, SRI_BrakePedal, SRI_CC_HMI
+  Steering_Actuator   requires: SRI_CC_Command
+  IC_Renderer         requires: SRI_CC_Status, SRI_VehicleSpeed
+  BCM_Sensors         provides: SRI_VehicleSpeed, SRI_BrakePedal
+  HU_CC_Interface     provides: SRI_CC_HMI</div>
+      </div>
+    </div>
+    <div class="beat demo-3">
+      <div class="beat-num">01:00</div>
+      <div class="beat-body">
+        <div class="beat-title">Signal flow: who sends what to whom</div>
+        <div class="beat-desc">Extracted from ARXML port definitions. No dSPACE SystemDesk needed.</div>
+        <div class="beat-command">python3 -c "from opensdv.mcp_arxml import arxml_signal_flow; print(arxml_signal_flow())"</div>
+        <div class="beat-output">Provider SWC                Signal                   Consumer SWC
+─────────────────────────────────────────────────────────────────
+CC_Controller            CCActive                 Steering_Actuator   0x0CC0:0x0001
+CC_Controller            CC_SetSpeed              Steering_Actuator   0x0CC0:0x0002
+CC_Controller            CC_State                 IC_Renderer         0x0CC0:0x0003
+BCM_Sensors              VehicleSpeed             CC_Controller       0x0CC1:0x0001</div>
+      </div>
+    </div>
+    <div class="beat demo-3">
+      <div class="beat-num">01:30</div>
+      <div class="beat-body">
+        <div class="beat-title">Auto-derived SOME/IP config</div>
+        <div class="beat-desc">openSDV assigns service IDs (0x0CC0+) and method IDs per ARXML interface. No manual BSW config.</div>
+        <div class="beat-output">Signal               Service ID    Method ID   Type
+CCActive             0x0CC0        0x0001      boolean
+CC_SetSpeed          0x0CC0        0x0002      uint8
+CC_State             0x0CC0        0x0003      uint8
+VehicleSpeed         0x0CC1        0x0001      uint16
+ActualSpeed          0x0CC1        0x0002      uint16</div>
+      </div>
+    </div>
+    <div class="beat demo-3">
+      <div class="beat-num">02:00</div>
+      <div class="beat-body">
+        <div class="beat-title">Live SOME/IP publisher (10 s)</div>
+        <div class="beat-desc">Reads DID values from QNX ECU → publishes on ARXML SOME/IP service IDs. Any subscriber consumes by service:method, not by DID.</div>
+        <div class="beat-command">python3 use_cases/cruise_control/16_arxml_loop/arxml_demo.py</div>
+        <div class="beat-output">ARXML SOME/IP publisher — 10 s run, source: live QNX ECU
+  Total events: 500  |  Rate: 50 evt/s
+
+  CCActive          0x0CC0:0x0001  100 events
+  CC_SetSpeed       0x0CC0:0x0002  100 events
+  VehicleSpeed      0x0CC1:0x0001  100 events
+  ...</div>
+      </div>
+    </div>
+    <div class="beat demo-3">
+      <div class="beat-num">02:45</div>
+      <div class="beat-body">
+        <div class="beat-title">Signal-flow visualization</div>
+        <div class="beat-desc">arxml_signal_flow.html — dark-themed 3-column diagram: Provider SWCs → Signal arrows → Consumer SWCs. Static HTML, no server.</div>
+        <div class="beat-output">Open: use_cases/cruise_control/16_arxml_loop/arxml_signal_flow.html
+
+  3-column layout:
+    LEFT   : Provider SWCs (CC_Controller, BCM_Sensors, ...)
+    CENTER : Signals with data type + SOME/IP service:method ID
+    RIGHT  : Consumer SWCs (Steering_Actuator, IC_Renderer, ...)
+
+  "What this means" section: zero-hardware SDV dev loop explained.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Checklist ── -->
+<div id="view-checklist" class="demo-view">
+  <div class="demo-header">
+    <div class="demo-title">Pre-submission Checklist</div>
+    <div class="demo-subtitle">Track recording + submission tasks. Saved in your browser.</div>
+  </div>
+  <div class="checklist" id="checklist"></div>
+</div>
+
+</main>
+
+<script>
+// ── View switching ────────────────────────────────────────────────────────────
+function showView(id) {
+  document.querySelectorAll('.demo-view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + id).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', ['market','security','vss','arxml','checklist'][i] === id);
+  });
+  try { localStorage.setItem('opensdv_demos_tab', id); } catch(e) {}
+}
+
+// ── Checklist ─────────────────────────────────────────────────────────────────
+const TASKS = [
+  "Record security scanner demo (run_demo_security.sh --auto, 3 min)",
+  "Record VSS gateway demo (run_demo_vss.sh --auto, 2.5 min)",
+  "Record ARXML loop demo (run_demo_arxml.sh --auto, 3 min)",
+  "Record main ECU demo (run_demo.sh --auto, 3 min)",
+  "Upload all 4 videos to YouTube (public, under 3 min each)",
+  "Add YouTube URLs to EVIDENCE.md",
+  "Host codelab on GitHub Pages or publish as Artifact URL",
+  "Host security_tara_report.html publicly",
+  "Fill all placeholder links in devpost.html",
+  "Verify pytest: 23 existing + 6 security tests pass",
+  "Final submit on devpost.com before Dec 16 00:30 IST",
+];
+
+function renderChecklist() {
+  let checked = {};
+  try { checked = JSON.parse(localStorage.getItem('opensdv_checklist') || '{}'); } catch(e) {}
+  const el = document.getElementById('checklist');
+  el.innerHTML = '';
+  TASKS.forEach((task, i) => {
+    const done = !!checked[i];
+    const item = document.createElement('div');
+    item.className = 'check-item' + (done ? ' checked' : '');
+    item.innerHTML = `<div class="check-box">${done ? '✓' : ''}</div><div class="check-label${done ? ' line-through' : ''}">${task}</div>`;
+    item.addEventListener('click', () => {
+      checked[i] = !checked[i];
+      try { localStorage.setItem('opensdv_checklist', JSON.stringify(checked)); } catch(e) {}
+      renderChecklist();
+    });
+    el.appendChild(item);
+  });
+}
+renderChecklist();
+
+// ── Restore last tab ──────────────────────────────────────────────────────────
+try {
+  const saved = localStorage.getItem('opensdv_demos_tab');
+  if (saved) showView(saved);
+} catch(e) {}
+</script>

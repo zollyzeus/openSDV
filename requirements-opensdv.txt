@@ -1,0 +1,25 @@
+flask==3.1.2
+flask-cors
+flask-socketio
+pyelftools==0.33
+reportlab
+pytest
+python-can
+python-socketio
+requests
+# Prometheus exposition for GET /metrics (opensdv/web/metrics.py).
+prometheus_client
+# FMU export (FMI 2.0 via pythonfmu, FMI 3.0 via pythonfmu3): required for the export feature.
+# The builders compile a real FMU (native shim) from a Python model class.
+pythonfmu==0.7.0
+pythonfmu3==0.3.4
+# MF4 bus-log export (ASAM MDF4): required for the export feature. Real CAN FD support and far
+# broader tool interop (CANape, MATLAB, etc.) than BLF, which is Vector-proprietary and has no
+# FD support in this platform's writer.
+asammdf==8.8.27
+# Optional, test/validation only: FMPy loads and co-simulates exported FMUs. test_fmu.py runs its
+# real round-trip tests when FMPy is present and skips them otherwise. Not needed at runtime.
+# pip install fmpy
+# Model Context Protocol server (opensdv/mcp_server.py, `python3 -m opensdv.mcp_server`): required for the MCP
+# feature. Tested against mcp 1.30 (the v1 FastMCP API; mcp 2.x renamed it and is not used here).
+mcp>=1.30,<2

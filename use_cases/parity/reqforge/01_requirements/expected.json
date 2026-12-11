@@ -1,0 +1,14 @@
+{
+  "runner": "reqforge",
+  "check": "requirements",
+  "steps": [
+    {"add": {"id": "REQ-001", "text": "ECU shall transmit RPM every 10ms", "type": "functional",   "verification_method": "test"}},
+    {"add": {"id": "REQ-002", "text": "RPM signal shall use 16-bit encoding", "type": "network-db", "verification_method": "inspect"}},
+    {"add": {"id": "REQ-003", "text": "Latency shall not exceed 20ms",         "type": "performance", "verification_method": "analyze"}},
+    {"check_list": {"expect_count": 3}},
+    {"check_list": {"type": "functional",   "expect_count": 1, "expect_ids": ["REQ-001"]}},
+    {"check_list": {"type": "performance",  "expect_count": 1}},
+    {"update": {"id": "REQ-001", "status": "approved"}},
+    {"check_get": {"id": "REQ-001", "expect": {"status": "approved", "version": 2}}}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "runner": "event_bus_publish_signal",
+  "check": "publish_signal",
+  "register_signals": [
+    {"name": "SpeedSig"},
+    {"name": "TempSig"}
+  ],
+  "publish": [
+    {"name": "SpeedSig", "value": 120.5},
+    {"name": "TempSig", "value": 85.0},
+    {"name": "UnregisteredSig", "value": 0.0}
+  ],
+  "expect_fires": [
+    {"reg_name": "SpeedSig", "value": 120.5},
+    {"reg_name": "TempSig", "value": 85.0}
+  ]
+}

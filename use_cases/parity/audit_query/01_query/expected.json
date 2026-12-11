@@ -1,0 +1,10 @@
+{
+  "runner": "audit_query",
+  "check": "query",
+  "records": [
+    {"action": "create", "actor": "user1", "details": {"item": "node_A"}},
+    {"action": "update", "actor": "user1", "details": {"item": "node_A"}},
+    {"action": "delete", "actor": "user2", "details": {"item": "node_B"}}
+  ],
+  "expect_count": 3
+}

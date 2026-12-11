@@ -1,0 +1,8 @@
+{
+  "runner": "event_bus_handler_count_multi",
+  "check": "count_multi",
+  "register_can_ids": [256, 512],
+  "register_signals": ["speed"],
+  "register_keys": ["accel"],
+  "expect_count": 4
+}

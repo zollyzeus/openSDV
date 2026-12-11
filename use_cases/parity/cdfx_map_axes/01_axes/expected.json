@@ -1,0 +1,21 @@
+{
+  "runner": "cdfx_map_axes",
+  "check": "map",
+  "maps": [
+    {
+      "name": "TorqueMap",
+      "x_axis": [1000, 2000, 3000],
+      "y_axis": [0, 50, 100],
+      "values": [10.0, 20.0, 30.0, 15.0, 25.0, 35.0, 20.0, 30.0, 40.0],
+      "unit": "Nm",
+      "description": "Torque vs RPM and throttle"
+    }
+  ],
+  "check_maps": [
+    {
+      "name": "TorqueMap",
+      "expect_axis": [[1000, 2000, 3000], [0, 50, 100]],
+      "expect_values": [10.0, 20.0, 30.0, 15.0, 25.0, 35.0, 20.0, 30.0, 40.0]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "runner": "dem",
+  "check": "dtc_lifecycle",
+  "dtc_code": "0xC04387",
+  "fail_threshold": 3,
+  "pass_threshold": 2,
+  "events": ["failed", "failed", "failed", "passed", "passed"],
+  "expect_confirmed_after": 3,
+  "expect_active_after": 3,
+  "expect_active_after_clear": false,
+  "expect_confirmed_still_after_heal": true
+}

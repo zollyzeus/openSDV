@@ -1,0 +1,29 @@
+// String conversion built-ins: atol, atof, strlwr, strupr, strncmp, strtol
+variables {
+  int   i = 0;
+  float f = 0.0;
+  char  s[32];
+}
+
+on start {
+  i = atol("42");
+  putValue("atol_42", i);
+
+  i = atol("-7");
+  putValue("atol_neg7", i);
+
+  // atof returns float; store rounded integer for comparison
+  f = atof("3.14");
+  putValue("atof_314_int", round(f * 100));
+
+  // strtol with hex base (CAPL: 2-arg — string, base)
+  i = strtol("FF", 16);
+  putValue("strtol_ff_hex", i);
+
+  // strncmp: first 3 chars equal, full strings differ
+  i = strncmp("hello", "help", 3);
+  putValue("strncmp_hel_hel", i);
+
+  i = strncmp("abc", "abd", 3);
+  putValue("strncmp_abc_abd", i);
+}

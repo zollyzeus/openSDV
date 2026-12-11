@@ -1,0 +1,21 @@
+{
+  "runner": "codegen",
+  "check": "rte_header",
+  "swc_name": "CC_Controller",
+  "interfaces": {
+    "SpeedIf": [
+      {"name": "VehicleSpeed", "type_name": "float32"}
+    ]
+  },
+  "ports": [
+    {"name": "RPort_Speed", "direction": "R", "interface_name": "SpeedIf"}
+  ],
+  "expect_contains": [
+    "Rte_CC_Controller_Read_RPort_Speed_VehicleSpeed",
+    "RTE_CC_CONTROLLER_H",
+    "Std_ReturnType"
+  ],
+  "expect_not_contains": [
+    "Rte_CC_Controller_Write_RPort_Speed_VehicleSpeed"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "runner": "doip_pack",
+  "check": "roundtrip",
+  "frames": [
+    {"ptype": 32769, "payload": "01000000fffe554453", "expect_len": 17},
+    {"ptype": 7, "payload": "", "expect_len": 8},
+    {"ptype": 32769, "payload": "deadbeef01020304"}
+  ]
+}

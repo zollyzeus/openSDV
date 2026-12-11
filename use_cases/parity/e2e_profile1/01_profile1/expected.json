@@ -1,0 +1,11 @@
+{
+  "runner": "e2e_profile1",
+  "check": "profile1",
+  "payload": [1, 2, 3],
+  "data_id": 16,
+  "counter": 5,
+  "checks": [
+    {"last_counter": 4, "expect_status": "OK"},
+    {"last_counter": 5, "expect_status": "REPEATED"}
+  ]
+}

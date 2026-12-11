@@ -1,0 +1,16 @@
+{
+  "runner": "lin",
+  "check": "diag",
+  "slave_nad": "0x20",
+  "dids": [
+    {"did": "0xF190", "value": "56494E31323334353637383930313233", "expect_positive": true},
+    {"did": "0xDA04", "value": "0101", "expect_positive": true}
+  ],
+  "clear_dtc": {
+    "expect_response_sid": "0x54"
+  },
+  "unknown_did": {
+    "did": "0xABCD",
+    "expect_nrc": "0x31"
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vehicle Info — Odometer &amp; Compass (VF-360..361)</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 0; padding: 1.5rem 2rem;
+       background: #f8f9fa; color: #212529; }
+h1 { font-size: 1.4rem; margin-bottom: 1rem; }
+.summary { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; }
+.badge { padding: .3rem .8rem; border-radius: 4px; font-weight: 600; font-size: .9rem; }
+.pass  { background: #d1f5d3; color: #0a5a0d; }
+.fail  { background: #ffd6d6; color: #7a0000; }
+.error { background: #ffe8cc; color: #7a3300; }
+table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 6px;
+        box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+th { background: #343a40; color: #fff; text-align: left; padding: .6rem 1rem; font-size: .85rem; }
+td { padding: .55rem 1rem; border-bottom: 1px solid #e9ecef; font-size: .9rem; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+.v-pass    { color: #0a5a0d; font-weight: 600; }
+.v-fail    { color: #7a0000; font-weight: 600; }
+.v-error   { color: #7a3300; font-weight: 600; }
+.v-warning { color: #7a5500; font-weight: 600; }
+.v-comment { color: #555; }
+.steps { margin-top: .4rem; padding-left: 1rem; border-left: 3px solid #dee2e6;
+         font-size: .82rem; color: #495057; }
+.steps li { margin-bottom: .2rem; }
+</style></head>
+<body>
+<h1>Vehicle Info — Odometer &amp; Compass (VF-360..361)</h1>
+<p style="color:#6c757d;font-size:.85rem">2026-12-03 17:48:54</p>
+<div class="summary">
+  <span class="badge pass">Overall: PASS</span>
+  <span class="badge pass">Pass: 4</span>
+  <span class="badge fail">Fail: 0</span>
+  <span class="badge error">Error: 0</span>
+  <span>Total: 4</span>
+</div>
+<table>
+<thead><tr><th>Test Case</th><th>Verdict</th><th>Details</th><th>Time</th></tr></thead>
+<tbody><tr><td>TC-VINFO-001  Odometer_km Range</td><td class="v-pass">PASS</td><td>Range 0..8388607 km (23-bit) validated<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>vinfo_001_0</b> — odometer=0 km in [0, 8388607]</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_001_1000</b> — odometer=1000 km in [0, 8388607]</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_001_87432</b> — odometer=87432 km in [0, 8388607]</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_001_500000</b> — odometer=500000 km in [0, 8388607]</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_001_8388607</b> — odometer=8388607 km in [0, 8388607]</li></ul></td><td>0.000s</td></tr><tr><td>TC-VINFO-002  Heading_deg Range</td><td class="v-pass">PASS</td><td>Range 0..359° validated<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>vinfo_002_0</b> — heading=0° in [0, 359]</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_002_45</b> — heading=45° in [0, 359]</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_002_90</b> — heading=90° in [0, 359]</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_002_180</b> — heading=180° in [0, 359]</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_002_270</b> — heading=270° in [0, 359]</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_002_359</b> — heading=359° in [0, 359]</li></ul></td><td>0.000s</td></tr><tr><td>TC-VINFO-003  Compass Point Derivation</td><td class="v-pass">PASS</td><td>8-point compass validated for 19 heading samples<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>vinfo_003_0</b> — 0° → N (expected N)</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_003_22</b> — 22° → N (expected N)</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_003_23</b> — 23° → NE (expected NE)</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_003_67</b> — 67° → NE (expected NE)</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_003_68</b> — 68° → E (expected E)</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_003_112</b> — 112° → E (expected E)</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_003_113</b> — 113° → SE (expected SE)</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_003_157</b> — 157° → SE (expected SE)</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_003_158</b> — 158° → S (expected S)</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_003_202</b> — 202° → S (expected S)</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_003_203</b> — 203° → SW (expected SW)</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_003_247</b> — 247° → SW (expected SW)</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_003_248</b> — 248° → W (expected W)</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_003_270</b> — 270° → W (expected W)</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_003_292</b> — 292° → W (expected W)</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_003_293</b> — 293° → NW (expected NW)</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_003_337</b> — 337° → NW (expected NW)</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_003_338</b> — 338° → N (expected N)</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_003_359</b> — 359° → N (expected N)</li></ul></td><td>0.000s</td></tr><tr><td>TC-VINFO-004  Odometer Monotonic</td><td class="v-pass">PASS</td><td>Odometer sequence [87432, 87433, 87434, 87500, 88000]: monotonic<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>vinfo_004_0</b> — 87432 ≤ 87433</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_004_1</b> — 87433 ≤ 87434</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_004_2</b> — 87434 ≤ 87500</li><li><span class="v-pass">[ PASS ]</span> <b>vinfo_004_3</b> — 87500 ≤ 88000</li></ul></td><td>0.000s</td></tr></tbody>
+</table>
+</body></html>

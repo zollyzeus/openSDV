@@ -1,0 +1,21 @@
+{
+  "runner": "alerts",
+  "check": "range",
+  "add_rules": [
+    {"_alias": "rpm_rule",   "signal": "RPM",   "min": 0,   "max": 5000},
+    {"_alias": "speed_rule", "signal": "Speed", "min": 0,   "max": 120}
+  ],
+  "expect_rule_count": 2,
+  "signal_checks": [
+    {"signal": "RPM",   "value": 6000.0},
+    {"signal": "Speed", "value": 80.0},
+    {"signal": "RPM",   "value": 3000.0},
+    {"signal": "Speed", "value": 150.0}
+  ],
+  "expect_active_count": 1,
+  "expect_summary": [
+    {"key": "total_rules",   "value": 2},
+    {"key": "total_fired",   "value": 2}
+  ],
+  "ack_rules": ["speed_rule"]
+}

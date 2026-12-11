@@ -1,0 +1,15 @@
+{
+  "runner": "webhooks",
+  "check": "add_remove",
+  "add_hooks": [
+    {"_alias": "hook_a", "url": "http://localhost:9991/events", "events": ["test.pass", "test.fail"]},
+    {"_alias": "hook_b", "url": "http://localhost:9992/notify", "events": ["test.pass"]}
+  ],
+  "expect_count": 2,
+  "expect_hook_fields": [
+    {"_alias": "hook_a", "url": "http://localhost:9991/events", "max_retries": 3},
+    {"_alias": "hook_b", "url": "http://localhost:9992/notify"}
+  ],
+  "remove_hooks": ["hook_b"],
+  "expect_count_after_remove": 1
+}

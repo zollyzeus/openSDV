@@ -1,0 +1,13 @@
+{
+  "runner": "dbc_patch_signal",
+  "check": "patch_signal",
+  "db_name": "test_db",
+  "patches": [
+    {"msg_id": 702, "sig_name": "Sig1", "unit": "km/h"},
+    {"msg_id": 702, "sig_name": "Sig2", "unit": "rpm"}
+  ],
+  "checks": [
+    {"msg_id": 702, "sig_name": "Sig1", "unit": "km/h"},
+    {"msg_id": 702, "sig_name": "Sig2", "unit": "rpm"}
+  ]
+}

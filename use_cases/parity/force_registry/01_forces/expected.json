@@ -1,0 +1,17 @@
+{
+  "runner": "force_registry",
+  "check": "forces",
+  "set_forces": [
+    {"signal": "RPM",   "value": 3000.0},
+    {"signal": "Speed", "value": 80.0},
+    {"signal": "Throttle", "value": 0.75}
+  ],
+  "expect_count": 3,
+  "expect_overrides": [
+    {"signal": "RPM",   "value": 3000.0},
+    {"signal": "Speed", "value": 80.0}
+  ],
+  "release_signals": ["Throttle"],
+  "expect_count_after_release": 2,
+  "clear_all": true
+}

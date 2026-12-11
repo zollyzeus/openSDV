@@ -1,0 +1,9 @@
+{
+  "runner": "xcpslave",
+  "check": "commands",
+  "commands": [
+    {"send": "ff",   "expect_prefix": "ff", "expect_len": 9},
+    {"send": "fd",   "expect_prefix": "ff", "expect_len": 7},
+    {"send": "fe",   "expect_prefix": "ff", "expect_len": 1}
+  ]
+}

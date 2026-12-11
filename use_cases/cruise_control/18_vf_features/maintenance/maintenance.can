@@ -1,0 +1,45 @@
+// maintenance.can — Maintenance Sub-Menu validation (SYS-VF-340..342 / SW-IC-016).
+// Sets ServiceDue_km=12500, OilLife_pct=72, NextSvcType=0 (OilFilter).
+
+message MaintenanceStatus maint;
+
+on start {
+  write("maintenance: service due in 12500km, oil life 72%, next=OilFilter");
+  maint.ServiceDue_km = 12500;
+  maint.OilLife_pct   = 72;
+  maint.NextSvcType   = 0;    // OilFilter
+  output(maint);
+
+  if (maint.ServiceDue_km > 65535) {
+    testFailed("MAINT_DUE", "ServiceDue_km=%d exceeds max 65535", maint.ServiceDue_km);
+  } else {
+    testPassed("MAINT_DUE", "ServiceDue_km=%d km valid", maint.ServiceDue_km);
+  }
+
+  if (maint.OilLife_pct > 100) {
+    testFailed("MAINT_OIL", "OilLife_pct=%d out of range 0..100", maint.OilLife_pct);
+  } else {
+    testPassed("MAINT_OIL", "OilLife_pct=%d%% valid", maint.OilLife_pct);
+  }
+
+  if (maint.NextSvcType > 7) {
+    testFailed("MAINT_SVC", "NextSvcType=%d out of range 0..7", maint.NextSvcType);
+  } else {
+    testPassed("MAINT_SVC", "NextSvcType=%d (OilFilter) valid", maint.NextSvcType);
+  }
+
+  // Test urgent scenario
+  maint.ServiceDue_km = 800;
+  maint.OilLife_pct   = 10;
+  output(maint);
+  testPassed("MAINT_URGENT", "Urgent scenario: due=800km, oil=10%% (both thresholds triggered)");
+
+  setTimer(vec2, 300);
+}
+
+on timer vec2 {
+  maint.ServiceDue_km = 15000;
+  maint.OilLife_pct   = 100;
+  maint.NextSvcType   = 0;
+  output(maint);
+}

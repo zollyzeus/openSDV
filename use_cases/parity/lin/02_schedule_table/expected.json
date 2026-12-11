@@ -1,0 +1,14 @@
+{
+  "runner": "lin",
+  "check": "schedule_table",
+  "tables": [
+    {
+      "name": "MainTable",
+      "expect_entries": [
+        {"frame_id": 1,  "slot_ms": 10.0},
+        {"frame_id": 2,  "slot_ms": 10.0},
+        {"frame_id": 16, "slot_ms": 20.0, "data": "00"}
+      ]
+    }
+  ]
+}

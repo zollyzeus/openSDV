@@ -1,0 +1,11 @@
+{
+  "runner": "event_bus_handler_count",
+  "check": "handler_count",
+  "register": [
+    {"kind": "can", "id": 256},
+    {"kind": "can", "id": 512},
+    {"kind": "signal", "name": "SpeedSig"}
+  ],
+  "expect_count": 3,
+  "expect_zero_after_clear": true
+}

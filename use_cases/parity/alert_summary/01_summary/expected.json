@@ -1,0 +1,16 @@
+{
+  "runner": "alert_summary",
+  "check": "summary",
+  "rules": [
+    {"signal": "speed", "min": 0.0, "max": 120.0},
+    {"signal": "rpm", "min": 0.0, "max": 6000.0}
+  ],
+  "steps": [
+    {"check_signal": {"signal": "speed", "value": 130.0, "ts": 1.0}}
+  ],
+  "expect_summary": {
+    "total_rules": 2,
+    "enabled_rules": 2,
+    "currently_active": 1
+  }
+}

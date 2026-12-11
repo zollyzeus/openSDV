@@ -1,0 +1,55 @@
+// media_player.can — Media Player Sub-Menu validation (SYS-VF-310..313 / SW-IC-013).
+// Sets source=BT(0), play_state=Playing(1), volume=32, track_id=4;
+// resets after 300 ms.
+
+variables {
+  int source;
+  int play_state;
+  int volume;
+  int track_id;
+}
+
+message MediaStatus media;
+
+on start {
+  write("media_player: source=BT playing track 4 at volume 32");
+  media.MediaSource    = 0;   // BT
+  media.MediaPlayState = 1;   // Playing
+  media.MediaVolume    = 32;
+  media.MediaTrackID   = 4;
+  output(media);
+
+  if (media.MediaSource < 0 || media.MediaSource > 4) {
+    testFailed("MED_SOURCE", "MediaSource=%d out of range 0..4", media.MediaSource);
+  } else {
+    testPassed("MED_SOURCE", "MediaSource=%d (BT) valid", media.MediaSource);
+  }
+
+  if (media.MediaPlayState < 0 || media.MediaPlayState > 3) {
+    testFailed("MED_STATE", "MediaPlayState=%d out of range 0..3", media.MediaPlayState);
+  } else {
+    testPassed("MED_STATE", "MediaPlayState=%d (Playing) valid", media.MediaPlayState);
+  }
+
+  if (media.MediaVolume < 0 || media.MediaVolume > 63) {
+    testFailed("MED_VOL", "MediaVolume=%d out of range 0..63", media.MediaVolume);
+  } else {
+    testPassed("MED_VOL", "MediaVolume=%d valid", media.MediaVolume);
+  }
+
+  if (media.MediaTrackID < 0 || media.MediaTrackID > 8191) {
+    testFailed("MED_TRACK", "MediaTrackID=%d out of range 0..8191", media.MediaTrackID);
+  } else {
+    testPassed("MED_TRACK", "MediaTrackID=%d valid", media.MediaTrackID);
+  }
+
+  setTimer(vec2, 300);
+}
+
+on timer vec2 {
+  media.MediaSource    = 0;
+  media.MediaPlayState = 0;  // Stopped
+  media.MediaVolume    = 0;
+  media.MediaTrackID   = 0;
+  output(media);
+}

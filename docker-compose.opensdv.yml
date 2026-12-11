@@ -1,0 +1,16 @@
+# Runs the whole platform in one container. Host prerequisites (one-time, on the host):
+#   sudo modprobe vcan && sudo ip link add dev vcan0 type vcan && sudo ip link set up vcan0
+services:
+  opensdv:
+    build:
+      context: .
+      dockerfile: Dockerfile.opensdv
+    image: opensdv:latest
+    network_mode: host          # shares vcan0 and the loopback ports used by the protocol stacks
+    cap_add:
+      - NET_ADMIN               # interface checks inside the container
+    volumes:
+      - opensdv-data:/data
+    restart: unless-stopped
+volumes:
+  opensdv-data:

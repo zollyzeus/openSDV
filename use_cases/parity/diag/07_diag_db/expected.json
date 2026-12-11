@@ -1,0 +1,11 @@
+{
+  "runner": "diag",
+  "check": "diag_db",
+  "expect_dids":  ["0xF190", "0xF18C", "0xF101"],
+  "expect_dtc_count": 2,
+  "expect_did_names": {
+    "0xF190": "VIN",
+    "0xF18C": "SerialNumber",
+    "0xF101": "SoftwareVersion"
+  }
+}

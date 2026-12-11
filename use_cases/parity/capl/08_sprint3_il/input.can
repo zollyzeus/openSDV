@@ -1,0 +1,47 @@
+// Sprint 3: CAPL script using NM hooks and lifecycle handlers for IL simulation
+#define NM_TIMEOUT_MS 500
+#define CYCLE_MS 20
+
+variables {
+  msTimer nmCycleTimer;
+  int nmState;
+  int framesSent;
+}
+
+on preStart {
+  nmState = 0;
+  framesSent = 0;
+  write("IL simulation node initializing");
+}
+
+on start {
+  nmState = 1;
+  setTimer(nmCycleTimer, CYCLE_MS);
+  write("IL node started, NM state=%d", nmState);
+}
+
+on timer nmCycleTimer {
+  framesSent = framesSent + 1;
+  setTimer(nmCycleTimer, CYCLE_MS);
+}
+
+on message 0x500 {
+  int nmId;
+  nmId = this.id - 0x500;
+  if (nmId >= 0) {
+    write("NM msg from node %d", nmId);
+  }
+}
+
+on message * {
+  framesSent = framesSent + 1;
+}
+
+on stopMeasurement {
+  write("IL node stopped, sent=%d", framesSent);
+}
+
+on preStop {
+  nmState = 0;
+  write("IL node pre-stop cleanup");
+}

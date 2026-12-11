@@ -1,0 +1,29 @@
+# OpenSDV virtual platform: Cloud Platform UI + CANoe-alternative UI + V&V pipeline on one port.
+# Needs the host's vcan0 (load the vcan module on the host) and runs with host networking so the
+# container shares that interface and the loopback ports used by the protocol stacks.
+FROM python:3.12-slim
+
+ARG RENODE_VERSION=1.17.0
+ENV DEBIAN_FRONTEND=noninteractive \
+    OPENSDV_RUNTIME=/data \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        qemu-system-arm qemu-system-misc ipxe-qemu iproute2 ca-certificates curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Renode portable build (MCU engine); unpacked under /opt so the path has no spaces
+RUN curl -fsSL -o /tmp/renode.tar.gz \
+        https://github.com/renode/renode/releases/download/v${RENODE_VERSION}/renode-${RENODE_VERSION}.linux-portable.tar.gz \
+    && mkdir -p /opt && tar xzf /tmp/renode.tar.gz -C /opt \
+    && mv /opt/renode_*-portable /opt/renode && rm /tmp/renode.tar.gz \
+    && printf '#!/bin/sh\nexec /opt/renode/renode "$@"\n' > /usr/local/bin/renode && chmod +x /usr/local/bin/renode
+
+WORKDIR /app
+COPY requirements-opensdv.txt ./
+RUN pip install --no-cache-dir -r requirements-opensdv.txt
+COPY . .
+
+VOLUME ["/data"]
+EXPOSE 9000
+CMD ["python3", "-m", "opensdv", "serve", "--port", "9000"]

@@ -1,0 +1,14 @@
+{
+  "runner": "dem_status",
+  "check": "status",
+  "register_dtcs": [
+    {"code": "P0100", "fail_threshold": 2, "pass_threshold": 3}
+  ],
+  "events": [
+    {"code": "P0100", "event": "failed"},
+    {"code": "P0100", "event": "failed"}
+  ],
+  "check_status": [
+    {"code": "P0100", "expect_nonzero": true}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "runner": "event_log",
+  "check": "query",
+  "add_entries": [
+    {"message": "suite started",         "level": "INFO",    "source": "test_runner"},
+    {"message": "tc rpm_check passed",   "level": "INFO",    "source": "test_runner"},
+    {"message": "timeout on speed_check","level": "WARNING", "source": "test_runner"},
+    {"message": "tc speed_check failed", "level": "ERROR",   "source": "test_runner"},
+    {"message": "suite finished",        "level": "INFO",    "source": "test_runner"}
+  ],
+  "expect_total": 5,
+  "expect_query": [
+    {"level": "ERROR",   "count": 1},
+    {"level": "INFO",    "count": 3},
+    {"level": "WARNING", "count": 1}
+  ],
+  "expect_entry_fields": [
+    {"index": 0, "level": "INFO",  "source": "test_runner"},
+    {"index": 3, "level": "ERROR", "message": "tc speed_check failed"}
+  ]
+}

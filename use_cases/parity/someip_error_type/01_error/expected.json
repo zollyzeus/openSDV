@@ -1,0 +1,8 @@
+{
+  "runner": "someip_error_type",
+  "check": "error_type",
+  "service": 4660,
+  "method": 1,
+  "expect_type": 129,
+  "expect_rc": 3
+}

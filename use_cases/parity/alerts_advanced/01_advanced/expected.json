@@ -1,0 +1,28 @@
+{
+  "runner": "alerts_advanced",
+  "check": "advanced",
+  "add_rules": [
+    {"_alias": "rpm_rule",   "signal": "RPM",   "min": 0, "max": 8000, "stale_s": 5.0},
+    {"_alias": "speed_rule", "signal": "Speed", "min": 0, "max": 200,  "stale_s": 2.0}
+  ],
+  "check_values": [
+    {"signal": "RPM",   "value": 9000.0, "ts": 1.0},
+    {"signal": "Speed", "value": 250.0,  "ts": 2.0}
+  ],
+  "suppress": [
+    {"signal": "Speed", "duration_s": 60.0}
+  ],
+  "ack": ["rpm_rule"],
+  "expect_active": [
+    {"signal": "RPM",   "in_active": true},
+    {"signal": "Speed", "in_active": true}
+  ],
+  "expect_suppressed": [
+    {"signal": "Speed"}
+  ],
+  "expect_summary": {
+    "total_rules": 2,
+    "enabled_rules": 2
+  },
+  "check_export_import": true
+}

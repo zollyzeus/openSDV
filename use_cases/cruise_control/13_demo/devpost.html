@@ -1,0 +1,440 @@
+<title>openSDV Devpost</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<style>
+:root {
+  --bg:     #07090f; --bg2: #0d1120; --bg3: #131828; --bg4: #1a2235;
+  --fg:     #e4eaf8; --fg2: #7f96b8; --fg3: #3d5070;
+  --border: #192338;
+  --accent: #4f8ef7;
+  --gold:   #f0a830;
+  --pass:   #22c55e;
+  --tag-bg: rgba(79,142,247,.1); --tag-col: #7ab0fb; --tag-border: rgba(79,142,247,.25);
+  --mono:   "JetBrains Mono", monospace;
+  --sans:   "Inter", system-ui, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg:#f2f5fc;--bg2:#fff;--bg3:#e8eef8;--bg4:#dce5f5;
+    --fg:#0b1428;--fg2:#374d6a;--fg3:#607898;--border:#c0d0e8;
+    --accent:#1a5fd0;--gold:#b06010;--pass:#15803d;
+    --tag-bg:rgba(26,95,208,.08);--tag-col:#1a5fd0;--tag-border:rgba(26,95,208,.22);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg:#f2f5fc;--bg2:#fff;--bg3:#e8eef8;--bg4:#dce5f5;
+  --fg:#0b1428;--fg2:#374d6a;--fg3:#607898;--border:#c0d0e8;
+  --accent:#1a5fd0;--gold:#b06010;--pass:#15803d;
+  --tag-bg:rgba(26,95,208,.08);--tag-col:#1a5fd0;--tag-border:rgba(26,95,208,.22);
+  color-scheme: light;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+
+/* ── hero ── */
+.hero{
+  background:linear-gradient(160deg,#0a1428 0%,#0d1e3a 60%,#0a1428 100%);
+  border-bottom:1px solid var(--border);padding:48px 0 40px;
+}
+.hero-inner{max-width:900px;margin:0 auto;}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:10px;margin-bottom:16px;
+  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);
+}
+.hero-eyebrow-rule{flex:1;height:1px;background:linear-gradient(90deg,rgba(240,168,48,.4),transparent)}
+.hero h1{font-size:clamp(26px,5vw,42px);font-weight:800;line-height:1.15;text-wrap:balance;margin-bottom:12px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{font-size:16px;color:var(--fg2);max-width:580px;margin-bottom:24px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tag{
+  font-size:11px;font-weight:600;letter-spacing:.06em;padding:4px 11px;border-radius:5px;
+  background:var(--tag-bg);color:var(--tag-col);border:1px solid var(--tag-border);
+}
+.prize-row{display:flex;flex-wrap:wrap;gap:12px}
+.prize{
+  display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:8px;
+  background:rgba(240,168,48,.08);border:1px solid rgba(240,168,48,.2);
+}
+.prize-amt{font-size:16px;font-weight:800;color:var(--gold)}
+.prize-name{font-size:12px;color:var(--fg2)}
+
+/* ── layout ── */
+.page{max-width:900px;margin:0 auto;padding-block:40px}
+.sections{display:flex;flex-direction:column;gap:0}
+
+/* ── section ── */
+.sec{padding:32px 0;border-bottom:1px solid var(--border)}
+.sec:last-child{border-bottom:none}
+.sec-label{
+  font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px;
+}
+.sec h2{font-size:20px;font-weight:700;margin-bottom:14px;text-wrap:balance}
+.sec p{color:var(--fg2);margin-bottom:12px;max-width:680px}
+.sec p:last-child{margin-bottom:0}
+
+/* ── arch diagram (SVG) ── */
+.arch-wrap{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:16px 0}
+.arch-cap{background:var(--bg3);padding:9px 16px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);border-bottom:1px solid var(--border)}
+.arch-svg{background:var(--bg2);display:block;width:100%;height:auto}
+
+/* ── code / terminal ── */
+.terminal{border-radius:9px;overflow:hidden;margin:12px 0;border:1px solid var(--border)}
+.term-bar{
+  display:flex;align-items:center;gap:6px;padding:7px 12px;
+  background:var(--bg4);border-bottom:1px solid var(--border);
+}
+.term-dot{width:9px;height:9px;border-radius:50%}
+.term-lang{margin-left:auto;font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);font-family:var(--mono)}
+pre{background:#020810;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.65}
+pre .cm{color:#2d4860} pre .kw{color:#7dd3fc} pre .str{color:#86efac}
+pre .ok{color:#22c55e} pre .dim{color:#2d4860} pre .hi{color:#a5f3fc}
+
+/* ── feature grid ── */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+.feat{background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:16px}
+.feat-icon{font-size:20px;margin-bottom:8px}
+.feat-title{font-size:13px;font-weight:700;margin-bottom:4px}
+.feat-desc{font-size:12px;color:var(--fg2)}
+
+/* ── deliverables table ── */
+.del-table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+.del-table th{text-align:left;padding:7px 10px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);background:var(--bg3);border-bottom:1px solid var(--border)}
+.del-table td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+.del-table tr:last-child td{border-bottom:none}
+.del-table tr:hover td{background:var(--bg3)}
+.chip{display:inline-block;font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:3px;background:rgba(34,197,94,.1);color:var(--pass);border:1px solid rgba(34,197,94,.2)}
+.hash{font-family:var(--mono);font-size:11px;color:var(--fg3)}
+
+/* ── result pills ── */
+.results{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.rp{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:600;background:rgba(34,197,94,.1);color:var(--pass);border:1px solid rgba(34,197,94,.22)}
+.rp::before{content:"✓";font-weight:800}
+
+/* ── links section ── */
+.link-grid{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.lnk{
+  display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:8px;
+  text-decoration:none;font-size:13px;font-weight:600;border:1px solid var(--border);
+  color:var(--fg2);transition:all .15s;
+}
+.lnk:hover{background:var(--bg3);color:var(--fg)}
+.lnk.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.lnk.primary:hover{background:#3b7ae8}
+.lnk-icon{font-size:15px}
+
+@media(max-width:600px){
+  .hero{padding:28px 0 24px}
+  .prize-amt{font-size:14px}
+  .del-table{font-size:12px}
+}
+</style>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      QNX Global Hackathon 2026
+      <span class="hero-eyebrow-rule"></span>
+    </div>
+    <h1>openSDV — <em>AI-Powered</em><br>ECU Testing for QNX SDP 8.0</h1>
+    <p class="hero-sub">A host-based Python developer tool that connects to a live QNX native ECU over DoIP and SOME/IP, runs a formal diagnostic test suite, and lets Claude write new test cases in plain English via MCP.</p>
+    <div class="hero-tags">
+      <span class="tag">QNX SDP 8.0</span>
+      <span class="tag">DoIP · ISO 13400-2</span>
+      <span class="tag">UDS · ISO 14229</span>
+      <span class="tag">SOME/IP</span>
+      <span class="tag">QNX Native IPC</span>
+      <span class="tag">ISO/SAE 21434</span>
+      <span class="tag">COVESA VSS</span>
+      <span class="tag">AUTOSAR R4 ARXML</span>
+      <span class="tag">FastMCP · 35 tools</span>
+      <span class="tag">Claude AI</span>
+      <span class="tag">QEMU TCG x86_64</span>
+      <span class="tag">Python · C</span>
+    </div>
+    <div class="prize-row">
+      <div class="prize"><span class="prize-amt">$4,000</span><span class="prize-name">Developer Tooling</span></div>
+      <div class="prize"><span class="prize-amt">$4,000</span><span class="prize-name">Automotive &amp; Mobility</span></div>
+      <div class="prize"><span class="prize-amt">$3,500</span><span class="prize-name">QNX-Specific Tech</span></div>
+      <div class="prize"><span class="prize-amt">$3,500</span><span class="prize-name">Best Codelab</span></div>
+      <div class="prize"><span class="prize-amt">$10,000</span><span class="prize-name">Grand Prize</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+<div class="sections">
+
+<!-- WHAT IT DOES -->
+<section class="sec">
+  <div class="sec-label">What it does</div>
+  <h2>End-to-end AI-assisted testing for a live QNX ECU</h2>
+  <p>openSDV lets a developer test a native QNX SDP 8.0 ECU from a Linux host — with zero manual UDS packet construction. You write high-level test logic (or describe it in plain English to Claude), and the tool handles DoIP session management, UDS request/response framing, SOME/IP signal observation, and HTML report generation.</p>
+  <p>The key insight: <strong>automotive ECU testing workflows are perfect for LLM orchestration</strong>. Each UDS service has a strict request/response contract, NRC codes are well-defined, and test outcomes are unambiguous. Claude becomes a test engineer who already knows the protocol spec.</p>
+
+  <div class="feat-grid">
+    <div class="feat">
+      <div class="feat-icon">🔌</div>
+      <div class="feat-title">DoIP diagnostics</div>
+      <div class="feat-desc">Full ISO 13400-2 routing activation + UDS over TCP :13400. Reads DIDs, writes targets, executes routines.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">📡</div>
+      <div class="feat-title">SOME/IP signals</div>
+      <div class="feat-desc">Captures live vehicle signal publications at 100 ms intervals over UDP :30500. Trend detection included.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🧪</div>
+      <div class="feat-title">DiagLib framework</div>
+      <div class="feat-desc">Structured test cases: named steps, assertion helpers, timing, HTML report with per-step hex traces.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🤖</div>
+      <div class="feat-title">MCP server</div>
+      <div class="feat-desc">35 tools (11 QNX-direct, 3 VSS, 3 ARXML, 3 security). Claude inspects ECU state, queries VSS paths, and writes test cases on demand.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">⚙️</div>
+      <div class="feat-title">QNX native IPC</div>
+      <div class="feat-desc">ECU daemon uses ChannelCreate / MsgReceive / MsgReply — the same primitives QNX resource managers use.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">📖</div>
+      <div class="feat-title">Interactive codelab</div>
+      <div class="feat-desc">5-step HTML codelab with real commands, copy buttons, architecture diagram, and step-progress tracking.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🔒</div>
+      <div class="feat-title">ISO/SAE 21434 scanner</div>
+      <div class="feat-desc">6 UDS security tests (STRIDE-mapped), TARA HTML report. Replaces Escrypt EB Guard at $80–150k/yr.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🌐</div>
+      <div class="feat-title">COVESA VSS gateway</div>
+      <div class="feat-desc">Bridges Vehicle.Speed / Vehicle.ADAS.* paths to UDS DIDs and SOME/IP service IDs. No commercial VSS tool needed.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🔄</div>
+      <div class="feat-title">ARXML SDV loop</div>
+      <div class="feat-desc">Parses AUTOSAR R4.x ARXML, auto-derives SOME/IP config, publishes live ECU signals. Replaces dSPACE VEOS at $80–120k/yr.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section class="sec">
+  <div class="sec-label">How it works</div>
+  <h2>Architecture</h2>
+  <div class="arch-wrap">
+    <div class="arch-cap">System architecture — host ↔ QNX QEMU</div>
+    <svg class="arch-svg" viewBox="0 0 820 240" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="a1" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#4f8ef7"/></marker>
+        <marker id="a2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#f0a830"/></marker>
+        <marker id="a3" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#22c55e"/></marker>
+      </defs>
+      <!-- Host box -->
+      <rect x="12" y="30" width="210" height="190" rx="8" fill="#0d1120" stroke="#192338" stroke-width="1.5"/>
+      <text x="117" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#7f96b8" letter-spacing=".07em">HOST (Linux)</text>
+      <rect x="24" y="44" width="186" height="30" rx="5" fill="#131828" stroke="#192338"/>
+      <text x="117" y="64" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#7dd3fc">Claude (MCP client)</text>
+      <rect x="24" y="82" width="186" height="30" rx="5" fill="#131828" stroke="#192338"/>
+      <text x="117" y="98" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#7dd3fc">openSDV MCP server</text>
+      <text x="117" y="109" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#2d4860">35 tools (QNX·VSS·ARXML·Sec)</text>
+      <rect x="24" y="120" width="186" height="30" rx="5" fill="#131828" stroke="#192338"/>
+      <text x="117" y="140" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#86efac">DiagLib / test cases</text>
+      <rect x="24" y="158" width="186" height="52" rx="5" fill="#131828" stroke="#192338"/>
+      <text x="117" y="178" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#86efac">DoipClient</text>
+      <text x="117" y="196" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#2d4860">SomeIpClient</text>
+
+      <!-- arrows -->
+      <line x1="222" y1="130" x2="282" y2="130" stroke="#4f8ef7" stroke-width="1.5" marker-end="url(#a1)"/>
+      <text x="252" y="124" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#4f8ef7">TCP :13400</text>
+      <line x1="282" y1="175" x2="222" y2="175" stroke="#f0a830" stroke-width="1.5" marker-end="url(#a2)"/>
+      <text x="252" y="192" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#f0a830">UDP :30500</text>
+
+      <!-- QEMU box -->
+      <rect x="284" y="14" width="524" height="216" rx="8" fill="#080d18" stroke="#192338" stroke-width="1.5"/>
+      <text x="546" y="8" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#7f96b8" letter-spacing=".07em">QEMU TCG x86_64 · QNX SDP 8.0</text>
+
+      <!-- ECU -->
+      <rect x="296" y="28" width="500" height="192" rx="6" fill="#0d1120" stroke="#1a2235"/>
+      <text x="546" y="47" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="500" fill="#86efac">qnx_cruise_ecu  (/proc/boot/ — auto-start)</text>
+
+      <!-- ECU threads -->
+      <rect x="308" y="58" width="140" height="58" rx="5" fill="#131828" stroke="#192338"/>
+      <text x="378" y="78" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#7dd3fc">DoIP server</text>
+      <text x="378" y="94" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#2d4860">UDS 0x10/0x3E</text>
+      <text x="378" y="108" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#2d4860">0x22/0x2E/0x31</text>
+
+      <rect x="464" y="58" width="140" height="58" rx="5" fill="#131828" stroke="#192338"/>
+      <text x="534" y="78" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#f0a830">SOME/IP pub</text>
+      <text x="534" y="94" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#2d4860">100 ms · UDP</text>
+      <text x="534" y="108" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#2d4860">→ 10.0.2.2:30500</text>
+
+      <rect x="620" y="58" width="162" height="58" rx="5" fill="#131828" stroke="#192338"/>
+      <text x="701" y="78" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#22c55e">QNX IPC server</text>
+      <text x="701" y="94" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#2d4860">ChannelCreate</text>
+      <text x="701" y="108" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#2d4860">MsgReceive/Reply</text>
+
+      <!-- shared state -->
+      <rect x="308" y="128" width="474" height="72" rx="5" fill="#07101a" stroke="#1a2235" stroke-dasharray="4,3"/>
+      <text x="545" y="148" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#2d4860">ecu_state_t { vehicle_speed_kph · cc_target_kph · cc_enabled · cc_active }</text>
+      <text x="545" y="166" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#192338">pthread_mutex protected · DIDs 0x0101 (speed) + 0x0102 (CC status/target)</text>
+      <text x="545" y="184" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#131828">Routine 0x0001: enable/disable CC · CC speed ramp ±1 km/h per 100 ms</text>
+    </svg>
+  </div>
+
+  <p>QEMU's user-mode NAT forwards TCP :13400 (DoIP) and UDP :30500 (SOME/IP) to the host — no additional network configuration needed. The host IP from inside QNX is <code style="font-family:var(--mono);font-size:12px">10.0.2.2</code>.</p>
+</section>
+
+<!-- HOW WE BUILT IT -->
+<section class="sec">
+  <div class="sec-label">How we built it</div>
+  <h2>Technical implementation</h2>
+
+  <p><strong>QNX ECU daemon (C):</strong> Built with <code style="font-family:var(--mono);font-size:12px">qcc -Vgcc_ntox86_64</code> against QNX SDP 8.0. Three pthreads — DoIP server, SOME/IP publisher, QNX IPC server — sharing <code style="font-family:var(--mono);font-size:12px">ecu_state_t</code> under a <code style="font-family:var(--mono);font-size:12px">pthread_mutex_t</code>. Embedded in the IFS boot image at <code style="font-family:var(--mono);font-size:12px">/proc/boot/qnx_cruise_ecu</code> and auto-started via <code style="font-family:var(--mono);font-size:12px">post_start.custom</code>.</p>
+
+  <p><strong>openSDV Python layer:</strong> <code style="font-family:var(--mono);font-size:12px">mcp_qnx.py</code> implements a self-contained DoIP client (no external library dependency), 8 MCP tools, and 5 named scenarios. <code style="font-family:var(--mono);font-size:12px">diaglib.py</code> provides the structured test framework wired into both <code style="font-family:var(--mono);font-size:12px">run_diaglib.py</code> and pytest.</p>
+
+  <p><strong>MCP integration:</strong> FastMCP 1.x registers all 35 tools under one server process. The import chain is: <code style="font-family:var(--mono);font-size:12px">mcp_server.py</code> defines the <code style="font-family:var(--mono);font-size:12px">mcp</code> instance → four modules (<code style="font-family:var(--mono);font-size:12px">mcp_qnx</code>, <code style="font-family:var(--mono);font-size:12px">mcp_vss</code>, <code style="font-family:var(--mono);font-size:12px">mcp_security</code>, <code style="font-family:var(--mono);font-size:12px">mcp_arxml</code>) are late-imported so their <code style="font-family:var(--mono);font-size:12px">@mcp.tool()</code> decorators fire against the same instance.</p>
+
+  <p><strong>ISO/SAE 21434 scanner:</strong> <code style="font-family:var(--mono);font-size:12px">seclib.py</code> extends DiagLib with <code style="font-family:var(--mono);font-size:12px">SecurityTestCase</code> — adds TARA dataclass, seed-entropy assertion, session-fence assertion, and an HTML report section that maps each test to its STRIDE threat category. 6 test cases cover the full STRIDE surface of a UDS SecurityAccess implementation.</p>
+
+  <p><strong>COVESA VSS gateway:</strong> <code style="font-family:var(--mono);font-size:12px">vss_gateway.py</code> loads a VSS JSON catalog and maps dotted signal paths (e.g. <code style="font-family:var(--mono);font-size:12px">Vehicle.Speed</code>) to UDS DID addresses and SOME/IP service IDs. Claude can query the vehicle using the architecture spec's vocabulary, not hex addresses.</p>
+
+  <p><strong>ARXML SDV loop:</strong> <code style="font-family:var(--mono);font-size:12px">arxml_extractor.py</code> parses AUTOSAR R4.x ARXML (Clark notation for namespaced elements), extracts SWC port interfaces and signal flows, and auto-assigns SOME/IP service IDs (starting 0x0CC0). <code style="font-family:var(--mono);font-size:12px">mcp_arxml.py</code> reads live DID values from the QNX ECU and publishes them under the ARXML-derived service IDs, closing the spec-to-running-system loop.</p>
+
+  <div class="terminal">
+    <div class="term-bar">
+      <div class="term-dot" style="background:#ff5f57"></div>
+      <div class="term-dot" style="background:#febc2e"></div>
+      <div class="term-dot" style="background:#28c840"></div>
+      <span class="term-lang">python</span>
+    </div>
+    <pre><span class="cm"># DiagLib test case authoring — 5 lines to a formal test</span>
+<span class="kw">class</span> TC_CC_003(DiagTestCase):
+    id   = <span class="str">'TC_CC_003'</span>
+    name = <span class="str">'Cruise Control Activation'</span>
+
+    <span class="kw">def</span> run_steps(<span class="kw">self</span>, s):
+        <span class="kw">self</span>.assert_positive(s, <span class="str">'2E 01 02 00 50'</span>, <span class="str">'Set CC target 80 km/h'</span>)
+        <span class="kw">self</span>.assert_positive(s, <span class="str">'31 01 00 01'</span>,    <span class="str">'Enable CC'</span>)
+        <span class="kw">self</span>.assert_did_uint16(s, <span class="hi">0x0102</span>, (<span class="hi">0</span>, <span class="hi">200</span>), <span class="str">'Read CC state DID'</span>)
+        <span class="kw">self</span>.assert_nrc(s, <span class="str">'22 FF FF'</span>, <span class="hi">0x31</span>,       <span class="str">'Unknown DID → NRC 0x31'</span>)</pre>
+  </div>
+</section>
+
+<!-- DELIVERABLES -->
+<section class="sec">
+  <div class="sec-label">Deliverables</div>
+  <h2>Everything that was built</h2>
+  <div style="overflow-x:auto">
+  <table class="del-table">
+    <thead><tr><th>Deliverable</th><th>File</th><th>Commit</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>QNX native ECU daemon (C, 3 threads)</td><td style="font-family:var(--mono);font-size:11px">QNX/ecu/qnx_cruise_ecu.c</td><td class="hash">78eeb065</td><td><span class="chip">done</span></td></tr>
+      <tr><td>20 integration tests (pytest)</td><td style="font-family:var(--mono);font-size:11px">08_integration_tests/test_qnx_ecu.py</td><td class="hash">78eeb065</td><td><span class="chip">20/20 ✓</span></td></tr>
+      <tr><td>MCP server QNX tools (8 tools)</td><td style="font-family:var(--mono);font-size:11px">opensdv/mcp_qnx.py</td><td class="hash">459358cc</td><td><span class="chip">done</span></td></tr>
+      <tr><td>DiagLib formal test framework</td><td style="font-family:var(--mono);font-size:11px">opensdv/diaglib.py</td><td class="hash">b145bfdd</td><td><span class="chip">done</span></td></tr>
+      <tr><td>5 formal DiagLib test cases + HTML report</td><td style="font-family:var(--mono);font-size:11px">11_diaglib_tests/</td><td class="hash">b145bfdd</td><td><span class="chip">5/5 ✓</span></td></tr>
+      <tr><td>Interactive 5-step codelab (HTML)</td><td style="font-family:var(--mono);font-size:11px">12_codelab/codelab.html</td><td class="hash">0ab2f1f0</td><td><span class="chip">done</span></td></tr>
+      <tr><td>Demo video assets (script + storyboard)</td><td style="font-family:var(--mono);font-size:11px">13_demo/</td><td class="hash">3ec09df2</td><td><span class="chip">record pending</span></td></tr>
+      <tr><td>AGPL-3.0 License</td><td style="font-family:var(--mono);font-size:11px">LICENSE</td><td class="hash">day 6</td><td><span class="chip">done</span></td></tr>
+      <tr><td>ISO/SAE 21434 cybersecurity scanner + TARA report</td><td style="font-family:var(--mono);font-size:11px">opensdv/seclib.py · 14_security/</td><td class="hash">890ac124</td><td><span class="chip">6/6 ✓</span></td></tr>
+      <tr><td>COVESA VSS 4.0 signal gateway (MCP + CLI)</td><td style="font-family:var(--mono);font-size:11px">opensdv/vss_gateway.py · 15_vss/</td><td class="hash">890ac124</td><td><span class="chip">done</span></td></tr>
+      <tr><td>AUTOSAR ARXML SDV loop + signal-flow viz</td><td style="font-family:var(--mono);font-size:11px">opensdv/arxml_extractor.py · 16_arxml_loop/</td><td class="hash">890ac124</td><td><span class="chip">done</span></td></tr>
+      <tr><td>Market demo scripts + storyboard (3 demos)</td><td style="font-family:var(--mono);font-size:11px">17_market_demos/</td><td class="hash">890ac124</td><td><span class="chip">record pending</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="sec">
+  <div class="sec-label">Test results</div>
+  <h2>31 tests passing against a live QNX ECU</h2>
+  <div class="results">
+    <div class="rp">20 pytest integration tests</div>
+    <div class="rp">5 DiagLib formal test cases</div>
+    <div class="rp">6 ISO/SAE 21434 security tests</div>
+    <div class="rp">0 failures · 0 errors</div>
+    <div class="rp">Total runtime ~66 s</div>
+  </div>
+
+  <div class="terminal">
+    <div class="term-bar">
+      <div class="term-dot" style="background:#ff5f57"></div>
+      <div class="term-dot" style="background:#febc2e"></div>
+      <div class="term-dot" style="background:#28c840"></div>
+      <span class="term-lang">bash</span>
+    </div>
+    <pre><span class="dim">$ python3 run_diaglib.py</span>
+
+<span class="ok">  ✓</span> TC_CC_001  Diagnostic Session Control                       <span class="ok">PASS</span>  (34 ms)
+<span class="ok">  ✓</span> TC_CC_002  Vehicle Speed — Read DID 0x0101                  <span class="ok">PASS</span>  (18 ms)
+<span class="ok">  ✓</span> TC_CC_003  Cruise Control Activation (RoutineControl 0x0001) <span class="ok">PASS</span>  (48 ms)
+<span class="ok">  ✓</span> TC_CC_004  CC Target Speed — WriteDataByIdentifier DID 0x0102 <span class="ok">PASS</span>  (47 ms)
+<span class="ok">  ✓</span> TC_CC_005  Negative Response Validation (NRC)               <span class="ok">PASS</span>  (39 ms)
+
+<span class="ok">Results: 5 PASS  0 FAIL  0 ERROR  (5/5)  0.2s total</span></pre>
+  </div>
+
+  <div class="terminal">
+    <div class="term-bar">
+      <div class="term-dot" style="background:#ff5f57"></div>
+      <div class="term-dot" style="background:#febc2e"></div>
+      <div class="term-dot" style="background:#28c840"></div>
+      <span class="term-lang">bash · ISO/SAE 21434</span>
+    </div>
+    <pre><span class="dim">$ python3 14_security/run_security.py</span>
+
+<span class="ok">  ✓</span> TC_SEC_001  SecurityAccess Response Timing          <span class="ok">PASS</span>  (20 ms)
+<span class="ok">  ✓</span> TC_SEC_002  SecurityAccess Seed Randomness          <span class="ok">PASS</span>  (52 ms)
+<span class="ok">  ✓</span> TC_SEC_003  Unauthenticated WriteDID Rejection       <span class="ok">PASS</span>  (14 ms)
+<span class="ok">  ✓</span> TC_SEC_004  TesterPresent Suppression               <span class="ok">PASS</span>  (510 ms)
+<span class="ok">  ✓</span> TC_SEC_005  Session Fence — RoutineControl          <span class="ok">PASS</span>  (20 ms)
+<span class="ok">  ✓</span> TC_SEC_006  Graceful Session Timeout                <span class="ok">PASS</span>  (6024 ms)
+
+<span class="ok">Results: 6 PASS  0 FAIL  0 ERROR  (6/6)  6.6s total</span>
+<span class="dim">Report saved: security_tara_report.html</span></pre>
+  </div>
+</section>
+
+<!-- CHALLENGES -->
+<section class="sec">
+  <div class="sec-label">Challenges</div>
+  <h2>What was hard</h2>
+  <p><strong>sshd crashes under QEMU TCG.</strong> QNX's sshd binary crashes immediately after printing its version string under TCG emulation — a QNX/TCG-specific initialization issue. The workaround was a Python unix-socket console client that gives full root shell access over <code style="font-family:var(--mono);font-size:12px">/tmp/qnx-console.sock</code>.</p>
+  <p><strong>Path-with-spaces in mkqnximage.</strong> The image builder's <code style="font-family:var(--mono);font-size:12px">data_files.custom</code> parser breaks on paths containing spaces — the development machine's drive is mounted at <code style="font-family:var(--mono);font-size:12px">/media/anand/WD BLACK/…</code>. The fix was to copy binaries to <code style="font-family:var(--mono);font-size:12px">/tmp/</code> before building and use <code style="font-family:var(--mono);font-size:12px">ifs_files.custom</code> (IFS embed) instead of <code style="font-family:var(--mono);font-size:12px">data_files.custom</code>.</p>
+  <p><strong>QNX IPC message type overflow.</strong> <code style="font-family:var(--mono);font-size:12px">_IO_MAX + 1 = 512</code> overflows a <code style="font-family:var(--mono);font-size:12px">uint8_t</code> field. Required widening the type field in <code style="font-family:var(--mono);font-size:12px">ipc_msg_t</code> to <code style="font-family:var(--mono);font-size:12px">uint16_t</code>.</p>
+  <p><strong>Split VMDK format.</strong> mkqnximage emits a 169-byte <code style="font-family:var(--mono);font-size:12px">disk-qemu.vmdk</code> descriptor alongside a raw <code style="font-family:var(--mono);font-size:12px">disk-qemu</code> flat file. QEMU needs both present — the descriptor points to the raw file by name.</p>
+</section>
+
+<!-- LINKS -->
+<section class="sec">
+  <div class="sec-label">Links</div>
+  <h2>Resources</h2>
+  <div class="link-grid">
+    <a class="lnk primary" href="https://github.com/opensdv/opensdv"><span class="lnk-icon">⌥</span> GitHub</a>
+    <a class="lnk" href="#"><span class="lnk-icon">▶</span> Demo video — QNX ECU (YouTube)</a>
+    <a class="lnk" href="#"><span class="lnk-icon">▶</span> Demo video — Security scanner (YouTube)</a>
+    <a class="lnk" href="#"><span class="lnk-icon">▶</span> Demo video — VSS gateway (YouTube)</a>
+    <a class="lnk" href="#"><span class="lnk-icon">▶</span> Demo video — ARXML loop (YouTube)</a>
+    <a class="lnk" href="use_cases/cruise_control/12_codelab/codelab.html"><span class="lnk-icon">📖</span> Codelab (HTML)</a>
+    <a class="lnk" href="use_cases/cruise_control/16_arxml_loop/arxml_signal_flow.html"><span class="lnk-icon">🔄</span> ARXML signal-flow viz</a>
+    <a class="lnk" href="use_cases/cruise_control/17_market_demos/storyboard_market_demos.html"><span class="lnk-icon">🎬</span> Market demo storyboard</a>
+  </div>
+</section>
+
+</div><!-- sections -->
+</div><!-- page -->

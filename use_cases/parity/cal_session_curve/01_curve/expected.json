@@ -1,0 +1,18 @@
+{
+  "runner": "cal_session_curve",
+  "check": "curve",
+  "set_curves": [
+    {
+      "name": "TorqueCurve",
+      "x_axis": [0.0, 1000.0, 5000.0],
+      "values": [10.0, 50.0, 200.0]
+    }
+  ],
+  "check_curves": [
+    {
+      "name": "TorqueCurve",
+      "expect_x_axis": [0.0, 1000.0, 5000.0],
+      "expect_values": [10.0, 50.0, 200.0]
+    }
+  ]
+}

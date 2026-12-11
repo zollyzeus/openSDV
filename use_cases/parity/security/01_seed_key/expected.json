@@ -1,0 +1,17 @@
+{
+  "runner": "security",
+  "check": "seed_key",
+  "builtin_checks": [
+    {"algorithm": "xor-demo", "seed": "0x1234", "expect_key": "0x4808"}
+  ],
+  "custom_algorithms": [
+    {
+      "name": "test-rotate",
+      "expr": "(seed << 1) & 0xFFFF | (seed >> 15)",
+      "tests": [
+        {"seed": "0x0001", "expect_key": "0x0002"},
+        {"seed": "0x8000", "expect_key": "0x0001"}
+      ]
+    }
+  ]
+}

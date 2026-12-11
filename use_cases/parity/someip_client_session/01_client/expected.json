@@ -1,0 +1,8 @@
+{
+  "runner": "someip_client_session",
+  "check": "client_session",
+  "checks": [
+    {"service": 43981, "method": 3, "client": 16, "session": 66},
+    {"service": 4660,  "method": 1, "client": 1,  "session": 255}
+  ]
+}

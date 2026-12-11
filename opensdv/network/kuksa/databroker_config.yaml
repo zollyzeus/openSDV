@@ -1,0 +1,36 @@
+# KUKSA Databroker configuration for openSDV
+# Full VSS 4.x tree loaded at startup; signals published by vECUs and
+# the bus simulation; consumed by the IC bridge and test harness.
+
+port: 55555          # gRPC
+rest-port: 8090      # REST/HTTP (optional — handy for curl-based tests)
+
+# Disable auth for local development; enable with jwt_public_key for production
+insecure: true
+
+# Logging
+log-level: INFO
+
+# Signal metadata overrides — keep defaults from vss4.json except where noted
+metadata:
+  # Cruise control signals
+  - path: "Vehicle.ADAS.CruiseControl.IsActive"
+    description: "Cruise control ACTIVE state (true = engaged)"
+  - path: "Vehicle.ADAS.CruiseControl.SpeedSet"
+    description: "Cruise control set speed (km/h)"
+  # Powertrain
+  - path: "Vehicle.Speed"
+    unit: "km/h"
+  - path: "Vehicle.Powertrain.CombustionEngine.Speed"
+    unit: "rpm"
+  - path: "Vehicle.Powertrain.FuelSystem.Level"
+    unit: "percent"
+  # Body / comfort
+  - path: "Vehicle.Body.Lights.DirectionIndicator.Left.IsSignaling"
+    description: "Left turn indicator active"
+  - path: "Vehicle.Body.Lights.DirectionIndicator.Right.IsSignaling"
+    description: "Right turn indicator active"
+  - path: "Vehicle.Body.Lights.Beam.High.IsOn"
+    description: "High beam active"
+  - path: "Vehicle.Cabin.Door.Row1.Left.IsOpen"
+    description: "Driver door open"

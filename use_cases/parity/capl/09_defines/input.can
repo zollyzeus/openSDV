@@ -1,0 +1,17 @@
+/*@!Encoding:1252*/
+#define MAX_RPM   8000
+#define IDLE_RPM  800
+#define RPM_SCALE 0.125
+
+variables {
+  int   engineRpm;
+  float rpmPhys;
+}
+
+on start {
+  engineRpm = MAX_RPM;
+  rpmPhys   = engineRpm * RPM_SCALE;
+  if (engineRpm > IDLE_RPM) {
+    write("RPM above idle: %d", engineRpm);
+  }
+}

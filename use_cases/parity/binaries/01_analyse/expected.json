@@ -1,0 +1,14 @@
+{
+  "runner": "binaries",
+  "check": "analyse",
+  "detect_checks": [
+    {"data_hex": "2000000020010008", "filename": "fw.bin",  "expected_format": "BIN"},
+    {"data_hex": "3a313030303030303030303030313032303330343035303630373038303930413042304330443045304645420a3a30303030303030314646",
+     "filename": "fw.hex", "expected_format": "HEX"}
+  ],
+  "analyse_data_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+  "analyse_filename": "fw.bin",
+  "expect_analyse_size": 64,
+  "expect_analyse_format": "BIN",
+  "expect_store": true
+}

@@ -1,0 +1,11 @@
+# Non-secret runtime settings for the openSDV container. The image already sets OPENSDV_RUNTIME=/data
+# and PYTHONUNBUFFERED=1; they are repeated here so the setting is visible and changeable in one place.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: opensdv-config
+  labels:
+    app.kubernetes.io/name: opensdv
+data:
+  OPENSDV_RUNTIME: /data
+  PYTHONUNBUFFERED: "1"

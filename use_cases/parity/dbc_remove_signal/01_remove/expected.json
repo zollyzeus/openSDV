@@ -1,0 +1,8 @@
+{
+  "runner": "dbc_remove_signal",
+  "check": "remove_signal",
+  "remove_signals": [
+    {"msg_id": 900, "sig_name": "SigToRemove"}
+  ],
+  "expect_remaining_signals": ["SigToKeep"]
+}

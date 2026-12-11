@@ -1,0 +1,20 @@
+{
+  "runner": "tests",
+  "check": "run",
+  "verdicts": {
+    "TC_StepDetail": "fail",
+    "TC_AllStepsPass": "pass"
+  },
+  "expect_steps": {
+    "TC_StepDetail": [
+      {"id": "setup",       "verdict": "pass"},
+      {"id": "info",        "verdict": "comment"},
+      {"id": "range_check", "verdict": "fail"},
+      {"id": "note",        "verdict": "warning"}
+    ],
+    "TC_AllStepsPass": [
+      {"id": "step_a", "verdict": "pass"},
+      {"id": "step_b", "verdict": "pass"}
+    ]
+  }
+}

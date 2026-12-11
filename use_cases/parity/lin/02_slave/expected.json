@@ -1,0 +1,43 @@
+{
+  "runner": "lin",
+  "check": "slave",
+  "slaves": [
+    {
+      "name": "WindowControl",
+      "nad": "0x20",
+      "frames": [
+        {
+          "frame_id": "0x01",
+          "frame_type": "unconditional",
+          "data": "32905040000000000",
+          "expect_response": true
+        }
+      ]
+    },
+    {
+      "name": "AmbientLight",
+      "nad": "0x21",
+      "frames": [
+        {
+          "frame_id": "0x02",
+          "frame_type": "sporadic",
+          "data": "FF008001000000",
+          "expect_response_after_change": true,
+          "expect_silent_before_change": true
+        }
+      ]
+    },
+    {
+      "name": "SeatControl",
+      "nad": "0x22",
+      "frames": [
+        {
+          "frame_id": "0x03",
+          "frame_type": "event_triggered",
+          "data": "1E32020100000000",
+          "expect_nad_in_first_byte": true
+        }
+      ]
+    }
+  ]
+}

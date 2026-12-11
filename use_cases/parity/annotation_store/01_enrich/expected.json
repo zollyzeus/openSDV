@@ -1,0 +1,28 @@
+{
+  "runner": "annotation_store",
+  "check": "enrich",
+  "set_annotations": [
+    {"name": "RPM",      "unit": "rpm",  "description": "Engine speed",    "min_nominal": 0.0, "max_nominal": 8000.0},
+    {"name": "Speed",    "unit": "km/h", "description": "Vehicle speed"},
+    {"name": "Throttle", "unit": "%",    "description": "Throttle position"}
+  ],
+  "expect_count": 3,
+  "expect_get": [
+    {"name": "RPM",   "unit": "rpm",  "description": "Engine speed"},
+    {"name": "Speed", "unit": "km/h"}
+  ],
+  "expect_enrich": {
+    "snapshot": {
+      "RPM":   {"value": 5000.0},
+      "Speed": {"value": 80.0, "unit": "km/h"}
+    },
+    "checks": [
+      {"signal": "RPM",   "field": "unit",        "value": "rpm"},
+      {"signal": "RPM",   "field": "description", "value": "Engine speed"},
+      {"signal": "RPM",   "field": "max_nominal",  "value": 8000.0},
+      {"signal": "Speed", "field": "description", "value": "Vehicle speed"}
+    ]
+  },
+  "remove_annotations": ["Throttle"],
+  "expect_count_after_remove": 2
+}

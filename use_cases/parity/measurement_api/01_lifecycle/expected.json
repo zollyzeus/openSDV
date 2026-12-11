@@ -1,0 +1,16 @@
+{
+  "runner": "measurement_api",
+  "check": "lifecycle",
+  "expect_initial_state": "stopped",
+  "trigger_id": 512,
+  "frames": [
+    {"id": 256, "data": "DEADBEEF"},
+    {"id": 512, "data": "CAFEBABE"},
+    {"id": 256, "data": "11223344"}
+  ],
+  "expect_frame_count": 3,
+  "expect_trigger_checks": [
+    {"id": 256, "expected": false},
+    {"id": 512, "expected": true}
+  ]
+}

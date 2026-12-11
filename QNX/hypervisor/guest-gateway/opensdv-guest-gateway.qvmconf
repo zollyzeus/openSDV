@@ -1,0 +1,48 @@
+# openSDV: QNX CAN Gateway domain guest configuration
+# Guest runs qnx_gateway (CAN-over-UDP pub :30506, sub :30507)
+# Guest IP: 192.168.15.2/30 (virtio-net to ECU hub at 192.168.15.1)
+
+system opensdv-gateway
+
+ram 0xa0000
+rom 0xc0000,0x40000
+ram 256M
+cpu
+cluster _all
+
+# Gateway guest IFS (embedded in host /proc/boot by ifs-hyp.build)
+load /proc/boot/guest-gateway.ifs
+
+vdev ioapic
+        intr apic
+        name myioapic
+
+vdev ser8250
+        hostdev >/dev/null
+        intr myioapic:4
+
+vdev virtio-console
+
+vdev timer8254
+        intr myioapic:0
+vdev mc146818
+vdev shmem
+vdev pckeyboard
+
+# Virtio-net to ECU hub (ECU-side link name: ecuto_gateway)
+vdev virtio-net
+        peer /dev/qvm/opensdv-adas/ecuto_gateway
+        peerfeats 0x00007fc3
+        loc pci:0:2
+        name guest_link
+
+vdev 8259
+        loc 0x20
+vdev 8259
+        loc 0xa0
+
+vdev hpet
+        intr myioapic:2
+
+vdev wdt-ib700
+vdev smmu

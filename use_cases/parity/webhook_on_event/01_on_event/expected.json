@@ -1,0 +1,13 @@
+{
+  "runner": "webhook_on_event",
+  "check": "on_event",
+  "hook_spec": {
+    "url": "http://localhost:19999/hook",
+    "events": ["speed_alert", "rpm_alert"]
+  },
+  "events": [
+    {"event": "speed_alert", "payload": {"value": 150.0}},
+    {"event": "other_event", "payload": {}}
+  ],
+  "expect_min_deliveries": 0
+}

@@ -1,0 +1,10 @@
+{
+  "runner": "jobs",
+  "check": "lifecycle",
+  "job_kind": "analysis",
+  "job_progress_pct": 50,
+  "job_return_value": {"result": 42},
+  "expect_status": "done",
+  "expect_result": {"result": 42},
+  "expect_dict_keys": ["id", "kind", "status", "progress", "stage"]
+}

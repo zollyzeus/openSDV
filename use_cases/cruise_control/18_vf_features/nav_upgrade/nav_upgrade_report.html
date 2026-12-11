@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turn-by-Turn Navigation Upgrade (VF-064/065/067)</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 0; padding: 1.5rem 2rem;
+       background: #f8f9fa; color: #212529; }
+h1 { font-size: 1.4rem; margin-bottom: 1rem; }
+.summary { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; }
+.badge { padding: .3rem .8rem; border-radius: 4px; font-weight: 600; font-size: .9rem; }
+.pass  { background: #d1f5d3; color: #0a5a0d; }
+.fail  { background: #ffd6d6; color: #7a0000; }
+.error { background: #ffe8cc; color: #7a3300; }
+table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 6px;
+        box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+th { background: #343a40; color: #fff; text-align: left; padding: .6rem 1rem; font-size: .85rem; }
+td { padding: .55rem 1rem; border-bottom: 1px solid #e9ecef; font-size: .9rem; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+.v-pass    { color: #0a5a0d; font-weight: 600; }
+.v-fail    { color: #7a0000; font-weight: 600; }
+.v-error   { color: #7a3300; font-weight: 600; }
+.v-warning { color: #7a5500; font-weight: 600; }
+.v-comment { color: #555; }
+.steps { margin-top: .4rem; padding-left: 1rem; border-left: 3px solid #dee2e6;
+         font-size: .82rem; color: #495057; }
+.steps li { margin-bottom: .2rem; }
+</style></head>
+<body>
+<h1>Turn-by-Turn Navigation Upgrade (VF-064/065/067)</h1>
+<p style="color:#6c757d;font-size:.85rem">2026-12-02 18:57:32</p>
+<div class="summary">
+  <span class="badge pass">Overall: PASS</span>
+  <span class="badge pass">Pass: 3</span>
+  <span class="badge fail">Fail: 0</span>
+  <span class="badge error">Error: 0</span>
+  <span>Total: 3</span>
+</div>
+<table>
+<thead><tr><th>Test Case</th><th>Verdict</th><th>Details</th><th>Time</th></tr></thead>
+<tbody><tr><td>VF-064 Navigation Guidance</td><td class="v-pass">PASS</td><td><ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>VF-064_vector1</b> — NavMode2 vector1: expected Roundabout, got Roundabout</li><li><span class="v-pass">[ PASS ]</span> <b>VF-064_vector2</b> — NavMode2 vector2: expected Straight, got Straight</li></ul></td><td>0.000s</td></tr><tr><td>VF-065 Speed-Limit Overlay</td><td class="v-pass">PASS</td><td><ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>VF-065_vector1</b> — SpeedLimit vector1: expected 50, got 50</li><li><span class="v-pass">[ PASS ]</span> <b>VF-065_vector2</b> — SpeedLimit vector2: expected 0, got 0</li></ul></td><td>0.000s</td></tr><tr><td>VF-067 ETA Display</td><td class="v-pass">PASS</td><td><ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>VF-067_vector1</b> — ETASeconds vector1: expected 180, got 180</li><li><span class="v-pass">[ PASS ]</span> <b>VF-067_vector2</b> — ETASeconds vector2: expected 0, got 0</li></ul></td><td>0.000s</td></tr></tbody>
+</table>
+</body></html>

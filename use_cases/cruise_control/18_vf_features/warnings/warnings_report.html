@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warnings Sub-Menu / Round-Robin (VF-320..323)</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 0; padding: 1.5rem 2rem;
+       background: #f8f9fa; color: #212529; }
+h1 { font-size: 1.4rem; margin-bottom: 1rem; }
+.summary { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; }
+.badge { padding: .3rem .8rem; border-radius: 4px; font-weight: 600; font-size: .9rem; }
+.pass  { background: #d1f5d3; color: #0a5a0d; }
+.fail  { background: #ffd6d6; color: #7a0000; }
+.error { background: #ffe8cc; color: #7a3300; }
+table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 6px;
+        box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+th { background: #343a40; color: #fff; text-align: left; padding: .6rem 1rem; font-size: .85rem; }
+td { padding: .55rem 1rem; border-bottom: 1px solid #e9ecef; font-size: .9rem; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+.v-pass    { color: #0a5a0d; font-weight: 600; }
+.v-fail    { color: #7a0000; font-weight: 600; }
+.v-error   { color: #7a3300; font-weight: 600; }
+.v-warning { color: #7a5500; font-weight: 600; }
+.v-comment { color: #555; }
+.steps { margin-top: .4rem; padding-left: 1rem; border-left: 3px solid #dee2e6;
+         font-size: .82rem; color: #495057; }
+.steps li { margin-bottom: .2rem; }
+</style></head>
+<body>
+<h1>Warnings Sub-Menu / Round-Robin (VF-320..323)</h1>
+<p style="color:#6c757d;font-size:.85rem">2026-12-03 17:48:54</p>
+<div class="summary">
+  <span class="badge pass">Overall: PASS</span>
+  <span class="badge pass">Pass: 5</span>
+  <span class="badge fail">Fail: 0</span>
+  <span class="badge error">Error: 0</span>
+  <span>Total: 5</span>
+</div>
+<table>
+<thead><tr><th>Test Case</th><th>Verdict</th><th>Details</th><th>Time</th></tr></thead>
+<tbody><tr><td>TC-WARN-001  WarnActive When Warnings Present</td><td class="v-pass">PASS</td><td>WarnCount=3 → WarnActive=1<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>warn_001</b> — WarnActive=1 when WarnCount=3</li></ul></td><td>0.000s</td></tr><tr><td>TC-WARN-002  WarnPriority Range</td><td class="v-pass">PASS</td><td>4 priority levels validated: [&#x27;Info&#x27;, &#x27;Low&#x27;, &#x27;High&#x27;, &#x27;Critical&#x27;]<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>warn_002_0</b> — priority=0 (Info)</li><li><span class="v-pass">[ PASS ]</span> <b>warn_002_1</b> — priority=1 (Low)</li><li><span class="v-pass">[ PASS ]</span> <b>warn_002_2</b> — priority=2 (High)</li><li><span class="v-pass">[ PASS ]</span> <b>warn_002_3</b> — priority=3 (Critical)</li></ul></td><td>0.000s</td></tr><tr><td>TC-WARN-003  WarnCode Range</td><td class="v-pass">PASS</td><td>WarnCode 0..255 validated for [0, 10, 20, 42, 100, 200, 255]<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>warn_003_0</b> — code=0 in [0, 255]</li><li><span class="v-pass">[ PASS ]</span> <b>warn_003_10</b> — code=10 in [0, 255]</li><li><span class="v-pass">[ PASS ]</span> <b>warn_003_20</b> — code=20 in [0, 255]</li><li><span class="v-pass">[ PASS ]</span> <b>warn_003_42</b> — code=42 in [0, 255]</li><li><span class="v-pass">[ PASS ]</span> <b>warn_003_100</b> — code=100 in [0, 255]</li><li><span class="v-pass">[ PASS ]</span> <b>warn_003_200</b> — code=200 in [0, 255]</li><li><span class="v-pass">[ PASS ]</span> <b>warn_003_255</b> — code=255 in [0, 255]</li></ul></td><td>0.000s</td></tr><tr><td>TC-WARN-004  Round-Robin WarnIndex Cycling</td><td class="v-pass">PASS</td><td>2 cycles of WarnCount=3: [0, 1, 2, 0, 1, 2]<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>warn_004_0</b> — tick=0: WarnIndex=0</li><li><span class="v-pass">[ PASS ]</span> <b>warn_004_1</b> — tick=1: WarnIndex=1</li><li><span class="v-pass">[ PASS ]</span> <b>warn_004_2</b> — tick=2: WarnIndex=2</li><li><span class="v-pass">[ PASS ]</span> <b>warn_004_3</b> — tick=3: WarnIndex=0</li><li><span class="v-pass">[ PASS ]</span> <b>warn_004_4</b> — tick=4: WarnIndex=1</li><li><span class="v-pass">[ PASS ]</span> <b>warn_004_5</b> — tick=5: WarnIndex=2</li></ul></td><td>0.000s</td></tr><tr><td>TC-WARN-005  Critical Priority → WarnBlink</td><td class="v-pass">PASS</td><td>WarnBlink=1 only for CRITICAL priority (3)<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>warn_005_p3</b> — priority=3 (Critical) → WarnBlink=1</li><li><span class="v-pass">[ PASS ]</span> <b>warn_005_p2</b> — priority=2 (High) → WarnBlink=0</li><li><span class="v-pass">[ PASS ]</span> <b>warn_005_p1</b> — priority=1 (Low) → WarnBlink=0</li><li><span class="v-pass">[ PASS ]</span> <b>warn_005_p0</b> — priority=0 (Info) → WarnBlink=0</li></ul></td><td>0.000s</td></tr></tbody>
+</table>
+</body></html>

@@ -1,0 +1,7 @@
+{
+  "runner": "cal_session_variables",
+  "check": "variables",
+  "expect_variable_names": ["EngineRPM", "Setpoint"],
+  "expect_measurement_names": ["EngineRPM"],
+  "expect_characteristic_names": ["Setpoint"]
+}

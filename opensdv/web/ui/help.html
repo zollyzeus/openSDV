@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSDV Help</title>
+<style>
+:root { --bg:#f5f6f8; --card:#fff; --fg:#1c2330; --muted:#667085; --accent:#2563eb; --ok:#15803d; --bad:#b91c1c; --line:#e4e7ec; --code-bg:#f0f2f5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f1115; --card:#171b22; --fg:#e6e9ef; --muted:#98a2b3; --accent:#60a5fa; --ok:#4ade80; --bad:#f87171; --line:#2a303b; --code-bg:#1e2330; } }
+:root[data-theme="dark"] { --bg:#0f1115; --card:#171b22; --fg:#e6e9ef; --muted:#98a2b3; --accent:#60a5fa; --ok:#4ade80; --bad:#f87171; --line:#2a303b; --code-bg:#1e2330; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.6 system-ui,sans-serif; }
+header { padding:14px 16px; border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+header h1 { font-size:16px; margin:0; }
+header nav a { color:var(--accent); text-decoration:none; margin-right:12px; }
+main { max-width:960px; margin:0 auto; padding:24px 16px; display:grid; gap:24px; }
+section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:20px; }
+h2 { font-size:15px; margin:0 0 14px; border-bottom:1px solid var(--line); padding-bottom:8px; }
+h3 { font-size:13px; margin:16px 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+p { margin:6px 0; }
+code { font-family:ui-monospace,monospace; font-size:12px; background:var(--code-bg); padding:1px 5px; border-radius:3px; }
+pre { background:var(--code-bg); border:1px solid var(--line); border-radius:6px; padding:12px 14px; font-size:12px; line-height:1.5; overflow-x:auto; margin:8px 0; white-space:pre; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th { text-align:left; padding:6px 8px; border-bottom:2px solid var(--line); color:var(--muted); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
+td { padding:5px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+tr:last-child td { border-bottom:none; }
+td:first-child code { color:var(--accent); }
+kbd { display:inline-block; background:var(--code-bg); border:1px solid var(--line); border-radius:4px; padding:1px 6px; font-family:ui-monospace,monospace; font-size:11px; }
+.pill { display:inline-block; background:var(--accent); color:#fff; border-radius:4px; padding:1px 7px; font-size:11px; font-weight:600; margin-right:4px; vertical-align:middle; }
+.pill.delete { background:#dc2626; }
+.pill.put { background:#d97706; }
+.pill.post { background:#16a34a; }
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media (max-width:680px) { .two-col { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>OpenSDV</h1>
+  <nav>
+    <a href="/platform">Platform</a>
+    <a href="/canoe">CANoe</a>
+    <a href="/panel">Panel</a>
+    <a href="/help">Help</a>
+  </nav>
+</header>
+<main>
+
+<section>
+  <h2>CAPL Subset Reference</h2>
+  <p>OpenSDV accepts a bounded subset of CANalyzer's CAPL scripting language. Scripts are translated to Python event handlers and run under the existing script runner.</p>
+
+  <h3>Supported event handlers</h3>
+  <pre>on start   { /* runs once when the script starts */ }
+on message 0x123  { write("%d", this.RPM); }   // by CAN ID
+on message Engine { write("%s", "seen");   }   // by DBC name (needs a loaded DBC)
+on timer   myTimer { setTimer(myTimer, 100); } // one-shot, re-arm manually
+on key 'x' { write("key x pressed"); }        // single character
+on key any  { write("any key pressed"); }      // wildcard</pre>
+
+  <h3>Variable types</h3>
+  <table>
+    <tr><th>Type</th><th>Bits</th><th>Notes</th></tr>
+    <tr><td><code>int</code></td><td>16 signed</td><td>C-style truncation + wrap on assignment</td></tr>
+    <tr><td><code>long</code></td><td>32 signed</td><td></td></tr>
+    <tr><td><code>char</code></td><td>8 signed</td><td></td></tr>
+    <tr><td><code>byte</code></td><td>8 unsigned</td><td></td></tr>
+    <tr><td><code>word</code></td><td>16 unsigned</td><td></td></tr>
+    <tr><td><code>dword</code></td><td>32 unsigned</td><td></td></tr>
+    <tr><td><code>float</code></td><td>64 (Python float)</td><td></td></tr>
+  </table>
+
+  <h3>Structs</h3>
+  <pre>struct Point { int x; int y; };
+Point p;                        // global; zero-initialised
+on start {
+  Point local;                  // local struct also allowed
+  p.x = 10; p.y = 20;
+  write("%d %d", p.x, p.y);
+}</pre>
+
+  <h3>#include</h3>
+  <pre>#include "shared.can"          // resolved relative to the .can file's directory</pre>
+  <p>Cycles are detected and rejected. Maximum include depth: 8.</p>
+
+  <h3>Built-in functions</h3>
+  <table>
+    <tr><th>Function</th><th>Description</th></tr>
+    <tr><td><code>write(fmt, ...)</code></td><td>printf-style log output; <code>%d %u %x %X %o %c %s %f %e %g</code></td></tr>
+    <tr><td><code>output(msg)</code></td><td>Transmit a message variable (needs loaded DBC for signal encoding)</td></tr>
+    <tr><td><code>setTimer(name, ms)</code></td><td>Arm a one-shot <code>on timer name</code> handler</td></tr>
+    <tr><td><code>cancelTimer(name)</code></td><td>Cancel a pending timer</td></tr>
+    <tr><td><code>getValue("name")</code></td><td>Read a system variable by name</td></tr>
+    <tr><td><code>putValue("name", v)</code></td><td>Write a system variable by name</td></tr>
+  </table>
+
+  <h3>Not supported</h3>
+  <p>Pointers, references, <code>#define</code>, <code>on message *</code>, <code>switch</code>, <code>?:</code>, expression-valued assignment, <code>testcase</code>/<code>testfunction</code>, struct arrays/initialisers, diagnostics/XCP built-ins.</p>
+</section>
+
+<section>
+  <h2>Trace Colour Rule Expressions</h2>
+  <p>Used in both the global colour-rules panel and per-window rules in the trace view.</p>
+  <table>
+    <tr><th>Field</th><th>Type</th><th>Example</th></tr>
+    <tr><td><code>id</code></td><td>integer</td><td><code>id == 0x7E0</code></td></tr>
+    <tr><td><code>name</code></td><td>string</td><td><code>name == "EngineStatus"</code></td></tr>
+    <tr><td><code>data</code></td><td>hex string</td><td><code>data contains "ff"</code></td></tr>
+    <tr><td><code>dlc</code></td><td>integer</td><td><code>dlc &gt; 4</code></td></tr>
+    <tr><td><code>sig.NAME</code></td><td>number or null</td><td><code>sig.RPM &gt; 6000</code></td></tr>
+  </table>
+  <p>Operators: <code>== != &gt; &lt; &gt;= &lt;=</code> and <code>contains</code>. Combine with <code>and</code> / <code>or</code>.</p>
+</section>
+
+<section>
+  <h2>Keyboard Shortcuts — CANoe View</h2>
+  <table>
+    <tr><th>Key</th><th>Action</th></tr>
+    <tr><td><kbd>n</kbd></td><td>New trace window</td></tr>
+    <tr><td><kbd>/</kbd></td><td>Focus filter on first trace window</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Find in trace — highlights matching rows without hiding others</td></tr>
+    <tr><td><kbd>r</kbd></td><td>Refresh signals and nodes</td></tr>
+    <tr><td><kbd>?</kbd></td><td>Toggle this shortcuts overlay</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Close overlay / clear filter focus</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>REST API — Core Endpoints</h2>
+  <div class="two-col">
+    <div>
+      <h3>CAN Bus</h3>
+      <table>
+        <tr><td><span class="pill post">POST</span><code>/api/v1/can/send</code></td><td>Inject a frame</td></tr>
+        <tr><td><span class="pill">GET</span><code>/api/v1/can/trace</code></td><td>Recent frames (newest first)</td></tr>
+        <tr><td><span class="pill">GET</span><code>/api/v1/can/signals</code></td><td>Latest decoded signal values</td></tr>
+        <tr><td><span class="pill">GET</span><code>/api/v1/can/stats</code></td><td>Bus load and frame counts</td></tr>
+        <tr><td><span class="pill">GET</span><code>/api/v1/can/export.asc</code></td><td>Export trace as Vector ASC</td></tr>
+        <tr><td><span class="pill">GET</span><code>/api/v1/can/export.blf</code></td><td>Export trace as BLF</td></tr>
+        <tr><td><span class="pill">GET</span><code>/api/v1/can/export.mf4</code></td><td>Export trace as MF4</td></tr>
+        <tr><td><span class="pill">GET</span><code>/api/v1/can/export.csv</code></td><td>Export trace as CSV</td></tr>
+      </table>
+      <h3>Virtual Nodes</h3>
+      <table>
+        <tr><td><span class="pill">GET</span><code>/api/v1/can/nodes</code></td><td>List running nodes</td></tr>
+        <tr><td><span class="pill post">POST</span><code>/api/v1/can/nodes</code></td><td>Create a periodic-frame node</td></tr>
+        <tr><td><span class="pill delete">DELETE</span><code>/api/v1/can/nodes/&lt;id&gt;</code></td><td>Stop and remove a node</td></tr>
+        <tr><td><span class="pill post">POST</span><code>/api/v1/can/nodes/&lt;id&gt;/signals</code></td><td>Update signal values</td></tr>
+      </table>
+      <h3>Protocols</h3>
+      <table>
+        <tr><td><span class="pill post">POST</span><code>/api/v1/uds/request</code></td><td>UDS service request</td></tr>
+        <tr><td><span class="pill post">POST</span><code>/api/v1/someip/services</code></td><td>Start a SOME/IP service</td></tr>
+        <tr><td><span class="pill">GET</span><code>/api/v1/someip/discover</code></td><td>Discover SOME/IP services</td></tr>
+        <tr><td><span class="pill post">POST</span><code>/api/v1/flexray/clusters</code></td><td>Start a FlexRay cluster</td></tr>
+        <tr><td><span class="pill post">POST</span><code>/api/v1/lin/schedules</code></td><td>Start a LIN schedule</td></tr>
+        <tr><td><span class="pill post">POST</span><code>/api/v1/obdii/servers</code></td><td>Start an OBD-II server</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>System Variables</h3>
+      <table>
+        <tr><td><span class="pill">GET</span><code>/api/v1/sysvars</code></td><td>All sysvar values</td></tr>
+        <tr><td><span class="pill">GET</span><code>/api/v1/sysvars/&lt;name&gt;</code></td><td>One sysvar</td></tr>
+        <tr><td><span class="pill put">PUT</span><code>/api/v1/sysvars/&lt;name&gt;</code></td><td>Write a sysvar (body: <code>{"value": ...}</code>)</td></tr>
+      </table>
+      <h3>FIBEX</h3>
+      <table>
+        <tr><td><span class="pill post">POST</span><code>/api/v1/fibex</code></td><td>Upload a FIBEX file</td></tr>
+        <tr><td><span class="pill post">POST</span><code>/api/v1/fibex/&lt;id&gt;/nodes</code></td><td>Start a CAN node from FIBEX ECU</td></tr>
+        <tr><td><span class="pill post">POST</span><code>/api/v1/fibex/&lt;id&gt;/flexray-node</code></td><td>Start a FlexRay cluster from FIBEX</td></tr>
+      </table>
+      <h3>Reports &amp; Testing</h3>
+      <table>
+        <tr><td><span class="pill post">POST</span><code>/api/v1/test-runs</code></td><td>Start a test run</td></tr>
+        <tr><td><span class="pill">GET</span><code>/api/v1/reports/&lt;id&gt;</code></td><td>Fetch run report</td></tr>
+        <tr><td><span class="pill">GET</span><code>/api/v1/reports/&lt;id&gt;/render</code></td><td>Render report with a template</td></tr>
+        <tr><td><span class="pill">GET</span><code>/api/v1/reports/templates</code></td><td>List report templates</td></tr>
+        <tr><td><span class="pill post">POST</span><code>/api/v1/reports/templates</code></td><td>Upload a Jinja2 report template</td></tr>
+      </table>
+      <h3>CAPL Scripts</h3>
+      <table>
+        <tr><td><span class="pill post">POST</span><code>/api/v1/capl/scripts</code></td><td>Upload &amp; translate a .can file</td></tr>
+        <tr><td><span class="pill post">POST</span><code>/api/v1/eventscripts</code></td><td>Upload a Python event script</td></tr>
+        <tr><td><span class="pill post">POST</span><code>/api/v1/eventscripts/&lt;id&gt;/start</code></td><td>Start the script runner</td></tr>
+        <tr><td><span class="pill post">POST</span><code>/api/v1/eventscripts/&lt;id&gt;/stop</code></td><td>Stop the script runner</td></tr>
+        <tr><td><span class="pill">GET</span><code>/api/v1/eventscripts/&lt;id&gt;/key</code></td><td>Send a key-press event</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Authentication</h2>
+  <p>All <code>/api/v1/</code> routes require <code>Authorization: Bearer &lt;token&gt;</code>. Obtain a token via <code>POST /api/v1/auth/login</code> with <code>{"username": "...", "password": "..."}</code>. The default admin password is printed once to stderr on first startup and must be changed immediately.</p>
+  <p>Roles: <strong>viewer</strong> (read-only GET), <strong>tester</strong> (run tests, upload scripts), <strong>admin</strong> (manage users, write anything). No cookie sessions — bearer tokens only.</p>
+</section>
+
+</main>
+</body>
+</html>

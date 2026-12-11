@@ -1,0 +1,6 @@
+{
+  "runner": "dbc_list_meta",
+  "check": "list_meta",
+  "expect_message_count": 1,
+  "expect_signal_count": 2
+}

@@ -1,0 +1,12 @@
+{
+  "runner": "logs",
+  "format": "asc",
+  "frames_to_write": [
+    {"time": 0.001, "channel": "vcan0", "id": 256,  "data": "deadbeef00000000"},
+    {"time": 0.002, "channel": "vcan0", "id": 512,  "data": "cafebabe00000000"},
+    {"time": 0.003, "channel": "vcan0", "id": 768,  "data": "1234567800000000"},
+    {"time": 0.004, "channel": "vcan0", "id": 1024, "data": "aabbccdd00000000"}
+  ],
+  "expect_frame_count": 4,
+  "expect_ids": [256, 512, 768, 1024]
+}

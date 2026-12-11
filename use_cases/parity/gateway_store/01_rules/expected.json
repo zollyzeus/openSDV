@@ -1,0 +1,38 @@
+{
+  "runner": "gateway_store",
+  "check": "rules",
+  "steps": [
+    {
+      "add": {
+        "_alias": "byte0_set",
+        "src": "vcan0", "dst": "vcan1",
+        "ids": [512, 513],
+        "transform": [{"offset": 0, "mask": 0, "value": 255}]
+      }
+    },
+    {
+      "add": {
+        "_alias": "passthrough",
+        "src": "vcan0", "dst": "vcan2",
+        "ids": [768]
+      }
+    },
+    {"check_list_count": 2},
+    {
+      "test_transform": {
+        "rule_alias": "byte0_set",
+        "input": "DEADBEEF01020304",
+        "expect_output": "ffadbeef01020304"
+      }
+    },
+    {
+      "test_transform": {
+        "rule_alias": "passthrough",
+        "input": "AABBCCDD",
+        "expect_output": "aabbccdd"
+      }
+    },
+    {"remove": "passthrough"},
+    {"check_list_count": 1}
+  ]
+}

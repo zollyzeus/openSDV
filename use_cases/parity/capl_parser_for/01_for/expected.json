@@ -1,0 +1,5 @@
+{
+  "runner": "capl_parser_for",
+  "check": "for",
+  "expect_for_count": 1
+}

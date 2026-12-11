@@ -1,0 +1,24 @@
+{
+  "runner": "someip_parse",
+  "check": "parse",
+  "checks": [
+    {
+      "service": 4660,
+      "method": 16,
+      "payload": [1, 2, 3],
+      "client": 43981,
+      "session": 1,
+      "mtype": "MT_REQUEST",
+      "rc": "RC_OK",
+      "expect_fields": {
+        "service": 4660,
+        "method": 16,
+        "payload": [1, 2, 3],
+        "client": 43981,
+        "session": 1,
+        "type": 0,
+        "return_code": 0
+      }
+    }
+  ]
+}

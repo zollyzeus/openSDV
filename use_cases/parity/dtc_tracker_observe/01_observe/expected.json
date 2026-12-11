@@ -1,0 +1,12 @@
+{
+  "runner": "dtc_tracker_observe",
+  "check": "observe",
+  "observations": [
+    {"code": "0x0100", "description": "MAF sensor fault", "source": "uds"},
+    {"code": "0x0200", "description": "O2 sensor fault", "source": "uds"},
+    {"code": "0x0300", "description": "Throttle fault", "source": "uds"}
+  ],
+  "clear_codes": ["0x0200"],
+  "expect_active_count": 2,
+  "expect_total_active": 2
+}

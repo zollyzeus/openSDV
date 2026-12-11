@@ -1,0 +1,18 @@
+{
+  "runner": "dbc_store",
+  "check": "decode",
+  "expect_message_count": 2,
+  "expect_signal_count": 3,
+  "decode_frames": [
+    {
+      "id": "0x200",
+      "data": "803E7D00000000FF",
+      "expect": {"RPM": 4000.0, "Throttle": 50.0}
+    },
+    {
+      "id": "0x201",
+      "data": "E02E0000",
+      "expect": {"Speed": 120.0}
+    }
+  ]
+}

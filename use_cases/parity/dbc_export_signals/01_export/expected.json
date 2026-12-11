@@ -1,0 +1,5 @@
+{
+  "runner": "dbc_export_signals",
+  "check": "export_signals",
+  "expect_in_text": ["ExSig", "701", "2.5"]
+}

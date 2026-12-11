@@ -1,0 +1,15 @@
+{
+  "runner": "traffic_profiles",
+  "check": "crud",
+  "steps": [
+    {"add": {"alias": "burst200", "id": "0x200", "data": "DEADBEEF", "rate_fps": 100.0, "duration_s": 0}},
+    {"add": {"alias": "slow201",  "id": "0x201", "data": "CAFEBABE", "rate_fps": 10.0,  "duration_s": 5.0}},
+    {"add": {"alias": "fd300",    "id": "0x300", "data": "0102030405060708", "rate_fps": 500.0}},
+    {"check_list_count": 3},
+    {"check_profile": {"alias": "burst200", "expect": {"id": "0x200", "rate_fps": 100.0}}},
+    {"remove": "slow201"},
+    {"check_list_count": 2},
+    {"remove": "fd300"},
+    {"check_list_count": 1}
+  ]
+}

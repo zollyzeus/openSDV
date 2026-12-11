@@ -1,0 +1,58 @@
+id,description,status,test_function,asil,category,bus,signal,zone
+REQ-001-01,IC SHALL display Vehicle Speed within 100 ms of CAN update,PENDING,test_vf001_speed_display_latency,B,PWR,CAN,VehicleSpeed,Center-Speedo
+REQ-001-02,Speed 0-360 km/h shall render without overflow,PENDING,test_vf001_speed_range,B,PWR,CAN,VehicleSpeed,Center-Speedo
+REQ-001-03,IC holds last speed value for 500 ms after signal timeout,PENDING,test_vf001_signal_timeout_hold,B,PWR,CAN,VehicleSpeed,Center-Speedo
+REQ-001-04,Speed updates at 10 ms cycle rate with jitter ≤ 2 ms,PENDING,test_vf001_speed_cycle_rate,B,PWR,CAN,VehicleSpeed,Center-Speedo
+REQ-001-05,Default unit km/h switchable to mph via NVM config,PENDING,test_vf001_units_kmh,QM,PWR,CAN,UnitsConfig,Center-Speedo
+REQ-002-01,IC SHALL display Engine RPM within 100 ms of CAN update,PENDING,test_vf002_rpm_latency,A,PWR,CAN,EngineRPM,Center-Tacho
+REQ-002-02,RPM gauge range 0-8000 RPM,PENDING,test_vf002_rpm_range,A,PWR,CAN,EngineRPM,Center-Tacho
+REQ-003-01,PRNDL display updates within 50 ms of gear change,PENDING,test_vf003_gear_latency,A,PWR,CAN,ShiftPosition,Center-Gear
+REQ-003-02,All gear states P R N D M1-M4 displayed correctly,PENDING,test_vf003_gear_states,A,PWR,CAN,ShiftPosition,Center-Gear
+REQ-005-01,Fuel level gauge accurate to ±2% of actual,PENDING,test_vf005_fuel_level_accuracy,A,PWR,CAN,FuelLevel,Right-Fuel
+REQ-005-02,Fuel bar progress display consistent with signal value,PENDING,test_vf005_fuel_bar,A,PWR,CAN,FuelLevel,Right-Fuel
+REQ-013-01,Low oil pressure telltale activates within 200 ms of fault,PENDING,test_vf013_oil_press_latency,B,SAF,CAN,OilPressureSwitch,Zone-2
+REQ-013-02,Oil pressure telltale blinks at 1 Hz 50% duty when active,PENDING,test_vf013_blink_timing,B,SAF,CAN,OilPressureSwitch,Zone-2
+REQ-016-01,MIL activates within 500 ms of ECM request,PENDING,test_vf016_mil_on,B,SAF,CAN,MIL_Request,Zone-2
+REQ-016-02,MIL deactivates within 500 ms of ECM clear,PENDING,test_vf016_mil_off,B,SAF,CAN,MIL_Request,Zone-2
+REQ-017-01,ABS fault telltale activates within 200 ms of fault signal,PENDING,test_vf017_abs_fault_on,B,SAF,CAN,ABS_Fault,Zone-2
+REQ-018-01,ESC active telltale activates within 100 ms,PENDING,test_vf018_esc_active,B,SAF,CAN,ESC_Active,Zone-4
+REQ-019-01,Airbag fault telltale activates within 500 ms,PENDING,test_vf019_airbag_fault,B,SAF,CAN,SRS_Fault,Zone-1
+REQ-019-02,Airbag enabled indicator shown at power-on self-test,PENDING,test_vf019_airbag_self_test,B,SAF,CAN,AirbagEnabled,Zone-1
+REQ-020-01,Seatbelt TT008 activates within 500 ms of unbelted signal,PENDING,test_vf020_seatbelt_telltale_on,B,SAF,LIN,SeatbeltDriver,Zone-1
+REQ-020-02,Seatbelt chime plays continuous for 90 s then stops,PENDING,test_vf020_seatbelt_chime_duration,B,SAF,LIN,SeatbeltDriver,Audio
+REQ-020-03,Seatbelt TT deactivates immediately when belt fastened,PENDING,test_vf020_seatbelt_telltale_off,B,SAF,LIN,SeatbeltDriver,Zone-1
+REQ-025-01,TPMS warning activates when any tire < 200 kPa,PENDING,test_vf025_tpms_warning,A,SAF,CAN,TirePressure_FL,Zone-2
+REQ-025-02,Individual tire pressures displayed in menu,PENDING,test_vf025_tire_detail,QM,SAF,CAN,TirePressure_FL,Menu-Tires
+REQ-027-01,Door ajar warning activates within 500 ms of door open signal,PENDING,test_vf027_door_ajar,A,SAF,LIN,Door_FL_Open,Zone-2
+REQ-029-01,Parking brake indicator activates within 100 ms,PENDING,test_vf029_park_brake_on,A,SAF,CAN,ParkingBrake,Zone-2
+REQ-031-01,Left turn indicator blinks at 1 Hz 50% duty,PENDING,test_vf031_left_turn_blink,QM,BDY,LIN,TurnSignal_Left,Zone-3
+REQ-031-02,Right turn indicator blinks at 1 Hz 50% duty,PENDING,test_vf031_right_turn_blink,QM,BDY,LIN,TurnSignal_Right,Zone-5
+REQ-031-03,Blinker chime plays continuous while turn signal on,PENDING,test_vf031_blinker_chime,QM,BDY,LIN,TurnSignal_Left,Audio
+REQ-032-01,Hazard telltale activates when both turn signals on simultaneously,PENDING,test_vf032_hazard_active,QM,BDY,LIN,HazardLight,Zone-4
+REQ-033-01,High beam indicator activates within 100 ms,PENDING,test_vf033_high_beam,QM,BDY,LIN,HighBeam_On,Zone-6
+REQ-040-01,Date and time display updates every 1 s,PENDING,test_vf040_datetime,QM,BDY,CAN,VehicleTime,Top-Clock
+REQ-043-01,Welcome animation plays on IGN ON sequence,PENDING,test_vf043_welcome_anim,QM,BDY,CAN,PowerMode,Full-Screen
+REQ-044-01,Farewell animation plays on IGN OFF sequence,PENDING,test_vf044_farewell_anim,QM,BDY,CAN,PowerMode,Full-Screen
+REQ-046-01,CC active indicator appears within 200 ms of activation,PENDING,test_vf046_cc_active,A,ADS,CAN,CC_Active,Center-CC
+REQ-046-02,CC set speed displays correctly 0-200 km/h,PENDING,test_vf046_cc_setspeed,A,ADS,CAN,CC_SetSpeed,Center-CC
+REQ-050-01,FCW visual warning activates within 100 ms of CAN alert,PENDING,test_vf050_fcw_visual,B,ADS,CAN,FCW_Warning,Center-FCW
+REQ-061-01,Navigation turn direction updates within 500 ms,PENDING,test_vf061_nav_direction,QM,NAV,SOMEIP,Nav_Direction,Center-Nav
+REQ-064-01,Media track name displays within 1 s of media change,PENDING,test_vf064_media_track,QM,NAV,SOMEIP,Media_Track,Right-Media
+REQ-071-01,IC displays first frame within 500 ms of IGN ON,PENDING,test_vf071_off_to_ign,B,SYS,CAN,PowerMode,Full-Screen
+REQ-071-02,IC clears framebuffer within 2 s of IGN OFF,PENDING,test_vf071_ign_to_off,B,SYS,CAN,PowerMode,Full-Screen
+REQ-071-04,Power state machine transitions only via valid paths,PENDING,test_vf071_state_machine_sequence,B,SYS,CAN,PowerMode,N/A
+REQ-073-01,All telltales illuminate during 3 s self-test at power-on,PENDING,test_vf073_self_test,B,SYS,CAN,SelfTest_Active,All-Zones
+REQ-079-01,UDS SID 0x22 ReadDataByIdentifier returns valid cluster data,PENDING,test_vf079_uds_read,B,SYS,CAN,UDS_Request,N/A
+REQ-080-01,DTC list in cluster menu matches ECM DTC reports,PENDING,test_vf080_dtc_display,A,SYS,CAN,DTC_Code,Menu-Diag
+REQ-085-01,UDS SID 34-37 flash programming sequence completes,PENDING,test_vf085_uds_flash,A,SYS,CAN,Flash_Active,N/A
+REQ-086-01,ASIL-B safety telltale overrides lower-priority in Zone 2,PENDING,test_vf086_safety_beats_powertrain,B,PFM,CAN,Warning_Priority,All-Zones
+REQ-086-02,Multiple simultaneous warnings each shown in assigned zone,PENDING,test_vf086_simultaneous_all_zones,B,PFM,CAN,Warning_Priority,All-Zones
+REQ-086-03,Warning icon clears within 200 ms of fault removal,PENDING,test_vf086_warning_clears_on_fault_gone,B,PFM,CAN,Warning_Priority,All-Zones
+REQ-086-04,Highest-priority chime plays exclusively during priority conflict,PENDING,test_vf086_chime_priority,B,PFM,CAN,Chime_Request,Audio
+REQ-087-01,Display rendering latency ≤ 100 ms end-to-end,PENDING,test_vf087_render_latency,B,PFM,CAN,RenderTime_ms,N/A
+REQ-089-01,All blinking symbols at exactly 1 Hz 50% duty cycle,PENDING,test_vf089_blink_timing,A,PFM,N/A,Blink_Timer,All-Zones
+REQ-091-01,Odometer value persists across power cycle,PENDING,test_vf091_odometer_nvm,B,PFM,N/A,NVM_OdomTotal,N/A
+REQ-092-01,Watchdog triggers within 100 ms of runnable stall,PENDING,test_vf092_watchdog,B,PFM,N/A,WDG_Trigger,N/A
+REQ-094-01,Signal defaults to safe value after 500 ms timeout,PENDING,test_vf094_signal_timeout,B,PFM,CAN,Signal_Timeout,N/A
+REQ-095-01,Cluster wake-up time ≤ 500 ms p95 over 5 trials,PENDING,test_vf071_wakeup_time_budget,B,PFM,CAN,WakeTime_ms,N/A
+REQ-098-01,Plausibility check rejects speed > 400 km/h,PENDING,test_vf098_plausibility_speed,B,PFM,CAN,Signal_Plausible,N/A

@@ -1,0 +1,19 @@
+{
+  "runner": "reqforge_diff",
+  "requirements": [
+    {"id": "REQ-001", "text": "Engine must start", "type": "functional",  "vm": "test"},
+    {"id": "REQ-002", "text": "Speed limit 200",   "type": "performance", "vm": "test"}
+  ],
+  "baseline_name": "v1.0",
+  "add_after_baseline": [
+    {"id": "REQ-003", "text": "New safety req", "type": "regulatory", "vm": "inspect"}
+  ],
+  "updates_after_baseline": [
+    {"id": "REQ-001", "status": "approved"}
+  ],
+  "expect_added_count": 1,
+  "expect_removed_count": 0,
+  "expect_changed_count": 1,
+  "expect_added_ids": ["REQ-003"],
+  "expect_changed_ids": ["REQ-001"]
+}

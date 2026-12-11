@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>openSDV</title>
+  <rect width="1024" height="1024" rx="224" fill="#FFFFFF"/>
+  <circle cx="512" cy="512" r="340" fill="none" stroke="#C97800" stroke-width="120"/>
+  <g stroke="#0B1530" stroke-width="80" stroke-linecap="round"><line x1="410" y1="540" x2="230" y2="540"/><line x1="614" y1="540" x2="794" y2="540"/><line x1="512" y1="640" x2="512" y2="800"/></g>
+  <rect x="392" y="420" width="240" height="240" rx="56" fill="#F7A823"/><path d="M448 546 L494 592 L578 498" fill="none" stroke="#0B1530" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "runner": "e2e_counters",
+  "check": "counters",
+  "data_id": "0x1234",
+  "steps": [
+    {"op": "protect_check", "payload": "01020304", "expect_status": "OK"},
+    {"op": "check_counter",  "value": 1},
+    {"op": "protect_check", "payload": "aabbccdd", "expect_status": "OK"},
+    {"op": "check_counter",  "value": 2},
+    {"op": "freeze"},
+    {"op": "check_frozen",   "value": true},
+    {"op": "check_counter",  "value": 2},
+    {"op": "unfreeze"},
+    {"op": "check_frozen",   "value": false}
+  ]
+}

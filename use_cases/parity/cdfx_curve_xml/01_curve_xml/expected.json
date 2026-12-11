@@ -1,0 +1,19 @@
+{
+  "runner": "cdfx_curve_xml",
+  "check": "curve_xml",
+  "set_curves": [
+    {
+      "name": "TorqueCurve",
+      "x_axis": [0.0, 1000.0, 5000.0],
+      "values": [10.0, 50.0, 200.0]
+    }
+  ],
+  "check_curves": [
+    {
+      "name": "TorqueCurve",
+      "type": "CURVE",
+      "axis": [[0.0, 1000.0, 5000.0]],
+      "values": [10.0, 50.0, 200.0]
+    }
+  ]
+}

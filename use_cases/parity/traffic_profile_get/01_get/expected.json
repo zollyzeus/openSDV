@@ -1,0 +1,6 @@
+{
+  "runner": "traffic_profile_get",
+  "check": "get",
+  "profile": {"id": "0x180", "data": "aabbccdd", "rate_fps": 8.0, "duration_s": 5.0},
+  "expect_fields": {"id": "0x180", "data": "aabbccdd", "rate_fps": 8.0}
+}

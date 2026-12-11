@@ -1,0 +1,5 @@
+{
+  "runner": "tests",
+  "check": "parse",
+  "testcases": ["TC_SpeedRange"]
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADAS Lane Departure Warning (VF-300..303)</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 0; padding: 1.5rem 2rem;
+       background: #f8f9fa; color: #212529; }
+h1 { font-size: 1.4rem; margin-bottom: 1rem; }
+.summary { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; }
+.badge { padding: .3rem .8rem; border-radius: 4px; font-weight: 600; font-size: .9rem; }
+.pass  { background: #d1f5d3; color: #0a5a0d; }
+.fail  { background: #ffd6d6; color: #7a0000; }
+.error { background: #ffe8cc; color: #7a3300; }
+table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 6px;
+        box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+th { background: #343a40; color: #fff; text-align: left; padding: .6rem 1rem; font-size: .85rem; }
+td { padding: .55rem 1rem; border-bottom: 1px solid #e9ecef; font-size: .9rem; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+.v-pass    { color: #0a5a0d; font-weight: 600; }
+.v-fail    { color: #7a0000; font-weight: 600; }
+.v-error   { color: #7a3300; font-weight: 600; }
+.v-warning { color: #7a5500; font-weight: 600; }
+.v-comment { color: #555; }
+.steps { margin-top: .4rem; padding-left: 1rem; border-left: 3px solid #dee2e6;
+         font-size: .82rem; color: #495057; }
+.steps li { margin-bottom: .2rem; }
+</style></head>
+<body>
+<h1>ADAS Lane Departure Warning (VF-300..303)</h1>
+<p style="color:#6c757d;font-size:.85rem">2026-12-03 17:48:53</p>
+<div class="summary">
+  <span class="badge pass">Overall: PASS</span>
+  <span class="badge pass">Pass: 5</span>
+  <span class="badge fail">Fail: 0</span>
+  <span class="badge error">Error: 0</span>
+  <span>Total: 5</span>
+</div>
+<table>
+<thead><tr><th>Test Case</th><th>Verdict</th><th>Details</th><th>Time</th></tr></thead>
+<tbody><tr><td>TC-LANE-001  LDW Left — offset &lt; -20 cm</td><td class="v-pass">PASS</td><td>LDW_Left asserts for offsets [-35, -25, -21]<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>lane_001_0</b> — offset=-35 cm → LDW_Left=1</li><li><span class="v-pass">[ PASS ]</span> <b>lane_001_1</b> — offset=-25 cm → LDW_Left=1</li><li><span class="v-pass">[ PASS ]</span> <b>lane_001_2</b> — offset=-21 cm → LDW_Left=1</li></ul></td><td>0.000s</td></tr><tr><td>TC-LANE-002  LDW Right — offset &gt; +20 cm</td><td class="v-pass">PASS</td><td>LDW_Right asserts for offsets [25, 35, 50]<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>lane_002_0</b> — offset=25 cm → LDW_Right=1</li><li><span class="v-pass">[ PASS ]</span> <b>lane_002_1</b> — offset=35 cm → LDW_Right=1</li><li><span class="v-pass">[ PASS ]</span> <b>lane_002_2</b> — offset=50 cm → LDW_Right=1</li></ul></td><td>0.000s</td></tr><tr><td>TC-LANE-003  LKA_Active Flag</td><td class="v-pass">PASS</td><td>LKA_Active encodes as single bit (0/1)<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>lane_003_off</b> — LKA_Active=0: LKA inactive</li><li><span class="v-pass">[ PASS ]</span> <b>lane_003_on</b> — LKA_Active=1: LKA active</li></ul></td><td>0.000s</td></tr><tr><td>TC-LANE-004  LaneOffset_cm Range</td><td class="v-pass">PASS</td><td>Range -127..127 validated for [-127, -50, 0, 50, 127]<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>lane_004_-127</b> — offset=-127 in [-127, 127]</li><li><span class="v-pass">[ PASS ]</span> <b>lane_004_-50</b> — offset=-50 in [-127, 127]</li><li><span class="v-pass">[ PASS ]</span> <b>lane_004_0</b> — offset=0 in [-127, 127]</li><li><span class="v-pass">[ PASS ]</span> <b>lane_004_50</b> — offset=50 in [-127, 127]</li><li><span class="v-pass">[ PASS ]</span> <b>lane_004_127</b> — offset=127 in [-127, 127]</li></ul></td><td>0.000s</td></tr><tr><td>TC-LANE-005  LaneConf_pct Plausibility</td><td class="v-pass">PASS</td><td>Confidence range 0..100 validated for [0, 25, 50, 88, 100]<ul class="steps"><li><span class="v-pass">[ PASS ]</span> <b>lane_005_0</b> — conf=0% in [0, 100]</li><li><span class="v-pass">[ PASS ]</span> <b>lane_005_25</b> — conf=25% in [0, 100]</li><li><span class="v-pass">[ PASS ]</span> <b>lane_005_50</b> — conf=50% in [0, 100]</li><li><span class="v-pass">[ PASS ]</span> <b>lane_005_88</b> — conf=88% in [0, 100]</li><li><span class="v-pass">[ PASS ]</span> <b>lane_005_100</b> — conf=100% in [0, 100]</li></ul></td><td>0.000s</td></tr></tbody>
+</table>
+</body></html>

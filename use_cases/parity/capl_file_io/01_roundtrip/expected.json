@@ -1,0 +1,10 @@
+{
+  "runner": "capl_file_io",
+  "write_lines": ["RPM=5000", "Speed=80", "Throttle=45"],
+  "expect_line_count": 3,
+  "read_checks": [
+    {"line_index": 0, "expected": "RPM=5000"},
+    {"line_index": 1, "expected": "Speed=80"},
+    {"line_index": 2, "expected": "Throttle=45"}
+  ]
+}

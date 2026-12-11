@@ -1,0 +1,7 @@
+variables {
+  int count = 0;
+}
+
+on envVar IgnitionKey {
+  count = count + 1;
+}

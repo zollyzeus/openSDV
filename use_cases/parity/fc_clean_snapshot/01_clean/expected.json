@@ -1,0 +1,6 @@
+{
+  "runner": "fc_clean_snapshot",
+  "check": "clean_snapshot",
+  "expect_state": "error-active",
+  "expect_tec": 0
+}

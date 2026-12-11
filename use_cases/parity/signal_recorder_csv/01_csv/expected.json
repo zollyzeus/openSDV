@@ -1,0 +1,14 @@
+{
+  "runner": "signal_recorder_csv",
+  "check": "csv",
+  "signals": ["speed", "rpm"],
+  "records": [
+    {"ts": 1.0, "values": {"speed": 60.0, "rpm": 2000.0}},
+    {"ts": 2.0, "values": {"speed": 80.0, "rpm": 2500.0}}
+  ],
+  "expect_rows": 4,
+  "checks": [
+    {"expect_in": "speed"},
+    {"expect_in": "rpm"}
+  ]
+}

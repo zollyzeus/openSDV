@@ -1,0 +1,13 @@
+{
+  "runner": "arxml_swc",
+  "check": "parse",
+  "expect_interface_count": 2,
+  "expect_swc_count": 1,
+  "expect_interfaces": [
+    {"name": "RpmIf",   "expect_data_element_count": 1},
+    {"name": "SpeedIf", "expect_data_element_count": 2}
+  ],
+  "expect_swcs": [
+    {"name": "EngineCtrl", "expect_port_count": 2, "expect_runnable_count": 2}
+  ]
+}

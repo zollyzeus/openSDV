@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QNX CruiseControl ECU — Diagnostic Test Report</title>
+<style>
+:root {
+  --bg: #0f1117; --bg2: #1a1d27; --bg3: #22263a;
+  --fg: #e8eaf0; --fg2: #9ea5b8; --fg3: #6b7290;
+  --pass: #22c55e; --pass-bg: #052e16;
+  --fail: #ef4444; --fail-bg: #2d0a0a;
+  --err:  #f59e0b; --err-bg:  #2d1700;
+  --skip: #64748b; --skip-bg: #1e2535;
+  --accent: #6366f1;
+  --border: #2d3252;
+  --radius: 8px;
+  --mono: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+  --sans: "Inter", system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 14px; line-height: 1.6 }
+a { color: var(--accent); text-decoration: none }
+
+/* ── header ── */
+.hdr { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 20px 32px }
+.hdr-top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap }
+.logo { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+         color: var(--accent); background: var(--bg3); padding: 4px 10px; border-radius: 4px }
+.hdr h1 { font-size: 22px; font-weight: 600 }
+.hdr-meta { margin-top: 6px; font-size: 12px; color: var(--fg3) }
+
+/* ── summary bar ── */
+.summary { display: flex; gap: 16px; flex-wrap: wrap; padding: 20px 32px }
+.stat { flex: 1; min-width: 120px; background: var(--bg2); border: 1px solid var(--border);
+         border-radius: var(--radius); padding: 14px 18px; text-align: center }
+.stat .num { font-size: 36px; font-weight: 700; line-height: 1 }
+.stat .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--fg2); margin-top: 4px }
+.pass-num { color: var(--pass) }
+.fail-num { color: var(--fail) }
+.err-num  { color: var(--err)  }
+.prog-wrap { padding: 0 32px 24px; display: flex; align-items: center; gap: 12px }
+.prog { flex: 1; height: 10px; background: var(--bg3); border-radius: 5px; overflow: hidden }
+.prog-fill { height: 100%; background: var(--pass); border-radius: 5px; transition: width .4s }
+.prog-pct { font-size: 13px; font-weight: 600; color: var(--pass); min-width: 36px; text-align: right }
+
+/* ── ECU info ── */
+.section { padding: 0 32px 24px }
+.section h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
+               color: var(--fg2); margin-bottom: 10px }
+.info-table { border-collapse: collapse; font-size: 13px }
+.info-table td { padding: 5px 14px 5px 0; border-bottom: 1px solid var(--border); vertical-align: top }
+.info-table td:first-child { color: var(--fg2); white-space: nowrap; padding-right: 24px }
+
+/* ── test-case cards ── */
+.tc-grid { padding: 0 32px 32px; display: flex; flex-direction: column; gap: 16px }
+.tc { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden }
+.tc-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; cursor: pointer;
+            user-select: none }
+.tc-head:hover { background: var(--bg3) }
+.badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 4px; white-space: nowrap }
+.badge-PASS { background: var(--pass-bg); color: var(--pass) }
+.badge-FAIL { background: var(--fail-bg); color: var(--fail) }
+.badge-ERROR { background: var(--err-bg);  color: var(--err)  }
+.tc-id { font-size: 12px; font-weight: 700; font-family: var(--mono); color: var(--fg2) }
+.tc-name { flex: 1; font-weight: 600; font-size: 14px }
+.tc-dur { font-size: 12px; color: var(--fg3) }
+.tc-chevron { font-size: 12px; color: var(--fg3); transition: transform .2s }
+.tc-body { display: none; padding: 0 18px 14px }
+.tc.open .tc-chevron { transform: rotate(90deg) }
+.tc.open .tc-body { display: block }
+.tc-desc { font-size: 13px; color: var(--fg2); margin-bottom: 12px }
+.tc-error { background: var(--err-bg); color: var(--err); font-family: var(--mono); font-size: 12px;
+             padding: 10px 12px; border-radius: 6px; margin-bottom: 10px }
+
+/* ── steps table ── */
+.steps { width: 100%; border-collapse: collapse; font-size: 13px }
+.steps th { text-align: left; padding: 6px 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em;
+              text-transform: uppercase; color: var(--fg3); background: var(--bg3);
+              border-bottom: 1px solid var(--border) }
+.steps td { padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top }
+.steps tr:last-child td { border-bottom: none }
+.steps tr:hover td { background: var(--bg3) }
+.verdict { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 3px; white-space: nowrap }
+.verdict-PASS { background: var(--pass-bg); color: var(--pass) }
+.verdict-FAIL { background: var(--fail-bg); color: var(--fail) }
+.verdict-ERROR { background: var(--err-bg);  color: var(--err)  }
+.verdict-SKIP { background: var(--skip-bg);  color: var(--skip) }
+.hex { font-family: var(--mono); font-size: 11px; color: var(--fg2) }
+.hex-req { color: #7dd3fc }
+.hex-resp { color: #86efac }
+.msg { color: var(--fg) }
+
+/* ── footer ── */
+footer { text-align: center; padding: 24px; font-size: 12px; color: var(--fg3);
+          border-top: 1px solid var(--border) }
+
+@media (max-width: 600px) {
+  .summary { padding: 12px 16px; gap: 10px }
+  .section, .tc-grid, .prog-wrap { padding-left: 16px; padding-right: 16px }
+  .hdr { padding: 14px 16px }
+  .tc-head { padding: 12px 14px; flex-wrap: wrap }
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-top">
+    <span class="logo">openSDV DiagLib</span>
+    <h1>QNX CruiseControl ECU — Diagnostic Test Report</h1>
+  </div>
+  <div class="hdr-meta">Generated 2026-12-04 10:38:51 UTC</div>
+</header>
+
+<div class="summary">
+  <div class="stat"><div class="num">5</div><div class="lbl">Total</div></div>
+  <div class="stat"><div class="num pass-num">5</div><div class="lbl">Passed</div></div>
+  <div class="stat"><div class="num fail-num">0</div><div class="lbl">Failed</div></div>
+  <div class="stat"><div class="num err-num">0</div><div class="lbl">Error</div></div>
+</div>
+<div class="prog-wrap">
+  <div class="prog"><div class="prog-fill" style="width:100%"></div></div>
+  <span class="prog-pct">100%</span>
+</div>
+
+<div class="section"><h2>ECU Under Test</h2><table class="info-table"><tr><td>ECU</td><td><code>QNX SDP 8.0 — CruiseControl (x86_64)</code></td></tr><tr><td>Host</td><td><code>localhost:13400 (DoIP TCP)</code></td></tr><tr><td>SOME/IP</td><td><code>localhost:30500 (UDP)</code></td></tr><tr><td>Platform</td><td><code>QEMU TCG x86_64</code></td></tr><tr><td>Tester addr</td><td><code>0x0E80</code></td></tr><tr><td>ECU addr</td><td><code>0x0001</code></td></tr><tr><td>Protocols</td><td><code>ISO 14229 UDS · ISO 13400-2 DoIP · SOME/IP</code></td></tr><tr><td>Run time</td><td><code>2026-12-04 10:38:51 UTC</code></td></tr></table></div>
+
+<div class="section">
+  <h2>Test Cases (5)</h2>
+</div>
+<div class="tc-grid">
+
+<div class="tc">
+  <div class="tc-head">
+    <span class="badge badge-PASS">PASS</span>
+    <span class="tc-id">TC_CC_001</span>
+    <span class="tc-name">Diagnostic Session Control</span>
+    <span class="tc-dur">31 ms</span>
+    <span class="tc-chevron">▶</span>
+  </div>
+  <div class="tc-body">
+    <p class="tc-desc">Verify the ECU supports DiagnosticSessionControl (SID 0x10) and transitions correctly between default session (0x01) and extended diagnostic session (0x03).  TesterPresent (0x3E) must be acknowledged while a session is active.</p>
+    
+    
+<table class="steps">
+  <thead><tr>
+    <th>#</th><th>Step</th><th>Request</th><th>Response</th><th>Verdict</th><th>ms</th><th>Message</th>
+  </tr></thead>
+  <tbody><tr><td style="color:var(--fg3)">1</td><td class="msg">Precondition</td><td></td><td></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">0.0</td><td class="msg">ECU is running; DoIP routing activation done</td></tr><tr><td style="color:var(--fg3)">2</td><td class="msg">Request default session (0x01)</td><td><code class="hex hex-req">1001</code></td><td><code class="hex hex-resp">5001001901F4</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">5.4</td><td class="msg">positive 0x50</td></tr><tr><td style="color:var(--fg3)">3</td><td class="msg">Session timing (default)</td><td></td><td></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">0.0</td><td class="msg">P2=0x0000ms P2*=0x1901ms</td></tr><tr><td style="color:var(--fg3)">4</td><td class="msg">Switch to extended session (0x03)</td><td><code class="hex hex-req">1003</code></td><td><code class="hex hex-resp">5003001901F4</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">6.1</td><td class="msg">positive 0x50</td></tr><tr><td style="color:var(--fg3)">5</td><td class="msg">TesterPresent (0x00) acknowledged</td><td><code class="hex hex-req">3E00</code></td><td><code class="hex hex-resp">7E00</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">6.8</td><td class="msg">positive 0x7E</td></tr><tr><td style="color:var(--fg3)">6</td><td class="msg">Return to default session (0x01)</td><td><code class="hex hex-req">1001</code></td><td><code class="hex hex-resp">5001001901F4</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">4.7</td><td class="msg">positive 0x50</td></tr><tr><td style="color:var(--fg3)">7</td><td class="msg">Session sub-function echo</td><td></td><td></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">0.0</td><td class="msg">echo=0x01 ✓</td></tr></tbody>
+</table>
+  </div>
+</div>
+<div class="tc">
+  <div class="tc-head">
+    <span class="badge badge-PASS">PASS</span>
+    <span class="tc-id">TC_CC_002</span>
+    <span class="tc-name">Vehicle Speed — Read DID 0x0101</span>
+    <span class="tc-dur">21 ms</span>
+    <span class="tc-chevron">▶</span>
+  </div>
+  <div class="tc-body">
+    <p class="tc-desc">Verify that ReadDataByIdentifier (SID 0x22) with DID 0x0101 returns a 2-byte big-endian vehicle speed value in the range [0, 250] km/h, and that two consecutive reads are consistent (Δ ≤ 20 km/h).</p>
+    
+    
+<table class="steps">
+  <thead><tr>
+    <th>#</th><th>Step</th><th>Request</th><th>Response</th><th>Verdict</th><th>ms</th><th>Message</th>
+  </tr></thead>
+  <tbody><tr><td style="color:var(--fg3)">1</td><td class="msg">Read vehicle speed (1st sample)</td><td><code class="hex hex-req">220101</code></td><td><code class="hex hex-resp">6201010078</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">7.4</td><td class="msg">DID 0x0101 = 120 (range [0,250]) ✓</td></tr><tr><td style="color:var(--fg3)">2</td><td class="msg">Read vehicle speed (2nd sample)</td><td><code class="hex hex-req">220101</code></td><td><code class="hex hex-resp">6201010078</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">8.0</td><td class="msg">DID 0x0101 = 120 (range [0,250]) ✓</td></tr><tr><td style="color:var(--fg3)">3</td><td class="msg">Consistency check</td><td></td><td></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">0.0</td><td class="msg">|v2 - v1| = |120 - 120| = 0 km/h ≤ 20 ✓</td></tr></tbody>
+</table>
+  </div>
+</div>
+<div class="tc">
+  <div class="tc-head">
+    <span class="badge badge-PASS">PASS</span>
+    <span class="tc-id">TC_CC_003</span>
+    <span class="tc-name">Cruise Control Activation (RoutineControl 0x0001)</span>
+    <span class="tc-dur">56 ms</span>
+    <span class="tc-chevron">▶</span>
+  </div>
+  <div class="tc-body">
+    <p class="tc-desc">Verify that RoutineControl start (0x31 0x01 0x00 0x01) enables the cruise control and sets cc_active=1 when vehicle speed ≥ 30 km/h.  Also verify that RoutineControl stop (0x31 0x02 0x00 0x01) disables it and sets cc_active=0.</p>
+    
+    
+<table class="steps">
+  <thead><tr>
+    <th>#</th><th>Step</th><th>Request</th><th>Response</th><th>Verdict</th><th>ms</th><th>Message</th>
+  </tr></thead>
+  <tbody><tr><td style="color:var(--fg3)">1</td><td class="msg">Enter extended session</td><td><code class="hex hex-req">1003</code></td><td><code class="hex hex-resp">5003001901F4</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">7.1</td><td class="msg">positive 0x50</td></tr><tr><td style="color:var(--fg3)">2</td><td class="msg">SecurityAccess unlock</td><td></td><td></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">0.0</td><td class="msg">unlocked ✓</td></tr><tr><td style="color:var(--fg3)">3</td><td class="msg">Precondition: set CC target to 80 km/h</td><td><code class="hex hex-req">2E01020050</code></td><td><code class="hex hex-resp">6E0102</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">5.5</td><td class="msg">positive 0x6E</td></tr><tr><td style="color:var(--fg3)">4</td><td class="msg">RoutineControl START 0x0001 (enable CC)</td><td><code class="hex hex-req">31010001</code></td><td><code class="hex hex-resp">7101000101</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">5.7</td><td class="msg">positive 0x71</td></tr><tr><td style="color:var(--fg3)">5</td><td class="msg">cc_active after start</td><td></td><td></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">0.0</td><td class="msg">1 (✓ 1=active)</td></tr><tr><td style="color:var(--fg3)">6</td><td class="msg">Read CC state after enable</td><td><code class="hex hex-req">220102</code></td><td><code class="hex hex-resp">620102030050</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">0.0</td><td class="msg">enabled=1 active=1 target=80 km/h ✓</td></tr><tr><td style="color:var(--fg3)">7</td><td class="msg">RoutineControl STOP 0x0001 (disable CC)</td><td><code class="hex hex-req">31020001</code></td><td><code class="hex hex-resp">7102000100</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">5.7</td><td class="msg">positive 0x71</td></tr><tr><td style="color:var(--fg3)">8</td><td class="msg">cc_active after stop</td><td></td><td></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">0.0</td><td class="msg">0 (✓ disabled)</td></tr><tr><td style="color:var(--fg3)">9</td><td class="msg">Read CC state after disable</td><td><code class="hex hex-req">220102</code></td><td><code class="hex hex-resp">620102000050</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">4.8</td><td class="msg">enabled=0 active=0 ✓</td></tr></tbody>
+</table>
+  </div>
+</div>
+<div class="tc">
+  <div class="tc-head">
+    <span class="badge badge-PASS">PASS</span>
+    <span class="tc-id">TC_CC_004</span>
+    <span class="tc-name">CC Target Speed — WriteDataByIdentifier DID 0x0102</span>
+    <span class="tc-dur">60 ms</span>
+    <span class="tc-chevron">▶</span>
+  </div>
+  <div class="tc-body">
+    <p class="tc-desc">Verify that WriteDataByIdentifier (SID 0x2E) with DID 0x0102 writes the cruise-control target speed, that the value is correctly read back via ReadDataByIdentifier, and that an out-of-range value (&gt; 200 km/h) is rejected with NRC 0x31 (requestOutOfRange).</p>
+    
+    
+<table class="steps">
+  <thead><tr>
+    <th>#</th><th>Step</th><th>Request</th><th>Response</th><th>Verdict</th><th>ms</th><th>Message</th>
+  </tr></thead>
+  <tbody><tr><td style="color:var(--fg3)">1</td><td class="msg">Enter extended session</td><td><code class="hex hex-req">1003</code></td><td><code class="hex hex-resp">5003001901F4</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">6.6</td><td class="msg">positive 0x50</td></tr><tr><td style="color:var(--fg3)">2</td><td class="msg">SecurityAccess unlock</td><td></td><td></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">0.0</td><td class="msg">unlocked ✓</td></tr><tr><td style="color:var(--fg3)">3</td><td class="msg">Write CC target = 60 km/h (0x003C)</td><td><code class="hex hex-req">2E0102003C</code></td><td><code class="hex hex-resp">6E0102</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">5.9</td><td class="msg">positive 0x6E</td></tr><tr><td style="color:var(--fg3)">4</td><td class="msg">Read DID 0x0102 flags+target</td><td><code class="hex hex-req">220102</code></td><td><code class="hex hex-resp">62010200003C</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">4.8</td><td class="msg">DID 0x0102 = 0 (range [0,200]) ✓</td></tr><tr><td style="color:var(--fg3)">5</td><td class="msg">Target verify after write 60</td><td></td><td></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">0.0</td><td class="msg">target=60 km/h ✓</td></tr><tr><td style="color:var(--fg3)">6</td><td class="msg">Write CC target = 120 km/h (0x0078)</td><td><code class="hex hex-req">2E01020078</code></td><td><code class="hex hex-resp">6E0102</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">5.2</td><td class="msg">positive 0x6E</td></tr><tr><td style="color:var(--fg3)">7</td><td class="msg">Target verify after write 120</td><td></td><td></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">0.0</td><td class="msg">target=120 km/h ✓</td></tr><tr><td style="color:var(--fg3)">8</td><td class="msg">Write CC target = 201 km/h → NRC requestOutOfRange</td><td><code class="hex hex-req">2E010200C9</code></td><td><code class="hex hex-resp">7F2E31</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">6.1</td><td class="msg">NRC requestOutOfRange ✓</td></tr><tr><td style="color:var(--fg3)">9</td><td class="msg">Cleanup: restore CC target to 80 km/h</td><td><code class="hex hex-req">2E01020050</code></td><td><code class="hex hex-resp">6E0102</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">4.7</td><td class="msg">positive 0x6E</td></tr></tbody>
+</table>
+  </div>
+</div>
+<div class="tc">
+  <div class="tc-head">
+    <span class="badge badge-PASS">PASS</span>
+    <span class="tc-id">TC_CC_005</span>
+    <span class="tc-name">Negative Response Validation (NRC)</span>
+    <span class="tc-dur">46 ms</span>
+    <span class="tc-chevron">▶</span>
+  </div>
+  <div class="tc-body">
+    <p class="tc-desc">Verify that the ECU returns well-formed UDS negative responses (SID 0x7F) with correct NRC codes for: unknown DID, SecurityAccess outside extended session, unknown routine, out-of-range write, and malformed request length.</p>
+    
+    
+<table class="steps">
+  <thead><tr>
+    <th>#</th><th>Step</th><th>Request</th><th>Response</th><th>Verdict</th><th>ms</th><th>Message</th>
+  </tr></thead>
+  <tbody><tr><td style="color:var(--fg3)">1</td><td class="msg">ReadDID unknown 0xDEAD → NRC 0x31 requestOutOfRange</td><td><code class="hex hex-req">22DEAD</code></td><td><code class="hex hex-resp">7F2231</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">4.6</td><td class="msg">NRC requestOutOfRange ✓</td></tr><tr><td style="color:var(--fg3)">2</td><td class="msg">SID 0x27 SecurityAccess in default session → NRC 0x22 conditionsNotCorrect</td><td><code class="hex hex-req">2701</code></td><td><code class="hex hex-resp">7F2722</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">4.6</td><td class="msg">NRC conditionsNotCorrect ✓</td></tr><tr><td style="color:var(--fg3)">3</td><td class="msg">RoutineControl unknown 0xBEEF → NRC 0x31 requestOutOfRange</td><td><code class="hex hex-req">3101BEEF</code></td><td><code class="hex hex-resp">7F3131</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">5.3</td><td class="msg">NRC requestOutOfRange ✓</td></tr><tr><td style="color:var(--fg3)">4</td><td class="msg">Enter extended session for SecurityAccess</td><td><code class="hex hex-req">1003</code></td><td><code class="hex hex-resp">5003001901F4</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">3.9</td><td class="msg">positive 0x50</td></tr><tr><td style="color:var(--fg3)">5</td><td class="msg">SecurityAccess unlock</td><td></td><td></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">0.0</td><td class="msg">unlocked ✓</td></tr><tr><td style="color:var(--fg3)">6</td><td class="msg">WriteDataByIdentifier CC target=256 km/h (after SA unlock) → NRC 0x31</td><td><code class="hex hex-req">2E01020100</code></td><td><code class="hex hex-resp">7F2E31</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">4.2</td><td class="msg">NRC requestOutOfRange ✓</td></tr><tr><td style="color:var(--fg3)">7</td><td class="msg">SID 0x22 with no DID bytes → NRC 0x13 incorrectMessageLength</td><td><code class="hex hex-req">22</code></td><td><code class="hex hex-resp">7F2213</code></td><td><span class="verdict verdict-PASS">PASS</span></td><td style="color:var(--fg3);white-space:nowrap">5.0</td><td class="msg">NRC incorrectMessageLengthOrInvalidFormat ✓</td></tr></tbody>
+</table>
+  </div>
+</div>
+</div>
+
+<footer>openSDV &mdash; QNX Global Hackathon 2026 &mdash; DiagLib diagnostic test report</footer>
+
+<script>
+document.querySelectorAll('.tc-head').forEach(h => {
+  h.addEventListener('click', () => h.closest('.tc').classList.toggle('open'));
+});
+// Auto-open failing cases
+document.querySelectorAll('.tc').forEach(tc => {
+  if (tc.querySelector('.badge-FAIL, .badge-ERROR')) tc.classList.add('open');
+});
+</script>
+</body>
+</html>

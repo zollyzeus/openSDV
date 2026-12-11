@@ -1,0 +1,129 @@
+	.syntax	unified
+	.eabi_attribute	67, "2.09"	@ Tag_conformance
+	.cpu	cortex-m4
+	.eabi_attribute	6, 13	@ Tag_CPU_arch
+	.eabi_attribute	7, 77	@ Tag_CPU_arch_profile
+	.eabi_attribute	8, 0	@ Tag_ARM_ISA_use
+	.eabi_attribute	9, 2	@ Tag_THUMB_ISA_use
+	.eabi_attribute	34, 1	@ Tag_CPU_unaligned_access
+	.eabi_attribute	17, 1	@ Tag_ABI_PCS_GOT_use
+	.eabi_attribute	20, 1	@ Tag_ABI_FP_denormal
+	.eabi_attribute	21, 0	@ Tag_ABI_FP_exceptions
+	.eabi_attribute	23, 3	@ Tag_ABI_FP_number_model
+	.eabi_attribute	24, 1	@ Tag_ABI_align_needed
+	.eabi_attribute	25, 1	@ Tag_ABI_align_preserved
+	.eabi_attribute	28, 1	@ Tag_ABI_VFP_args
+	.eabi_attribute	38, 1	@ Tag_ABI_FP_16bit_format
+	.eabi_attribute	18, 4	@ Tag_ABI_PCS_wchar_t
+	.eabi_attribute	26, 2	@ Tag_ABI_enum_size
+	.eabi_attribute	14, 0	@ Tag_ABI_PCS_R9_use
+	.file	"main.c"
+	.text
+	.globl	Reset_Handler                   @ -- Begin function Reset_Handler
+	.p2align	1
+	.type	Reset_Handler,%function
+	.code	16
+	.thumb_func
+Reset_Handler:                          @ @Reset_Handler
+	.fnstart
+@ %bb.0:
+	movw	r1, #14400
+	movt	r1, #16386
+	ldr	r2, [r1]
+	movw	r0, #17408
+	orr	r2, r2, #131072
+	movt	r0, #16384
+	str	r2, [r1]
+	movw	r1, #1667
+	str	r1, [r0, #8]
+	movw	r1, #8200
+	movw	r12, :lower16:.L.str
+	str	r1, [r0, #12]
+	movs	r1, #0
+	movs	r2, #79
+	movt	r12, :upper16:.L.str
+	.p2align	2
+.LBB0_1:                                @ =>This Inner Loop Header: Depth=1
+	ldr	r3, [r0]
+	lsls	r3, r3, #24
+	bpl	.LBB0_1
+@ %bb.2:                                @   in Loop: Header=BB0_1 Depth=1
+	adds	r1, #1
+	str	r2, [r0, #4]
+	ldrb.w	r2, [r12, r1]
+	cmp	r1, #22
+	bne	.LBB0_1
+@ %bb.3:
+	movw	r12, :lower16:.L.str.1
+	movs	r1, #0
+	movs	r2, #72
+	movt	r12, :upper16:.L.str.1
+	.p2align	2
+.LBB0_4:                                @ =>This Inner Loop Header: Depth=1
+	ldr	r3, [r0]
+	lsls	r3, r3, #24
+	bpl	.LBB0_4
+@ %bb.5:                                @   in Loop: Header=BB0_4 Depth=1
+	adds	r1, #1
+	str	r2, [r0, #4]
+	ldrb.w	r2, [r12, r1]
+	cmp	r1, #32
+	bne	.LBB0_4
+@ %bb.6:
+	movw	r0, :lower16:tick_count
+	movt	r0, :upper16:tick_count
+	.p2align	2
+.LBB0_7:                                @ =>This Inner Loop Header: Depth=1
+	ldr	r1, [r0]
+	adds	r1, #1
+	str	r1, [r0]
+	b	.LBB0_7
+.Lfunc_end0:
+	.size	Reset_Handler, .Lfunc_end0-Reset_Handler
+	.fnend
+                                        @ -- End function
+	.type	tick_count,%object              @ @tick_count
+	.bss
+	.globl	tick_count
+	.p2align	2, 0x0
+tick_count:
+	.long	0                               @ 0x0
+	.size	tick_count, 4
+
+	.type	opensdv_setpoint,%object        @ @opensdv_setpoint
+	.data
+	.globl	opensdv_setpoint
+	.p2align	2, 0x0
+opensdv_setpoint:
+	.long	5                               @ 0x5
+	.size	opensdv_setpoint, 4
+
+	.type	.L.str,%object                  @ @.str
+	.section	.rodata.str1.1,"aMS",%progbits,1
+.L.str:
+	.asciz	"OPENSDV_VECU_BOOT_OK\r\n"
+	.size	.L.str, 23
+
+	.type	.L.str.1,%object                @ @.str.1
+.L.str.1:
+	.asciz	"Hello from STM32F4 virtual ECU\r\n"
+	.size	.L.str.1, 33
+
+	.type	vector_table,%object            @ @vector_table
+	.section	.isr_vector,"aw",%progbits
+	.globl	vector_table
+	.p2align	2, 0x0
+vector_table:
+	.long	_estack
+	.long	Reset_Handler
+	.size	vector_table, 8
+
+	.ident	"clang version 22.1.8"
+	.section	".note.GNU-stack","",%progbits
+	.addrsig
+	.addrsig_sym Reset_Handler
+	.addrsig_sym tick_count
+	.addrsig_sym opensdv_setpoint
+	.addrsig_sym _estack
+	.addrsig_sym vector_table
+	.eabi_attribute	30, 3	@ Tag_ABI_optimization_goals

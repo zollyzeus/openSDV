@@ -1,0 +1,29 @@
+// telltale_pack.can — expanded tell-tale pack (VF-016/017/024/026/041/042).
+// Real CAPL event script (opensdv's CAPL subset): on start, injects two test
+// vectors onto the real CAN bus (TelltaleMask2, 0x232) a timer apart, so the
+// run_telltale_pack.py driver can independently verify each decoded signal
+// and produce a pass/fail HTML report (see opensdv/testing/tfs_report.py).
+message TelltaleMask2 tt2;
+
+on start {
+  write("telltale_pack: sending vector 1 (ABS+TPMS+RearFog)");
+  tt2.ABSFault = 1;
+  tt2.ESCActive = 0;
+  tt2.TPMSFault = 1;
+  tt2.HSAActive = 0;
+  tt2.RearFog = 1;
+  tt2.FrontFog = 0;
+  output(tt2);
+  setTimer(vec2, 300);
+}
+
+on timer vec2 {
+  write("telltale_pack: sending vector 2 (ESC+HSA+FrontFog)");
+  tt2.ABSFault = 0;
+  tt2.ESCActive = 1;
+  tt2.TPMSFault = 0;
+  tt2.HSAActive = 1;
+  tt2.RearFog = 0;
+  tt2.FrontFog = 1;
+  output(tt2);
+}

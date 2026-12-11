@@ -1,0 +1,12 @@
+{
+  "runner": "force_release",
+  "check": "release",
+  "set_signals": [
+    {"name": "speed", "value": 55.0},
+    {"name": "rpm", "value": 2000.0},
+    {"name": "temp", "value": 85.0}
+  ],
+  "expect_initial_count": 3,
+  "release_names": ["rpm"],
+  "expect_final_count": 2
+}

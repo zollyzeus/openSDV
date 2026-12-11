@@ -1,0 +1,15 @@
+{
+  "runner": "reqforge_reqif",
+  "requirements": [
+    {"id": "REQ-001", "text": "Engine must start within 2s", "type": "functional",  "vm": "test",    "priority": "P1"},
+    {"id": "REQ-002", "text": "Speed limit 200 km/h",        "type": "performance", "vm": "test",    "priority": "P2"},
+    {"id": "REQ-003", "text": "Network timeout < 100ms",     "type": "network-db",  "vm": "analyze", "priority": "P3"}
+  ],
+  "reqif_contains": ["REQ-001", "REQ-002", "REQ-003"],
+  "expect_import_count": 3,
+  "import_checks": [
+    {"id": "REQ-001", "expect": {"text": "Engine must start within 2s", "type": "functional", "priority": "P1"}},
+    {"id": "REQ-002", "expect": {"type": "performance", "priority": "P2"}},
+    {"id": "REQ-003", "expect": {"type": "network-db"}}
+  ]
+}

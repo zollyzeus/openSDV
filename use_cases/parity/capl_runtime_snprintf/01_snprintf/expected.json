@@ -1,0 +1,9 @@
+{
+  "runner": "capl_runtime_snprintf",
+  "check": "snprintf",
+  "checks": [
+    {"n": 20, "template": "Speed: %d km/h", "args": [120], "expect": "Speed: 120 km/h"},
+    {"n": 10, "template": "Value: %d", "args": [9999999], "expect": "Value: 99"},
+    {"n": 5, "template": "%s", "args": ["hello world"], "expect": "hell"}
+  ]
+}

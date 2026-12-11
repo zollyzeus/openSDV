@@ -1,0 +1,13 @@
+variables {
+  int trigger_count = 0;
+}
+
+on sysvar RPM_Request {
+  trigger_count = trigger_count + 1;
+  putValue("trigger_count", trigger_count);
+}
+
+on start {
+  putValue("counter", 42);
+  putValue("doubled", getValue("counter") * 2);
+}

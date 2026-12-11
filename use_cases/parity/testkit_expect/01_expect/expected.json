@@ -1,0 +1,12 @@
+{
+  "runner": "testkit_expect",
+  "check": "expect",
+  "expect_pass": [
+    {"condition": true,  "message": "always true"},
+    {"condition": true,  "message": "1 == 1"}
+  ],
+  "expect_fail": [
+    {"condition": false, "message": "math broken",   "expect_message_contains": "math broken"},
+    {"condition": false, "message": "speed too high", "expect_message_contains": "speed too high"}
+  ]
+}

@@ -1,0 +1,29 @@
+/begin PROJECT Sprint5_TabIntp ""
+/begin MODULE ECU ""
+
+/begin COMPU_TAB TempTable ""
+  0.0   0.0
+  20.0  20.0
+  40.0  40.0
+  60.0  60.0
+  80.0  80.0
+  100.0 100.0
+  120.0 120.0
+  150.0 150.0
+/end COMPU_TAB
+
+/begin COMPU_METHOD TEMP_tab "Temperature table lookup" TAB_INTP "" "degC"
+  COMPU_TAB_REF TempTable
+/end COMPU_METHOD
+
+/begin RECORD_LAYOUT scalar_i16
+  FNC_VALUES 1 SWORD ROW_DIR DIRECT
+/end RECORD_LAYOUT
+
+/begin MEASUREMENT CoolantTemp "Coolant temperature" SWORD
+  COMPU_METHOD TEMP_tab
+  ECU_ADDRESS 0x40000200
+/end MEASUREMENT
+
+/end MODULE
+/end PROJECT

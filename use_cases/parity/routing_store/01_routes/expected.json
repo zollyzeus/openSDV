@@ -1,0 +1,17 @@
+{
+  "runner": "routing_store",
+  "check": "routes",
+  "add_routes": [
+    {"_alias": "can1_to_can2", "src_channel": "CAN1", "dst_channel": "CAN2"},
+    {"_alias": "can2_to_can3", "src_channel": "CAN2", "dst_channel": "CAN3"},
+    {"_alias": "eth_to_can1",  "src_channel": "ETH",  "dst_channel": "CAN1"}
+  ],
+  "expect_count": 3,
+  "disable_routes": ["can2_to_can3"],
+  "expect_enabled": [
+    {"_alias": "can1_to_can2", "enabled": true},
+    {"_alias": "can2_to_can3", "enabled": false}
+  ],
+  "remove_routes": ["eth_to_can1"],
+  "expect_count_after_remove": 2
+}

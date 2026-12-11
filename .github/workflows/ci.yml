@@ -1,0 +1,244 @@
+name: CI
+
+on:
+  push:
+    branches: ["master", "main"]
+  pull_request:
+    branches: ["master", "main"]
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install ruff
+      - name: ruff – undefined names, redefined imports, f-string issues
+        run: ruff check opensdv/ --select F401,F811,F821,F541 --output-format github
+
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements-opensdv.txt pytest pytest-cov
+
+      - name: Set up vcan0 for CAN tests
+        run: |
+          sudo modprobe vcan || true
+          sudo ip link add dev vcan0 type vcan || true
+          sudo ip link set up vcan0 || true
+
+      - name: Run tests
+        env:
+          OPENSDV_SECRET_KEY: ci-test-key-not-for-production
+        run: |
+          pytest opensdv/tests/ \
+            -q --tb=short \
+            --cov=opensdv --cov-report=term-missing:skip-covered \
+            --cov-report=xml:coverage.xml
+
+      - name: Parity score gate (≥ 490/499)
+        env:
+          OPENSDV_SECRET_KEY: ci-test-key-not-for-production
+        run: |
+          python -m opensdv parity 2>&1 | tee /tmp/parity_out.txt
+          passed=$(awk '/^TOTAL/ {print $2}' /tmp/parity_out.txt)
+          total=$(awk '/^TOTAL/ {print $4}' /tmp/parity_out.txt)
+          echo "Parity: $passed passed out of $total total"
+          [ "${passed:-0}" -ge 490 ] || (echo "PARITY GATE FAILED: $passed < 490" && exit 1)
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        if: matrix.python-version == '3.12'
+        with:
+          name: coverage-xml
+          path: coverage.xml
+
+  acceptance-test:
+    name: Ready-for-testing acceptance gate (prompt.md)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements-opensdv.txt pytest Pillow numpy
+
+      - name: Install ARM toolchain and QEMU
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi qemu-system-arm qemu-system-misc
+
+      - name: Set up vcan0
+        run: |
+          sudo modprobe vcan || true
+          sudo ip link add dev vcan0 type vcan || true
+          sudo ip link set up vcan0 || true
+
+      - name: Build the CruiseControl and InstrumentCluster vECU binaries
+        run: |
+          use_cases/cruise_control/09_vecu/cc_vecu/build_cc_vecu.sh
+          use_cases/cruise_control/09_vecu/ic_display/build_ic_display.sh
+
+      - name: Run the ready-for-testing acceptance test
+        env:
+          OPENSDV_SECRET_KEY: ci-test-key-not-for-production
+        run: |
+          pytest use_cases/cruise_control/test_acceptance.py -q -s --tb=short
+
+      - name: Start IC vECU for VF tests
+        run: |
+          qemu-system-arm -M virt -cpu cortex-a15 -m 128 \
+            -kernel use_cases/cruise_control/09_vecu/ic_display/ic_display.elf \
+            -device ramfb -display none \
+            -serial chardev:uart0 \
+            -chardev socket,id=uart0,path=/tmp/cc_ic_uart.sock,server=on,wait=off \
+            -qmp unix:/tmp/cc_ic_qmp.sock,server,nowait \
+            -nographic &
+          IC_PID=$!
+          echo "IC_PID=$IC_PID" >> "$GITHUB_ENV"
+          for i in $(seq 1 40); do
+            if [ -S /tmp/cc_ic_qmp.sock ] && [ -S /tmp/cc_ic_uart.sock ]; then
+              echo "IC vECU sockets ready after ${i} × 0.5s"; break
+            fi
+            sleep 0.5
+          done
+          test -S /tmp/cc_ic_qmp.sock && test -S /tmp/cc_ic_uart.sock
+
+      - name: Run IC VF acceptance tests
+        env:
+          OPENSDV_SECRET_KEY: ci-test-key-not-for-production
+        run: |
+          pytest use_cases/cruise_control/test_acceptance.py -m ic_vf \
+            -v -s --tb=short --timeout=30
+
+      - name: Stop IC vECU
+        if: always()
+        run: |
+          [ -n "$IC_PID" ] && kill "$IC_PID" || true
+          rm -f /tmp/cc_ic_qmp.sock /tmp/cc_ic_uart.sock
+
+      - name: Run TriCore CC vECU + IC display acceptance test
+        env:
+          OPENSDV_SECRET_KEY: ci-test-key-not-for-production
+        run: |
+          pytest use_cases/cruise_control/test_acceptance.py::test_cruise_control_tricore_cc_plus_ic_display \
+            -v -s --tb=short --timeout=30
+
+      - name: Run openHMI C driver tests (audio + scaleup demo)
+        run: |
+          pytest opensdv/tests/test_openhmi_audio.py opensdv/tests/test_openhmi_scaleup_demo.py \
+            -q -s --tb=short
+
+  coverage-gate:
+    name: Coverage gate (≥70%)
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements-opensdv.txt pytest pytest-cov
+      - name: Set up vcan0
+        run: |
+          sudo modprobe vcan || true
+          sudo ip link add dev vcan0 type vcan || true
+          sudo ip link set up vcan0 || true
+      - name: Coverage gate
+        env:
+          OPENSDV_SECRET_KEY: ci-test-key-not-for-production
+        run: |
+          pytest opensdv/tests/ \
+            -q --tb=no \
+            --cov=opensdv --cov-fail-under=70
+
+  vf-pipeline:
+    name: VF Pipeline Alignment (7 steps)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install pyyaml cantools pytest python-can
+      - name: Set up vcan0
+        run: |
+          sudo modprobe vcan || true
+          sudo ip link add dev vcan0 type vcan || true
+          sudo ip link set up vcan0 || true
+      - name: Run pipeline alignment check (7 steps)
+        run: |
+          cd use_cases/cruise_control
+          python3 tools/pipeline.py
+      - name: Verify manual test panel generated
+        run: |
+          test -f use_cases/cruise_control/02_requirements/vf_manual_test_panel.html
+          grep -c 'class="vf-card' use_cases/cruise_control/02_requirements/vf_manual_test_panel.html \
+            | awk '{if($1<125) {print "FAIL: only "$1" VF cards"; exit 1} else print "OK: "$1" VF cards"}'
+      - name: Verify no ic_panel HTTP calls remain in test scripts
+        run: |
+          count=$(grep -r 'panel\["' use_cases/cruise_control/09_tests/ic_vf_tests/ \
+                    --include="*.py" | grep -v "conftest\|#\|skip" | wc -l)
+          echo "panel HTTP calls remaining: $count"
+          if [ "$count" -gt 0 ]; then
+            grep -r 'panel\["' use_cases/cruise_control/09_tests/ic_vf_tests/ --include="*.py" | grep -v "conftest\|#\|skip"
+            exit 1
+          fi
+      - name: Run VF unit tests (no QEMU — skips live fixtures)
+        run: |
+          cd use_cases/cruise_control
+          PYTHONPATH="$(pwd)/10_simulation" \
+          pytest 09_tests/ic_vf_tests/ -m "not ic_vf" --tb=short -q \
+            --ignore=09_tests/ic_vf_tests/__pycache__ 2>&1 | tail -10
+
+  tricore-test:
+    name: TriCore vECU (KIT_AURIX_TC277_TRB)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements-opensdv.txt pytest pytest-timeout
+
+      - name: Install QEMU TriCore (qemu-system-misc)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-misc
+
+      - name: Run TriCore CruiseControl vECU test
+        # Uses the pre-committed cc_vecu_tricore.elf — no TriCore cross-compiler needed.
+        # Standard nm resolves ELF symbols; qemu-system-tricore runs the binary under GDB-RSP.
+        env:
+          OPENSDV_SECRET_KEY: ci-test-key-not-for-production
+        run: |
+          pytest use_cases/cruise_control/09_vecu/cc_vecu_tricore/test_cc_vecu_tricore.py \
+            -v --tb=short --timeout=30

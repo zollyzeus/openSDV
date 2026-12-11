@@ -1,0 +1,14 @@
+{
+  "runner": "dbc",
+  "frames": [
+    {"can_id": 256, "name": "EngineData", "length": 8},
+    {"can_id": 512, "name": "VehicleSpeed", "length": 4}
+  ],
+  "signals": [
+    {"name": "RPM", "frame": "EngineData"},
+    {"name": "Throttle", "frame": "EngineData"},
+    {"name": "EngineTemp", "frame": "EngineData"},
+    {"name": "Speed", "frame": "VehicleSpeed"},
+    {"name": "Gear", "frame": "VehicleSpeed"}
+  ]
+}

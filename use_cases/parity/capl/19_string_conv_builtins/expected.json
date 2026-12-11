@@ -1,0 +1,13 @@
+{
+  "runner": "capl",
+  "check": "execute",
+  "fire": [{"event": "start"}],
+  "expect_sysvars": {
+    "atol_42":          42,
+    "atol_neg7":        -7,
+    "atof_314_int":     314,
+    "strtol_ff_hex":    255,
+    "strncmp_hel_hel":  0,
+    "strncmp_abc_abd":  -1
+  }
+}

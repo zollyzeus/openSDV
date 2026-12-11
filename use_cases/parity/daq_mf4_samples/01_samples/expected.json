@@ -1,0 +1,19 @@
+{
+  "runner": "daq_mf4_samples",
+  "check": "samples",
+  "measurements": [
+    {"name": "speed"},
+    {"name": "rpm"}
+  ],
+  "inject": [
+    {"name": "speed", "value": 60.0, "timestamp": 0.0},
+    {"name": "speed", "value": 80.0, "timestamp": 0.5},
+    {"name": "speed", "value": 100.0, "timestamp": 1.0},
+    {"name": "rpm", "value": 2000.0, "timestamp": 0.0},
+    {"name": "rpm", "value": 2500.0, "timestamp": 0.5}
+  ],
+  "checks": [
+    {"name": "speed", "expect_count": 3, "expect_values": [60.0, 80.0, 100.0]},
+    {"name": "rpm", "expect_count": 2, "expect_values": [2000.0, 2500.0]}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "runner": "capl_runtime_strings",
+  "check": "strings",
+  "cases": [
+    {"op": "str_cat",  "a": "hello", "b": " world", "expect": "hello world"},
+    {"op": "str_cmp",  "a": "abc",   "b": "abc",    "expect": 0},
+    {"op": "str_cmp",  "a": "abc",   "b": "def",    "expect": -1},
+    {"op": "str_len",  "s": "hello",                "expect": 5},
+    {"op": "str_len",  "s": "",                     "expect": 0},
+    {"op": "str_str",  "haystack": "hello world", "needle": "world", "expect": 7},
+    {"op": "str_str",  "haystack": "hello world", "needle": "xyz",   "expect": 0},
+    {"op": "str_cpy",  "dst": "", "src": "copied",  "expect": "copied"}
+  ]
+}

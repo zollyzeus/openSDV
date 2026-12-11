@@ -1,0 +1,5 @@
+{
+  "runner": "signal_recorder_label",
+  "check": "label",
+  "label": "cruise_control_run_42"
+}

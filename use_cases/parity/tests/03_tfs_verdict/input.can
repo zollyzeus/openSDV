@@ -1,0 +1,16 @@
+// Sprint 2: testcase with known pass/fail verdicts — run check
+testcase TC_AllPass() {
+  testStepPass("step_01", "first step passes");
+  testStepPass("step_02", "second step passes");
+  testStepComment("note_01", "all good");
+}
+
+testcase TC_AlwaysFail() {
+  testStepPass("step_01", "first step passes");
+  testStepFail("step_02", "this step always fails");
+}
+
+testcase TC_Warning() {
+  testStepWarning("warn_01", "non-critical warning");
+  testStepPass("step_01", "still passes despite warning");
+}

@@ -1,0 +1,22 @@
+{
+  "runner": "derived_signals",
+  "check": "eval",
+  "previews": [
+    {"expr": "RPM * 0.25",             "values": {"RPM": 4000.0},                       "expect": 1000.0},
+    {"expr": "(Throttle + Brake) / 2", "values": {"Throttle": 80.0, "Brake": 20.0},     "expect": 50.0},
+    {"expr": "Speed * 3.6",            "values": {"Speed": 27.78},                       "expect": 100.008, "tol": 0.01}
+  ],
+  "add_rules": [
+    {"name": "RPM_scaled", "expr": "RPM * 0.25"},
+    {"name": "LoadAvg",    "expr": "(Throttle + Brake) / 2"}
+  ],
+  "snapshot": {
+    "RPM":      4000.0,
+    "Throttle": 80.0,
+    "Brake":    20.0
+  },
+  "expect_evaluate": {
+    "RPM_scaled": 1000.0,
+    "LoadAvg":    50.0
+  }
+}

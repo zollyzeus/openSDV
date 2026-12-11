@@ -1,0 +1,13 @@
+{
+  "runner": "j1939",
+  "check": "pgn_decode",
+  "comment": "EEC1: EngineSpeed=1500rpm, AccelPedalPos=50%, EngineLoad=-25%",
+  "pgn": "0xF004",
+  "data": "007d64e02e000000",
+  "tol": 0.01,
+  "expect": {
+    "EngineSpeed": 1500.0,
+    "AcceleratorPedalPos": 50.0,
+    "EnginePercentLoadAtCurSpd": -25.0
+  }
+}

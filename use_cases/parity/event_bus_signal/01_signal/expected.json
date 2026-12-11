@@ -1,0 +1,16 @@
+{
+  "runner": "event_bus_signal",
+  "check": "signal",
+  "register_signals": ["Speed", "Gear"],
+  "publish": [
+    {"signal": "Speed", "value": 100.0},
+    {"signal": "Speed", "value": 200.0},
+    {"signal": "Gear",  "value": 3},
+    {"signal": "RPM",   "value": 1500.0}
+  ],
+  "expect_received": [
+    {"signal": "Speed", "count": 2, "values": [100.0, 200.0]},
+    {"signal": "Gear",  "count": 1, "values": [3]}
+  ],
+  "expect_handler_count": 2
+}

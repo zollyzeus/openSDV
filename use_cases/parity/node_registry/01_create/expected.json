@@ -1,0 +1,26 @@
+{
+  "runner": "node_registry",
+  "check": "create",
+  "channel": "vcan0",
+  "nodes": [
+    {
+      "name": "EngineECU",
+      "role": "ECU",
+      "tx_messages": [
+        {"name": "EngineData", "id": 512, "dlc": 8, "data": "0000000000000000", "period_ms": 10}
+      ]
+    },
+    {
+      "name": "BrakeECU",
+      "role": "ECU",
+      "tx_messages": [
+        {"name": "BrakeData",   "id": 513, "dlc": 8, "data": "0000000000000000", "period_ms": 20},
+        {"name": "WheelSpeeds", "id": 514, "dlc": 8, "data": "0000000000000000", "period_ms": 10}
+      ]
+    }
+  ],
+  "expect_nodes": [
+    {"name": "EngineECU", "role": "ECU", "channel": "vcan0", "tx_count": 1, "status": "stopped"},
+    {"name": "BrakeECU",  "role": "ECU", "channel": "vcan0", "tx_count": 2, "status": "stopped"}
+  ]
+}

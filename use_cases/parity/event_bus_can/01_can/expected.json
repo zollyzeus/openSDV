@@ -1,0 +1,15 @@
+{
+  "runner": "event_bus_can",
+  "check": "can",
+  "register_ids": [416, 512],
+  "publish": [
+    {"can_id": 416, "data_hex": "01020304"},
+    {"can_id": 416, "data_hex": "deadbeef"},
+    {"can_id": 512, "data_hex": "aabbccdd"},
+    {"can_id": 768, "data_hex": "ff"}
+  ],
+  "expect_received": [
+    {"can_id": 416, "count": 2, "frames": ["01020304", "deadbeef"]},
+    {"can_id": 512, "count": 1, "frames": ["aabbccdd"]}
+  ]
+}

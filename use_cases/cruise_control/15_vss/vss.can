@@ -1,0 +1,40 @@
+// vss.can — COVESA VSS 4.0 Signal Gateway validation (SYS-AI-004 / SW-OS-003).
+// Exercises the VSS→UDS→SOME/IP bridge:
+//   1. Catalog: verifies ≥4 VSS signal paths are registered
+//   2. DID mapping: verifies Vehicle.Speed maps to DID 0x0101
+//   3. SOME/IP re-publish: verifies signals are re-published on the VSS service
+// This script runs in openSDV's CAPL-compatible interpreter.
+
+variables {
+  int catalog_count;
+  int did_ok;
+  int someip_ok;
+}
+
+on start {
+  write("vss: loading VSS signal catalog");
+  catalog_count = vss_catalog_load("vss_catalog.json");
+  write("vss: catalog loaded: %d signals", catalog_count);
+
+  if (catalog_count < 4) {
+    testFailed("VSS_CATALOG", "Expected >=4 signals, got %d", catalog_count);
+    stop();
+  }
+  testPassed("VSS_CATALOG", "Catalog has %d signals", catalog_count);
+
+  // Check DID mapping for Vehicle.Speed
+  did_ok = vss_check_did("Vehicle.Speed", 0x0101);
+  if (!did_ok) {
+    testFailed("VSS_DID_MAP", "Vehicle.Speed did not map to DID 0x0101");
+  } else {
+    testPassed("VSS_DID_MAP", "Vehicle.Speed -> DID 0x0101");
+  }
+
+  // Verify SOME/IP re-publish (loopback)
+  someip_ok = vss_someip_roundtrip(0x0CC0, 0x0001);
+  if (!someip_ok) {
+    testFailed("VSS_SOMEIP", "No SOME/IP notification on 0x0CC0:0x0001");
+  } else {
+    testPassed("VSS_SOMEIP", "VSS SOME/IP re-publish working on 0x0CC0:0x0001");
+  }
+}

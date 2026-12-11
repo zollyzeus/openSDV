@@ -1,0 +1,15 @@
+{
+  "runner": "signal_recorder_filtered",
+  "check": "filtered",
+  "signals": ["speed", "rpm", "throttle"],
+  "records": [
+    {"ts": 1.0, "values": {"speed": 60.0, "rpm": 2000.0, "throttle": 30.0}},
+    {"ts": 2.0, "values": {"speed": 80.0, "rpm": 2500.0, "throttle": 50.0}}
+  ],
+  "filter_signals": ["speed"],
+  "checks": [
+    {"signal": "speed", "expect_present": true},
+    {"signal": "rpm", "expect_present": false},
+    {"signal": "throttle", "expect_present": false}
+  ]
+}

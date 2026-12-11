@@ -1,0 +1,12 @@
+{
+  "runner": "edge_detector_remove",
+  "check": "remove",
+  "rules": [
+    {"signal": "speed", "threshold": 50.0, "direction": "rising"},
+    {"signal": "speed", "threshold": 100.0, "direction": "rising"},
+    {"signal": "rpm", "threshold": 3000.0, "direction": "rising"}
+  ],
+  "expect_before_count": 3,
+  "remove_indices": [0, 2],
+  "expect_after_count": 1
+}

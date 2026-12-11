@@ -1,0 +1,22 @@
+/*
+ * Corpus case: timer declaration and on timer handler.
+ * Tests: msTimer declaration, setTimer(), on timer, cancelTimer().
+ */
+variables {
+  msTimer heartbeat;
+  int tickCount = 0;
+}
+
+on start {
+  setTimer(heartbeat, 100);
+}
+
+on timer heartbeat {
+  tickCount++;
+  if (tickCount < 10) {
+    setTimer(heartbeat, 100);
+  } else {
+    cancelTimer(heartbeat);
+    write("done: %d ticks", tickCount);
+  }
+}

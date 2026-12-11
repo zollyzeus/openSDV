@@ -1,0 +1,1 @@
+( while [ ! -f /data/hu/start_hu.sh ]; do sleep 2; done; ksh /data/hu/start_hu.sh ) > /dev/null 2>&1 &

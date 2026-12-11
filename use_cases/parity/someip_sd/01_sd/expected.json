@@ -1,0 +1,16 @@
+{
+  "runner": "someip_sd",
+  "check": "sd",
+  "messages": [
+    {
+      "payload_hex": "00000000",
+      "expect_service": 65535,
+      "expect_method": 33024
+    },
+    {
+      "payload_hex": "0001000000080000000000000000",
+      "expect_service": 65535,
+      "expect_method": 33024
+    }
+  ]
+}

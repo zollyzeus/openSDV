@@ -1,0 +1,5 @@
+{
+  "runner": "capl",
+  "check": "translate",
+  "events": ["start"]
+}

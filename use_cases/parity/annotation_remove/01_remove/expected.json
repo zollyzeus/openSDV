@@ -1,0 +1,12 @@
+{
+  "runner": "annotation_remove",
+  "check": "remove",
+  "entries": [
+    {"signal": "speed", "description": "Vehicle speed", "unit": "km/h"},
+    {"signal": "rpm", "description": "Engine RPM", "unit": "rpm"},
+    {"signal": "temp", "description": "Coolant temp", "unit": "C"}
+  ],
+  "expect_before_count": 3,
+  "remove_names": ["rpm"],
+  "expect_after_count": 2
+}

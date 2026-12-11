@@ -1,0 +1,12 @@
+{
+  "runner": "cal_session",
+  "check": "inject",
+  "expect_measurement_count": 3,
+  "expect_measurement_names": ["RPM", "VehicleSpeed", "ThrottlePos"],
+  "steps": [
+    {"inject": {"name": "RPM", "value": 1500.0}},
+    {"read_check": {"name": "RPM", "value": 1500.0}},
+    {"inject": {"name": "VehicleSpeed", "value": 80.0}},
+    {"read_check": {"name": "VehicleSpeed", "value": 80.0}}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "runner": "event_bus_publish_can",
+  "check": "publish_can",
+  "register_ids": [256, 512],
+  "publish": [
+    {"can_id": 256, "data": [1, 2, 3]},
+    {"can_id": 512, "data": [4, 5]}
+  ],
+  "expect_fires": [
+    [256, [1, 2, 3]],
+    [512, [4, 5]]
+  ]
+}

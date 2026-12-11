@@ -1,0 +1,3 @@
+# QNX Hypervisor SIL (6 domains) integration tests, recorded 2026-12-10
+# host: QEMU x86_64 q35 running ifs-hyp.bin (QNX SDP 8.0 hypervisor host + guests)
+======================== 15 passed, 1 warning in 1.53s =========================

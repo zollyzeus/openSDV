@@ -1,0 +1,11 @@
+{
+  "runner": "dbc_list_signals_unit",
+  "check": "unit",
+  "check_signals": [
+    {
+      "msg_id": 901, "sig_name": "Throttle",
+      "expect_unit": "pct", "expect_factor": 0.4,
+      "expect_minimum": 0.0, "expect_maximum": 100.0
+    }
+  ]
+}

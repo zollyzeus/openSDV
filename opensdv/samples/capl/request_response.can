@@ -1,0 +1,15 @@
+// CAPL subset example: on message, dot-notation signals, if/else, a message variable and output().
+// Expects the DBC in request_response.dbc (Request 0x100, Response 0x200).
+message Response resp;
+int handled = 0;
+
+on message 0x100 {
+  if (this.Cmd == 7) {
+    resp.Status = 1;
+  } else {
+    resp.Status = 2;
+  }
+  handled++;
+  resp.Counter = handled;
+  output(resp);
+}

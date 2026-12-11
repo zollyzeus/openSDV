@@ -1,0 +1,28 @@
+{
+  "runner": "state_tracker",
+  "check": "track",
+  "events": [
+    {"name": "RPM",   "value": 1000.0, "timestamp": 0.0},
+    {"name": "RPM",   "value": 2000.0, "timestamp": 0.5},
+    {"name": "RPM",   "value": 3000.0, "timestamp": 1.0},
+    {"name": "Speed", "value": 80.0,   "timestamp": 0.1},
+    {"name": "Speed", "value": 100.0,  "timestamp": 0.6}
+  ],
+  "expect_get": [
+    {"name": "RPM",   "value": 3000.0},
+    {"name": "Speed", "value": 100.0}
+  ],
+  "expect_names": ["RPM", "Speed"],
+  "expect_snapshot": [
+    {"name": "RPM"},
+    {"name": "Speed"}
+  ],
+  "expect_history_len": [
+    {"name": "RPM",   "count": 3},
+    {"name": "Speed", "count": 2}
+  ],
+  "expect_transitions": [
+    {"name": "RPM",   "count": 2},
+    {"name": "Speed", "count": 1}
+  ]
+}

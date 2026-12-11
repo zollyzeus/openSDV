@@ -1,0 +1,20 @@
+LIN_description_file;
+LDF_version = "2.0";
+LIN_protocol_version = "2.0";
+Channel_name = "DB";
+Node_attributes {
+  Speed_ms = 19200 bps;
+}
+Nodes {
+  Master: Master, 1 ms, 0.1 ms;
+  Slaves: Slave1, Slave2;
+}
+Signals {
+  SpeedCmd: 8, 0, Master, Slave1, Slave2;
+  StatusFb: 8, 0, Slave1, Master;
+}
+Frames {
+  Frame1: 0x01, Master, 2 {
+    SpeedCmd, 0;
+  }
+}

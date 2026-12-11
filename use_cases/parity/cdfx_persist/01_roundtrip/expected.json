@@ -1,0 +1,10 @@
+{
+  "runner": "cdfx_persist",
+  "check": "roundtrip",
+  "scalars": [
+    {"name": "RPM_Max",      "value": 8000.0, "unit": "rpm"},
+    {"name": "TempOffset",   "value": -40.0,  "unit": "degC"},
+    {"name": "FuelGain",     "value": 1.25,   "unit": ""},
+    {"name": "IdleRPM",      "value": 750.0,  "unit": "rpm"}
+  ]
+}

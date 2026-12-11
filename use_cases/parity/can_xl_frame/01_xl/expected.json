@@ -1,0 +1,18 @@
+{
+  "runner": "can_xl_frame",
+  "check": "xl",
+  "frames": [
+    {
+      "prio": 7,
+      "data": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "sdt": 1, "af": 4660, "sec": false,
+      "expect_meta": {"sdt": 1, "af": 4660, "xl": true}
+    },
+    {
+      "prio": 3,
+      "data": [255, 254, 253, 252, 251, 250, 249, 248],
+      "sdt": 0, "af": 0, "sec": false,
+      "expect_meta": {"sdt": 0, "af": 0, "xl": true}
+    }
+  ]
+}

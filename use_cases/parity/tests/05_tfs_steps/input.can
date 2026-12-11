@@ -1,0 +1,14 @@
+/* Sprint 2: step-level verdict assertions.
+   Each testStep* call records a step with an individual verdict;
+   the testcase verdict is fail if ANY step_fail was called. */
+testcase TC_StepDetail() {
+  testStepPass("setup", "environment ready");
+  testStepComment("info", "checking signal range");
+  testStepFail("range_check", "value 999 out of range");
+  testStepWarning("note", "retrying with defaults");
+}
+
+testcase TC_AllStepsPass() {
+  testStepPass("step_a", "first step ok");
+  testStepPass("step_b", "second step ok");
+}

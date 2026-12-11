@@ -1,0 +1,15 @@
+{
+  "runner": "routing_set_enabled",
+  "check": "set_enabled",
+  "rules": [
+    {"src_channel": "vcan0", "dst_channel": "vcan1", "signal": "speed"},
+    {"src_channel": "vcan0", "dst_channel": "vcan1", "signal": "rpm"}
+  ],
+  "operations": [
+    {"index": 0, "enabled": false}
+  ],
+  "checks": [
+    {"index": 0, "expect_enabled": false},
+    {"index": 1, "expect_enabled": true}
+  ]
+}

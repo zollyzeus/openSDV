@@ -1,0 +1,12 @@
+{
+  "runner": "doip",
+  "check": "loopback",
+  "comment": "Routing activation then UDS session control default session",
+  "expect_activations": 1,
+  "requests": [
+    {
+      "payload": "1001",
+      "expect_prefix": "50"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "runner": "ldf_validate",
+  "check": "validate",
+  "ldf_text": "LIN_description_file;\nLIN_protocol_version = \"2.1\";\nLIN_language_version = \"2.1\";\nLIN_speed = 19.2 kbps;\nNodes { Master: BCM, 5 ms, 0.1 ms; Slaves: HeatControl; }\nSignals { FanSpeed: 8, 0, BCM, HeatControl; Temperature: 8, 0, HeatControl, BCM; }\nFrames { ClimateFrame: 0x01, BCM, 2 { FanSpeed, 0; Temperature, 8; } }",
+  "expect_issues": [],
+  "expect_ldf": {
+    "protocol": "2.1",
+    "speed_kbps": 19.2,
+    "master": "BCM",
+    "slaves": ["HeatControl"]
+  },
+  "expect_signals": ["FanSpeed", "Temperature"],
+  "expect_frames": {
+    "ClimateFrame": {"frame_id": 1, "publisher": "BCM", "length": 2}
+  }
+}

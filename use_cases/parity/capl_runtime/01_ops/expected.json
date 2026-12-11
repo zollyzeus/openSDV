@@ -1,0 +1,31 @@
+{
+  "runner": "capl_runtime",
+  "check": "ops",
+  "wrap_checks": [
+    {"value": 300, "bits": 8, "signed": false, "expected": 44},
+    {"value": -1,  "bits": 8, "signed": true,  "expected": -1},
+    {"value": 255, "bits": 8, "signed": false, "expected": 255},
+    {"value": 256, "bits": 8, "signed": false, "expected": 0}
+  ],
+  "div_checks": [
+    {"a": 7,  "b": 2, "expected": 3},
+    {"a": 10, "b": 3, "expected": 3},
+    {"a": 0,  "b": 5, "expected": 0}
+  ],
+  "mod_checks": [
+    {"a": 7,  "b": 3, "expected": 1},
+    {"a": 10, "b": 4, "expected": 2}
+  ],
+  "fmt_checks": [
+    {"template": "RPM=%d Speed=%d", "args": [1500, 80], "expected": "RPM=1500 Speed=80"},
+    {"template": "Val=%.1f",        "args": [3.14],     "expected": "Val=3.1"}
+  ],
+  "array_checks": [
+    {"initial": [0, 0, 0, 0], "index": 1, "set_value": 99},
+    {"initial": [0, 0, 0, 0], "index": 3, "set_value": 255}
+  ],
+  "timer_checks": [
+    {"name": "heartbeat_timer"},
+    {"name": "watchdog_timer"}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "runner": "alerts",
+  "check": "threshold",
+  "rules": [
+    {"signal": "RPM", "min": 500.0, "max": 5000.0}
+  ],
+  "steps": [
+    {"check_signal": {"signal": "RPM", "value": 3000.0}},
+    {"expect_active_count": 0},
+    {"check_signal": {"signal": "RPM", "value": 100.0}},
+    {"expect_active_count": 1},
+    {"expect_active_kind": {"signal": "RPM", "kind": "low"}},
+    {"check_signal": {"signal": "RPM", "value": 3000.0}},
+    {"expect_active_count": 0},
+    {"check_signal": {"signal": "RPM", "value": 5500.0}},
+    {"expect_active_count": 1},
+    {"expect_active_kind": {"signal": "RPM", "kind": "high"}}
+  ]
+}

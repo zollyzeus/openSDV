@@ -1,0 +1,27 @@
+/begin PROJECT Sprint5_Extra ""
+/begin MODULE ECU ""
+
+/begin COMPU_METHOD VOLTAGE_rat "" RAT_FUNC "" "V"
+  COEFFS 0.0 0.0048828 0.0 1.0 0.0 0.0
+/end COMPU_METHOD
+
+/begin COMPU_METHOD SPEED_linear "" LINEAR "" "km/h"
+  COEFFS 0 0.5 0 0 0 1
+/end COMPU_METHOD
+
+/begin RECORD_LAYOUT RecordU16
+  FNC_VALUES 1 UWORD
+/end RECORD_LAYOUT
+
+/begin MEASUREMENT BattVoltage "Battery voltage" UWORD
+  COMPU_METHOD VOLTAGE_rat
+  ECU_ADDRESS 0x40001000
+/end MEASUREMENT
+
+/begin MEASUREMENT VehicleSpeed "Vehicle speed" UWORD
+  COMPU_METHOD SPEED_linear
+  ECU_ADDRESS 0x40001002
+/end MEASUREMENT
+
+/end MODULE
+/end PROJECT

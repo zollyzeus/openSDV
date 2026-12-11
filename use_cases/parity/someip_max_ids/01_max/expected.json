@@ -1,0 +1,6 @@
+{
+  "runner": "someip_max_ids",
+  "check": "max_ids",
+  "service": 65535,
+  "method": 65535
+}

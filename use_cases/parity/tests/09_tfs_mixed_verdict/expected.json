@@ -1,0 +1,16 @@
+{
+  "runner": "tests",
+  "check": "run",
+  "verdicts": {
+    "TC_InRange":    "pass",
+    "TC_Overspeed":  "fail"
+  },
+  "expect_steps": {
+    "TC_InRange": [
+      {"id": "range_check", "verdict": "pass"}
+    ],
+    "TC_Overspeed": [
+      {"id": "rpm_limit", "verdict": "fail"}
+    ]
+  }
+}

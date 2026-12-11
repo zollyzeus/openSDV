@@ -1,0 +1,29 @@
+LIN_description_file;
+LIN_protocol_version = "2.1";
+LIN_language_version = "2.1";
+LIN_speed = 19.2 kbps;
+
+Nodes {
+  Master: LIN_Master, 5 ms, 0.1 ms;
+  Slaves: TempSensor, SpeedSensor;
+}
+
+Signals {
+  TempRaw:  8, 0, TempSensor,  LIN_Master;
+  SpeedRaw: 10, 0, SpeedSensor, LIN_Master;
+  LampCmd:  2, 0, LIN_Master,  TempSensor, SpeedSensor;
+}
+
+Frames {
+  TempFrame:  0x01, TempSensor,  2 { TempRaw,  0; }
+  SpeedFrame: 0x02, SpeedSensor, 2 { SpeedRaw, 0; }
+  LampFrame:  0x10, LIN_Master,  1 { LampCmd,  0; }
+}
+
+Schedule_tables {
+  MainTable {
+    TempFrame  delay 10 ms;
+    SpeedFrame delay 10 ms;
+    LampFrame  delay 20 ms;
+  }
+}

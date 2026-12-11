@@ -1,0 +1,38 @@
+# Creates the TAP devices and bridge the platform uses for Ethernet inter-vECU networking, at every boot.
+# Install once (needs root):
+#   sudo cp deploy/opensdv-tap.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now opensdv-tap.service
+#
+# Or manually create TAP devices:
+#   sudo ip tuntap add mode tap name tap0
+#   sudo ip tuntap add mode tap name tap1
+#   sudo ip link add br0 type bridge
+#   sudo ip link set br0 up
+#   sudo ip link set tap0 master br0
+#   sudo ip link set tap1 master br0
+#   sudo ip link set tap0 up
+#   sudo ip link set tap1 up
+#   sudo ip addr add 10.0.1.1/24 dev br0
+#
+[Unit]
+Description=OpenSDV TAP devices and bridge for Ethernet inter-vECU networking (tap0, tap1, br0)
+After=systemd-modules-load.service network-pre.target
+Before=multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Create TAP devices: tap0 and tap1
+ExecStart=/bin/sh -c 'for i in tap0 tap1; do ip link show $i >/dev/null 2>&1 || ip tuntap add mode tap name $i; done'
+# Create and configure bridge br0
+ExecStart=/bin/sh -c 'ip link show br0 >/dev/null 2>&1 || (ip link add br0 type bridge && ip link set br0 up)'
+# Add TAP devices to bridge and bring them up
+ExecStart=/bin/sh -c 'for i in tap0 tap1; do brctl addif br0 $i 2>/dev/null || ip link set $i master br0; ip link set $i up; done'
+# Assign host-side IP to br0 so vECUs on the bridge can address the platform (10.0.1.1/24)
+ExecStart=/bin/sh -c 'ip addr show br0 | grep -q 10.0.1.1 || ip addr add 10.0.1.1/24 dev br0'
+# Cleanup on stop
+ExecStop=/bin/sh -c 'for i in tap0 tap1; do ip link set $i down 2>/dev/null || true; brctl delif br0 $i 2>/dev/null || ip link set $i nomaster 2>/dev/null || true; done'
+ExecStop=/bin/sh -c 'ip link delete br0 2>/dev/null || true'
+
+[Install]
+WantedBy=multi-user.target

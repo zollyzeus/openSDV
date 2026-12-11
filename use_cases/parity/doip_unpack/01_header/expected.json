@@ -1,0 +1,16 @@
+{
+  "runner": "doip_unpack",
+  "check": "header",
+  "messages": [
+    {
+      "payload_type": 32769,
+      "payload_hex": "000122f190",
+      "expect_raw_len": 13
+    },
+    {
+      "payload_type": 7,
+      "payload_hex": "",
+      "expect_raw_len": 8
+    }
+  ]
+}

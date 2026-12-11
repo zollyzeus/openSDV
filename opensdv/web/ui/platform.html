@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSDV Cloud Platform</title>
+<style>
+:root { --bg:#f5f6f8; --card:#fff; --fg:#1c2330; --muted:#667085; --accent:#2563eb; --ok:#15803d; --bad:#b91c1c; --line:#e4e7ec; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f1115; --card:#171b22; --fg:#e6e9ef; --muted:#98a2b3; --accent:#60a5fa; --ok:#4ade80; --bad:#f87171; --line:#2a303b; } }
+:root[data-theme="dark"] { --bg:#0f1115; --card:#171b22; --fg:#e6e9ef; --muted:#98a2b3; --accent:#60a5fa; --ok:#4ade80; --bad:#f87171; --line:#2a303b; }
+body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 system-ui,sans-serif; }
+header { padding:14px 16px; border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+header h1 { font-size:16px; margin:0; }
+header nav a { color:var(--accent); text-decoration:none; margin-right:12px; }
+main { padding:16px; display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); }
+section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; min-width:0; }
+h2 { font-size:14px; margin:0 0 10px; }
+label { display:block; color:var(--muted); font-size:12px; margin:8px 0 3px; }
+input, select { width:100%; box-sizing:border-box; padding:7px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--fg); }
+button { padding:7px 12px; border:0; border-radius:6px; background:var(--accent); color:#fff; cursor:pointer; margin-top:8px; }
+button.secondary { background:transparent; color:var(--accent); border:1px solid var(--line); }
+button.danger { background:var(--bad); }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { text-align:left; padding:6px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
+.pill { padding:2px 8px; border-radius:999px; font-size:12px; border:1px solid var(--line); }
+.running { color:var(--ok); } .stopped, .error { color:var(--bad); }
+pre#console { background:#0b0d10; color:#d1fae5; padding:10px; border-radius:6px; height:260px; overflow:auto; margin:0; font:12px/1.4 ui-monospace,monospace; white-space:pre-wrap; word-break:break-all; }
+img#screen { max-width:100%; border:1px solid var(--line); border-radius:6px; background:#000; min-height:120px; }
+.muted { color:var(--muted); font-size:12px; }
+.row { display:flex; gap:8px; flex-wrap:wrap; }
+.row > * { flex:1; min-width:120px; }
+@media (max-width:480px) { main { padding:12px; } section { padding:12px; } }
+.proj { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-left:auto; }
+.proj .btn { display:inline-block; padding:6px 10px; border-radius:6px; background:var(--accent); color:#fff; cursor:pointer; font-size:13px; }
+.proj button.secondary { margin:0; }
+[hidden] { display:none !important; }
+.login-overlay { position:fixed; inset:0; background:rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; z-index:1000; padding:16px; }
+.login-box { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; width:min(320px,100%); box-sizing:border-box; }
+.login-box button { width:100%; margin-top:12px; }
+.login-error { color:var(--bad); font-size:13px; min-height:18px; margin-top:8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>OpenSDV Cloud Virtual Platform</h1>
+  <nav><a href="/platform">Platform</a><a href="/canoe">CANoe</a><a href="/panel">Panel</a><a href="/help">Help</a></nav>
+  <span class="proj">
+    <input id="proj-name" value="My project" aria-label="Project name" style="width:150px">
+    <a id="proj-download" href="#" class="btn">Download project</a>
+    <label class="btn">Open project<input type="file" id="proj-open" accept=".json,.opensdv.json" hidden></label>
+    <button type="button" id="proj-save" class="secondary">Save on platform</button>
+    <span class="muted" id="proj-msg"></span>
+  </span>
+  <span class="muted" id="health">checking...</span>
+  <span class="muted" id="who"></span>
+  <button type="button" class="secondary" id="logout" hidden>Logout</button>
+</header>
+<main>
+  <section>
+    <h2>1. Load binary</h2>
+    <form id="upload">
+      <label>Firmware file (ELF, Intel HEX, S-record or raw BIN)</label>
+      <input type="file" name="file" required>
+      <label>Load address (raw BIN only, e.g. 0x20000000)</label>
+      <input type="text" name="load_address" value="0x0">
+      <button type="submit">Upload</button>
+      <div class="muted" id="upload-msg"></div>
+    </form>
+    <h2 style="margin-top:16px">Binaries</h2>
+    <table><thead><tr><th>Name</th><th>Format</th><th>Size</th><th>Entry</th><th></th></tr></thead>
+    <tbody id="binaries"></tbody></table>
+  </section>
+
+  <section>
+    <h2>2. Create virtual ECU</h2>
+    <form id="create">
+      <label>Name</label><input name="name" value="Engine_ECU" required>
+      <div class="row">
+        <div><label>Platform</label>
+          <select name="platform" id="platform">
+            <option value="MCU">MCU (Renode, Cortex-M)</option>
+            <option value="MPU">MPU (QEMU, Cortex-A)</option>
+          </select></div>
+        <div><label>Binary</label><select name="binary_id" id="binary-select"></select></div>
+      </div>
+      <div id="mcu-config">
+        <label>Renode board platform</label>
+        <input name="board" value="platforms/boards/stm32f4_discovery-kit.repl">
+        <label>UART peripheral</label>
+        <input name="uart" value="sysbus.usart2">
+      </div>
+      <div id="mpu-config" hidden>
+        <label>QEMU machine</label><input name="machine" value="virt">
+        <label>CPU</label><input name="cpu" value="cortex-a57">
+        <label>Memory</label><input name="memory" value="256M">
+      </div>
+      <button type="submit">Create vECU</button>
+      <div class="muted" id="create-msg"></div>
+    </form>
+  </section>
+
+  <section style="grid-column:1/-1">
+    <h2>3. Virtual ECUs</h2>
+    <table><thead><tr><th>Name</th><th>Platform</th><th>Engine</th><th>Binary</th><th>State</th><th>Auto-start</th><th>Actions</th></tr></thead>
+    <tbody id="vecus"></tbody></table>
+  </section>
+
+  <section>
+    <h2>4. UART console <span class="muted" id="console-title"></span></h2>
+    <pre id="console">Select a running vECU and press "Console".</pre>
+  </section>
+
+  <section>
+    <h2>5. Display <span class="muted">(framebuffer, refreshed every 3 s)</span></h2>
+    <img id="screen" alt="No display frame yet">
+    <div class="muted" id="screen-msg"></div>
+  </section>
+</main>
+<div id="login-modal" class="login-overlay" hidden>
+  <form id="login-form" class="login-box">
+    <h2>Sign in to openSDV</h2>
+    <label for="login-user">Username</label>
+    <input id="login-user" name="username" autocomplete="username" required>
+    <label for="login-pass">Password</label>
+    <input id="login-pass" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit" id="login-submit">Sign in</button>
+    <div id="login-error" class="login-error" role="alert"></div>
+  </form>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+<script>
+// ---- auth: bearer token, login modal, logout ------------------------------
+const AUTH_KEY = 'opensdv_token';
+const NO_RETRY = ['/api/v1/auth/login', '/api/v1/auth/logout'];
+let token = null;
+let loginWaiter = null, loginResolve = null;
+try { token = localStorage.getItem(AUTH_KEY) || null; } catch (e) { token = null; }
+function setToken(t) { token = t; try { localStorage.setItem(AUTH_KEY, t); } catch (e) { /* private mode: keep in memory only */ } }
+function clearToken() { token = null; try { localStorage.removeItem(AUTH_KEY); } catch (e) { /* ignore */ } }
+// Inject the bearer token into /api/ calls. On 401, drop the token, show the login modal and retry once.
+(function() {
+  const _realFetch = window.fetch;
+  window.fetch = async function(url, opts) {
+    opts = opts || {};
+    const isApi = typeof url === 'string' && url.startsWith('/api/');
+    const send = () => {
+      const o = Object.assign({}, opts);
+      if (isApi && token) o.headers = Object.assign({}, opts.headers, { 'Authorization': 'Bearer ' + token });
+      return _realFetch(url, o);
+    };
+    const used = token;
+    let res = await send();
+    if (res.status === 401 && isApi && !NO_RETRY.includes(url)) {
+      if (token === used) clearToken();
+      if (!token) await requireLogin();
+      res = await send();
+    }
+    return res;
+  };
+})();
+// Shows the login modal once; concurrent callers share the same promise.
+function requireLogin() {
+  if (!loginWaiter) {
+    loginWaiter = new Promise(resolve => {
+      loginResolve = resolve;
+      document.getElementById('login-modal').hidden = false;
+      document.getElementById('login-user').focus();
+    }).finally(() => { loginWaiter = null; });
+  }
+  return loginWaiter;
+}
+async function showWho() {
+  const who = document.getElementById('who'), out = document.getElementById('logout');
+  if (!token) { who.textContent = ''; out.hidden = true; return; }
+  try {
+    const me = await fetch('/api/v1/auth/me').then(r => r.ok ? r.json() : null);
+    if (me) { who.textContent = `${me.username} (${me.role})`; out.hidden = false; }
+  } catch (e) { /* network error: leave the label as it is */ }
+}
+document.getElementById('login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = new FormData(e.target), err = document.getElementById('login-error'), btn = document.getElementById('login-submit');
+  btn.disabled = true; err.textContent = '';
+  try {
+    const r = await fetch('/api/v1/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: f.get('username'), password: f.get('password') }) });
+    const body = await r.json().catch(() => ({}));
+    if (r.status === 401) { err.textContent = 'Invalid username or password'; return; }
+    if (!r.ok) { err.textContent = body.error || ('Login failed (HTTP ' + r.status + ')'); return; }
+    setToken(body.token);
+    e.target.reset();
+    document.getElementById('login-modal').hidden = true;
+    if (loginResolve) { loginResolve(); loginResolve = null; }
+    sock.auth = {token: body.token};
+    if (!sock.connected) sock.connect();
+    await showWho();
+  } catch (x) { err.textContent = 'Login failed: ' + x.message; }
+  finally { btn.disabled = false; }
+});
+document.getElementById('logout').onclick = async () => {
+  try { await fetch('/api/v1/auth/logout', { method: 'POST' }); } catch (e) { /* revoke is best effort */ }
+  clearToken();
+  sock.disconnect();
+  document.getElementById('who').textContent = '';
+  document.getElementById('logout').hidden = true;
+  requireLogin();
+};
+const api = (p, opts) => fetch('/api/v1' + p, opts).then(async r => {
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.error || r.statusText);
+  return body;
+});
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let selected = null, binaries = {};
+
+function togglePlatform() {
+  const mpu = document.getElementById('platform').value === 'MPU';
+  document.getElementById('mcu-config').hidden = mpu;
+  document.getElementById('mpu-config').hidden = !mpu;
+}
+document.getElementById('platform').addEventListener('change', togglePlatform);
+
+async function refreshBinaries() {
+  const { binaries: list } = await api('/binaries');
+  binaries = Object.fromEntries(list.map(b => [b.id, b]));
+  document.getElementById('binaries').innerHTML = list.map(b =>
+    `<tr><td>${esc(b.filename)}</td><td>${esc(b.format)}</td><td>${b.size} B</td>
+     <td>${b.entry != null ? '0x' + b.entry.toString(16) : '-'}</td><td>${b.symbol_count} sym</td></tr>`).join('')
+    || '<tr><td colspan="5" class="muted">No binaries yet</td></tr>';
+  const sel = document.getElementById('binary-select');
+  const keep = sel.value;
+  sel.innerHTML = list.map(b => `<option value="${esc(b.id)}">${esc(b.filename)} (${esc(b.format)})</option>`).join('');
+  if (keep) sel.value = keep;
+}
+
+async function refreshVecus() {
+  const { vecus } = await api('/vecu');
+  document.getElementById('vecus').innerHTML = vecus.map(v => {
+    const bin = binaries[v.binary_id];
+    const running = v.state === 'running';
+    return `<tr>
+      <td>${esc(v.name)}</td><td>${esc(v.platform)}</td><td>${esc(v.engine)}</td>
+      <td>${esc(bin ? bin.filename : v.binary_id)}</td>
+      <td><span class="pill ${esc(v.state)}">${esc(v.state)}</span>${v.error ? `<div class="muted">${esc(v.error)}</div>` : ''}</td>
+      <td style="text-align:center"><label title="Re-start automatically when the service restarts">
+        <input type="checkbox" ${v.auto_start ? 'checked' : ''} onchange="toggleAutoStart('${v.id}',this.checked)">
+      </label></td>
+      <td class="row">
+        ${running ? `<button class="secondary" onclick="stopVecu('${v.id}')">Stop</button>`
+                  : `<button onclick="startVecu('${v.id}')">Start</button>`}
+        <button class="secondary" onclick="openConsole('${v.id}','${esc(v.name)}',${running})">Console</button>
+        <button class="danger" onclick="deleteVecu('${v.id}')">Delete</button>
+      </td></tr>`;
+  }).join('') || '<tr><td colspan="6" class="muted">No virtual ECUs yet</td></tr>';
+}
+
+async function act(fn) { try { await fn(); } catch (e) { alert(e.message); } await refreshVecus(); }
+window.startVecu = id => act(() => api(`/vecu/${id}/start`, { method: 'POST' }));
+window.stopVecu = id => act(() => api(`/vecu/${id}/stop`, { method: 'POST' }));
+window.deleteVecu = id => act(() => api(`/vecu/${id}`, { method: 'DELETE' }).then(() => { if (selected === id) selected = null; }));
+window.toggleAutoStart = (id, flag) => act(() => api(`/vecu/${id}/auto-start`, {
+  method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ auto_start: flag })
+}));
+
+const sock = io({auth: {token: token || ''}});
+sock.on('uart', l => {
+  if (l.ecu !== selected) return;
+  const pre = document.getElementById('console');
+  pre.textContent += (pre.textContent ? '\n' : '') + l.text;
+  pre.scrollTop = pre.scrollHeight;
+});
+
+window.openConsole = async (id, name, running) => {
+  selected = id;
+  document.getElementById('console-title').textContent = running ? `— ${name}` : `— ${name} (not running)`;
+  const pre = document.getElementById('console');
+  pre.textContent = '';
+  try {
+    const { lines } = await api(`/vecu/${id}/uart?limit=300`);  // history once; the socket adds new lines
+    pre.textContent = lines.map(l => l.text).join('\n');
+  } catch (e) { pre.textContent = e.message; }
+  pollSelected();
+};
+
+async function pollSelected() {
+  if (!selected) return;
+  const img = document.getElementById('screen');
+  const msg = document.getElementById('screen-msg');
+  const probe = await fetch(`/api/v1/vecu/${selected}/screen.png?t=${Date.now()}`);
+  if (probe.ok) { img.src = URL.createObjectURL(await probe.blob()); msg.textContent = ''; }
+  else { msg.textContent = 'No display frame: the target is stopped, or it has no display configured (set config.display with the framebuffer symbol).'; }
+}
+
+document.getElementById('upload').addEventListener('submit', async e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const msg = document.getElementById('upload-msg');
+  try {
+    const rec = await fetch('/api/v1/binaries', { method: 'POST', body: fd }).then(r => r.json());
+    if (rec.error) throw new Error(rec.error);
+    msg.textContent = `Uploaded ${rec.filename} as ${rec.format}, ${rec.size} bytes`;
+    e.target.reset();
+    await refreshBinaries();
+  } catch (err) { msg.textContent = 'Upload failed: ' + err.message; }
+});
+
+document.getElementById('create').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const platform = f.get('platform');
+  const config = platform === 'MCU'
+    ? { board: f.get('board'), uart: f.get('uart') }
+    : { machine: f.get('machine'), cpu: f.get('cpu'), memory: f.get('memory') };
+  const msg = document.getElementById('create-msg');
+  try {
+    await api('/vecu', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: f.get('name'), platform, binary_id: f.get('binary_id'), config }) });
+    msg.textContent = 'Created';
+    await refreshVecus();
+  } catch (err) { msg.textContent = 'Create failed: ' + err.message; }
+});
+
+async function init() {
+  if (!token) requireLogin();
+  showWho();
+  togglePlatform();
+  try { await api('/binaries'); document.getElementById('health').textContent = 'platform online'; }
+  catch { document.getElementById('health').textContent = 'platform unreachable'; }
+  await refreshBinaries();
+  await refreshVecus();
+  setInterval(refreshVecus, 3000);
+  setInterval(pollSelected, 3000);  // screen refresh; console lines arrive over SocketIO
+  setInterval(refreshBinaries, 10000);
+}
+init();
+
+// ---- project save / load -------------------------------------------------
+const projName = () => document.getElementById('proj-name').value.trim() || 'My project';
+const projMsg = t => { document.getElementById('proj-msg').textContent = t; };
+// Downloads go through fetch so the bearer token is sent (a plain link navigation cannot send it).
+async function downloadApi(path, filename) {
+  const r = await fetch(path);
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.statusText);
+  const url = URL.createObjectURL(await r.blob());
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function bindProjectDownload() {
+  document.getElementById('proj-download').onclick = e => {
+    e.preventDefault();
+    downloadApi('/api/v1/project?name=' + encodeURIComponent(projName()), projName() + '.opensdv.json')
+      .catch(err => projMsg('Download failed: ' + err.message));
+  };
+}
+document.getElementById('proj-save').onclick = async () => {
+  try { const r = await api('/project/save', { method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ name: projName() }) }); projMsg('Saved on platform as ' + r.file); }
+  catch (e) { projMsg('Save failed: ' + e.message); }
+};
+document.getElementById('proj-open').addEventListener('change', async e => {
+  const file = e.target.files[0]; if (!file) return;
+  projMsg('Loading ' + file.name + '...');
+  try {
+    const r = await fetch('/api/v1/project/import', { method: 'POST', body: (() => { const f = new FormData(); f.append('file', file); return f; })() }).then(x => x.json());
+    if (r.error) throw new Error(r.error);
+    projMsg(`Loaded ${r.imported.name || file.name}: ${r.imported.vecus} vECUs, ${r.imported.can_nodes} nodes, ${r.imported.scripts} scripts`);
+    if (typeof onProjectLoaded === 'function') await onProjectLoaded();
+  } catch (err) { projMsg('Load failed: ' + err.message); }
+  e.target.value = '';
+});
+bindProjectDownload();
+async function onProjectLoaded() { await refreshBinaries(); await refreshVecus(); }
+</script>
+</body>
+</html>

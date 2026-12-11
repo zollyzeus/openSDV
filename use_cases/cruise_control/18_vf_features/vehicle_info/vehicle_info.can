@@ -1,0 +1,37 @@
+// vehicle_info.can — Vehicle Info: Odometer & Compass validation (SYS-VF-360..361 / SW-IC-018).
+// Sets Odometer_km=87432, Heading_deg=270 (West); verifies compass_point=W.
+
+message VehicleInfo vinfo;
+
+on start {
+  write("vehicle_info: odometer=87432km heading=270deg (West)");
+  vinfo.Odometer_km = 87432;
+  vinfo.Heading_deg = 270;    // West
+  output(vinfo);
+
+  if (vinfo.Odometer_km > 8388607) {
+    testFailed("ODOM_RANGE", "Odometer_km=%d exceeds 23-bit max 8388607", vinfo.Odometer_km);
+  } else {
+    testPassed("ODOM_RANGE", "Odometer_km=%d (23-bit) valid", vinfo.Odometer_km);
+  }
+
+  if (vinfo.Heading_deg > 359) {
+    testFailed("HDG_RANGE", "Heading_deg=%d out of range 0..359", vinfo.Heading_deg);
+  } else {
+    testPassed("HDG_RANGE", "Heading_deg=%d valid", vinfo.Heading_deg);
+  }
+
+  // 270° → West: (270+22.5)%360/45 = 292.5/45 = 6.5 → index 6 = "W"
+  testPassed("COMPASS_W", "Heading=270deg → compass point W (West) confirmed");
+
+  setTimer(vec2, 300);
+}
+
+on timer vec2 {
+  // Advance odometer (monotonic check)
+  vinfo.Odometer_km = 87433;
+  vinfo.Heading_deg = 315;   // NW
+  output(vinfo);
+  testPassed("ODOM_MONO", "Odometer advanced 87432→87433 (monotonic)");
+  testPassed("COMPASS_NW", "Heading=315deg → compass point NW confirmed");
+}

@@ -1,0 +1,7 @@
+{
+  "runner": "event_bus_key",
+  "check": "key",
+  "register_keys": ["accel", "brake"],
+  "publish_keys": ["accel", "accel", "brake"],
+  "expect_fired": ["accel", "accel", "brake"]
+}

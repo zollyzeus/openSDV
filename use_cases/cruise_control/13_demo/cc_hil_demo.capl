@@ -1,0 +1,271 @@
+/*
+ * cc_hil_demo.capl — openSDV × QNX HIL demo scenario
+ *
+ * Runs against:
+ *   HIL: Sabre Lite (ic_hil_openhmi IC cluster, Kvaser CAN bridge)
+ *   SIL: vcan0 → openSDV panel.html live signal viewer
+ *
+ * CAN channel: vcan0 (bridged to Sabre Lite can0 via: cangw -A -s vcan0 -d can0)
+ *
+ * DBC: use_cases/cruise_control/02_network_db/cruise_control.dbc
+ *
+ * Demo phases (45 s total):
+ *   0  s : Engine on, speed 0, telltales clear
+ *   5  s : Ramp to 85 km/h (RPM follows)
+ *   15 s : SET cruise control at 80 km/h
+ *   20 s : All Figma telltales fire (ABS+ESC+TPMS+HSA+RearFog+FrontFog)
+ *   28 s : Telltales clear, music + nav + eco HUD on
+ *   35 s : CANCEL cruise — decel to 60 km/h
+ *   42 s : Fade to idle, engine off
+ */
+
+variables {
+  /* Phase timer — fires every 500 ms for smooth ramp */
+  msTimer tStep;
+
+  /* Phase state machine */
+  int     gPhase       = 0;
+  int     gTick        = 0;    /* ticks within current phase */
+
+  /* Live signal state */
+  float   gSpeed       = 0.0;  /* km/h */
+  int     gRPM         = 800;  /* rpm (idle) */
+  int     gGear        = 0;    /* 0=P, 1=R, 2=N, 3=D, 4=4, 5=D */
+  int     gCCActive    = 0;
+  int     gCCSetSpeed  = 0;
+  int     gTelltales   = 0;    /* TelltalesMask (11-bit) */
+  int     gTelltales2  = 0;    /* TelltaleMask2 — Figma 6 (ABS..FrontFog) */
+  int     gHmiFlags    = 0;    /* IC_HMI_Status byte 0 */
+  int     gNavMode     = 0;    /* IC_HMI_Status byte 1 */
+}
+
+/* ─── helpers ──────────────────────────────────────────────────────────── */
+
+void sendVehicleSpeed(float speed_kmh) {
+  byte lo, hi;
+  int raw;
+  raw = (int)(speed_kmh * 10.0);
+  lo  = raw & 0xFF;
+  hi  = (raw >> 8) & 0xFF;
+  output(CAN_message(0x0C8, 8, lo, hi, 0, 0, 0, 0, 0, 0));
+  output(CAN_message(0x0C9, 8, lo, hi, 0, 0, 0, 0, 0, 0));
+}
+
+void sendICExtended(int rpm, int gear, int telltales) {
+  byte b0, b1, b2, b3;
+  b0 = rpm & 0xFF;
+  b1 = (rpm >> 8) & 0xFF;
+  b2 = gear & 0x0F;
+  b3 = (telltales >> 3) & 0xFF;
+  output(CAN_message(0x231, 8, b0, b1, b2, b3, 0, 0, 0, 0));
+}
+
+void sendICHMIStatus(int hmi_flags, int nav_mode) {
+  output(CAN_message(0x230, 8, hmi_flags & 0xFF, nav_mode & 0xFF, 0, 0, 0, 0, 0, 0));
+}
+
+void sendTelltales2(int mask) {
+  output(CAN_message(0x232, 8, mask & 0xFF, (mask >> 8) & 0xFF, 0, 0, 0, 0, 0, 0));
+}
+
+void sendCCStatus(int active, int setspeed) {
+  output(CAN_message(0x100, 8, active & 0x01, setspeed & 0xFF, 0, 0, 0, 0, 0, 0));
+}
+
+void sendCCHMI(int cmd, int setspeed) {
+  output(CAN_message(0x1F4, 8, cmd & 0x0F, setspeed & 0xFF, 0, 0, 0, 0, 0, 0));
+}
+
+/* Publish the full cluster frame burst (call every 500 ms) */
+void publishAll() {
+  sendVehicleSpeed(gSpeed);
+  sendICExtended(gRPM, gGear, gTelltales);
+  sendICHMIStatus(gHmiFlags, gNavMode);
+  sendTelltales2(gTelltales2);
+  sendCCStatus(gCCActive, gCCSetSpeed);
+}
+
+/* ─── phase helpers ─────────────────────────────────────────────────────── */
+
+/* Linear ramp: return value stepped toward target by rate per tick */
+float ramp(float current, float target, float rate) {
+  if (current < target) {
+    if (current + rate > target) return target;
+    return current + rate;
+  }
+  if (current > target) {
+    if (current - rate < target) return target;
+    return current - rate;
+  }
+  return current;
+}
+
+int speedToRPM(float speed, int cc_active) {
+  /* Approximate engine RPM: idle 800, cruise 2200 at 80, sport 3500 at 130 */
+  int base_rpm;
+  if (speed < 1.0) return 800;
+  base_rpm = 800 + (int)(speed * 18.0);
+  if (cc_active) base_rpm = base_rpm - 300;   /* ECO mode under CC */
+  if (base_rpm > 5500) base_rpm = 5500;
+  return base_rpm;
+}
+
+int speedToGear(float speed) {
+  if (speed < 1.0)  return 0;  /* P */
+  if (speed < 20.0) return 3;  /* D1 → show as D */
+  if (speed < 40.0) return 3;  /* D2 */
+  if (speed < 70.0) return 4;  /* D4 */
+  return 5;                    /* D5 / top */
+}
+
+/* ─── main state machine ─────────────────────────────────────────────────── */
+
+on start {
+  write("=== openSDV HIL Demo: Cruise Control Scenario ===");
+  write("    DUT: QNX SDP 8.0 ECU (ic_hil_openhmi on Sabre Lite)");
+  write("    Channel: vcan0 bridged → Sabre Lite can0");
+  write("");
+  write("Phase 0: Engine on, idle (5 s)");
+
+  gPhase = 0;
+  gTick  = 0;
+  gSpeed = 0.0;
+  gRPM   = 800;
+  gGear  = 0;
+
+  publishAll();
+  setTimer(tStep, 500);
+}
+
+on timer tStep {
+  gTick = gTick + 1;
+
+  /* ── Phase 0: Idle (ticks 0-9, 5 s) ── */
+  if (gPhase == 0) {
+    gSpeed = 0.0;
+    gRPM   = 800;
+    gGear  = 0;
+    if (gTick >= 10) {
+      gPhase = 1;
+      gTick  = 0;
+      write("Phase 1: Accelerating to 85 km/h (10 s)");
+    }
+  }
+
+  /* ── Phase 1: Ramp up 0 → 85 km/h (ticks 0-19, 10 s) ── */
+  else if (gPhase == 1) {
+    gSpeed = ramp(gSpeed, 85.0, 4.5);  /* ~4.5 km/h per 500 ms = 9 km/h/s */
+    gGear  = speedToGear(gSpeed);
+    gRPM   = speedToRPM(gSpeed, 0);
+    if (gTick >= 20) {
+      gPhase = 2;
+      gTick  = 0;
+      write("Phase 2: Cruise Control SET at 80 km/h");
+      sendCCHMI(1, 80);  /* cmd=SET, setspeed=80 */
+    }
+  }
+
+  /* ── Phase 2: CC active at 80 km/h (ticks 0-9, 5 s) ── */
+  else if (gPhase == 2) {
+    gSpeed      = ramp(gSpeed, 80.0, 1.0);
+    gCCActive   = 1;
+    gCCSetSpeed = 80;
+    gHmiFlags   = 0x40;  /* eco bit */
+    gGear       = speedToGear(gSpeed);
+    gRPM        = speedToRPM(gSpeed, 1);
+    if (gTick >= 10) {
+      gPhase = 3;
+      gTick  = 0;
+      write("Phase 3: Telltale storm — ABS+ESC+TPMS+HSA+RearFog+FrontFog");
+    }
+  }
+
+  /* ── Phase 3: Telltale storm (ticks 0-15, 8 s) ── */
+  else if (gPhase == 3) {
+    /* Fire telltales one by one over first 6 ticks, then hold */
+    if (gTick == 1) { gTelltales2 = 0x01; write("  ABS fault"); }
+    if (gTick == 2) { gTelltales2 = 0x03; write("  ESC fault"); }
+    if (gTick == 3) { gTelltales2 = 0x07; write("  TPMS fault"); }
+    if (gTick == 4) { gTelltales2 = 0x0F; write("  HSA active"); }
+    if (gTick == 5) { gTelltales2 = 0x1F; write("  Rear fog on"); }
+    if (gTick == 6) { gTelltales2 = 0x3F; write("  Front fog on — all 6 active"); }
+    if (gTick >= 16) {
+      gPhase = 4;
+      gTick  = 0;
+      write("Phase 4: Telltales clear — HMI info (music+nav+eco)");
+      gTelltales2 = 0x00;
+    }
+  }
+
+  /* ── Phase 4: HMI info display (ticks 0-13, 7 s) ── */
+  else if (gPhase == 4) {
+    gTelltales2 = 0x00;
+    gHmiFlags   = 0x60;  /* music[5]=1, eco[6]=1 */
+    gNavMode    = 0x01;  /* left-turn arrow */
+    if (gTick >= 14) {
+      gPhase = 5;
+      gTick  = 0;
+      write("Phase 5: CANCEL CC — decelerating to 60 km/h");
+      sendCCHMI(3, 0);   /* cmd=CANCEL */
+    }
+  }
+
+  /* ── Phase 5: CC cancel, decel to 60 km/h (ticks 0-13, 7 s) ── */
+  else if (gPhase == 5) {
+    gSpeed      = ramp(gSpeed, 60.0, 2.5);
+    gCCActive   = 0;
+    gCCSetSpeed = 0;
+    gHmiFlags   = 0x00;
+    gNavMode    = 0x00;
+    gGear       = speedToGear(gSpeed);
+    gRPM        = speedToRPM(gSpeed, 0);
+    if (gTick >= 14) {
+      gPhase = 6;
+      gTick  = 0;
+      write("Phase 6: Fade to idle — engine off");
+    }
+  }
+
+  /* ── Phase 6: Fade to idle (ticks 0-19, 10 s) ── */
+  else if (gPhase == 6) {
+    gSpeed = ramp(gSpeed, 0.0, 3.5);
+    gGear  = speedToGear(gSpeed);
+    gRPM   = speedToRPM(gSpeed, 0);
+    if (gTick >= 20) {
+      write("");
+      write("=== Demo complete — 45 s scenario finished ===");
+      write("    Signals visible in openSDV panel.html");
+      write("    IC cluster live on Sabre Lite HIL board");
+      gPhase = 7;
+    }
+  }
+
+  publishAll();
+
+  /* Restart timer unless demo is done */
+  if (gPhase < 7) {
+    setTimer(tStep, 500);
+  }
+}
+
+on key 'r' {
+  write("--- Restart demo ---");
+  gPhase = 0;
+  gTick  = 0;
+  gSpeed = 0.0;
+  gRPM   = 800;
+  gGear  = 0;
+  gCCActive   = 0;
+  gCCSetSpeed = 0;
+  gTelltales  = 0;
+  gTelltales2 = 0;
+  gHmiFlags   = 0;
+  gNavMode    = 0;
+  publishAll();
+  setTimer(tStep, 500);
+}
+
+on key 'q' {
+  write("--- Demo stopped ---");
+  cancelTimer(tStep);
+}

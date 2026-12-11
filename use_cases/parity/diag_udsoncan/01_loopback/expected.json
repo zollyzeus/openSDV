@@ -1,0 +1,19 @@
+{
+  "runner": "diag_udsoncan",
+  "check": "loopback",
+  "dtcs": {"0xC04387": "0x09"},
+  "requests": [
+    {
+      "request": "1001",
+      "expect_prefix": "50"
+    },
+    {
+      "request": "1902FF",
+      "expect_prefix": "59"
+    },
+    {
+      "request": "14FFFFFF",
+      "expect_prefix": "54"
+    }
+  ]
+}

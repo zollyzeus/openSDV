@@ -1,0 +1,11 @@
+{
+  "runner": "e2e",
+  "check": "roundtrip",
+  "profile": 1,
+  "data_id": "0x1234",
+  "frames": [
+    {"payload": "01020304", "expect_status": "OK"},
+    {"payload": "aabbccdd", "expect_status": "OK"},
+    {"payload": "deadbeef", "expect_status": "OK"}
+  ]
+}

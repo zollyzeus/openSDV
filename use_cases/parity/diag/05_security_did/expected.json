@@ -1,0 +1,22 @@
+{
+  "runner": "diag",
+  "check": "security_did",
+  "session": 2,
+  "operations": [
+    {
+      "action": "read_did",
+      "did": "0xF190",
+      "expect_hex": "4f50454e53445656494e30303030303031"
+    },
+    {
+      "action": "write_did",
+      "did": "0xF18C",
+      "data": "5a5a2d30303032"
+    },
+    {
+      "action": "read_did",
+      "did": "0xF18C",
+      "expect_hex": "5a5a2d30303032"
+    }
+  ]
+}

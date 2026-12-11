@@ -1,0 +1,23 @@
+/* Sprint 2: testcases that use write() and putValue() require
+   a backend to be bound; the sandbox backend captures these. */
+testcase TC_UsesBackend() {
+  write("tc=%s step=%d", "backend", 1);
+  putValue("backend_ran", 42);
+  putValue("doubled", getValue("backend_ran") * 2);
+  testStepPass("ok", "backend integration works");
+}
+
+testcase TC_SumInTestcase() {
+  int a;
+  int b;
+  int c;
+  a = 15;
+  b = 27;
+  c = a + b;
+  putValue("sum_result", c);
+  if (c == 42) {
+    testStepPass("sum_ok", "15 + 27 = 42");
+  } else {
+    testStepFail("sum_fail", "unexpected sum");
+  }
+}

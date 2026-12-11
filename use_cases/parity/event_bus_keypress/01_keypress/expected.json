@@ -1,0 +1,17 @@
+{
+  "runner": "event_bus_keypress",
+  "check": "keypress",
+  "register_keys": [
+    {"key": "a"},
+    {"key": "escape"},
+    {"key": "space"}
+  ],
+  "publish_keys": [
+    {"key": "a"},
+    {"key": "escape"},
+    {"key": "z"},
+    {"key": "space"}
+  ],
+  "expect_received": ["a", "escape", "space"],
+  "expect_count": 3
+}

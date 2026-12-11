@@ -1,0 +1,5 @@
+{
+  "runner": "replay_session_start",
+  "check": "start",
+  "expect_session_count": 1
+}

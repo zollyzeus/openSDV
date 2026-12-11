@@ -1,0 +1,16 @@
+{
+  "runner": "dtctracker",
+  "check": "observe",
+  "steps": [
+    {"observe": {"code": "0x0001", "description": "P0001", "source": "uds"}},
+    {"observe": {"code": "0x0001", "description": "P0001", "source": "uds"}},
+    {"observe": {"code": "0x0002", "description": "P0002", "source": "uds"}},
+    {"add_snapshot": {"code": "0x0001", "data": {"RPM": 1500}}},
+    {"check_summary": {"total_active": 2, "by_source_key": "uds", "by_source_count": 2}},
+    {"check_active_code": {"code": "0x0001", "min_count": 2}},
+    {"clear": {"code": "0x0001"}},
+    {"check_active_count": 1},
+    {"clear_all": true},
+    {"check_active_count": 0}
+  ]
+}

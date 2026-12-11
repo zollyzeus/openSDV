@@ -1,0 +1,11 @@
+{
+  "runner": "traffic_profile_start_stop",
+  "check": "start_stop",
+  "profile_spec": {
+    "id": "0x100",
+    "data": "AABBCCDD",
+    "rate_fps": 10
+  },
+  "channels": ["vcan0"],
+  "run_ms": 100
+}

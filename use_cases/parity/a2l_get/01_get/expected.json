@@ -1,0 +1,7 @@
+{
+  "runner": "a2l_get",
+  "check": "get",
+  "name": "my_ecu",
+  "characteristics": ["Setpoint", "Gain", "Offset"],
+  "checks": {"name": "my_ecu"}
+}

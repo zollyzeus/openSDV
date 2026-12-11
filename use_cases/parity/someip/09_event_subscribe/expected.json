@@ -1,0 +1,12 @@
+{
+  "runner": "someip",
+  "check": "event_subscribe",
+  "service_id": "0x0101",
+  "eventgroup_id": "0x0001",
+  "event_id": "0x8001",
+  "operations": [
+    {"action": "subscribe"},
+    {"action": "publish", "payload": "AABBCCDD"},
+    {"action": "expect_received", "payload": "AABBCCDD"}
+  ]
+}

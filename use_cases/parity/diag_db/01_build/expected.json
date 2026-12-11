@@ -1,0 +1,21 @@
+{
+  "runner": "diag_db",
+  "check": "build",
+  "db": {
+    "name": "TestECU",
+    "dids": [
+      {"id": "0xF190", "name": "VIN",        "value": "5YJSA1DG9DFP14705"},
+      {"id": "0xF187", "name": "PartNumber", "value": "PN-001"},
+      {"id": "0xF18C", "name": "ECU_Serial", "value": "SN-999"}
+    ],
+    "dtcs": [
+      {"code": "0xD00001", "name": "OvervoltageDetected", "status": 9},
+      {"code": "0xD00002", "name": "UndervoltageFault",   "status": 8}
+    ]
+  },
+  "expect_name": "TestECU",
+  "expect_did_count": 3,
+  "expect_dtc_count": 2,
+  "expect_did_names": ["VIN", "PartNumber"],
+  "expect_dtc_names": ["OvervoltageDetected", "UndervoltageFault"]
+}

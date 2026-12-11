@@ -1,0 +1,14 @@
+{
+  "runner": "cdfx_scalar_value",
+  "check": "scalar_value",
+  "scalars": [
+    {"name": "MaxRPM", "value": 6500.0, "unit": "rpm"},
+    {"name": "IdleTemp", "value": 85.0, "unit": "degC"}
+  ],
+  "expect_names": ["MaxRPM", "IdleTemp"],
+  "check_values": [
+    {"name": "MaxRPM", "value": 6500.0},
+    {"name": "IdleTemp", "value": 85.0}
+  ],
+  "expect_missing_returns_none": ["Nonexistent"]
+}

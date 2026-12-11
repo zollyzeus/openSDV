@@ -1,0 +1,173 @@
+###############################################################################
+# guest-hmi.build — Minimal QNX IFS for HMI guest
+#
+# Services: procnto + devc-virtio + io-sock/vtnet + QNX Screen stack
+# App: ic_qnx_screen (800x480 virtual display, stdbuf+sw backend)
+# Networking: 192.168.10.2/24 (virtio-net)
+###############################################################################
+
+[search=${QNX_TARGET}/x86_64:${QNX_TARGET}/x86_64/boot/sys:${QNX_TARGET}:.]
+
+[+dupignore]
+[+optional]
+
+[uid=0 gid=0 dperms=0555 perms=0555]
+
+[image=24m]
+[virtual=x86_64,multiboot ] boot = {
+    startup-x86 -D8250..115200 -zz
+    PATH=/proc/boot
+    LD_LIBRARY_PATH=/proc/boot
+    [+keeplinked uid=0 gid=0 perms=0700] LDQNX=/proc/boot/ldqnx-64.so.2 procnto-smp-instr -mr -d 0777 -u 0777
+}
+
+[+script] startup-script = {
+    TERM=qansi
+    HOME=/
+    umask 022
+    rtc hw
+
+    # Virtio console
+    devc-virtio &
+    sleep 1
+    reopen /dev/virtio0
+
+    random -t &
+    waitfor /dev/random 3
+    pipe &
+    waitfor /dev/pipe 3
+    devc-pty &
+
+    # PCI + virtio-net
+    PCI_BKWD_COMPAT_MODULE=/proc/boot/pci_bkwd_compat.so
+    PCI_CAP_MODULE_DIR=/proc/boot
+    pci-server --aspace-enable --config=/proc/boot/pci_server.cfg
+    waitfor /dev/pci/server_id_1 5
+    chmod a+rx /dev/pci/server_id_1
+
+    io-sock -m pci -d vtnet_pci &
+    waitfor /dev/socket 5
+
+    # ECU hub on this link is at 192.168.10.1
+    ifconfig vt0 192.168.10.2 netmask 255.255.255.252 up
+    echo "HMI guest networking: 192.168.10.2/30 (ECU hub: 192.168.10.1)"
+
+    slogger2 &
+    waitfor /dev/slog 2
+
+    echo "---> openSDV HMI guest booted"
+
+    # Start QNX Screen compositor (virtual display, stdbuf+sw backend)
+    SCREEN_CONFIG=/proc/boot/screen.conf /proc/boot/screen &
+    sleep 2
+
+    # Start IC cluster HMI
+    echo "---> Starting ic_qnx_screen (800x480 virtual, stdbuf backend)"
+    IC_SPEED=85 IC_RPM=2500 IC_GEAR=5 /proc/boot/ic_qnx_screen &
+    echo "---> HMI guest ready (frame → /tmp/ic_qnx_frame.raw)"
+}
+
+#############################################
+### Core
+#############################################
+bin/on
+[type=link] waitfor=on
+bin/ksh
+[type=link] sh=ksh
+bin/pidin
+bin/slog2info
+sbin/rtc
+usr/bin/getconf
+[type=link] setconf=getconf
+
+toybox=usr/bin/toybox
+[type=link] echo=toybox
+[type=link] ls=toybox
+[type=link] sleep=toybox
+
+sbin/fsevmgr
+sbin/devc-virtio
+
+#############################################
+### PCI
+#############################################
+[perms=0444] pci_server.cfg = {
+[buscfg]
+DO_BUS_CONFIG=no
+
+[envars]
+PCI_HW_MODULE=pci_hw-Intel_x86.so
+PCI_HW_CONFIG_FILE=/proc/boot/pci_hw.cfg
+}
+
+[perms=0444] pci_hw.cfg = {
+[interrupts]
+B0:D2:F0    A    11
+B0:D2:F0    B    10
+}
+
+lib/dll/pci/pci_hw-Intel_x86.so
+lib/dll/pci/pci_slog2.so
+lib/dll/pci/pci_cap-0x01.so
+lib/dll/pci/pci_cap-0x05.so
+lib/dll/pci/pci_cap-0x10.so
+lib/dll/pci/pci_cap-0x11.so
+lib/dll/pci/pci_strings.so
+lib/dll/pci/pci_bkwd_compat.so
+lib/dll/pci/pci_debug2.so
+lib/libpci_hw_common.so.3.0
+sbin/pci-server
+
+#############################################
+### Networking
+#############################################
+sbin/io-sock
+lib/dll/devs-vtnet_pci.so
+
+#############################################
+### QNX Screen compositor + libs
+#############################################
+[perms=0755] screen = ${QNX_TARGET}/x86_64/sbin/screen
+[perms=0644] screen.conf = /tmp/qnx_screen.conf
+libscreen.so.1 = ${QNX_TARGET}/x86_64/usr/lib/libscreen.so.1
+[type=link] libscreen.so = libscreen.so.1
+libWFD.so.1 = ${QNX_TARGET}/x86_64/usr/lib/libWFD.so.1
+libscrmem.so.1 = ${QNX_TARGET}/x86_64/lib/libscrmem.so.1
+libmemobj.so.1 = ${QNX_TARGET}/x86_64/lib/libmemobj.so.1
+dll/screen-sw.so = ${QNX_TARGET}/x86_64/lib/dll/screen-sw.so
+dll/screen-stdbuf.so = ${QNX_TARGET}/x86_64/lib/dll/screen-stdbuf.so
+
+#############################################
+### openSDV HMI binary
+#############################################
+[perms=0755] ic_qnx_screen = /tmp/ic_qnx_screen_build
+
+#############################################
+### Shared libraries
+#############################################
+[-autolink]
+
+lib/libc.so.6
+usr/lib/ldqnx-64.so.2
+lib/libgcc_s.so.1
+lib/libm.so.3
+lib/libslog2.so.1
+[type=link] libslog2.so=libslog2.so.1
+lib/libsocket.so.4
+[type=link] libsocket.so=libsocket.so.4
+lib/libslog2shim.so.1
+lib/libsecpol.so.1
+lib/libpci.so.3.0
+lib/libjson.so.1
+lib/libslog2parse.so.1
+lib/libjail.so.1
+
+usr/lib/libqcrypto.so.1.0
+lib/dll/qcrypto-openssl-3.so
+usr/lib/libcrypto.so.3
+lib/libqh.so.1
+lib/libregex.so.1
+
+[uid=0 gid=0 perms=0444] qcrypto.conf={
+openssl-3 tags=*
+}

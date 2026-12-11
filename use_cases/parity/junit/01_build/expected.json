@@ -1,0 +1,23 @@
+{
+  "runner": "junit",
+  "check": "build",
+  "suite_name": "EngineTests",
+  "units": [
+    {
+      "name": "engine_unit",
+      "results": [
+        {"name": "test_rpm_ok", "group": "Engine", "verdict": "pass", "duration_s": 0.05},
+        {"name": "test_speed_fail", "group": "Engine", "verdict": "fail", "message": "Speed exceeded limit", "duration_s": 0.1}
+      ]
+    },
+    {
+      "name": "brake_unit",
+      "results": [
+        {"name": "test_brake_ok", "group": "Brake", "verdict": "pass", "duration_s": 0.03}
+      ]
+    }
+  ],
+  "expect_total_tests": 3,
+  "expect_total_failures": 1,
+  "expect_contains": ["EngineTests", "test_rpm_ok", "Speed exceeded limit"]
+}

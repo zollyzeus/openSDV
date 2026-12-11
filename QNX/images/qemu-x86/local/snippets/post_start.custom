@@ -1,0 +1,37 @@
+# local/snippets/post_start.custom
+# Commands executed from post_startup.sh. Executed at the end of system startup whether slm is in use
+# or not
+#
+# To allow resource managers to be run properly with and without security policies, command lines
+# should be written in one of the following forms:
+#
+#     START(resmgr_t) resmgr DROPROOT(resmgr_uid)
+#     STARTU(resmgr_t, resmgr_uid) resmgr
+# Where resmgr_t is the security type name (arbitrary but usually the name of the resmgr with _t appended),
+# and resmgr_uid is the id to use for both uid and gid.  DROPROOT is used only in cases where the
+# resource manager supports a -U option for switching to non-root.
+
+# openSDV hackathon: auto-start the QNX CruiseControl ECU daemon
+# Provides DoIP TCP :13400 (UDS diagnostics) and SOME/IP UDP :30500 (vehicle signals)
+if [ -x /proc/boot/qnx_cruise_ecu ]; then
+    echo "---> Starting openSDV QNX CruiseControl ECU (DoIP :13400, SOME/IP :30500)"
+    /proc/boot/qnx_cruise_ecu &
+fi
+
+# openSDV: start QNX Screen compositor (virtual display 800x480, stdbuf+sw backend)
+# screen.conf: alloc-config=stdbuf, blit-config=sw, virtual display 800x480 rgba8888
+# No hardware display driver needed — renders to shared memory buffer
+if [ -x /proc/boot/screen ]; then
+    echo "---> Starting QNX Screen compositor (800x480 virtual display, stdbuf+sw)"
+    SCREEN_CONFIG=/proc/boot/screen.conf /proc/boot/screen &
+    sleep 2
+fi
+
+# openSDV: start IC cluster HMI (QNX Screen API — pixmap render, dumps /tmp/ic_qnx_frame.raw)
+# Host retrieval: ssh root@localhost -p 2222 "cat /tmp/ic_qnx_frame.raw" | python3 -c
+# "import sys; from PIL import Image; d=sys.stdin.buffer.read();
+#  Image.frombuffer('RGBX',(800,480),d,'raw','RGBX',0,1).convert('RGB').save('ic_qnx.png')"
+if [ -x /proc/boot/ic_qnx_screen ]; then
+    echo "---> Starting IC cluster HMI (QNX Screen API, 800x480, stdbuf backend)"
+    IC_SPEED=85 IC_RPM=2500 IC_GEAR=5 /proc/boot/ic_qnx_screen &
+fi

@@ -1,0 +1,8 @@
+{
+  "runner": "fc_tx_ok",
+  "check": "tx_ok",
+  "tx_errors": 10,
+  "expect_tec_before": 80,
+  "tx_oks": 5,
+  "expect_tec_after": 75
+}

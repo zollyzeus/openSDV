@@ -1,0 +1,11 @@
+{
+  "runner": "audit_action_filter",
+  "check": "action_filter",
+  "records": [
+    {"action": "create", "actor": "user1", "details": {"item": "x"}},
+    {"action": "update", "actor": "user1", "details": {"item": "x"}},
+    {"action": "create", "actor": "user2", "details": {"item": "y"}}
+  ],
+  "filter_action": "create",
+  "expect_count": 2
+}

@@ -1,0 +1,7 @@
+{
+  "runner": "dbc_export",
+  "dbc_text": "VERSION \"\"\n\nNS_ :\n\nBS_:\n\nBU_:\n\nBO_ 416 EngineStatus: 8 Vector__XXX\n SG_ RPM : 0|16@1+ (0.5,0) [0|8000] \"rpm\" Vector__XXX\n SG_ Throttle : 16|8@1+ (1,0) [0|100] \"%\" Vector__XXX\n\n",
+  "contains": ["BO_", "EngineStatus", "RPM", "Throttle", "VERSION"],
+  "absent": ["NONEXISTENT_SIG"],
+  "min_length": 80
+}

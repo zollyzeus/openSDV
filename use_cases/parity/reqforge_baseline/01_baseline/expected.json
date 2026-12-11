@@ -1,0 +1,27 @@
+{
+  "runner": "reqforge_baseline",
+  "requirements": [
+    {"id": "REQ-001", "text": "Engine must start", "type": "functional",  "vm": "test"},
+    {"id": "REQ-002", "text": "Speed limit",       "type": "performance", "vm": "test"},
+    {"id": "REQ-003", "text": "Network timeout",   "type": "network-db",  "vm": "analyze"}
+  ],
+  "baselines": [
+    {
+      "name": "v1.0",
+      "expect_count": 3,
+      "add_after": [
+        {"id": "REQ-004", "text": "Braking distance", "type": "regulatory", "vm": "inspect"}
+      ]
+    },
+    {
+      "name": "v1.1",
+      "expect_count": 4
+    }
+  ],
+  "expect_baseline_count": 2,
+  "expect_baseline_names": ["v1.0", "v1.1"],
+  "get_baseline_checks": [
+    {"name": "v1.0", "expect_count": 3},
+    {"name": "v1.1", "expect_count": 4}
+  ]
+}

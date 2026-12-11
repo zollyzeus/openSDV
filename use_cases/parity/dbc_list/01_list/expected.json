@@ -1,0 +1,6 @@
+{
+  "runner": "dbc_list",
+  "check": "list",
+  "expect_entry_fields": ["id", "filename", "message_count"],
+  "expect_message_count": 3
+}

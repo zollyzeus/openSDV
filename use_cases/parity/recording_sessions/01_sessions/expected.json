@@ -1,0 +1,15 @@
+{
+  "runner": "recording_sessions",
+  "check": "sessions",
+  "steps": [
+    {"create": {"name": "Drive01", "signals": ["RPM", "Speed"]}},
+    {"create": {"name": "Drive02"}},
+    {"check_list_count": 2},
+    {"record_entry": {"session": "Drive01", "entry": {"time": 0.1, "signals": {"RPM": 1500.0, "Speed": 60.0}}}},
+    {"record_entry": {"session": "Drive01", "entry": {"time": 0.2, "signals": {"RPM": 1600.0, "Speed": 65.0}}}},
+    {"check_row_count": {"session": "Drive01", "expect": 4}},
+    {"stop": "Drive01"},
+    {"delete": "Drive02"},
+    {"check_list_count": 1}
+  ]
+}

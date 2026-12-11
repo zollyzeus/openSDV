@@ -1,0 +1,307 @@
+<title>Demo Storyboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<style>
+:root {
+  --bg:     #080c14; --bg2: #0e1520; --bg3: #162030; --bg4: #1e2d42;
+  --fg:     #dde4f0; --fg2: #7b90aa; --fg3: #3d526a;
+  --border: #1a2d44;
+  --accent: #3b82f6; --gold: #f0a830; --pass: #22c55e;
+  --mono:   "JetBrains Mono", monospace;
+  --sans:   "Inter", system-ui, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg:#f0f4fa;--bg2:#fff;--bg3:#e6edf7;--bg4:#d4dfee;
+    --fg:#0d1829;--fg2:#3a5270;--fg3:#6080a0;--border:#c5d5e8;
+    --accent:#1a65d0;--gold:#b06818;--pass:#15803d;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg:#f0f4fa;--bg2:#fff;--bg3:#e6edf7;--bg4:#d4dfee;
+  --fg:#0d1829;--fg2:#3a5270;--fg3:#6080a0;--border:#c5d5e8;
+  --accent:#1a65d0;--gold:#b06818;--pass:#15803d;
+  color-scheme: light;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 14px;
+  line-height: 1.6;
+  padding-left:  max(16px, env(safe-area-inset-left,  0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px;
+}
+
+.page { max-width: 960px; margin: 0 auto }
+
+/* header */
+.hdr { margin-bottom: 36px }
+.hdr-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 8px;
+}
+.hdr h1 { font-size: 24px; font-weight: 700; color: var(--fg); margin-bottom: 6px }
+.hdr-sub { font-size: 13px; color: var(--fg2) }
+
+/* timeline bar */
+.timeline {
+  display: flex; height: 6px; border-radius: 3px; overflow: hidden;
+  margin-bottom: 8px; gap: 2px;
+}
+.tl-seg { height: 100%; border-radius: 2px; transition: flex .3s }
+.tl-label-row { display: flex; justify-content: space-between; margin-bottom: 28px }
+.tl-label { font-size: 11px; color: var(--fg3); font-family: var(--mono) }
+
+/* beat grid */
+.beats { display: flex; flex-direction: column; gap: 20px }
+.beat {
+  display: grid; grid-template-columns: 100px 1fr; gap: 0 20px;
+  border-radius: 10px; overflow: hidden; border: 1px solid var(--border);
+}
+.beat-time {
+  background: var(--bg3); padding: 18px 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; border-right: 1px solid var(--border);
+}
+.beat-tc { font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--gold) }
+.beat-dur { font-size: 11px; color: var(--fg3) }
+.beat-body { background: var(--bg2); padding: 16px 18px }
+.beat-title { font-size: 15px; font-weight: 700; margin-bottom: 4px }
+.beat-screen {
+  display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: .07em;
+  text-transform: uppercase; padding: 2px 7px; border-radius: 3px;
+  background: rgba(59,130,246,.1); color: var(--accent); border: 1px solid rgba(59,130,246,.2);
+  margin-bottom: 10px;
+}
+.beat-narration { font-size: 13px; color: var(--fg2); font-style: italic; margin-bottom: 12px; max-width: 580px }
+.beat-cmd {
+  background: #030b18; border-radius: 6px; padding: 10px 12px;
+  font-family: var(--mono); font-size: 12px; overflow-x: auto;
+  border: 1px solid var(--border);
+}
+.beat-cmd .cm { color: #3d566a }
+.beat-cmd .kw { color: #7dd3fc }
+.beat-cmd .str { color: #86efac }
+.beat-cmd .out { color: #22c55e; display: block; margin-top: 6px; padding-top: 6px; border-top: 1px solid #0d1e2d }
+
+/* checklist */
+.checklist { margin-top: 36px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden }
+.cl-header {
+  background: var(--bg3); padding: 12px 16px; font-size: 12px; font-weight: 700;
+  letter-spacing: .07em; text-transform: uppercase; color: var(--fg2);
+  border-bottom: 1px solid var(--border);
+}
+.cl-item {
+  display: flex; align-items: center; gap: 12px; padding: 11px 16px;
+  border-bottom: 1px solid var(--border); cursor: pointer;
+}
+.cl-item:last-child { border-bottom: none }
+.cl-item:hover { background: var(--bg3) }
+.cl-box {
+  width: 18px; height: 18px; flex-shrink: 0; border-radius: 4px;
+  border: 1.5px solid var(--fg3); display: flex; align-items: center; justify-content: center;
+  font-size: 12px; transition: all .15s;
+}
+.cl-item.checked .cl-box { background: var(--pass); border-color: var(--pass); color: #fff }
+.cl-text { font-size: 13px; color: var(--fg2) }
+.cl-item.checked .cl-text { text-decoration: line-through; color: var(--fg3) }
+
+/* setup notes */
+.setup { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 24px }
+.setup h3 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--fg2); margin-bottom: 12px }
+.setup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px }
+.setup-item { background: var(--bg3); border-radius: 6px; padding: 10px 12px }
+.setup-label { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--fg3); margin-bottom: 3px }
+.setup-val { font-family: var(--mono); font-size: 12px; color: var(--fg) }
+
+@media (max-width: 540px) {
+  .beat { grid-template-columns: 1fr }
+  .beat-time { flex-direction: row; border-right: none; border-bottom: 1px solid var(--border); padding: 10px 14px }
+}
+</style>
+
+<div class="page">
+
+<div class="hdr">
+  <div class="hdr-eyebrow">openSDV · QNX Global Hackathon 2026 · Demo Video</div>
+  <h1>Recording Storyboard</h1>
+  <p class="hdr-sub">3-minute YouTube demo · 6 beats · run_demo.sh drives every terminal moment</p>
+</div>
+
+<!-- timeline bar -->
+<div class="timeline">
+  <div class="tl-seg" style="flex:20;background:#f0a830" title="Hook"></div>
+  <div class="tl-seg" style="flex:30;background:#3b82f6" title="BEAT 1"></div>
+  <div class="tl-seg" style="flex:30;background:#6366f1" title="BEAT 2"></div>
+  <div class="tl-seg" style="flex:30;background:#8b5cf6" title="BEAT 3"></div>
+  <div class="tl-seg" style="flex:30;background:#06b6d4" title="BEAT 4"></div>
+  <div class="tl-seg" style="flex:30;background:#22c55e" title="BEAT 5"></div>
+  <div class="tl-seg" style="flex:10;background:#f0a830" title="Outro"></div>
+</div>
+<div class="tl-label-row">
+  <span class="tl-label">0:00</span>
+  <span class="tl-label">0:20</span>
+  <span class="tl-label">0:50</span>
+  <span class="tl-label">1:20</span>
+  <span class="tl-label">1:50</span>
+  <span class="tl-label">2:20</span>
+  <span class="tl-label">2:50</span>
+  <span class="tl-label">3:00</span>
+</div>
+
+<!-- setup -->
+<div class="setup">
+  <h3>Recording setup</h3>
+  <div class="setup-grid">
+    <div class="setup-item"><div class="setup-label">Resolution</div><div class="setup-val">1920 × 1080</div></div>
+    <div class="setup-item"><div class="setup-label">Terminal</div><div class="setup-val">120 × 36 · dark</div></div>
+    <div class="setup-item"><div class="setup-label">Font</div><div class="setup-val">JetBrains Mono 16px</div></div>
+    <div class="setup-item"><div class="setup-label">Script</div><div class="setup-val">./run_demo.sh --auto</div></div>
+    <div class="setup-item"><div class="setup-label">ECU</div><div class="setup-val">QEMU running (--bg)</div></div>
+    <div class="setup-item"><div class="setup-label">venv</div><div class="setup-val">source venv/bin/activate</div></div>
+  </div>
+</div>
+
+<!-- beats -->
+<div class="beats">
+
+  <div class="beat">
+    <div class="beat-time"><div class="beat-tc">0:00</div><div class="beat-dur">20 s</div></div>
+    <div class="beat-body">
+      <div class="beat-screen">Screen: ASCII title banner</div>
+      <div class="beat-title">Hook — "What if you could test a QNX ECU in plain English?"</div>
+      <div class="beat-narration">"What if you could point an AI at a live QNX embedded ECU and say — in plain English — 'check if cruise control works'? That's what I built for the QNX Global Hackathon."</div>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="beat-time"><div class="beat-tc">0:20</div><div class="beat-dur">30 s</div></div>
+    <div class="beat-body">
+      <div class="beat-screen">Screen: pidin | grep qnx_cruise</div>
+      <div class="beat-title">BEAT 1 — QNX ECU auto-starts in QEMU</div>
+      <div class="beat-narration">"The ECU is a native QNX daemon cross-compiled with qcc for x86_64. It uses ChannelCreate, MsgReceive, MsgReply — QNX-native IPC — alongside a DoIP TCP server and a SOME/IP UDP publisher."</div>
+      <div class="beat-cmd"><span class="kw">python3</span> -c <span class="str">"s.sendall(b'pidin | grep qnx_cruise\n')"</span>
+<span class="out">root      12345  1  0  /proc/boot/qnx_cruise_ecu</span></div>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="beat-time"><div class="beat-tc">0:50</div><div class="beat-dur">30 s</div></div>
+    <div class="beat-body">
+      <div class="beat-screen">Screen: qnx_ecu_status() output</div>
+      <div class="beat-title">BEAT 2 — openSDV connects via DoIP</div>
+      <div class="beat-narration">"openSDV connects directly to the ECU over DoIP — ISO 13400-2. qnx_ecu_status does the routing activation handshake and reads two DIDs in one shot."</div>
+      <div class="beat-cmd"><span class="kw">from</span> opensdv.mcp_qnx <span class="kw">import</span> qnx_ecu_status
+print(qnx_ecu_status())
+<span class="out">QNX CruiseControl ECU — reachable via DoIP
+  vehicle_speed: 80 km/h  cc_enabled: False  cc_target: 80 km/h</span></div>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="beat-time"><div class="beat-tc">1:20</div><div class="beat-dur">30 s</div></div>
+    <div class="beat-body">
+      <div class="beat-screen">Screen: run_diaglib.py output</div>
+      <div class="beat-title">BEAT 3 — DiagLib formal test suite (5/5 PASS)</div>
+      <div class="beat-narration">"openSDV's DiagLib framework gives you structured test cases with named steps, assertions, and timing. Five test cases, all passing in under 200 milliseconds. The runner also generates a self-contained HTML report."</div>
+      <div class="beat-cmd">python3 run_diaglib.py
+<span class="out">  ✓ TC_CC_001  Diagnostic Session Control        PASS  (24 ms)
+  ✓ TC_CC_002  Vehicle Speed — Read DID 0x0101   PASS  (16 ms)
+  ✓ TC_CC_003  Cruise Control Activation         PASS  (33 ms)
+  ✓ TC_CC_004  CC Target Speed Write/Readback    PASS  (44 ms)
+  ✓ TC_CC_005  Negative Response Validation      PASS  (43 ms)
+Results: 5 PASS  0 FAIL  0 ERROR  (5/5)  0.2s total</span></div>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="beat-time"><div class="beat-tc">1:50</div><div class="beat-dur">30 s</div></div>
+    <div class="beat-body">
+      <div class="beat-screen">Screen: MCP tool calls + SOME/IP snapshot</div>
+      <div class="beat-title">BEAT 4 — MCP + Claude drives the ECU</div>
+      <div class="beat-narration">"The MCP server exposes 35 tools — 8 connect directly to the QNX ECU. Claude calls qnx_run_scenario, sets the target, then reads the SOME/IP stream. Speed is ramping: 80, 81, 82, 83 — trending toward 100."</div>
+      <div class="beat-cmd">qnx_run_scenario(<span class="str">'cc_activation_test'</span>) → PASS
+qnx_set_cc_target(<span class="kw">100</span>) → <span class="out">CC target set to 100 km/h</span>
+qnx_someip_snapshot(count=<span class="kw">6</span>) →
+<span class="out">session  speed  cc_en  cc_act  target
+27182      80      1       1     100
+27187      85      1       1     100
+Trend: speed INCREASING (80 → 85 km/h)</span></div>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="beat-time"><div class="beat-tc">2:20</div><div class="beat-dur">30 s</div></div>
+    <div class="beat-body">
+      <div class="beat-screen">Screen: TC_CC_006 running inline</div>
+      <div class="beat-title">BEAT 5 — Claude generates TC_CC_006 live</div>
+      <div class="beat-narration">"The key capability: test generation. I asked Claude to write a test that fails if speed doesn't increase by 5 km/h within 2 seconds. It observed SOME/IP behavior and wrote TC_CC_006. Speed went from 86 to 93 — delta of 7. Natural language to passing test in under 60 seconds."</div>
+      <div class="beat-cmd">TC_CC_006: <span class="out">PASS  (2184 ms)
+  [PASS] Set CC target 80 km/h: positive 0x6E
+  [PASS] Read initial speed: DID 0x0101 = 86 km/h
+  [PASS] Enable CC: positive 0x71
+  [PASS] Speed ramp: 86 → 93 km/h  Δ=7 km/h
+  [PASS] Disable CC (cleanup): positive 0x71</span></div>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="beat-time"><div class="beat-tc">2:50</div><div class="beat-dur">10 s</div></div>
+    <div class="beat-body">
+      <div class="beat-screen">Screen: Outro ASCII box</div>
+      <div class="beat-title">Outro — summary</div>
+      <div class="beat-narration">"openSDV: host-based developer tool that brings AI test generation to native QNX ECUs. QNX SDP 8.0, DoIP, SOME/IP, QNX IPC, DiagLib, MCP — all open source. Links in the description."</div>
+    </div>
+  </div>
+
+</div><!-- beats -->
+
+<!-- post-recording checklist -->
+<div class="checklist">
+  <div class="cl-header">Post-recording checklist</div>
+  <div class="cl-item" onclick="this.classList.toggle('checked')">
+    <div class="cl-box">✓</div>
+    <div class="cl-text">Export recording as 1920×1080 MP4 (H.264, AAC audio)</div>
+  </div>
+  <div class="cl-item" onclick="this.classList.toggle('checked')">
+    <div class="cl-box">✓</div>
+    <div class="cl-text">Upload to YouTube as Unlisted — title: "openSDV × QNX SDP 8.0 — AI-Powered ECU Testing in 3 Minutes"</div>
+  </div>
+  <div class="cl-item" onclick="this.classList.toggle('checked')">
+    <div class="cl-box">✓</div>
+    <div class="cl-text">Add chapter markers (timecodes from DEMO_SCRIPT.md) to YouTube description</div>
+  </div>
+  <div class="cl-item" onclick="this.classList.toggle('checked')">
+    <div class="cl-box">✓</div>
+    <div class="cl-text">Set thumbnail: screenshot of the gold ASCII title card at 0:00</div>
+  </div>
+  <div class="cl-item" onclick="this.classList.toggle('checked')">
+    <div class="cl-box">✓</div>
+    <div class="cl-text">Paste YouTube URL into Devpost submission "Demo Video" field</div>
+  </div>
+  <div class="cl-item" onclick="this.classList.toggle('checked')">
+    <div class="cl-box">✓</div>
+    <div class="cl-text">Switch YouTube visibility to Public before Devpost deadline (Dec 16 00:30 IST)</div>
+  </div>
+</div>
+
+</div><!-- page -->
+
+<script>
+// Persist checklist state
+try {
+  const KEY = 'demo-checklist';
+  const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+  const items = document.querySelectorAll('.cl-item');
+  saved.forEach(i => { if (items[i]) items[i].classList.add('checked') });
+  items.forEach((el, i) => {
+    el.addEventListener('click', () => {
+      const checked = [...items].map((e,j) => e.classList.contains('checked') ? j : -1).filter(j => j >= 0);
+      try { localStorage.setItem(KEY, JSON.stringify(checked)) } catch(e) {}
+    });
+  });
+} catch(e) {}
+</script>

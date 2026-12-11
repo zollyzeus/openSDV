@@ -1,0 +1,24 @@
+#!/bin/sh
+# S99z-ic-hil — launch openHMI IC cluster display (runs after S99-fluidlauncher)
+# S99-fluidlauncher exits early when ic_hil_openhmi is installed, so no kill needed here.
+# The HDMI PHY resets when ic_hil changes the fb mode; a blank/unblank re-triggers it.
+BIN=/opt/hil/bin
+
+case "$1" in
+    start)
+        echo "Starting IC HIL display..."
+        $BIN/ic_hil_openhmi > /var/log/ic_hil.log 2>&1 &
+        # Wait for ic_hil to open and configure the framebuffer, then re-trigger HDMI PHY
+        sleep 2
+        echo 1 > /sys/class/graphics/fb0/blank
+        sleep 1
+        echo 0 > /sys/class/graphics/fb0/blank
+        ;;
+    stop)
+        killall ic_hil_openhmi 2>/dev/null
+        ;;
+    *)
+        echo "Usage: $0 {start|stop}"
+        exit 1
+        ;;
+esac

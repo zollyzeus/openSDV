@@ -1,0 +1,12 @@
+{
+  "runner": "tracefilter_channel",
+  "check": "channel",
+  "frames": [
+    {"id": 256, "channel": 1, "data": [1]},
+    {"id": 512, "channel": 2, "data": [2]},
+    {"id": 256, "channel": 2, "data": [3]}
+  ],
+  "expr": "channel == 1",
+  "expect_count": 1,
+  "expect_ids": [256]
+}

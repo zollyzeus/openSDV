@@ -1,0 +1,10 @@
+{
+  "runner": "preset_merge",
+  "check": "merge",
+  "preset_a": "config_a",
+  "preset_b": "config_b",
+  "nodes_a": ["ecu_gateway", "ecu_body"],
+  "nodes_b": ["ecu_body", "ecu_powertrain"],
+  "merged_name": "config_merged",
+  "expect_min_nodes": 2
+}

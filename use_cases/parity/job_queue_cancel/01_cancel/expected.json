@@ -1,0 +1,5 @@
+{
+  "runner": "job_queue_cancel",
+  "check": "cancel",
+  "kind": "compute"
+}

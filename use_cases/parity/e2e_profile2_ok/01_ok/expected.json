@@ -1,0 +1,9 @@
+{
+  "runner": "e2e_profile2_ok",
+  "check": "profile2_ok",
+  "payload": [65, 66],
+  "data_id": 48,
+  "counter": 10,
+  "last_counter": 9,
+  "expect_status": "OK"
+}

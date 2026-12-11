@@ -1,0 +1,32 @@
+/begin PROJECT Sprint5 ""
+/begin MODULE ECU ""
+
+/begin COMPU_METHOD RPM_linear "" LINEAR "" "rpm"
+  COEFFS 0 0.1 0 0 0 1
+/end COMPU_METHOD
+
+/begin COMPU_METHOD TEMP_rat "" RAT_FUNC "" "deg_C"
+  COEFFS 0.0 0.5 0.0 1.0 0.0 0.0
+/end COMPU_METHOD
+
+/begin RECORD_LAYOUT RecordU16
+  FNC_VALUES 1 UWORD
+/end RECORD_LAYOUT
+
+/begin MEASUREMENT EngineRPM "Engine speed" UWORD
+  COMPU_METHOD RPM_linear
+  ECU_ADDRESS 0x40000000
+/end MEASUREMENT
+
+/begin MEASUREMENT CoolantTemp "Coolant temperature" UBYTE
+  COMPU_METHOD TEMP_rat
+  ECU_ADDRESS 0x40000002
+/end MEASUREMENT
+
+/begin CHARACTERISTIC Setpoint "Speed setpoint" VALUE 0x40000010 RecordU16
+  COMPU_METHOD RPM_linear
+  DATATYPE UWORD
+/end CHARACTERISTIC
+
+/end MODULE
+/end PROJECT

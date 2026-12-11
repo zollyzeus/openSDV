@@ -1,0 +1,18 @@
+# Creates the virtual CAN interfaces the platform uses, at every boot.
+# Install once (needs root):
+#   sudo cp deploy/opensdv-vcan.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now opensdv-vcan.service
+[Unit]
+Description=OpenSDV virtual CAN interfaces (vcan0, vcan1)
+After=systemd-modules-load.service
+Before=multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=/sbin/modprobe vcan
+ExecStart=/bin/sh -c 'for i in vcan0 vcan1; do ip link show $i >/dev/null 2>&1 || ip link add dev $i type vcan; ip link set up $i; done'
+ExecStop=/bin/sh -c 'for i in vcan0 vcan1; do ip link delete $i 2>/dev/null || true; done'
+
+[Install]
+WantedBy=multi-user.target

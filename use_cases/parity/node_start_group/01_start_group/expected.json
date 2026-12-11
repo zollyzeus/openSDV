@@ -1,0 +1,15 @@
+{
+  "runner": "node_start_group",
+  "check": "start_group",
+  "channel": "vcan0",
+  "nodes": [
+    {"name": "ECU_A", "role": "ECU"},
+    {"name": "ECU_B", "role": "ECU"},
+    {"name": "ECU_C", "role": "Sensor"}
+  ],
+  "start_names": ["ECU_A", "ECU_B"],
+  "checks": [
+    {"name": "ECU_A", "expect_ok": true},
+    {"name": "ECU_B", "expect_ok": true}
+  ]
+}

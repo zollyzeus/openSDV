@@ -1,0 +1,17 @@
+msTimer heartbeat;
+
+variables {
+  int ticks = 0;
+}
+
+on start {
+  setTimer(heartbeat, 100);
+}
+
+on timer heartbeat {
+  ticks = ticks + 1;
+  putValue("ticks", ticks);
+  if (ticks < 3) {
+    setTimer(heartbeat, 100);
+  }
+}

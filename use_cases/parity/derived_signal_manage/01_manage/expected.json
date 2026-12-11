@@ -1,0 +1,20 @@
+{
+  "runner": "derived_signal_manage",
+  "check": "manage",
+  "add_signals": [
+    {"_alias": "ds1", "name": "NormRPM", "expr": "RPM / 8000.0", "unit": "ratio"},
+    {"_alias": "ds2", "name": "SpeedKPH", "expr": "Speed * 1.60934", "unit": "kph"}
+  ],
+  "updates": [
+    {"signal": "ds1", "unit": "fraction"}
+  ],
+  "set_enabled": [
+    {"signal": "ds2", "enabled": false}
+  ],
+  "expect_signals": [
+    {"signal": "ds1", "fields": {"name": "NormRPM", "unit": "fraction"}},
+    {"signal": "ds2", "fields": {"name": "SpeedKPH", "enabled": false}}
+  ],
+  "remove": ["ds1"],
+  "expect_count_after_remove": 1
+}

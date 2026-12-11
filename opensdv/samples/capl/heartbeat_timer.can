@@ -1,0 +1,19 @@
+// CAPL subset example: on start, on timer, setTimer() re-armed from its own handler, write() to the log.
+// Sends Heartbeat (0x300) five times, 50 ms apart, then stops. Uses the same DBC as request_response.can.
+message Heartbeat hb;
+int ticks = 0;
+
+on start {
+  write("heartbeat starting");
+  setTimer(tick, 50);
+}
+
+on timer tick {
+  ticks++;
+  hb.Alive = ticks;
+  output(hb);
+  write("tick %d", ticks);
+  if (ticks < 5) {
+    setTimer(tick, 50);
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "runner": "j1939",
+  "check": "id_parse",
+  "cases": [
+    {
+      "comment": "PDU2 broadcast — EEC1 from SA=0x00, priority=3",
+      "can_id": "0x8CF00400",
+      "expect": {"pgn": 61444, "sa": 0, "da": null, "priority": 3}
+    },
+    {
+      "comment": "PDU1 peer-to-peer — RQST SA=0xF9, DA=0xFE, priority=6",
+      "can_id": "0x98EAFEF9",
+      "expect": {"pgn": 59904, "sa": 249, "da": 254, "priority": 6}
+    }
+  ]
+}

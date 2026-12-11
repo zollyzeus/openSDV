@@ -1,0 +1,11 @@
+{
+  "runner": "logs",
+  "format": "blf",
+  "frames_to_write": [
+    {"time": 1700000000.0, "channel": "vcan0", "id": 256, "data": "0100020003000400"},
+    {"time": 1700000000.1, "channel": "vcan0", "id": 512, "data": "1A002000"},
+    {"time": 1700000000.2, "channel": "vcan0", "id": 256, "data": "0500060007000800"}
+  ],
+  "expect_frame_count": 3,
+  "expect_ids": [256, 512]
+}

@@ -1,0 +1,14 @@
+{
+  "runner": "selfcheck",
+  "check": "checks",
+  "expect_keys": [
+    "vcan interface (virtual CAN bus)",
+    "Renode (MCU engine)",
+    "QEMU ARM64 (MPU engine)"
+  ],
+  "expect_bool_values": [
+    {"key": "vcan interface (virtual CAN bus)"},
+    {"key": "Renode (MCU engine)"}
+  ],
+  "expect_min_true_count": 1
+}

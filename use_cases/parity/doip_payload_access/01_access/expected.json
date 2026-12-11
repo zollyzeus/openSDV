@@ -1,0 +1,8 @@
+{
+  "runner": "doip_payload_access",
+  "check": "payload_access",
+  "checks": [
+    {"ptype": 4, "payload": [170, 187, 204], "expect_payload_len": 3, "expect_payload_hex": "aabbcc"},
+    {"ptype": 32769, "payload": [0, 1, 34, 241, 144], "expect_payload_len": 5, "expect_payload_hex": "000122f190"}
+  ]
+}
