@@ -1,7 +1,7 @@
 # openSDV: open-source test and simulation toolchain for software-defined vehicles, with ECUs on QNX SDP 8.0
 
 **Category:** Automotive & Mobility  **Also entered:** Best Use of QNX-Specific Technologies
-**Video:** <YouTube link, public>  **Repository:** <public repository link>  **License:** GNU AGPL-3.0 (our code; commercial licence available)
+**Video:** https://youtu.be/35FdI1T5K4Q  **Repository:** https://github.com/zollyzeus/openSDV  **License:** GNU AGPL-3.0 (our code; commercial licence available)
 
 ## What it is
 
